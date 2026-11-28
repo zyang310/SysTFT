@@ -3,12 +3,20 @@ agent_seats = [0]
 
 # Prompt paths are relative to the repository root.
 [planner]
-model = "claude-opus-5-5"
+provider = "openai"
+model = "gpt-6.1-sol"
 prompt = "prompts/sol.md"
+effort = "medium"
+max_output_tokens = 16000
+timeout_s = 60
+max_retries = 2
 
 [executor]
-model = "claude-haiku-5-5"
+provider = "typesafe"
+model = "jev-1.14.0"
 prompt = "prompts/jev.md"
+timeout_s = 3
+max_retries = 1
 
 [clock]
 mode = "wall"  # wall, wall-paused, or sim

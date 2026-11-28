@@ -1,0 +1,54 @@
+{
+  "provider": "typesafe",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "request": {
+    "model": "jev-1.14.0",
+    "state": {
+      "round": "2-1",
+      "gold": 10,
+      "level": 4,
+      "shop": [
+        "Unit A (2 gold)"
+      ]
+    },
+    "questions": {
+      "action": {
+        "type": "choice",
+        "instructions": "Which action should the player take next?",
+        "criteria": {
+          "0": "End planning",
+          "1": "Buy Unit A",
+          "2": "Reroll"
+        }
+      },
+      "replan_0": {
+        "type": "noul",
+        "instructions": "Is gold below 5?"
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "action": {
+        "type": "choice",
+        "choice": "1",
+        "confidence": 0.79,
+        "probabilities": {
+          "0": 0.08,
+          "1": 0.86,
+          "2": 0.06
+        }
+      },
+      "replan_0": {
+        "type": "noul",
+        "noul": 0.01
+      }
+    },
+    "usage": {
+      "input_tokens": 375,
+      "output_tokens": 58
+    }
+  },
+  "latency_s": 0.2
+}

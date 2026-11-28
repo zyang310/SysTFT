@@ -4,10 +4,12 @@ version = "0.1.0"
 description = "Multi-agent harness that plays TFT in the tft_rl Set 18 simulator"
 requires-python = ">=3.12"
 dependencies = [
-    "anthropic==2.14.0",
     "gymnasium>=1.0",
+    # systft/models.py calls both model APIs through httpx2 directly.
+    "httpx2>=2.12,<3",
     "mcp==2.3.0",
     "numpy>=1.26",
+    "openai==3.50.0",
 ]
 
 [project.optional-dependencies]
