@@ -15,12 +15,15 @@ model_call  one per API attempt
         (a marker that a reply was given up on; not an API attempt)
     reason, on "retry" only: "rate_limited", "overloaded" or "server"
 action      one per executor step (one env.act batch); picks are "pick"
-    indices, applied, dropped
-    status: "applied", "denied" or "late"
-plan        version, based_on_round, late
-pick        offer_kind, choice (the action index), defaulted
-trigger     reason, skipped
-timeout     closed_by_harness
+    D-24 form: indices, applied, dropped, status "applied", "denied" or "late".
+    runner.py form (D-40): actions plus the ActResult fields (applied,
+    dropped, illegal, late, ...), or status "timeout", "error" or "empty".
+plan        D-24: version, based_on_round, late. runner.py adds status
+    "written", or "abandoned"/"error" with no version.
+pick        D-24: offer_kind, choice, defaulted. runner.py: kind, index,
+    defaulted, reason, or status "error" with no defaulted.
+trigger     reason, skipped (runner.py also gives reasons and replan)
+timeout     closed_by_harness (D-24) or source (runner.py)
 
 result.json has every key in RESULT_FIELDS (D-04, D-25).
 """
@@ -58,6 +61,8 @@ RESULT_FIELDS = (
     "ended_at",
     "summary",
 )
+# runner.py sends no status on an applied batch (D-40).
+_ACTION_STATUSES = ("applied", "denied", "late", "timeout", "error", "empty")
 TOKEN_FIELDS = (
     "tokens_in",
     "tokens_out",
@@ -209,16 +214,32 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
                 costs[role] = None if cost is None or total is None else total + cost
             elif kind == "action":
                 steps[round_] += 1
-                counts["denied_actions"] += payload["status"] == "denied"
-                if payload["status"] == "late":
+                status = payload.get("status")
+                if status is None and "applied" in payload:
+                    status = "applied"
+                if status not in _ACTION_STATUSES:
+                    raise ValueError(f"unknown action status: {status!r}")
+                counts["denied_actions"] += status == "denied"
+                counts["executor_timeouts"] += status == "timeout"
+                counts["executor_errors"] += status == "error"
+                if status == "late" or payload.get("late"):
                     cutoff_rounds.add(round_)
             elif kind == "timeout":
                 cutoff_rounds.add(round_)
             elif kind == "pick":
-                counts["picks_defaulted"] += bool(payload["defaulted"])
+                if payload.get("status") == "error":
+                    counts["pick_errors"] += 1
+                else:
+                    counts["picks_defaulted"] += bool(payload["defaulted"])
             elif kind == "plan":
-                plan_versions.add(payload["version"])
-                counts["late_plans"] += bool(payload["late"])
+                status = payload.get("status", "written")
+                if status == "written":
+                    plan_versions.add(payload["version"])
+                    counts["late_plans"] += bool(payload["late"])
+                elif status in ("abandoned", "error"):
+                    counts[f"plans_{status}"] += 1
+                else:
+                    raise ValueError(f"unknown plan status: {status!r}")
             elif kind == "trigger":
                 counts["planner_calls_skipped"] += bool(payload["skipped"])
             else:
@@ -240,6 +261,11 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
         "plan_versions": len(plan_versions),
         "late_plans": counts["late_plans"],
         "planner_calls_skipped": counts["planner_calls_skipped"],
+        "executor_timeouts": counts["executor_timeouts"],
+        "executor_errors": counts["executor_errors"],
+        "pick_errors": counts["pick_errors"],
+        "plans_abandoned": counts["plans_abandoned"],
+        "plans_error": counts["plans_error"],
     }
 
 
