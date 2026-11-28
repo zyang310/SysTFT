@@ -175,3 +175,4 @@ SysTFT/
 ## Docs
 
 - [Original approach and trade-offs](docs/original-approach.md): the first design, what changed and why, and the trade-offs of the current design.
+- [Work split](docs/split-plan.md): how the build is divided between two developers, branch by branch.
