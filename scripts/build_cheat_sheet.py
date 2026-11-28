@@ -4,7 +4,8 @@
     python scripts/build_cheat_sheet.py --check  # fail if prompts/ is stale
 
 Writes, deterministically:
-- prompts/cheat_sheet.md   the planner's sheet, with augments by tier
+- prompts/cheat_sheet_sol.md   the planner's sheet, with augments by tier and
+                               the live-game meta snapshot (meta_comps.toml)
 - prompts/cheat_sheet_jev.json the same facts minus augments, as JSON for Jev
 - prompts/plan_menus.toml      the menus DecisionPlanner chooses from
 
@@ -58,9 +59,15 @@ def load(name: str):
 def engine_status() -> dict[str, str]:
     """Trait id -> support mode, from the engine itself."""
     logging.getLogger("engine.loader").setLevel(logging.ERROR)
-    from systft.env.tft import trait_support
+    from engine.loader import load_all
+    from engine.trait_capabilities import trait_capability
+    from systft.env.tft import TftEnvironment
 
-    return trait_support()
+    # Some traits (Coven, Elderwood, Greenfather) register their behaviour
+    # only when a game is built, so ask after one exists.
+    TftEnvironment(clock_mode="sim").reset(0)
+    data = load_all(DATA)
+    return {tid: trait_capability(data, tid).mode for tid in sorted(data.traits)}
 
 
 def facts() -> dict:
@@ -69,35 +76,19 @@ def facts() -> dict:
     traits = {t["id"]: t for t in load("traits")}
     items = {i["id"]: i for i in load("items")}
     status = engine_status()
-    coverage = tomllib.loads(
-        (PROMPTS / "engine_status.toml").read_text(encoding="utf-8")
-    )
 
     def trait_name(tid: str) -> str:
         return traits[tid]["display_name"] if tid in traits else tid
 
     champions = sorted(load("champions"), key=lambda c: (c["cost"], c["display_name"]))
-    unknown_traits = set(coverage["traits"]) - traits.keys()
-    unknown_champions = set(coverage["champions"]) - {c["id"] for c in champions}
-    if unknown_traits or unknown_champions:
-        raise ValueError(
-            f"unknown engine coverage IDs: {sorted(unknown_traits | unknown_champions)}"
-        )
-    version = load("VERSION")
     return {
-        "version": {k: version[k] for k in ("set", "patch", "fetched_at")},
-        "coverage_source": coverage["source"],
+        "version": {k: load("VERSION")[k] for k in ("set", "patch", "fetched_at")},
         "champions": [
             {
                 "name": c["display_name"],
                 "cost": c["cost"],
                 "role": c.get("role"),
                 "traits": [trait_name(t) for t in c["traits"]],
-                **(
-                    {"coverage": coverage["champions"][c["id"]]}
-                    if c["id"] in coverage["champions"]
-                    else {}
-                ),
             }
             for c in champions
         ],
@@ -106,11 +97,6 @@ def facts() -> dict:
                 "name": t["display_name"],
                 "breakpoints": [b["count"] for b in t["breakpoints"]],
                 "modelled": status.get(t["id"]) != "unimplemented",
-                **(
-                    {"coverage": coverage["traits"][t["id"]]}
-                    if t["id"] in coverage["traits"]
-                    else {}
-                ),
             }
             for t in sorted(traits.values(), key=lambda t: t["display_name"])
         ],
@@ -138,11 +124,48 @@ def facts() -> dict:
             "interest": f"1 gold per {config['interest_per_gold']} gold held, up to {config['interest_cap']}",
             "max_level": config["max_level"],
         },
-        "mechanics": [
-            *MECHANICS,
-            *(f"{key}. {value}" for key, value in coverage["mechanics"].items()),
-        ],
+        "mechanics": list(MECHANICS),
     }
+
+
+def meta_section() -> list[str]:
+    """Render prompts/meta_comps.toml, refusing names the simulator lacks (D-50)."""
+    path = PROMPTS / "meta_comps.toml"
+    if not path.is_file():
+        return []
+    meta = tomllib.loads(path.read_text(encoding="utf-8"))
+    champions = {c["display_name"] for c in load("champions")}
+    items = {i["display_name"] for i in load("items")}
+    unknown = []
+    for comp in meta["comp"]:
+        unknown += [u for u in [comp["carry"], *comp["units"]] if u not in champions]
+        for unit, built in comp.get("items", {}).items():
+            unknown += [unit] if unit not in champions else []
+            unknown += [i for i in built if i not in items]
+    if unknown:
+        raise ValueError(
+            f"meta_comps.toml names that aren't in data/: {sorted(set(unknown))}"
+        )
+    lines = [
+        "",
+        f"## Meta comps from the live game (patch {meta['live_patch']}, "
+        f"snapshot {meta['snapshot_date']})",
+        "",
+        "These come from ranked games in the live game, not this simulator. The "
+        "simulator models an earlier Set 18 patch and its opponents are scripted "
+        "bots, so treat them as proven starting points, not rules. Adapt to the "
+        "shop, items and augments you actually get.",
+        "",
+    ]
+    for comp in sorted(meta["comp"], key=lambda c: c["avg_place"]):
+        lines.append(
+            f"- {comp['name']} ({comp['style']}; avg place {comp['avg_place']:.2f}, "
+            f"top 4 {comp['top4']:.0%}, {comp['games']:,} games, {comp['source']}). "
+            f"Carry {comp['carry']}. Board: {', '.join(comp['units'])}."
+        )
+        for unit, built in comp.get("items", {}).items():
+            lines.append(f"  - {unit}: {', '.join(built)}")
+    return lines
 
 
 def augments_by_tier() -> dict[str, list[str]]:
@@ -159,8 +182,7 @@ def sol_sheet(f: dict) -> str:
         "# TFT Set 18 cheat sheet (planner)",
         "",
         f"Generated by scripts/build_cheat_sheet.py from data/ (set {v['set']}, "
-        f"patch {v['patch']}, fetched {v['fetched_at']}).",
-        f"Coverage notes use the {f['coverage_source']}.",
+        f"patch {v['patch']}, fetched {v['fetched_at']}). Do not edit.",
         "",
         "## Champions (cost · role · traits)",
         "",
@@ -169,7 +191,6 @@ def sol_sheet(f: dict) -> str:
         lines.append(f"### {cost}-cost")
         lines.extend(
             f"- {c['name']} · {c['role']} · {', '.join(c['traits'])}"
-            + (f" · {c['coverage']}" if "coverage" in c else "")
             for c in f["champions"]
             if c["cost"] == cost
         )
@@ -183,8 +204,6 @@ def sol_sheet(f: dict) -> str:
     ]
     for t in f["traits"]:
         flag = "" if t["modelled"] else " [engine: not modelled]"
-        if "coverage" in t:
-            flag += f" [migration check incomplete] {t['coverage']}"
         lines.append(f"- {t['name']}: {' / '.join(map(str, t['breakpoints']))}{flag}")
     lines += ["", "## Items", ""]
     for category in ("component", "advanced", "emblem"):
@@ -210,6 +229,7 @@ def sol_sheet(f: dict) -> str:
     lines.extend(f"- {k.replace('_', ' ')}: {v}" for k, v in f["economy"].items())
     lines += ["", "## Mechanics the agent can act on", ""]
     lines.extend(f"- {m}" for m in f["mechanics"])
+    lines += meta_section()
     lines += ["", "## Augments by tier", ""]
     for tier, names in augments_by_tier().items():
         lines.append(f"- {tier.title()} ({len(names)}): {', '.join(names)}")
@@ -222,7 +242,7 @@ def jev_sheet(f: dict) -> str:
 
 def plan_menus() -> str:
     """EconStrategy presets copied from rl/opponents.py, plus replan conditions."""
-    from systft.env.tft import economy_presets
+    from rl.opponents import STRATEGIES
 
     out = [
         "# Generated by scripts/build_cheat_sheet.py. Do not edit.",
@@ -232,16 +252,17 @@ def plan_menus() -> str:
         *(f'    "{c}",' for c in REPLAN_MENU),
         "]",
     ]
-    for name, preset in economy_presets().items():
+    for name in sorted(STRATEGIES):
+        s = STRATEGIES[name]
         out += ["", f"[econ.{name}]"]
         out.append(
             "level_targets = { "
-            + ", ".join(f'"{k}" = {v}' for k, v in preset["level_targets"].items())
+            + ", ".join(f'"{k}" = {v}' for k, v in s.level_targets.items())
             + " }"
         )
         out.append(
             "roll_floors = { "
-            + ", ".join(f'"{k}" = {v}' for k, v in preset["roll_floors"].items())
+            + ", ".join(f'"{k}" = {v}' for k, v in s.roll_floors.items())
             + " }"
         )
     return "\n".join(out) + "\n"
@@ -250,7 +271,7 @@ def plan_menus() -> str:
 def build() -> dict[Path, str]:
     f = facts()
     return {
-        PROMPTS / "cheat_sheet.md": sol_sheet(f),
+        PROMPTS / "cheat_sheet_sol.md": sol_sheet(f),
         PROMPTS / "cheat_sheet_jev.json": jev_sheet(f),
         PROMPTS / "plan_menus.toml": plan_menus(),
     }

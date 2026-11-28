@@ -19,11 +19,8 @@ from statistics import mean, median, stdev
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-if str(REPO_ROOT) not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT))
-
-from systft.env.tft import placement_evaluation  # noqa: E402
-
+# Copied from rl/evaluate.py (LP_BY_PLACEMENT) so scripts/ needn't import rl/.
+LP_BY_PLACEMENT = {1: 40, 2: 28, 3: 18, 4: 8, 5: -8, 6: -16, 7: -24, 8: -32}
 # Planned contrasts (D-20): A against each other arm. Negative means A placed better.
 CONTRASTS = (("a", "s"), ("a", "b"), ("a", "c"))
 RESAMPLES = 10_000
@@ -110,43 +107,33 @@ def load_games(folders: list[str]) -> list[dict]:
 def trace_facts(run_dir: Path) -> dict:
     """Latency and resolved models by role, from one game's trace."""
     latency: dict[str, list[float]] = defaultdict(list)
-    round_time: dict[str, Counter] = defaultdict(Counter)
     resolved: dict[str, set] = defaultdict(set)
     trace = run_dir / "trace.jsonl"
     if trace.is_file():
         for line in trace.read_text(encoding="utf-8").splitlines():
             event = json.loads(line)
             payload = event["payload"]
-            if event["kind"] == "model_call" and "latency_s" in payload:
-                round_time[payload["role"]][event.get("round", "")] += payload[
-                    "latency_s"
-                ]
             if event["kind"] == "model_call" and payload.get("outcome") == "ok":
                 latency[payload["role"]].append(payload["latency_s"])
                 if payload.get("model_resolved"):
                     resolved[payload["role"]].add(payload["model_resolved"])
-    return {"latency": latency, "round_time": round_time, "resolved": resolved}
+    return {"latency": latency, "resolved": resolved}
 
 
 def arm_stats(games: list[dict], frozen_sha: str | None) -> dict:
     ok = [g for g in games if g["status"] == "ok" and g.get("placement")]
     placements = [g["placement"] for g in ok]
     n = len(placements)
-    evaluation = placement_evaluation(placements)
     top4 = sum(p <= 4 for p in placements)
     wins = sum(p == 1 for p in placements)
     latency: dict[str, list[float]] = defaultdict(list)
-    round_time: dict[str, list[float]] = defaultdict(list)
     resolved: dict[str, set] = defaultdict(set)
     costs, tokens = [], defaultdict(Counter)
-    costs_by_role: dict[str, list[float | None]] = defaultdict(list)
     steps_per_round, cutoffs, denied, versions, fallbacks = [], [], [], [], []
     for game in ok:
         facts = trace_facts(game["_dir"])
         for role, values in facts["latency"].items():
             latency[role].extend(values)
-        for role, times in facts["round_time"].items():
-            round_time[role].extend(times.values())
         for role, values in facts["resolved"].items():
             resolved[role] |= values
         summary = game.get("summary") or {}
@@ -154,8 +141,6 @@ def arm_stats(games: list[dict], frozen_sha: str | None) -> dict:
             continue
         cost = summary.get("cost_usd", {})
         costs.append(None if None in cost.values() else sum(cost.values()))
-        for role, value in cost.items():
-            costs_by_role[role].append(value)
         for role, counts in summary.get("tokens", {}).items():
             tokens[role].update(counts)
         rounds = summary.get("steps_per_round", {})
@@ -178,20 +163,16 @@ def arm_stats(games: list[dict], frozen_sha: str | None) -> dict:
         "ok": n,
         "failed": len(games) - n,
         "failed_seeds": sorted(g["seed"] for g in games if g not in ok),
-        "mean_placement": evaluation.avg_placement if n else None,
+        "mean_placement": float(mean(placements)) if placements else None,
         "placement_ci95": bootstrap_ci(placements),
         "placement_sd": stdev(placements) if n > 1 else None,
         "placement_counts": dict(sorted(Counter(placements).items())),
-        "top4_rate": evaluation.top4_rate if n else None,
+        "top4_rate": top4 / n if n else None,
         "top4_ci95": wilson(top4, n),
-        "win_rate": evaluation.win_rate if n else None,
+        "win_rate": wins / n if n else None,
         "win_ci95": wilson(wins, n),
-        "mean_lp": evaluation.avg_lp if n else None,
+        "mean_lp": avg([LP_BY_PLACEMENT[p] for p in placements]),
         "cost_per_game_usd": avg(costs),
-        "cost_per_game_usd_by_role": {
-            role: None if None in values else sum(values) / len(costs)
-            for role, values in costs_by_role.items()
-        },
         "games_without_price": sum(c is None for c in costs),
         "tokens_per_game": {
             role: {k: v / n for k, v in counts.items()}
@@ -209,9 +190,6 @@ def arm_stats(games: list[dict], frozen_sha: str | None) -> dict:
                 "calls": len(values),
             }
             for role, values in latency.items()
-        },
-        "model_seconds_per_active_round": {
-            role: mean(values) for role, values in round_time.items()
         },
         "models": sorted(
             {f"{g.get('planner_model')}/{g.get('executor_model')}" for g in games}
@@ -264,8 +242,8 @@ def interval(pair, digits: int = 2) -> str:
 
 def arm_table(stats: dict) -> str:
     lines = [
-        "| Arm | Games (ok/failed) | Mean placement (95% CI) | SD | Top-4 (95% CI) | Win (95% CI) | Mean LP | Cost/game | Steps/round | Cutoffs/game | Denials/game | Plans/game |",
-        "|---|---|---|---|---|---|---|---|---|---|---|---|",
+        "| Arm | Games (ok/failed) | Mean placement (95% CI) | SD | Top-4 (95% CI) | Win | Mean LP | Cost/game | Steps/round | Cutoffs/game |",
+        "|---|---|---|---|---|---|---|---|---|---|",
     ]
     for arm, s in sorted(stats.items()):
         cost = (
@@ -276,10 +254,8 @@ def arm_table(stats: dict) -> str:
             f"| {fmt(s['mean_placement'])} ({interval(s['placement_ci95'])}) "
             f"| {fmt(s['placement_sd'])} "
             f"| {fmt(s['top4_rate'])} ({interval(s['top4_ci95'])}) "
-            f"| {fmt(s['win_rate'])} ({interval(s['win_ci95'])}) "
-            f"| {fmt(s['mean_lp'], 1)} | {cost} "
-            f"| {fmt(s['steps_per_round'], 1)} | {fmt(s['timer_cutoffs_per_game'], 1)} "
-            f"| {fmt(s['denied_actions_per_game'], 1)} | {fmt(s['plan_versions_per_game'], 1)} |"
+            f"| {fmt(s['win_rate'])} | {fmt(s['mean_lp'], 1)} | {cost} "
+            f"| {fmt(s['steps_per_round'], 1)} | {fmt(s['timer_cutoffs_per_game'], 1)} |"
         )
     return "\n".join(lines)
 
@@ -308,22 +284,6 @@ def arm_page(arm: str, s: dict) -> str:
         )
         or "| – | 0 | – | – |"
     )
-    usage = []
-    for role, tokens in sorted(s["tokens_per_game"].items()):
-        in_tokens = sum(
-            tokens.get(field, 0)
-            for field in (
-                "tokens_in",
-                "tokens_cache_read",
-                "tokens_cache_write",
-            )
-        )
-        usage.append(
-            f"| {role} | {fmt(in_tokens, 1)} | {fmt(tokens.get('tokens_out'), 1)} "
-            f"| {fmt(tokens.get('tokens_reasoning'), 1)} "
-            f"| {fmt(s['cost_per_game_usd_by_role'].get(role), 4)} "
-            f"| {fmt(s['model_seconds_per_active_round'].get(role), 2)} |"
-        )
     warnings = []
     if s["failed"]:
         warnings.append(f"- {s['failed']} failed game(s): seeds {s['failed_seeds']}.")
@@ -349,12 +309,6 @@ Placements: {s["placement_counts"]}
 | Role | Calls | p50 | p95 |
 |---|---|---|---|
 {latency}
-
-## Model usage by role
-
-| Role | Input tokens/game | Output tokens/game | Reasoning tokens/game | USD/game | Model seconds per active round |
-|---|---|---|---|---|---|
-{chr(10).join(usage) or "| – | 0 | 0 | 0 | 0 | – |"}
 
 ## Checks
 

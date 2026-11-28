@@ -5,7 +5,7 @@ Multi-Agent System that plays TFT
 
 SysTFT is a multi-agent harness in which two models share one seat of Teamfight Tactics (TFT):
 
-- **Jev**, a fast decision model, is the **executor**. It plays every step of every round: buying, selling, rerolling, leveling and placing units.
+- **Jev**, a fast model, is the **executor**. It plays every step of every round: buying, selling, rerolling, leveling and placing units.
 - **Sol**, a reasoning model, is the **planner**. It runs only at key moments and sets the game plan, such as fast 8 or slow roll at level 6, and which composition to play.
 
 The two coordinate through one shared **ledger**. The game runs in a copy of the [tft_rl](https://github.com/calebyhan/tft_rl) simulator with its Set 18 data, which plugs into the harness through an adapter. The harness doesn't depend on TFT, so another environment can use the same interface.
@@ -50,10 +50,10 @@ The simulator owns the game rules, the round timer, which actions are legal, the
 
 ### How a round runs
 
-1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and the current round when Jev raises the replan flag. The augment and carousel rounds come from the engine's config. On an augment round, Sol makes the pick before it replans.
+1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and any round after Jev raises the replan flag. The augment and carousel rounds come from the engine's config. On an augment round, Sol makes the pick before it replans.
 2. Jev takes a step using the newest state, including the time left.
 3. Jev repeats until it ends planning or time runs out. If Sol writes a new plan in the meantime, the next step uses it.
-4. The fight plays. The executor adds a template round line to the ledger.
+4. The fight plays. Jev adds a line for the round to the ledger and raises the replan flag if the plan calls for it.
 
 ### Evaluation
 
@@ -70,15 +70,39 @@ Everything runs in the simulator. Nothing sends input to a live TFT client, whic
 
 ## Status
 
-Phase 1 includes the simulator adapter, the round loop and trace, model-backed
-agents with offline replay, and the scripted Arm S baseline. Run two dev
-games and generate a local report.
+The simulator and round timer are in place. The harness has shared interfaces, a three-round mock game, scripted agents and an example arm config.
+
+## Playing a game
+
+One command plays games and reads them back. Run `uv sync --extra dev` once first (see [Setup](#setup)); `uv run` then uses the project's environment, so there's nothing to activate.
 
 ```bash
-source .venv/bin/activate
-python scripts/run.py configs/arm_s.toml seeds/dev.txt --games 2 --workers 2
-python scripts/analyze.py runs/arm_s --out docs/results/local-dev
+uv run systft play s 149905           # scripted baseline: free, about 1.5 minutes
+uv run systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
+uv run systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
+uv run systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
+
+uv run systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
+uv run systft show a 149905 --rounds 3-1 3-2
+uv run systft inspect a 149905        # timing, cost, model latency, how rounds ended
+uv run systft list                    # every game played, with placement and cost
 ```
+
+| Arm | Config | What plays the seat |
+|---|---|---|
+| `s` | `configs/arm_s.toml` | the scripted STANDARD strategy, no model calls |
+| `a` | `configs/arm_a.toml` | Sol plans, Jev acts |
+| `a10` | `configs/arm_a_min10.toml` | arm A, with each planning phase held open at least 10 seconds |
+| `b`, `c` | `configs/arm_b.toml`, `configs/arm_c.toml` | Sol in both roles; Jev in both roles |
+
+- **Seeds:** any number works, and the same seed gives the same shops and opponents. Pass several separated by commas, or a seed file such as `seeds/dev.txt`. Held-out seeds are refused for agent arms without `--final`.
+- **Output:** each game is saved in `runs/play/<arm>/arm_<x>/<seed>/` with `trace.jsonl` (every event), `ledger.md` (Sol's plans and a line per round) and `result.json` (placement and cost).
+- **Replaying a seed:** a seed that already has a game is skipped. Add `--again` to play it anyway; the earlier game is kept as `<seed>.1`, `<seed>.2`, and so on.
+- **Repeatability:** agent games vary from run to run even on one seed, because the models' answers vary. Arm S games don't.
+- **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`. Arm S needs none.
+- **Arm S games:** `show` has little to display for them, because the scripted seat records no decisions or board snapshots.
+
+Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
 
 ## Round timer
 
@@ -121,22 +145,35 @@ These are the env calls the tool server's `legal_actions` and `act` tools use.
 
 `rl/policy.py` and `rl/scout_policy.py` are tft_rl's learned policies. They're the only modules that need torch, which installs with the `learned` extra.
 
+## Setup
+
+The project uses [uv](https://docs.astral.sh/uv/). `uv.lock` pins every package version, and `.python-version` pins Python 3.12, which uv installs if it's missing.
+
+```bash
+uv sync --extra dev                 # create .venv with the dev tools (add --extra learned for torch)
+uv run pytest -m 'not slow'         # quick checks
+uv run pytest                       # adds full-game checks, a few minutes
+uv run ruff check .
+```
+
+After changing dependencies in `pyproject.toml`, run `uv lock` and commit `uv.lock`. Without uv, the old way still works:
+
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
-.venv/bin/python -m pytest -m 'not slow'   # quick checks
-.venv/bin/python -m pytest                 # adds a full 8-seat game, about 1 minute
-.venv/bin/ruff check .
+.venv/bin/python -m pytest -m 'not slow'
 ```
 
 ## Project structure
 
-The harness and simulator are organized as follows.
+This layout includes the simulator, the shared harness interfaces and the planned production modules.
 
 ```
 SysTFT/
 ├── README.md
 ├── pyproject.toml          # Python 3.12; torch only with the "learned" extra
+├── uv.lock                 # pinned versions: uv sync
+├── .python-version         # 3.12, for uv
 ├── engine/                 # simulator, copied from tft_rl at bf0ddd3, plus clock.py
 ├── rl/                     # TFTEnv, actions, labels and scripted strategies
 ├── data/                   # tft_rl's Set 18 data; planning_timer is in config.json
@@ -146,15 +183,20 @@ SysTFT/
 │   ├── triggers.py         # the rule for when Sol runs
 │   ├── tools.py            # MCP tool server and each agent's tool list
 │   ├── tracing.py          # logs every model call and action
-│   ├── runner.py           # plays one game
+│   ├── models.py           # model clients with record and replay
+│   ├── runner.py           # plays one game: picks, plans and steps
+│   ├── cli.py              # uv run systft: play, show, inspect, list
 │   └── env/
 │       ├── base.py         # the interface every environment implements
 │       ├── tft.py          # adapter around TFTEnv and its clock
 │       └── mock.py         # fake environment for tests
 ├── prompts/
-│   ├── sol.md
-│   ├── jev.md
-│   └── cheat_sheet.md      # generated from data/
+│   ├── planner.md          # the planner's task, for Sol or Jev
+│   ├── executor.md         # the executor's task, for Sol or Jev
+│   ├── plan_menus.toml
+│   ├── meta_comps.toml     # frozen live-meta snapshot for Sol
+│   ├── cheat_sheet_sol.md  # generated from data/
+│   └── cheat_sheet_jev.json  # generated from data/
 ├── configs/                # one file per experiment arm
 │   ├── arm_s.toml          # scripted baseline
 │   ├── arm_a.toml          # Sol plans, Jev acts
@@ -165,9 +207,11 @@ SysTFT/
 │   └── heldout.txt         # final runs only
 ├── scripts/
 │   ├── run.py              # run an arm: config file plus seed list
+│   ├── show_game.py        # one game round by round
+│   ├── inspect_game.py     # one game's timing, cost and round endings
 │   ├── build_cheat_sheet.py
 │   └── analyze.py          # placement, tokens, time and effect size per arm
-├── tests/                  # simulator, harness, replay and baseline tests
+├── tests/                  # simulator tests now; harness tests use the mock
 ├── runs/                   # one folder per game: trace, ledger, result (gitignored)
 └── docs/                   # design notes; also the GitHub Pages site
     ├── original-approach.md

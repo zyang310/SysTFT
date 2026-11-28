@@ -300,3 +300,33 @@ def test_midround_replan_records_skip_if_planner_is_busy():
     )
     events = [e for e in trace.events if e.kind == "trigger" and e.payload["replan"]]
     assert [(e.round, e.payload["reason"]) for e in events] == [("1-1", "planner_busy")]
+
+
+def test_failed_plan_keeps_previous_plan_and_game_finishes():
+    """A planner error is traced and the game goes on with the last plan (D-16)."""
+    ledger = Ledger()
+    trace = _Trace()
+
+    class Planner(ScriptedPlanner):
+        calls = 0
+
+        def plan(self, state, ledger_text):
+            Planner.calls += 1
+            if Planner.calls == 1:
+                return super().plan(state, ledger_text)
+            raise ValueError("bad plan")
+
+    result = run_game(
+        MockEnvironment(),
+        Planner(_plan(), 2),
+        ScriptedExecutor(StepDecision([0]), "line"),
+        ledger,
+        trace,
+        3,
+    )
+    assert result.placement is not None
+    assert len(ledger.plans) == 1
+    errors = [
+        e for e in trace.events if e.kind == "plan" and e.payload["status"] == "error"
+    ]
+    assert errors and errors[0].payload["error"] == "bad plan"

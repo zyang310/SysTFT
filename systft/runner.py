@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, replace
 from time import time
 from typing import Protocol
 
-from systft.agents import Executor, Planner, PlanUnavailable, StepDecision
+from systft.agents import Executor, Planner, StepDecision
 from systft.env.base import ActResult, Environment, GameState, Offer
 from systft.ledger import Ledger, Plan
 from systft.tracing import TraceEvent
@@ -95,7 +95,7 @@ class _Game:
             round_id, future = self.plan_call
             try:
                 future.result()
-            except PlanUnavailable as error:
+            except Exception as error:
                 payload = {"status": "error", "error": str(error)}
             else:
                 payload = {"status": "abandoned"}
@@ -314,8 +314,7 @@ class _Game:
                 {"status": "error", "error": str(error)},
                 round_id=based_on,
             )
-            if not isinstance(error, PlanUnavailable):
-                raise
+            # A failed plan keeps the previous one; agents rely on this (D-16).
         else:
             self.emit(
                 state,

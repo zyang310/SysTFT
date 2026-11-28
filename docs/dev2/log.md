@@ -4,18 +4,114 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
-## Phase 1 integration on local main (2026-11-28)
+## 2026-11-28: Phase 6, first game with board snapshots (D-52)
 
-The `harness/d17-d22`, `agents/prompts`, and `eval/runner-baseline` branches follow the `feature/agents-and-evals` and `harness/core` merges. The integration reused Dev 2's Phase 1 work. The later prompt-tuning and CLI commits remain on the upstream branch.
+**Run:** `configs/arm_a_min10.toml` on random seed 149905, in `runs/board/arm_a/149905/`. 8th place, 22 rounds, 4.6 min. Read it with `scripts/show_game.py`.
 
-- The adapter drives the `STANDARD` scripted seat. Replans start in the current round and a busy planner produces a skipped trigger.
-- Both model backends validate legal indices, retry invalid replies once with the error, and count fallbacks. A failed Sol plan preserves the previous ledger version. The Arm A, B and C mock games use provider-shaped replies captured offline and replayed from exact request hashes.
-- The configured planner and executor keep the split plan's `sol.md` and `jev.md` paths. The generated `cheat_sheet.md` and Jev JSON distinguish runtime trait support from the pinned migration check. Seven traits miss the check. Elder Dragon's base ability passes at `bf0ddd3` and was partial in the earlier audit. Generation matched across two Python hash seeds.
-- D-13 measurement on dev seed 1000, under `sim` with `STANDARD`. At 2-1, 3-2, and 4-2, the peak legal counts were 47, 133, and 186. The largest label at those peaks had 47, 63, and 56 characters, respectively. No step exceeded 255 options or exposed a raw operand label. The seat was eliminated before 5-1. A separate input stress check reused dev seed 1000 with starting HP raised to 200 in memory. At 5-1 it had 286 legal actions, 12,375 label characters, and a 3,095-character JSON state (3,055 as text). Lists above 150 entries group repeated move labels for Sol. Jev's two-stage chooser retains every legal index, including when a category needs more than one page.
-- The CLI resumed both completed Arm S games. Seeds 1000 and 1001 reached 8th in 19 and 22 planning phases under `sim`, with zero model calls. Both wrote a ledger, trace, and successful result. The analyzer counted both and reused tft_rl's placement helpers through the adapter. Dev 2's earlier Arm S reports remain historical results. The current trace records the individual scripted actions.
-- The prompt merge passed 149 quick tests. The baseline integration passed 156 quick tests with 4 deselected, the dedicated two-game baseline test passed, and Ruff was clean. Verification used the existing `.venv`, with no live model calls or edits to the held-out seeds.
+The snapshots explain the 8th place:
+- **The carry never showed up.** All 8 plans kept Aphelios (4-cost) as the carry. Aphelios didn't appear in any shop Jev saw, and Sol never switched.
+- **The board had almost no traits.** It ran Yorick, Rek'Sai and Murkwolf from stage 1 into stage 4. From 2-4 to 2-7 the only active trait was Rival 1, and it lost 8 fights in a row from 2-1 to 3-4.
+- **Components sat unused.** A B.F. Sword from 1-4 was still in the bag at death, and Chain Vest and Recurve Bow stayed there until 3-3. Only Kayle got finished items. Nine Equip actions came in the last round, after the fight that killed it. Seven Item Removers clutter the bag.
+- **It held 48 to 66 gold from 3-2 on while losing,** and started rolling only at 4-1 with 38 HP.
+- **Levels lagged.** It was level 5 until 3-2 and level 7 at 3-5.
 
-Phase 2 starts by verifying the merged Arm A path under both wall clocks. Dev-seed tuning, prompt freeze, and final evaluation follow. Multi-seat lobbies, replay export, and the final report also remain.
+`scripts/run.py` now also accepts seed numbers in place of a seed file (`149905` or `149905,1013`). Held-out seeds in that list are still refused without `--final`.
+
+---
+
+## 2026-11-28: Phase 6, 10-second minimum round test (D-51 experiment)
+
+**Change:** `min_round_s = 10` (`configs/arm_a_min10.toml`). Jev's END_PLANNING is held until the planning phase has been open 10 s, and Jev decides again if Sol's plan lands meanwhile. **Seeds:** 1013 (dev) and 149905 (random), both 8th in the check run. Runs are in `runs/check10/`. A 20-seed run was started and stopped before any game finished.
+
+| Seed | Placement (before → 10 s) | Rounds | HP at 4-1 | Plans written | Plan lag in rounds | Stage 2 wall time | Cost |
+|---|---|---|---|---|---|---|---|
+| 1013 | 8 → 8 | 22 → 25 | 25 → 38 | 6 → 10 | first plan 6 → 1; then 0 to 1 | 0.2 → 1.4 min | $0.15 → $0.22 |
+| 149905 | 8 → 8 | 20 → 22 | 17 → 30 | 4 → 7 | 3, 3, 4, 1 → all 1 | 0.5 → 1.4 min | $0.11 → $0.19 |
+
+- Plans now arrive one round after they are asked for, instead of 3 to 6 rounds later, and Sol is skipped less often.
+- Both seeds still placed 8th but lasted 2 to 3 rounds longer, with 13 more HP at 4-1. Two games can't show whether placement improves.
+- Games take about 5 minutes instead of 2 to 4, and cost about 60% more ($0.19 to $0.22), because there are more plans and more Jev decisions.
+
+---
+
+## 2026-11-28: Phase 6 check run (arm A on 10 dev and 10 random seeds)
+
+**Branch:** `eval/runner-baseline`, at `13ed492` (gold fix and meta snapshot). Arm A under `wall`, 6 workers. Arm S on the same seeds for comparison: the dev seeds come from the Phase 3 runs, and the random seeds were run here. Seed files: `seeds/check-dev.txt` (1010 to 1019, not used in tuning) and `seeds/check-random.txt` (10 random seeds outside both lists). Runs are in `runs/check/`.
+
+| | Arm A | Arm S | A - S | Top 4, A / S | Wins, A / S | Seeds where A is better / same / worse | Rounds survived, A / S |
+|---|---|---|---|---|---|---|---|
+| Dev 1010 to 1019 | 8, 8, 2, 8, 1, 2, 7, 6, 1, 8 (mean 5.1) | all 8th (mean 8.0) | -2.9 | 4 / 0 | 2 / 0 | 6 / 4 / 0 | 28.0 / 22.6 |
+| Random | 8, 8, 1, 4, 8, 7, 1, 4, 5, 1 (mean 4.7) | mean 7.6 | -2.9 | 5 / 0 | 3 / 0 | 7 / 3 / 0 | 28.1 / 23.8 |
+| All 20 | mean 4.90 | mean 7.80 | **-2.90 (95% CI -4.15 to -1.65)** | 9 / 0 | 5 / 0 | 13 / 7 / 0 | |
+
+- Arm A was never worse than arm S on any seed. Every tie was at 8th.
+- No game failed, and there were no fallbacks. Cost was $4.15, about $0.21 per game.
+- The CI is a paired bootstrap over 20 seeds. These seeds aren't the held-out set, so this is a dev-time check, not the result.
+- Arm A's placements are bimodal: 8th in 7 of 20 games (1010, 1011, 1013, 1019, 33905, 149905, 351359), and top 4 in 9 of 20.
+
+---
+
+## 2026-11-28: Phase 6, tuning rounds 3 and 4 (gold fix; meta snapshot)
+
+**Branch:** `eval/runner-baseline`. Arm A, `wall` clock. Seeds: dev 1000 to 1004, plus 188266 (a random seed outside both lists). Runs are in `runs/test-random/`, `runs/tune3/` and `runs/tune4/`.
+
+**Test run on random seed 188266 (before round 3):** arm A placed 3rd and arm S 8th. Jev hoarded 92 to 148 gold from stage 3 on.
+
+**Round 3 (D-49):** the notes call out gold above the 50g interest cap.
+**Round 4 (D-50):** Sol's sheet has a frozen snapshot of 12 live meta comps (patch 18.7).
+
+| Seed | Round 2 | Round 3 | Round 4 |
+|---|---|---|---|
+| 1000 | 8 (20 rounds) | 8 (23) | 8 (25) |
+| 1001 | 8 (20) | 8 (23) | 5 (30) |
+| 1002 | 8 (20) | 7 (23) | 5 (29) |
+| 1003 | 8 (20) | 7 (26) | 4 (32) |
+| 1004 | 8 (23) | 1 (36) | 4 (30) |
+| Dev mean placement | 8.0 | 6.2 | 5.2 |
+| 188266 | 3 (32) | 4 (27) | 6 (27) |
+
+- Peak gold fell from about 140 to about 75 after round 3.
+- In round 4 every plan's carry was a meta-comp carry: Mama Beak, Rengar, Aphelios or Morgana.
+- No fallbacks and no failed games. Cost was $0.13 to $0.31 per game, rising as games get longer.
+- Arm S places 8th in 19 of 20 dev games, so arm A is now clearly above the scripted seat on these seeds. With 5 games per round, though, the exact ordering between rounds is noise-sized.
+
+**Spent on live calls so far:** about $3.90.
+
+---
+
+## 2026-11-28: Phase 6, tuning rounds 1 and 2 (arm A only, D-47)
+
+**Branch:** `eval/runner-baseline`. Arm A, `wall` clock, dev seeds 1000 to 1004, 5 workers. Runs are in `runs/tune1/` and `runs/tune2/`.
+
+**Scope:** the user dropped arms B and C for now because of cost (D-47).
+
+**Changes:**
+- Round 1 (D-48): each action option carries a note from the plan and state, and `prompts/executor.md` lists the economy rules in priority order.
+- Round 2: END_PLANNING's note lists what's still worth doing ("still to do: 2 affordable buy(s) of target or owned units, 3 open board slot(s)"). The XP note says plainly when XP is "not needed".
+
+| | Phase 5 (seed 1000) | Round 1 | Round 2 |
+|---|---|---|---|
+| Placements | 8 | 8, 8, 8, 8, 7 | 8, 8, 8, 8, 8 |
+| Jev's mean confidence | 0.25 | 0.40 | 0.39 |
+| Steps per round | 2.8 | 2.1 to 3.1 | 2.9 to 4.9 |
+| Jev's picks in 5 games: END / XP / buy / AUTO_PLACE / sell or move / reroll | – | 101 / 74 / 21 / 42 / 17 / 0 | 102 / 72 / 78 / 58 / 33 / 12 |
+| Fallbacks, failed games, timer cutoffs | 0 | 0 | 0 |
+| Cost per game | $0.09 | about $0.10 | about $0.10 |
+
+Rounds survived per seed (1000 to 1004):
+- arm S: 20, 23, 21, 21, 24
+- round 1: 19, 18, 20, 19, 25
+- round 2: 20, 20, 20, 20, 23
+
+**Findings:**
+- The notes changed what Jev does: buys rose from 21 to 78 and confidence from 0.25 to 0.40. They didn't change the outcome: arm A survives about as long as the scripted seat and is knocked out around stage 4.
+- On dev seeds the opponents dominate any seat: arm S places 8th in 19 of 20 games. Placement on 5 dev seeds therefore can't tell one prompt version from another. Rounds survived, or HP at a fixed round, would be a finer measure.
+- The Phase 6 stopping rule about bugs is met: no fallbacks, no failed game, no denied action, no cutoff.
+- Jev still ends rounds itself after about 3 actions, so the 30-second timer still doesn't bind.
+
+**Spent so far on live calls:** about $1.20 (Phase 5 about $0.20; rounds 1 and 2 about $0.95; probes a few cents).
+
+**Open question for the user:** keep tuning (and against which measure), or freeze and run arm A on the 50 held-out seeds (about $5).
 
 ---
 

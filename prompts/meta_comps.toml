@@ -1,0 +1,140 @@
+# Live-game meta snapshot for Sol (D-50). Kept by hand; checked against data/
+# by scripts/build_cheat_sheet.py, which renders it into cheat_sheet_sol.md.
+#
+# Gathered 2026-11-28 from pages that showed boards for Set 18, patch 18.7:
+# - op.gg  https://op.gg/tft/meta-trends/comps  (Platinum+, global; boards and items)
+# - mid.gg https://mid.gg/tft/comps  (304,340 ranked games; boards, no items)
+# op.gg comps read only from a model summary, not the page text, were left out.
+# Where both sites list the same comp, the op.gg version (with items) is kept.
+# "carry" is the unit the site lists first; neither site labels a carry.
+# Names use the simulator's spelling ("Warmogs Armor"). The simulator has no
+# Eclipse trait, so op.gg's "Eclipse Aphelios" is listed as "Lunar Aphelios".
+
+snapshot_date = "2026-11-28"
+live_patch = "18.7"
+
+[[comp]]
+name = "Brawler Rengar"
+source = "op.gg"
+style = "Reroll at level 7"
+avg_place = 3.88
+top4 = 0.622
+games = 5982
+carry = "Rengar"
+units = ["Rengar", "Master Yi", "Vi", "Nidalee", "Sett", "Krug", "Yorick", "Gnar"]
+items = { "Rengar" = ["Guinsoo's Rageblade", "Edge of Night", "Titan's Resolve"], "Master Yi" = ["Guinsoo's Rageblade", "Edge of Night", "Brawler Emblem"], "Vi" = ["Gargoyle Stoneplate", "Evenshroud", "Warmogs Armor"] }
+
+[[comp]]
+name = "Inferno Ashe"
+source = "op.gg"
+style = "Fast 9"
+avg_place = 3.93
+top4 = 0.594
+games = 5808
+carry = "Ashe"
+units = ["Ashe", "Sivir", "Amumu", "Kennen", "Lillia", "Vi", "Shen", "Akali", "Lux"]
+items = { "Ashe" = ["Spear of Shojin", "Inferno Emblem", "Red Buff"], "Sivir" = ["Infinity Edge", "Last Whisper", "Spear of Shojin"], "Amumu" = ["Gargoyle Stoneplate", "Warmogs Armor", "Spirit Visage"] }
+
+[[comp]]
+name = "Rapidfire Mama Beak"
+source = "op.gg"
+style = "Reroll at level 7"
+avg_place = 3.97
+top4 = 0.612
+games = 102189
+carry = "Mama Beak"
+units = ["Mama Beak", "Hecarim", "Krug", "Sentinel", "Aphelios", "Zyra", "Alistar", "Xayah"]
+items = { "Mama Beak" = ["Guinsoo's Rageblade", "Hextech Gunblade", "Titan's Resolve"], "Hecarim" = ["Gargoyle Stoneplate", "Warmogs Armor", "Protector's Vow"], "Krug" = ["Gargoyle Stoneplate", "Evenshroud", "Sunfire Cape"] }
+
+[[comp]]
+name = "Vanguard Alune"
+source = "op.gg"
+style = "Fast 9"
+avg_place = 4.00
+top4 = 0.575
+games = 31615
+carry = "Alune"
+units = ["Alune", "Elder Dragon", "Morgana", "Sentinel", "Taric", "Diana", "Cassiopeia", "Elise"]
+items = { "Alune" = ["Jeweled Gauntlet", "Spear of Shojin", "Nashor's Tooth"], "Elder Dragon" = ["Infinity Edge", "Last Whisper", "Deathblade"], "Morgana" = ["Morellonomicon", "Void Staff", "Adaptive Helm"], "Sentinel" = ["Gargoyle Stoneplate", "Protector's Vow", "Warmogs Armor"] }
+
+[[comp]]
+name = "Juggernaut Ashe"
+source = "op.gg"
+style = "Fast 9"
+avg_place = 4.09
+top4 = 0.564
+games = 15921
+carry = "Ashe"
+units = ["Ashe", "Sivir", "Maokai", "Kennen", "Amumu", "Vi", "Rakan", "Ivern", "Taric"]
+items = { "Ashe" = ["Spear of Shojin", "Red Buff", "Last Whisper"], "Sivir" = ["Infinity Edge", "Spear of Shojin", "Guinsoo's Rageblade"], "Maokai" = ["Gargoyle Stoneplate", "Warmogs Armor", "Spirit Visage"] }
+
+[[comp]]
+name = "Lunar Aphelios"
+source = "op.gg"
+style = "Fast 8"
+avg_place = 4.10
+top4 = 0.581
+games = 14436
+carry = "Aphelios"
+units = ["Aphelios", "Sejuani", "Alune", "Diana", "Kayle", "Leona", "Sentinel", "Lillia", "Amumu"]
+items = { "Aphelios" = ["Guinsoo's Rageblade", "Infinity Edge", "Kraken's Fury"], "Sejuani" = ["Gargoyle Stoneplate", "Warmogs Armor", "Spirit Visage"], "Alune" = ["Jeweled Gauntlet", "Spear of Shojin", "Blue Buff"] }
+
+[[comp]]
+name = "Juggernaut Maokai & Draven"
+source = "mid.gg"
+style = "Fast 9"
+avg_place = 3.68
+top4 = 0.62
+games = 76023
+carry = "Draven"
+units = ["Amumu", "Maokai", "Draven", "Kennen", "Ivern", "Taric", "Ezreal"]
+
+[[comp]]
+name = "Executioner Zyra"
+source = "mid.gg"
+style = "Reroll"
+avg_place = 4.15
+top4 = 0.57
+games = 73858
+carry = "Zyra"
+units = ["Zyra", "Azir", "Fiddlesticks", "Soraka", "Veigar", "Rammus", "Teemo"]
+
+[[comp]]
+name = "Riftbeast Ahri"
+source = "mid.gg"
+style = "Fast 9"
+avg_place = 4.21
+top4 = 0.56
+games = 22876
+carry = "Ahri"
+units = ["Ahri", "Pebbles", "Sentinel", "Morgana", "Krug", "Sett", "Taric", "Karma"]
+
+[[comp]]
+name = "Riftbeast Brambleback"
+source = "mid.gg"
+style = "Reroll"
+avg_place = 4.22
+top4 = 0.56
+games = 270546
+carry = "Brambleback"
+units = ["Brambleback", "Krug", "Pebbles", "Murkwolf", "Sentinel", "Scuttlecrab", "Cinderling", "Mama Beak"]
+
+[[comp]]
+name = "Sprykin Morgana"
+source = "mid.gg"
+style = "Reroll"
+avg_place = 4.22
+top4 = 0.57
+games = 109580
+carry = "Morgana"
+units = ["Morgana", "Teemo", "Veigar", "Kobuko", "Alistar", "LeBlanc", "Hecarim", "Sentinel"]
+
+[[comp]]
+name = "Rapidfire Aphelios & Varus"
+source = "mid.gg"
+style = "Fast 8"
+avg_place = 4.27
+top4 = 0.56
+games = 34330
+carry = "Aphelios"
+units = ["Aphelios", "Varus", "Diana", "Amumu", "Sentinel", "Vi", "Nidalee", "Kog'Maw"]

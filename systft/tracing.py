@@ -1,6 +1,6 @@
 """Trace events and the writer for one game's trace and result.
 
-``TraceEvent.kind`` is one of the six values below, and the detail goes in
+``TraceEvent.kind`` is one of the values below, and the detail goes in
 ``payload`` (D-03). The type can't enforce this, so writers follow this list.
 ``agent`` is "planner", "executor", or None (D-24).
 
@@ -14,7 +14,6 @@ model_call  one per API attempt
         "rate_limited" or "error" (failed, gave up), or "fallback"
         (a marker that a reply was given up on; not an API attempt)
     reason, on "retry" only: "rate_limited", "overloaded" or "server"
-    "validation_retry" records a reply rejected locally before a second call.
 action      one per executor step (one env.act batch); picks are "pick"
     D-24 form: indices, applied, dropped, status "applied", "denied" or "late".
     runner.py form (D-40): actions plus the ActResult fields (applied,
@@ -25,7 +24,7 @@ pick        D-24: offer_kind, choice, defaulted. runner.py: kind, index,
     defaulted, reason, or status "error" with no defaulted.
 trigger     reason, skipped (runner.py also gives reasons and replan)
 timeout     closed_by_harness (D-24) or source (runner.py)
-decision    DecisionExecutor, after each answered step (D-42): action,
+decision    DecisionExecutor, after each answered step (D-42): action, label,
     confidence, top3 probabilities, replan_probabilities. Not counted.
 
 result.json has every key in RESULT_FIELDS (D-04, D-25).
@@ -206,9 +205,6 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
                 if payload["outcome"] == "fallback":
                     counts["fallbacks"] += 1
                     continue
-                if payload["outcome"] == "validation_retry":
-                    counts["retries"] += 1
-                    continue
                 role = payload["role"]
                 model_calls[role] += 1
                 counts["retries"] += payload["outcome"] == "retry"
@@ -246,8 +242,8 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
                     counts[f"plans_{status}"] += 1
                 else:
                     raise ValueError(f"unknown plan status: {status!r}")
-            elif kind == "decision":
-                pass  # DecisionExecutor's confidence record (D-42); not counted
+            elif kind in ("decision", "board"):
+                pass  # executor records (D-42, D-52); not counted
             elif kind == "trigger":
                 counts["planner_calls_skipped"] += bool(payload["skipped"])
             else:

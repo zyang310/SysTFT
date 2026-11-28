@@ -1,21 +1,24 @@
 """The four model-backed agents, the cheat sheets and the arm configs (Phase 4).
 
-Unit tests use fixed response cases. The end-to-end games replay offline
-provider-shaped recordings through the actual model clients.
+No test reaches a real model: fake clients stand in for the agents' unit
+tests, and a mock HTTP transport answers for the end-to-end games.
 """
 
 import dataclasses
 import importlib.util
 import json
 import re
+import threading
+import time
 import tomllib
-from concurrent.futures import Future
 from pathlib import Path
 
+import httpx2
 import pytest
 
 from systft import agents, models
 from systft.agents import (
+    AgentSettings,
     DecisionExecutor,
     DecisionPlanner,
     LlmExecutor,
@@ -145,7 +148,9 @@ def test_decision_executor_turns_the_choice_into_one_action():
     )
     assert executor.step(STATE, LEGAL, "ledger") == StepDecision([3], None)
     state, questions = client.calls[0]
-    assert questions["action"]["criteria"] == {str(i): label for i, label in LEGAL}
+    criteria = questions["action"]["criteria"]
+    assert list(criteria) == [str(i) for i, _ in LEGAL]
+    assert all(criteria[str(i)].startswith(label) for i, label in LEGAL)
     assert state["plan"]["replan_if"] == PLAN.replan_if and state["state"] == STATE
     assert questions["replan_1"]["type"] == "noul"
     (decision,) = [e for e in tracer.events if e.kind == "decision"]
@@ -169,12 +174,7 @@ def test_decision_executor_takes_two_stages_over_255_actions():
 
     def answer(questions):
         if "category" in questions:
-            assert set(questions["category"]["criteria"]) == {
-                "end",
-                "items",
-                "items_2",
-                "reroll",
-            }
+            assert set(questions["category"]["criteria"]) == {"end", "items", "reroll"}
             return {"category": choice("reroll")}
         assert list(questions["action"]["criteria"]) == ["300"]
         return {"action": choice("300"), "replan_0": noul(0), "replan_1": noul(0)}
@@ -193,13 +193,12 @@ def test_decision_executor_falls_back_to_end_planning_on_an_api_error():
 
 def test_decision_executor_never_returns_a_key_outside_the_legal_list():
     tracer = Recorder()
-    executor, client = _executor(
+    executor, _ = _executor(
         lambda q: {"action": choice("99"), "replan_0": noul(0), "replan_1": noul(0)},
         tracer=tracer,
     )
     assert executor.step(STATE, LEGAL, "ledger").actions == [0]
     assert len(tracer.fallbacks()) == 1
-    assert len(client.calls) == 2 and "99" in client.calls[1][0]["validation_error"]
 
 
 # --- LlmExecutor -----------------------------------------------------------
@@ -332,24 +331,22 @@ def test_an_invalid_plan_keeps_the_previous_plan_in_the_game():
 
     bad = _sol_plan(carry=7)
     client = FakeLlm([_sol_plan(), bad, bad] + [bad] * 20)
-    tracer = Recorder()
-    planner = Planner(client, "planner", tracer, "Plan.", "sheet")
+    planner = Planner(client, "planner", None, "Plan.", "sheet")
     ledger = Ledger()
+    tracer = Recorder()
     executor = agents.ScriptedExecutor(StepDecision([0]), "line")
     run_game(MockEnvironment(), planner, executor, ledger, tracer, seed=0)
     assert len(ledger.plans) == 1 and ledger.plans[0].carry == "Xayah"
     errors = [
         e for e in tracer.events if e.kind == "plan" and e.payload["status"] == "error"
     ]
-    assert errors and len(tracer.fallbacks()) == len(errors)
+    assert errors
 
 
 def test_llm_planner_pick_falls_back_on_an_invalid_index():
     offer = Offer("augment", [OfferChoice(1, "A", "a"), OfferChoice(2, "B", "b")])
     tracer = Recorder()
-    planner = LlmPlanner(
-        FakeLlm([{"index": 9}, {"index": True}]), "planner", tracer, "Plan.", ""
-    )
+    planner = LlmPlanner(FakeLlm([{"index": 9}]), "planner", tracer, "Plan.", "")
     assert planner.pick(offer, STATE, "ledger") == 1 and len(tracer.fallbacks()) == 1
     planner = LlmPlanner(FakeLlm([{"index": 2}]), "planner", None, "Plan.", "")
     assert planner.pick(offer, STATE, "ledger") == 2
@@ -403,7 +400,7 @@ def test_plan_menu_presets_equal_tft_rl_strategies():
 def test_cheat_sheets_are_current_and_name_every_champion_and_trait():
     build = _build_script()
     assert build.main(["--check"]) == 0  # building again gives the same bytes
-    sol = (PROMPTS / "cheat_sheet.md").read_text()
+    sol = (PROMPTS / "cheat_sheet_sol.md").read_text()
     jev = _rules()
     champions = json.loads((ROOT / "data" / "champions.json").read_text())
     traits = json.loads((ROOT / "data" / "traits.json").read_text())
@@ -416,24 +413,6 @@ def test_cheat_sheets_are_current_and_name_every_champion_and_trait():
     }
     assert {t["name"] for t in jev["traits"]} == {t["display_name"] for t in traits}
     assert "Augments" not in json.dumps(jev) and "## Augments by tier" in sol
-
-
-def test_migration_coverage_annotations_match_data_and_the_generated_sheet():
-    build = _build_script()
-    coverage = tomllib.loads((PROMPTS / "engine_status.toml").read_text())
-    sheet = (PROMPTS / "cheat_sheet.md").read_text()
-    traits = {row["id"]: row["display_name"] for row in build.load("traits")}
-    assert len(coverage["traits"]) == 7
-    for key in coverage["traits"]:
-        assert f"- {traits[key]}: " in sheet
-        line = next(
-            line for line in sheet.splitlines() if line.startswith(f"- {traits[key]}: ")
-        )
-        assert "[migration check incomplete]" in line
-    assert (
-        "Elder Dragon" in sheet and coverage["champions"]["DA_18_ElderDragon"] in sheet
-    )
-    assert build.build() == build.build()
 
 
 def test_unmodelled_traits_come_from_the_engine():
@@ -455,8 +434,8 @@ def test_unmodelled_traits_come_from_the_engine():
 def test_arms_differ_only_in_the_blocks_of_model_settings():
     a, b, c = (_config(arm) for arm in "abc")
     for arm in (a, b, c):
-        assert arm["planner"]["prompt"] == "prompts/sol.md"
-        assert arm["executor"]["prompt"] == "prompts/jev.md"
+        for role in ("planner", "executor"):
+            assert arm[role]["prompt"] == f"prompts/{role}.md"
 
     def rest(config):
         return {
@@ -465,8 +444,8 @@ def test_arms_differ_only_in_the_blocks_of_model_settings():
 
     assert rest(a) == rest(b) == rest(c)
     assert (a["planner"], a["executor"]) == (b["planner"], c["executor"])
-    assert b["executor"] == a["planner"] | {"prompt": "prompts/jev.md"}
-    assert c["planner"] == a["executor"] | {"prompt": "prompts/sol.md"}
+    assert b["executor"] == a["planner"] | {"prompt": "prompts/executor.md"}
+    assert c["planner"] == a["executor"] | {"prompt": "prompts/planner.md"}
 
 
 @pytest.mark.parametrize(
@@ -486,38 +465,62 @@ def test_build_agents_picks_the_class_from_the_provider(arm, kinds, monkeypatch)
 # --- end to end ------------------------------------------------------------
 
 
-class InlinePool:
-    """Use one deterministic planner/executor ordering for exact replay keys."""
+def _fake_api(request: httpx2.Request) -> httpx2.Response:
+    """Answer both providers well enough to play the mock game."""
+    body = json.loads(request.content)
+    if request.url.path.endswith("/v1/systemone"):
+        answers = {}
+        for key, question in body["questions"].items():
+            if question["type"] == "choice":
+                keys = list(question["criteria"])
+                pick = "0" if "0" in keys else ("3" if "3" in keys else keys[0])
+                answers[key] = {"type": "choice", "choice": pick, "confidence": 0.9}
+            else:
+                answers[key] = {"type": "noul", "noul": 0.2}
+        usage = {"input_tokens": 100, "output_tokens": 0}
+        return httpx2.Response(
+            200, json={"answers": answers, "usage": usage, "model": "jev-1.14.0"}
+        )
+    schema = body["response_format"]["json_schema"]
+    if schema["name"] == "plan":
+        data = _sol_plan(target_units=["Ashe"], carry="Ashe", item_priorities=[])
+    elif schema["name"] == "pick":
+        data = {"index": schema["schema"]["properties"]["index"]["enum"][0]}
+    else:
+        text = json.dumps(body["messages"])
+        listing = text.split("# Legal actions")[1].split('"')[0]
+        legal = [int(i) for i in re.findall(r"(\d+): ", listing.replace("\\n", " "))]
+        data = {"actions": [3, 0] if 3 in legal else legal[:1], "replan": None}
+    reply = {
+        "model": "gpt-6.1-sol-2026-09-29",
+        "choices": [
+            {
+                "message": {"role": "assistant", "content": json.dumps(data)},
+                "finish_reason": "stop",
+            }
+        ],
+        "usage": {"prompt_tokens": 1000, "completion_tokens": 200},
+    }
+    return httpx2.Response(200, json=reply)
 
-    def __init__(self, **kwargs):
-        pass
 
-    def submit(self, fn):
-        future = Future()
-        try:
-            future.set_result(fn())
-        except Exception as error:
-            future.set_exception(error)
-        return future
-
-    def shutdown(self, **kwargs):
-        pass
-
-
-AGENT_REPLAYS = ROOT / "tests" / "fixtures" / "agent_replays"
+@pytest.fixture
+def fake_keys(monkeypatch):
+    monkeypatch.setenv("TYPESAFE_API_KEY", "test-typesafe-key")
+    monkeypatch.setenv("OPENAI_API_KEY", "test-openai-key")
+    monkeypatch.setenv("OPENAI_ENDPOINT", "https://gateway.example.invalid")
 
 
 @pytest.mark.parametrize("arm", ["a", "b", "c"])
-def test_each_arm_plays_the_mock_game_through_run_game(arm, tmp_path, monkeypatch):
-    monkeypatch.setattr("systft.runner.ThreadPoolExecutor", InlinePool)
+def test_each_arm_plays_the_mock_game_through_run_game(arm, tmp_path, fake_keys):
     ledger = Ledger()
     with Tracer(tmp_path, f"{arm}-0") as tracer:
         planner, executor = build_agents(
             _config(arm),
             ledger=ledger,
             tracer=tracer,
-            mode="replay",
-            fixtures_dir=AGENT_REPLAYS,
+            mode="live",
+            transport=httpx2.MockTransport(_fake_api),
         )
         result = run_game(MockEnvironment(), planner, executor, ledger, tracer, seed=0)
         tracer.write_result({"status": "ok", "placement": result.placement})
@@ -529,13 +532,242 @@ def test_each_arm_plays_the_mock_game_through_run_game(arm, tmp_path, monkeypatc
     assert summary["cost_usd"]["planner"] > 0
 
 
-def test_a_recorded_step_replays_without_the_network():
-    client = models.make_client(
-        _config("a")["executor"], mode="replay", fixtures_dir=AGENT_REPLAYS
+def test_a_recorded_step_replays_without_the_network(tmp_path, fake_keys):
+    def executor(mode, transport=None):
+        client = models.make_client(
+            _config("a")["executor"],
+            mode=mode,
+            transport=transport,
+            fixtures_dir=tmp_path,
+        )
+        return DecisionExecutor(
+            client, "executor", None, "Play.", {}, _ledger_with(PLAN)
+        )
+
+    recorded = executor("record", httpx2.MockTransport(_fake_api)).step(
+        STATE, LEGAL, "x"
     )
-    executor = DecisionExecutor(
-        client, "executor", None, "Play.", {}, _ledger_with(PLAN)
-    )
-    assert executor.step(STATE, LEGAL, "x") == StepDecision([0])
+    assert list(tmp_path.glob("*.json"))
+    assert executor("replay").step(STATE, LEGAL, "x") == recorded
     with pytest.raises(models.ReplayMiss):
-        executor.step({**STATE, "gold": 31}, LEGAL, "x")
+        executor("replay").step({**STATE, "gold": 31}, LEGAL, "x")
+
+
+# --- option notes (Phase 6, D-48) -------------------------------------------
+
+NOTE_STATE = {
+    "round": "3-2",
+    "gold": 31,
+    "level": 5,
+    "bench": [{"name": "Ashe"}, {"name": "Ashe"}, None],
+    "board": [{"name": "Rakan"}],
+}
+NOTE_LEGAL = [
+    (0, "Buy Ashe (1g) from shop slot 0"),
+    (1, "Buy Ornn (2g) from shop slot 1"),
+    (2, "Buy 4 XP (4g)"),
+    (3, "Reroll shop (2g)"),
+    (4, "Sell Ashe* from bench 0"),
+    (5, "Select Rakan on board (1,1) to move it"),
+    (6, "AUTO_PLACE"),
+    (7, "End planning"),
+    (8, "Equip Sword on Ashe at bench 1"),
+]
+
+
+def test_option_notes_come_from_the_plan_and_state():
+    plan = dataclasses.replace(
+        PLAN, level_targets={"3-2": 6, "4-1": 7}, roll_floors={"3-2": 30}
+    )
+    notes = agents.annotations(NOTE_LEGAL, NOTE_STATE, plan)
+    assert notes[0] == "target unit; you own 2: a third makes a 2-star"
+    assert notes[1] == "drops below 30g, losing 1 interest"
+    assert notes[2].startswith("needed: behind plan, level 6 wanted by now")
+    assert (
+        notes[3].startswith("within") is False
+        and "breaks the plan's 30g roll floor" in notes[3]
+    )
+    assert notes[4] == "target unit: keep it"
+    assert notes[5].startswith("manual move")
+    assert notes[6] == "board has 1 units at level 5: open slots"
+    assert notes[7] == (
+        "still to do: 1 affordable buy(s) of target or owned units, "
+        "4 open board slot(s), behind the level plan"
+    )
+    assert notes[8] == "on the carry"
+
+
+def test_option_notes_before_rolling_starts_and_without_a_plan():
+    plan = dataclasses.replace(PLAN, roll_floors={"4-1": 30}, level_targets={"4-1": 7})
+    notes = agents.annotations(NOTE_LEGAL, NOTE_STATE, plan)
+    assert notes[3].startswith("plan says save gold")
+    assert notes[2].startswith("not needed yet: plan wants level 7 by 4-1")
+    nothing = agents.annotations(
+        [(7, "End planning")], {**NOTE_STATE, "bench": []}, plan
+    )
+    assert nothing[7] == "nothing left in the plan; 31g saved"
+    bare = agents.annotations(NOTE_LEGAL, NOTE_STATE, None)
+    assert bare[0] == "you own 2: a third makes a 2-star"
+    assert 4 not in bare
+
+
+def test_jev_sees_the_notes_in_its_criteria():
+    executor, client = _executor(
+        lambda q: {"action": choice("7"), "replan_0": noul(0), "replan_1": noul(0)}
+    )
+    executor.step(NOTE_STATE, NOTE_LEGAL, "ledger")
+    criteria = client.calls[0][1]["action"]["criteria"]
+    assert criteria["0"].startswith("Buy Ashe (1g) from shop slot 0 (target unit")
+    assert criteria["5"].endswith("(manual move; AUTO_PLACE is usually better)")
+
+
+def test_gold_above_the_interest_cap_is_called_out():
+    rich = {**NOTE_STATE, "gold": 92, "bench": [], "board": [{"name": "Rakan"}] * 5}
+    plan = dataclasses.replace(PLAN, roll_floors={"4-1": 30}, level_targets={"4-1": 7})
+    notes = agents.annotations(NOTE_LEGAL, rich, plan)
+    assert notes[2] == (
+        "not required yet: plan wants level 7 by 4-1; "
+        "92g held: 42g above the 50g interest cap earns nothing"
+    )
+    assert notes[3].endswith("42g above the 50g interest cap earns nothing")
+    assert notes[7] == (
+        "still to do: 1 affordable buy(s) of target or owned units, "
+        "42g above the 50g interest cap earns nothing"
+    )
+    poor = agents.annotations([(2, "Buy 4 XP (4g)")], {**rich, "gold": 52}, plan)
+    assert "interest cap" not in poor[2]
+
+
+def test_the_interest_cap_matches_the_game_data():
+    config = json.loads((ROOT / "data" / "config.json").read_text())
+    cap = config["interest_per_gold"] * config["interest_cap"]
+    assert cap == agents.INTEREST_CAP_GOLD
+
+
+# --- meta snapshot (D-50) ----------------------------------------------------
+
+
+def test_meta_snapshot_uses_only_simulator_names_and_reaches_sols_sheet():
+    meta = tomllib.loads((PROMPTS / "meta_comps.toml").read_text())
+    champions = {
+        c["display_name"]
+        for c in json.loads((ROOT / "data" / "champions.json").read_text())
+    }
+    items = {
+        i["display_name"]
+        for i in json.loads((ROOT / "data" / "items.json").read_text())
+    }
+    for comp in meta["comp"]:
+        assert comp["carry"] in comp["units"] and set(comp["units"]) <= champions
+        for unit, built in comp.get("items", {}).items():
+            assert unit in champions and set(built) <= items
+    sol = (PROMPTS / "cheat_sheet_sol.md").read_text()
+    assert f"snapshot {meta['snapshot_date']}" in sol
+    assert all(f"- {comp['name']} (" in sol for comp in meta["comp"])
+    assert "Meta comps" not in (PROMPTS / "cheat_sheet_jev.json").read_text()
+
+
+def test_meta_snapshot_rejects_names_the_simulator_lacks(tmp_path, monkeypatch):
+    build = _build_script()
+    bad = (
+        (PROMPTS / "meta_comps.toml")
+        .read_text()
+        .replace('carry = "Rengar"', 'carry = "Rengar Prime"', 1)
+    )
+    (tmp_path / "meta_comps.toml").write_text(bad)
+    monkeypatch.setattr(build, "PROMPTS", tmp_path)
+    with pytest.raises(ValueError, match="Rengar Prime"):
+        build.meta_section()
+
+
+# --- minimum round time (D-51) ---------------------------------------------
+
+
+def _end_now(q):
+    return {"action": choice("0"), "replan_0": noul(0.0), "replan_1": noul(0.0)}
+
+
+def test_end_planning_is_held_until_the_minimum_round_time():
+    executor, _ = _executor(_end_now)
+    executor.settings = AgentSettings(min_round_s=0.4)
+    began = time.monotonic()
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([0], None)
+    assert time.monotonic() - began >= 0.35
+    # Later steps in the same round count from its first step, not their own.
+    began = time.monotonic()
+    executor.step(STATE, LEGAL, "ledger")
+    assert time.monotonic() - began < 0.2
+
+
+def test_a_plan_arriving_during_the_hold_gets_a_fresh_decision():
+    executor, _ = _executor(_end_now)
+    executor.settings = AgentSettings(min_round_s=5.0)
+    later = dataclasses.replace(PLAN, version=2, based_on_round="3-2")
+    threading.Timer(0.2, lambda: executor.ledger.write_plan(later, "3-2")).start()
+    began = time.monotonic()
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([], None)
+    assert time.monotonic() - began < 2.0
+
+
+def test_the_hold_never_runs_past_the_round_timer():
+    executor, _ = _executor(_end_now)
+    executor.settings = AgentSettings(min_round_s=30.0)
+    began = time.monotonic()
+    executor.step({**STATE, "seconds_left": 1.3}, LEGAL, "ledger")
+    assert time.monotonic() - began < 1.0
+
+
+def test_no_hold_by_default_or_for_other_actions():
+    executor, _ = _executor(_end_now)
+    began = time.monotonic()
+    executor.step(STATE, LEGAL, "ledger")
+    buy, _ = _executor(lambda q: {**_end_now(q), "action": choice("3")})
+    buy.settings = AgentSettings(min_round_s=5.0)
+    assert buy.step(STATE, LEGAL, "ledger") == StepDecision([3], None)
+    assert time.monotonic() - began < 0.5
+
+
+# --- board snapshots (D-52) ------------------------------------------------
+
+FULL_STATE = {
+    **STATE,
+    "streak": -3,
+    "xp_to_next_level": 4,
+    "board": [{"name": "Ashe", "star_level": 2, "items": ["Red Buff"], "hex": [0, 0]}],
+    "bench": [None, {"name": "Vi", "star_level": 1, "items": [], "hex": None}],
+    "shop": [{"name": "Ashe", "cost": 1, "traits": []}, None],
+    "item_bag": ["B.F. Sword"],
+    "active_traits": [{"name": "Juggernaut", "count": 2, "breakpoint": 2}],
+    "opponents": [{"seat": 1, "hp": 80, "level": 6, "top_traits": []}],
+}
+
+
+def test_the_executor_records_the_board_at_the_start_and_end_of_a_round():
+    tracer = Recorder()
+    executor, _ = _executor(
+        lambda q: {**_end_now(q), "action": choice("3")}, tracer=tracer
+    )
+    executor.step(FULL_STATE, LEGAL, "ledger")
+    executor.step(FULL_STATE, LEGAL, "ledger")
+    executor.round_line(FULL_STATE)
+    boards = [e.payload for e in tracer.events if e.kind == "board"]
+    assert [b["phase"] for b in boards] == ["start", "end"]
+    start = boards[0]
+    assert start["board"] == [{"name": "Ashe", "star": 2, "items": ["Red Buff"]}]
+    assert start["bench"] == [{"name": "Vi", "star": 1, "items": []}]
+    assert start["shop"] == ["Ashe (1)", None]
+    assert start["traits"] == ["Juggernaut 2/2"] and start["streak"] == -3
+    assert start["opponents"] == [{"seat": 1, "hp": 80, "level": 6}]
+    (decision, _) = [e for e in tracer.events if e.kind == "decision"]
+    assert decision.payload["label"] == "Buy Ashe (1g) from shop slot 0"
+
+
+def test_board_events_are_valid_trace_events(tmp_path):
+    with Tracer(tmp_path, "g") as tracer:
+        executor, _ = _executor(_end_now, tracer=tracer)
+        executor.step(FULL_STATE, LEGAL, "ledger")
+        executor.round_line(FULL_STATE)
+        tracer.write_result({"status": "ok", "placement": 1, "rounds_played": 1})
+    kinds = [json.loads(line)["kind"] for line in (tmp_path / "trace.jsonl").open()]
+    assert kinds.count("board") == 2
+    assert "error" not in summarize(tmp_path / "trace.jsonl")

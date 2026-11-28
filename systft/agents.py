@@ -4,7 +4,6 @@ import json
 import re
 import time
 import tomllib
-from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Protocol
@@ -21,10 +20,6 @@ from systft.tracing import TraceEvent
 class StepDecision:
     actions: list[int]
     replan: str | None = None
-
-
-class PlanUnavailable(ValueError):
-    """The planner exhausted its retry, so the ledger keeps its current plan."""
 
 
 class Planner(Protocol):
@@ -75,7 +70,10 @@ class ScriptedExecutor:
 #  Planner     LlmPlanner   (A, B)      DecisionPlanner  (C)
 #  Executor    LlmExecutor  (B)         DecisionExecutor (A, C)
 #
-# Both backends share the validation retry and fallback tracing below.
+# The runner ends the game on an exception from step, pick or round_line, so
+# those never raise for a model failure: they fall back and trace a
+# "fallback" (D-16). plan may raise: the runner then keeps the previous plan
+# and records the plan as an error.
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -114,6 +112,10 @@ class AgentSettings:
     max_units: int = 8
     max_items: int = 4
     max_batch: int = 5
+    # Seconds a planning phase stays open at least (D-51). When Jev ends
+    # planning sooner, the round is held until then; a plan that arrives in
+    # the meantime gets a fresh decision. 0 turns it off.
+    min_round_s: float = 0.0
 
     @classmethod
     def from_config(cls, config: dict) -> "AgentSettings":
@@ -139,22 +141,175 @@ def render_state(state: GameState) -> str:
     return "\n".join(lines)
 
 
-def render_legal(legal: list[LegalAction]) -> str:
-    lines = []
-    moves: dict[str, list[str]] = {}
-    for index, label in legal:
-        subject, separator, target = label.partition(" to ")
-        if len(legal) > 150 and separator and subject.startswith("Move "):
-            moves.setdefault(subject, []).append(f"{index}: {target}")
+def render_legal(
+    legal: list[LegalAction], state: GameState | None = None, plan: Plan | None = None
+) -> str:
+    notes = annotations(legal, state, plan) if state is not None else {}
+    return "\n".join(
+        f"{index}: {label}" + (f" ({notes[index]})" if notes.get(index) else "")
+        for index, label in legal
+    )
+
+
+def _round_key(round_id: str) -> tuple[int, int]:
+    stage, _, number = str(round_id).partition("-")
+    try:
+        return int(stage), int(number)
+    except ValueError:
+        return (0, 0)
+
+
+def _owned(state: GameState) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for unit in [*state.get("bench", []), *state.get("board", [])]:
+        if unit:
+            counts[unit["name"]] = counts.get(unit["name"], 0) + 1
+    return counts
+
+
+# Interest stops growing here: 1 per 10 gold, up to 5 (data/config.json).
+INTEREST_CAP_GOLD = 50
+
+
+def _excess_note(gold: int, spend: int) -> str | None:
+    """Gold above the interest cap earns nothing (Phase 6, round 3)."""
+    excess = gold - INTEREST_CAP_GOLD
+    if excess >= spend:
+        return f"{gold}g held: {excess}g above the {INTEREST_CAP_GOLD}g interest cap earns nothing"
+    return None
+
+
+def _interest_note(gold: int, spend: int) -> str | None:
+    after = gold - spend
+    if after < 0:
+        return None
+    if min(gold, 50) // 10 > min(after, 50) // 10:
+        return f"drops below {min(gold, 50) // 10 * 10}g, losing 1 interest"
+    return None
+
+
+_BUY = re.compile(r"^Buy (.+?) \((\d+)g\) from shop slot")
+_SELL = re.compile(r"^Sell (.+?) from ")
+_EQUIP = re.compile(r"^Equip (.+?) on (.+?) at ")
+
+
+def annotations(
+    legal: list[LegalAction], state: GameState, plan: Plan | None
+) -> dict[int, str]:
+    """A short note per action from the state and plan (Phase 6, D-48).
+
+    Notes only inform: every legal action stays offered, and nothing here
+    picks for the model.
+    """
+    gold, level = state.get("gold", 0), state.get("level", 0)
+    now = _round_key(state.get("round", "0-0"))
+    owned = _owned(state)
+    board = len(state.get("board", []))
+    targets = set(plan.target_units) if plan else set()
+    carry = plan.carry if plan else None
+
+    level_note = None
+    floor = None
+    if plan:
+        due = [
+            (r, lvl) for r, lvl in plan.level_targets.items() if _round_key(r) <= now
+        ]
+        ahead = sorted(
+            (r, lvl)
+            for r, lvl in plan.level_targets.items()
+            if _round_key(r) > now and lvl > level
+        )
+        wanted = max((lvl for _, lvl in due), default=None)
+        if wanted is not None and level < wanted:
+            level_note = f"needed: behind plan, level {wanted} wanted by now"
+        elif ahead:
+            r, lvl = min(ahead, key=lambda pair: _round_key(pair[0]))
+            level_note = f"not needed yet: plan wants level {lvl} by {r}"
         else:
-            lines.append(f"{index}: {label}")
-    lines.extend(f"{move} to {'; '.join(targets)}" for move, targets in moves.items())
-    return "\n".join(lines)
+            level_note = "not needed: level target met"
+        started = [
+            (_round_key(r), g)
+            for r, g in plan.roll_floors.items()
+            if _round_key(r) <= now
+        ]
+        floor = max(started)[1] if started else None
+
+    notes: dict[int, str] = {}
+    for index, label in legal:
+        parts: list[str] = []
+        text = label.casefold()
+        if (match := _BUY.match(label)) is not None:
+            name, cost = match.group(1), int(match.group(2))
+            if name in targets:
+                parts.append("target unit")
+            count = owned.get(name, 0)
+            if count == 2:
+                parts.append("you own 2: a third makes a 2-star")
+            elif count:
+                parts.append(f"you own {count}")
+            parts.append(_interest_note(gold, cost))
+        elif text.startswith("buy") and "xp" in text:
+            excess = _excess_note(gold, 4)
+            if excess and level_note and level_note.startswith("not needed"):
+                level_note = level_note.replace("not needed", "not required", 1)
+            parts += [level_note, excess, _interest_note(gold, 4)]
+        elif text.startswith("reroll"):
+            if plan and floor is None:
+                parts.append("plan says save gold: no rolling yet")
+            elif floor is not None and gold - 2 < floor:
+                parts.append(f"breaks the plan's {floor}g roll floor")
+            parts += [_excess_note(gold, 2), _interest_note(gold, 2)]
+        elif (match := _SELL.match(label)) is not None:
+            name = match.group(1).rstrip("*")
+            if name in targets or name == carry:
+                parts.append("target unit: keep it")
+            elif plan:
+                parts.append("not in the plan")
+        elif text.startswith("select") and "to move it" in text:
+            parts.append("manual move; AUTO_PLACE is usually better")
+        elif text == "auto_place":
+            parts.append(
+                f"board has {board} units at level {level}"
+                + (": open slots" if board < level else "")
+            )
+        elif (match := _EQUIP.match(label)) is not None and carry:
+            if match.group(2).rstrip("*") == carry:
+                parts.append("on the carry")
+        elif text == END_PLANNING_LABEL:
+            todo = []
+            useful_buys = sum(
+                1
+                for _, other in legal
+                if (m := _BUY.match(other)) is not None
+                and int(m.group(2)) <= gold
+                and (m.group(1) in targets or owned.get(m.group(1), 0))
+            )
+            if useful_buys:
+                todo.append(f"{useful_buys} affordable buy(s) of target or owned units")
+            bench = sum(1 for unit in state.get("bench", []) if unit)
+            if board < level and bench:
+                todo.append(f"{level - board} open board slot(s)")
+            if level_note and level_note.startswith("needed"):
+                todo.append("behind the level plan")
+            if gold - INTEREST_CAP_GOLD >= 2:
+                todo.append(
+                    f"{gold - INTEREST_CAP_GOLD}g above the {INTEREST_CAP_GOLD}g "
+                    "interest cap earns nothing"
+                )
+            parts.append(
+                "still to do: " + ", ".join(todo)
+                if todo
+                else f"nothing left in the plan; {gold}g saved"
+            )
+        note = "; ".join(p for p in parts if p)
+        if note:
+            notes[index] = note
+    return notes
 
 
 def category(label: str) -> str:
     text = label.casefold()
-    if text.replace("_", " ") == END_PLANNING_LABEL:
+    if text == END_PLANNING_LABEL:
         return "end"
     if text == "auto_place":
         return "auto_place"
@@ -178,7 +333,7 @@ def category(label: str) -> str:
 def end_planning(legal: list[LegalAction]) -> int:
     """The END_PLANNING index, or the first legal action if a choice is pending."""
     for index, label in legal:
-        if label.replace("_", " ").casefold() == END_PLANNING_LABEL:
+        if label.casefold() == END_PLANNING_LABEL:
             return index
     return legal[0][0]
 
@@ -186,6 +341,44 @@ def end_planning(legal: list[LegalAction]) -> int:
 def current_plan(ledger: Ledger | None) -> Plan | None:
     plans = ledger.plans if ledger is not None else []
     return plans[-1] if plans else None
+
+
+def board_snapshot(state: GameState, phase: str) -> dict:
+    """A trace "board" payload (D-52): what the seat had, saw and fought with.
+
+    phase is "start" (planning begins: the shop Jev chose from) or "end"
+    (after combat: the board that fought, HP after the fight).
+    """
+
+    def unit(u: dict) -> dict:
+        return {
+            "name": u.get("name"),
+            "star": u.get("star_level"),
+            "items": list(u.get("items") or []),
+        }
+
+    return {
+        "phase": phase,
+        "hp": state.get("hp"),
+        "gold": state.get("gold"),
+        "level": state.get("level"),
+        "xp_to_next_level": state.get("xp_to_next_level"),
+        "streak": state.get("streak"),
+        "board": [unit(u) for u in state.get("board") or []],
+        "bench": [unit(u) for u in state.get("bench") or [] if u],
+        "shop": [
+            s and f"{s.get('name')} ({s.get('cost')})" for s in state.get("shop") or []
+        ],
+        "item_bag": list(state.get("item_bag") or []),
+        "traits": [
+            f"{t['name']} {t['count']}/{t['breakpoint']}"
+            for t in state.get("active_traits") or []
+        ],
+        "opponents": [
+            {"seat": o.get("seat"), "hp": o.get("hp"), "level": o.get("level")}
+            for o in state.get("opponents") or []
+        ],
+    }
 
 
 def round_line(state: GameState) -> str:
@@ -246,52 +439,6 @@ class _Agent:
                 "reason": reason,
             },
         )
-
-    def retry_parse[T](self, state: GameState, attempt: Callable[[str | None], T]) -> T:
-        try:
-            return attempt(None)
-        except ValueError as error:
-            self.emit(
-                state,
-                "model_call",
-                {
-                    "role": self.role,
-                    "outcome": "validation_retry",
-                    "reason": str(error),
-                },
-            )
-            return attempt(str(error))
-
-    def ask_json[T](
-        self,
-        state: GameState,
-        instructions: str,
-        messages: list[dict],
-        schema: dict,
-        name: str,
-        parse: Callable[[dict | None], T],
-    ) -> T:
-        reply = None
-
-        def attempt(error: str | None) -> T:
-            nonlocal reply
-            if error is not None:
-                assert reply is not None
-                messages.extend(
-                    [
-                        reply.message,
-                        {
-                            "role": "user",
-                            "content": f"Invalid: {error}. Correct the reply.",
-                        },
-                    ]
-                )
-            reply = self.client.call(
-                instructions, messages, schema, name, self.context(state)
-            )
-            return parse(reply.data)
-
-        return self.retry_parse(state, attempt)
 
 
 def _plan_schema(units: list[str] | None = None) -> dict:
@@ -370,18 +517,22 @@ class LlmPlanner(_Agent):
                 ],
             }
         ]
+        reply = self.client.call(
+            self.instructions, messages, _plan_schema(), "plan", self.context(state)
+        )
         try:
-            return self.ask_json(
-                state,
-                self.instructions,
-                messages,
-                _plan_schema(),
-                "plan",
-                lambda data: plan_from_reply(data, state["round"]),
-            )
-        except (ValueError, models.ModelError) as error:
-            self.fallback(state, f"plan: {error}")
-            raise PlanUnavailable(str(error)) from error
+            return plan_from_reply(reply.data, state["round"])
+        except ValueError as error:
+            # One retry with the error, then give up; the runner keeps the
+            # previous plan (Phase 4, step 7).
+            messages += [
+                reply.message,
+                {"role": "user", "content": f"That plan is invalid: {error}. Fix it."},
+            ]
+        reply = self.client.call(
+            self.instructions, messages, _plan_schema(), "plan", self.context(state)
+        )
+        return plan_from_reply(reply.data, state["round"])
 
     def pick(self, offer: Offer, state: GameState, ledger_text: str) -> int:
         choices = {c.index: c for c in offer.choices}
@@ -407,20 +558,18 @@ class LlmPlanner(_Agent):
                 ],
             }
         ]
-
-        def parse(data: dict | None) -> int:
-            index = (data or {}).get("index")
-            if type(index) is not int or index not in choices:
-                raise ValueError(f"{index!r} is not an offered index")
-            return index
-
         try:
-            return self.ask_json(
-                state, self.instructions, messages, schema, "pick", parse
+            reply = self.client.call(
+                self.instructions, messages, schema, "pick", self.context(state)
             )
-        except (ValueError, models.ModelError) as error:
+            index = (reply.data or {}).get("index")
+        except models.ModelError as error:
             self.fallback(state, f"pick: {error}")
             return offer.choices[0].index
+        if index not in choices:
+            self.fallback(state, f"pick: invalid index {index!r}")
+            return offer.choices[0].index
+        return index
 
 
 @dataclass
@@ -430,6 +579,7 @@ class LlmExecutor(_Agent):
     task: str = ""
     cheat_sheet: str = ""
     settings: AgentSettings = field(default_factory=AgentSettings)
+    ledger: Ledger | None = None
 
     @property
     def instructions(self) -> str:
@@ -462,36 +612,55 @@ class LlmExecutor(_Agent):
                     {"type": "text", "text": "# Game state\n\n" + render_state(state)},
                     {
                         "type": "text",
-                        "text": "# Legal actions\n\n" + render_legal(legal),
+                        "text": "# Legal actions\n\n"
+                        + render_legal(legal, state, current_plan(self.ledger)),
                     },
                 ],
             }
         ]
         allowed = {index for index, _ in legal}
-
-        def parse(data: dict | None) -> StepDecision:
-            data = data or {}
+        for attempt in range(2):
+            try:
+                reply = self.client.call(
+                    self.instructions,
+                    messages,
+                    self.schema(),
+                    "step",
+                    self.context(state),
+                )
+            except models.ModelError as error:
+                self.fallback(state, f"step: {error}")
+                return StepDecision([end_planning(legal)])
+            data = reply.data or {}
             actions = data.get("actions")
-            if not isinstance(actions, list) or not actions:
-                raise ValueError("the reply has no actions list")
-            for action in actions:
-                if type(action) is not int or action not in allowed:
-                    raise ValueError(f"{action!r} is not a legal index")
-            replan = data.get("replan")
-            if replan is not None and not isinstance(replan, str):
-                raise ValueError("replan must be text or null")
-            reason = (replan or "").strip() or None
-            return StepDecision(actions[: self.settings.max_batch], reason)
-
-        try:
-            return self.ask_json(
-                state, self.instructions, messages, self.schema(), "step", parse
+            bad = (
+                "the reply has no actions list"
+                if not isinstance(actions, list) or not actions
+                else next(
+                    (
+                        f"{a!r} is not a legal index"
+                        for a in actions
+                        if a not in allowed
+                    ),
+                    None,
+                )
             )
-        except (ValueError, models.ModelError) as error:
-            self.fallback(state, f"step: {error}")
-            return StepDecision([end_planning(legal)])
+            if bad is None:
+                replan = data.get("replan")
+                return StepDecision(
+                    actions[: self.settings.max_batch],
+                    replan if isinstance(replan, str) and replan.strip() else None,
+                )
+            if attempt == 0:
+                messages += [
+                    reply.message,
+                    {"role": "user", "content": f"Invalid: {bad}. Use the legal list."},
+                ]
+        self.fallback(state, f"step: {bad}")
+        return StepDecision([end_planning(legal)])
 
     def round_line(self, state: GameState) -> str:
+        self.emit(state, "board", board_snapshot(state, "end"))
         return round_line(state)
 
 
@@ -506,6 +675,7 @@ class DecisionExecutor(_Agent):
     rules: dict | None = None
     ledger: Ledger | None = None
     settings: AgentSettings = field(default_factory=AgentSettings)
+    _round_started: dict = field(default_factory=dict, init=False, repr=False)
 
     def payload(self, state: GameState) -> dict:
         plan = current_plan(self.ledger)
@@ -518,30 +688,82 @@ class DecisionExecutor(_Agent):
     def step(
         self, state: GameState, legal: list[LegalAction], ledger_text: str
     ) -> StepDecision:
-        payload = self.payload(state)
-        conditions = (payload["plan"] or {}).get("replan_if", [])
-        try:
-            options = self._action_options(state, payload, legal)
-            questions = {
-                "action": {
-                    "type": "choice",
-                    "instructions": self.instructions + "\n\nChoose the next action.",
-                    "criteria": {str(index): label for index, label in options},
-                },
-                **{
-                    f"replan_{i}": {
-                        "type": "noul",
-                        "instructions": f"Does this hold in the current state? {condition}",
+        decision = self._step(state, legal)
+        if decision.actions == [end_planning(legal)] and self.settings.min_round_s > 0:
+            return self._hold(state, decision)
+        return decision
+
+    def _hold(self, state: GameState, decision: StepDecision) -> StepDecision:
+        """Keep the round open until min_round_s has passed (D-51).
+
+        Returns an empty decision when a new plan arrives, so the runner asks
+        again with fresh state; otherwise END_PLANNING once the time is up.
+        """
+        started = self._round_started[state["round"]]
+        until = started + self.settings.min_round_s
+        if state.get("seconds_left") is not None:
+            until = min(until, time.monotonic() + state["seconds_left"] - 1.0)
+        versions = len(self.ledger.plans) if self.ledger is not None else 0
+        while time.monotonic() < until:
+            if self.ledger is not None and len(self.ledger.plans) != versions:
+                return StepDecision([], decision.replan)
+            time.sleep(0.1)
+        return decision
+
+    def _step(self, state: GameState, legal: list[LegalAction]) -> StepDecision:
+        if state["round"] not in self._round_started:
+            self._round_started[state["round"]] = time.monotonic()
+            self.emit(state, "board", board_snapshot(state, "start"))
+        plan = current_plan(self.ledger)
+        conditions = list(plan.replan_if) if plan else []
+        options = legal
+        questions = {}
+        if len(legal) > MAX_CHOICES:
+            # Two stages: a category first, then an action within it (D-29).
+            present = {category(label) for _, label in legal}
+            reply = self._decide(
+                state,
+                {
+                    "category": {
+                        "type": "choice",
+                        "instructions": self.instructions
+                        + "\n\nChoose the kind of action to take next.",
+                        "criteria": {
+                            k: v for k, v in CATEGORIES.items() if k in present
+                        },
                     }
-                    for i, condition in enumerate(conditions)
                 },
+            )
+            if reply is None:
+                return StepDecision([end_planning(legal)])
+            chosen = str(reply.answers["category"].value)
+            options = [(i, label) for i, label in legal if category(label) == chosen]
+            options = options[:MAX_CHOICES] or legal[:MAX_CHOICES]
+        notes = annotations(options, state, plan)
+        questions["action"] = {
+            "type": "choice",
+            "instructions": self.instructions
+            + "\n\nChoose the next action. Notes in parentheses come from the plan "
+            "and the state.",
+            "criteria": {
+                str(index): label + (f" ({notes[index]})" if notes.get(index) else "")
+                for index, label in options
+            },
+        }
+        for i, condition in enumerate(conditions):
+            questions[f"replan_{i}"] = {
+                "type": "noul",
+                "instructions": f"Does this hold in the current state? {condition}",
             }
-            reply = self._ask_choice(state, payload, questions, "action")
-        except (ValueError, models.ModelError) as error:
-            self.fallback(state, f"step: {error}")
+        reply = self._decide(state, questions)
+        if reply is None:
             return StepDecision([end_planning(legal)])
 
         answer = reply.answers["action"]
+        allowed = {str(index) for index, _ in options}
+        if str(answer.value) not in allowed:  # can't happen, but checked (D-28)
+            self.fallback(state, f"step: key {answer.value!r} is not legal")
+            return StepDecision([end_planning(legal)])
         replan = None
         probabilities = {}
         for i, condition in enumerate(conditions):
@@ -563,61 +785,20 @@ class DecisionExecutor(_Agent):
         )
         return StepDecision([int(answer.value)], replan)
 
-    def _action_options(
-        self, state: GameState, payload: dict, legal: list[LegalAction]
-    ) -> list[LegalAction]:
-        if len(legal) <= MAX_CHOICES:
-            return legal
-
-        # Split a large category into pages so every action remains reachable
-        # in two calls, even if one category alone exceeds the option limit.
-        grouped: dict[str, list[LegalAction]] = {}
-        for index, label in legal:
-            grouped.setdefault(category(label), []).append((index, label))
-        groups, criteria = {}, {}
-        for name, description in CATEGORIES.items():
-            actions = grouped.get(name, [])
-            for start in range(0, len(actions), MAX_CHOICES):
-                key = name if start == 0 else f"{name}_{start // MAX_CHOICES + 1}"
-                groups[key] = actions[start : start + MAX_CHOICES]
-                criteria[key] = description
-                if len(actions) > MAX_CHOICES:
-                    first, last = groups[key][0][0], groups[key][-1][0]
-                    criteria[key] += f" (indices {first} through {last})"
-        question = {
-            "category": {
-                "type": "choice",
-                "instructions": self.instructions
-                + "\n\nChoose the kind of action to take next.",
-                "criteria": criteria,
-            }
-        }
-        reply = self._ask_choice(state, payload, question, "category")
-        return groups[str(reply.answers["category"].value)]
-
-    def _ask_choice(
-        self, state: GameState, payload: dict, questions: dict, key: str
-    ) -> models.DecisionReply:
-        def attempt(error: str | None) -> models.DecisionReply:
-            reply = self.client.decide(
-                {**payload, "validation_error": error} if error else payload,
-                questions,
-                self.context(state),
+    def _decide(
+        self, state: GameState, questions: dict
+    ) -> "models.DecisionReply | None":
+        try:
+            return self.client.decide(
+                self.payload(state), questions, self.context(state)
             )
-            answer = reply.answers.get(key)
-            if (
-                answer is None
-                or answer.type != "choice"
-                or str(answer.value) not in questions[key]["criteria"]
-            ):
-                raise ValueError(
-                    f"{key}: key {None if answer is None else answer.value!r} is not legal"
-                )
-            return reply
-
-        return self.retry_parse(state, attempt)
+        except models.ModelError as error:
+            # The client already retried once (max_retries = 1); now fall back.
+            self.fallback(state, f"step: {error}")
+            return None
 
     def round_line(self, state: GameState) -> str:
+        self.emit(state, "board", board_snapshot(state, "end"))
         return round_line(state)
 
 
@@ -683,11 +864,7 @@ class DecisionPlanner(_Agent):
 
     def plan(self, state: GameState, ledger_text: str) -> Plan:
         payload = {"state": state, "plan": None, "rules": self.rules or {}}
-        try:
-            reply = self.client.decide(payload, self.questions(), self.context(state))
-        except models.ModelError as error:
-            self.fallback(state, f"plan: {error}")
-            raise PlanUnavailable(str(error)) from error
+        reply = self.client.decide(payload, self.questions(), self.context(state))
         answers = reply.answers
         preset = (self.menus or {})["econ"][str(answers["econ"].value)]
 
@@ -765,7 +942,7 @@ def build_agents(
 ) -> tuple[Planner, Executor]:
     """The planner and executor an arm config describes (D-30, D-31)."""
     settings = AgentSettings.from_config(config)
-    sol_sheet = (prompts_dir / "cheat_sheet.md").read_text(encoding="utf-8")
+    sol_sheet = (prompts_dir / "cheat_sheet_sol.md").read_text(encoding="utf-8")
     jev_rules = json.loads(
         (prompts_dir / "cheat_sheet_jev.json").read_text(encoding="utf-8")
     )
@@ -778,8 +955,8 @@ def build_agents(
 
     planner_table, executor_table = config["planner"], config["executor"]
     planner_client, executor_client = client("planner"), client("executor")
-    planner_task = _read(planner_table.get("prompt") or prompts_dir / "sol.md")
-    executor_task = _read(executor_table.get("prompt") or prompts_dir / "jev.md")
+    planner_task = _read(planner_table.get("prompt") or prompts_dir / "planner.md")
+    executor_task = _read(executor_table.get("prompt") or prompts_dir / "executor.md")
 
     if isinstance(planner_client, models.LlmClient):
         planner = LlmPlanner(planner_client, "planner", tracer, planner_task, sol_sheet)
@@ -793,8 +970,9 @@ def build_agents(
             "executor",
             tracer,
             executor_task,
-            sol_sheet.partition("\n## Augments by tier\n")[0],
+            sol_sheet,
             settings,
+            ledger,
         )
     else:
         executor = DecisionExecutor(

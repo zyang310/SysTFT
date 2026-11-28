@@ -16,13 +16,12 @@ from engine.native_armory_planning import key_at_bench_slot
 from engine.player import PlayerState
 from engine.schema import AugmentDef, GameData
 from engine.set18_elderwood import placement_program, project_placements
-from engine.trait_capabilities import trait_capability
 from engine.traits import trait_counts
 from engine.unit import UnitInstance
 from rl.action import SPRYKIN_RIDER_MODES, Action, ActionKind
 from rl.env import DEFAULT_MAX_ACTIONS_PER_ROUND, TFTEnv
-from rl.evaluate import EvalResult, scripted_policy
-from rl.opponents import STANDARD, STRATEGIES, _field_choice, _strength
+from rl.evaluate import scripted_policy
+from rl.opponents import STANDARD, _field_choice, _strength
 from systft.env.base import ActResult, GameState, LegalAction, Offer, OfferChoice
 
 ClockMode = Literal["wall", "wall-paused", "sim"]
@@ -79,9 +78,7 @@ class TftEnvironment:
         sim = clock.get("sim", {})
         return cls(
             agent_seat=seats[0],
-            agent_strategy=config.get(
-                "agent_strategy", config.get("seat", {}).get("strategy")
-            ),
+            agent_strategy=config.get("agent_strategy"),
             clock_mode=clock.get("mode", "wall"),
             default_cost=sim.get("default_cost", 0.5),
             action_costs=sim.get("action_costs"),
@@ -419,30 +416,6 @@ class TftEnvironment:
                 index,
             )
         return self.act([index])
-
-
-def trait_support() -> dict[str, str]:
-    """Read trait capabilities after the simulator registers its lazy hooks."""
-    env = TftEnvironment(clock_mode="sim")
-    env.reset(0)
-    data = env._env.data
-    return {key: trait_capability(data, key).mode for key in sorted(data.traits)}
-
-
-def economy_presets() -> dict:
-    """Expose the economy fields shared by scripted policies and plans."""
-    return {
-        name: {
-            "level_targets": dict(strategy.level_targets),
-            "roll_floors": dict(strategy.roll_floors),
-        }
-        for name, strategy in sorted(STRATEGIES.items())
-    }
-
-
-def placement_evaluation(placements: list[int]) -> EvalResult:
-    """Evaluate placements using the simulator's existing report helpers."""
-    return EvalResult(episodes=len(placements), placements=placements)
 
 
 def _unit_state(unit: UnitInstance, cell: Hex | None = None) -> dict:

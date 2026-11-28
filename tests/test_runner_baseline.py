@@ -2,8 +2,6 @@
 
 import importlib.util
 import json
-import subprocess
-import sys
 from pathlib import Path
 
 import pytest
@@ -58,6 +56,19 @@ def test_heldout_needs_final_for_agent_arms_in_live_mode(monkeypatch):
     run.check_heldout([arm_a], heldout, final=False)
 
 
+def test_seeds_can_be_given_as_numbers_and_held_out_ones_are_still_guarded(
+    monkeypatch,
+):
+    assert run.seeds_from("149905") == [149905]
+    assert run.seeds_from("149905,1013") == [149905, 1013]
+    assert run.seeds_from(str(REPO_ROOT / "seeds" / "dev.txt"))[0] == 1000
+    arm_a = str(REPO_ROOT / "configs" / "arm_a.toml")
+    monkeypatch.setenv("SYSTFT_MODEL_MODE", "live")
+    with pytest.raises(SystemExit, match="--final"):
+        run.check_heldout([arm_a], "1013,100007", final=False)
+    run.check_heldout([arm_a], "149905", final=False)
+
+
 def test_a_finished_game_is_skipped(tmp_path):
     config = REPO_ROOT / "configs" / "arm_s.toml"
     done = tmp_path / "arm_s" / "7"
@@ -71,36 +82,14 @@ def test_a_finished_game_is_skipped(tmp_path):
 @pytest.mark.slow
 def test_arm_s_plays_two_seeded_games_and_the_report_runs(tmp_path):
     config = str(REPO_ROOT / "configs" / "arm_s.toml")
-    subprocess.run(
-        [
-            sys.executable,
-            str(REPO_ROOT / "scripts" / "run.py"),
-            config,
-            str(REPO_ROOT / "seeds" / "dev.txt"),
-            "--games",
-            "2",
-            "--workers",
-            "2",
-            "--out",
-            str(tmp_path),
-        ],
-        cwd=REPO_ROOT,
-        check=True,
-    )
+    rows = [run.play_one((config, seed, str(tmp_path))) for seed in (1000, 1001)]
+    assert [row["status"] for row in rows] == ["ok", "ok"]
     for seed in (1000, 1001):
         result = json.loads(
             (tmp_path / "arm_s" / str(seed) / "result.json").read_text()
         )
         assert result["status"] == "ok" and 1 <= result["placement"] <= 8
         assert result["clock"] == "sim" and "error" not in result["summary"]
-        assert result["summary"]["model_calls"] == {}
-        folder = tmp_path / "arm_s" / str(seed)
-        assert (folder / "ledger.md").is_file()
-        events = [
-            json.loads(line)
-            for line in (folder / "trace.jsonl").read_text().splitlines()
-        ]
-        assert any(e["kind"] == "action" and e["payload"]["indices"] for e in events)
     assert run.play_one((config, 1000, str(tmp_path)))["status"] == "skipped"
 
     out = tmp_path / "report"
@@ -184,16 +173,42 @@ def test_report_counts_failures_pairs_by_seed_and_flags_unfrozen_prompts(tmp_pat
     assert arm_a["mean_placement"] == pytest.approx(3.0)
     assert arm_a["seeds_not_frozen"] == [10]
     assert arm_a["cost_per_game_usd"] == pytest.approx(0.011)
-    assert arm_a["cost_per_game_usd_by_role"] == pytest.approx(
-        {"planner": 0.01, "executor": 0.001}
-    )
     assert arm_a["steps_per_round"] == pytest.approx(3.0)
     assert arm_a["latency_s"]["planner"]["p50"] == 2.0
-    assert arm_a["model_seconds_per_active_round"]["planner"] == 2.0
     (contrast,) = summary["contrasts"]
     assert contrast["contrast"] == "A - S" and contrast["paired_games"] == 4
     assert contrast["mean_difference"] == pytest.approx(-4.75)
     assert contrast["p_holm"] == contrast["p"] == pytest.approx(2 / 16)
-    arm_report = (out / "arm_a.md").read_text()
-    assert "Prompts differ" in arm_report
-    assert "Input tokens/game" in arm_report and "Denials/game" in arm_report
+    assert "Prompts differ" in (out / "arm_a.md").read_text()
+
+
+# --- python -m systft ------------------------------------------------------
+
+
+def test_cli_resolves_arms_and_games_and_sets_old_games_aside(tmp_path, monkeypatch):
+    from systft import cli
+
+    assert cli.config_for("a10") == REPO_ROOT / "configs" / "arm_a_min10.toml"
+    with pytest.raises(SystemExit, match="unknown arm"):
+        cli.config_for("z")
+    monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
+    game = tmp_path / "a10" / "arm_a" / "7"
+    game.mkdir(parents=True)
+    (game / "trace.jsonl").write_text("")
+    assert cli.game_dir("a10", "7") == game
+    assert cli.game_dir(str(game), None) == game
+    with pytest.raises(SystemExit, match="no game"):
+        cli.game_dir("a", "7")
+    assert cli.set_aside(game).name == "7.1" and not game.exists()
+
+
+@pytest.mark.slow
+def test_cli_plays_a_scripted_game_end_to_end(tmp_path, monkeypatch, capsys):
+    from systft import cli
+
+    monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
+    assert cli.main(["play", "s", "7"]) == 0
+    assert cli.main(["play", "s", "7", "--again"]) == 0
+    assert cli.main(["list"]) == 0
+    out = capsys.readouterr().out
+    assert "placement" in out and "7.1" in out

@@ -143,7 +143,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Revised 2026-11-27:** with Jev, a `choice` answer is always one of the keys we sent, so a bad index can't happen. Its fallback covers only API errors, timeouts and the two-stage path finding no match. The batch-rejection rule still applies to `LlmExecutor` (arm B). Fallback rates should be reported per executor class, because the two can fail in different ways.
 
 ### D-17 Arm S goes through the adapter
-**Status:** implemented in Phase 1
+**Status:** needs Dev 1
 
 - **Choice:** ask Dev 1 for a scripted-seat mode in `systft/env/tft.py`, such as `TftEnvironment(agent_strategy="STANDARD")`, which plays tft_rl's `scripted_policy(env, econ=STANDARD)` and emits the same trace and result.
 - **Options:** `scripts/run.py` calls `rl.evaluate.scripted_policy` directly.
@@ -189,7 +189,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Cost:** a small amount of friction when running the final arms.
 
 ### D-22 The round line comes from a template, not a model call
-**Status:** implemented in Phase 1
+**Status:** decided; one point **needs Dev 1**
 
 - **Choice:** `round_line(state)` fills a fixed template, for example `3-2 L hp 72 (-6) lvl 6 gold 34 streak L2 | board: ... | plan v3`. The replan flag still comes only from Jev's `StepDecision.replan`.
 - **Options:** one Jev call per round, as the split plan sketches.
@@ -325,7 +325,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
   - `carry`: a `choice` among the champions, plus `none`
   - `unit_<id>` and `item_<id>`: one `noul` each, keeping the top 8 units and top 4 items at or above the threshold
   - `replan_<k>`: one `noul` per condition in a fixed menu
-
+  
   `notes` stays empty. Picks are one `choice` over the offer, which is a natural fit.
 - **Options:**
   - Hold Sol to the same menus in every arm. That's fairer for A vs C, but it cripples the proposed system, arm A.
@@ -532,11 +532,52 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Why:** D-08. Tuning Sol to be fast would answer a different question. If arm B times out a lot, that's the result.
 - **Cost:** arm C's plan is one call of about 110 questions under a 3-second timeout. That held in the mock test, and Phase 5 checks it live.
 
+### D-47 Arm A only, for now
+**Status:** decided by the user, 2026-11-28
 
-### Phase 1 integration notes
+- **Choice:** Phase 6 tunes arm A only, and arms B and C are skipped. Their code and configs stay, tested against the mock API, so they can come back later.
+- **Why:** cost. Arm B was most of the estimated $40 to $70 for the held-out runs (D-19), and arm A costs about $0.10 per game.
+- **Cost:** the A - B and A - C contrasts (D-20) aren't run. The writeup can claim only A against the scripted baseline (A - S), and must say that it can't separate "the split helps" from "Sol helps" or "Jev helps".
 
-- **D-17 and D-22.** The runner uses the adapter for Arm S. Executor requests start a planner call during the current round, with a recorded skip if planning is already in flight.
-- **D-41.** Invalid Sol plans raise a recoverable plan error after one retry. The runner preserves the prior ledger entry. The trace counts the fallback and the local validation retry, and credential and replay errors still fail the game.
-- **D-43.** Runtime capabilities and the pinned migration check measure different things. The generated sheets include both. The seven traits that miss the `bf0ddd3` check are listed in `prompts/engine_status.toml`, alongside the earlier partial Elder Dragon finding and the pinned base-ability pass.
-- **D-45.** The planner role uses `prompts/sol.md` and the executor role uses `prompts/jev.md`, as named in the split plan. Each role keeps its prompt when the provider is swapped. `prompts/cheat_sheet.md` is the generated planner reference.
-- **D-29.** When a single category exceeds Jev's 255-option cap, the first choice can select a page within that category. All legal indices remain reachable in two calls.
+
+### D-48 Each action option carries a short note from the plan and state
+**Status:** decided (Phase 6, tuning round 1)
+
+- **Problem:** in Phase 5, Jev picked with about 0.25 confidence from bare labels. It rerolled at 2 gold, bought XP repeatedly, moved units by hand, rarely bought units, and then ended planning. A label like "Buy Ornn (1g) from shop slot 0" doesn't say whether Ornn is in the plan or makes an upgrade, and Jev can't look that up across the `state` JSON reliably.
+- **Choice:** `agents.annotations()` adds a note in parentheses to each option's criterion. For example: "target unit", "you own 2: a third makes a 2-star", "breaks the plan's 30g roll floor", "plan says save gold: no rolling yet", "behind plan: level 6 wanted by now", "drops below 30g, losing 1 interest", "manual move; AUTO_PLACE is usually better". `LlmExecutor`'s legal list gets the same notes, so both backends see the same facts (D-30). `prompts/executor.md` now lists the economy rules in priority order.
+- **Options:** (a) drop actions that break the plan (a reroll below the floor, XP when ahead). That makes the seat partly scripted and hides legal moves (D-29's argument). (b) Add a "nothing useful left?" `noul` gate before accepting END_PLANNING. Kept in reserve if notes alone don't help.
+- **Why:** notes give Jev the facts it judges by and leave every decision to it. The notes are plain arithmetic on the state and plan, so they can be checked by tests.
+- **Cost:** the notes are part of the executor's input, so they freeze with the prompts (D-21). A wrong note would mislead every step, so each kind has a test.
+
+### D-49 Gold above the interest cap is called out
+**Status:** decided (Phase 6, tuning round 3)
+
+- **Problem:** on seed 188266, Jev held 92 to 148 gold from stage 3 on. The notes said XP was "not needed" and that ending planning "saves gold", which contradicted the executor prompt's rule to spend above 50.
+- **Choice:** when gold is above 50 (`INTEREST_CAP_GOLD`, checked against `data/config.json` by a test), the XP, reroll and END_PLANNING notes say "92g held: 42g above the 50g interest cap earns nothing". A "not needed" XP note becomes "not required".
+- **Result (6 seeds, round 3 against round 2):** on all 5 dev seeds the seat survived longer: 20 to 23 rounds became 23 to 36. Placements went from 8, 8, 8, 8, 8 to 8, 8, 7, 7, 1. Peak gold fell from about 140 to about 75. Seed 188266 went from 3rd to 4th.
+
+### D-50 Sol gets a frozen snapshot of the live meta, not a search tool
+**Status:** decided by the user, 2026-11-28 (Phase 6, tuning round 4)
+
+- **Request:** an internet search tool for Sol, so it can look up the latest meta comps.
+- **Constraints found:**
+  - OpenAI's hosted web search needs the Responses API or a search-only model. The UNC gateway serves only Chat Completions for `gpt-6.1-sol`, and no Responses path was found there.
+  - A custom search function would need function calling, which Sol supports on Chat Completions only at effort `none` (D-36).
+  - There is no search-API key in `.env`.
+- **Options offered:** (a) a frozen snapshot; (b) a live search through a third-party API at each plan; (c) a live search cached once per game.
+- **Choice (user, a):** `prompts/meta_comps.toml` holds 12 comps from op.gg and mid.gg for live patch 18.7, gathered on 2026-11-28, with sources, stats, boards and (op.gg only) items. `scripts/build_cheat_sheet.py` checks every champion and item against `data/` and renders a "Meta comps" section into Sol's sheet only. `prompts/planner.md` tells Sol to steer toward a fitting comp early.
+- **Why:** it needs no key and no extra latency, and the snapshot freezes with the prompts (D-21), so held-out games stay reproducible. Live results would change from day to day.
+- **Cost:**
+  - The snapshot is from the live game at patch 18.7. The simulator's data is from 2026-10-24 (an earlier 18.x), and its opponents are scripted bots, so a live meta comp isn't necessarily strong here. The sheet says so.
+  - The file is kept by hand. Refresh it before the freeze if the patch changes.
+- **Result (round 4 against round 3, dev seeds 1000 to 1004):** placements 8, 8, 7, 7, 1 became 8, 5, 5, 4, 4 (mean 6.2 to 5.2). Mean rounds survived rose from 26.2 to 29.2. Every plan's carry came from the snapshot. Seed 188266 went from 4th to 6th. Five games are noisy.
+- **Cross-check 2026-11-28 (MetaTFT):** MetaTFT's top tier for 18.7 includes Rapidfire Mama Beak (3.76 average placement) and Vanguard Alune (4.13), both already in the snapshot. It also lists Vanguard Morgana, Adaptor Master Yi, Flora Fatalis Azir and Invoker Teemo, which are missing from it. Its boards weren't available: the page is drawn by JavaScript, and reading its internal data service wasn't permitted. The user chose to keep the snapshot as it is.
+
+### D-52 A board snapshot in the trace each round
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Why:** the 8th-place analysis could only infer weak boards from the round log; the trace had no board, bench or shop.
+- **What:** DecisionExecutor emits a `board` event at the start of each planning phase (shop, bench, board, gold, items, traits, opponents' HP and level) and `LlmExecutor` and `DecisionExecutor` emit one after combat from `round_line` (the board that fought, HP after). `decision` events now carry the chosen action's `label`. `summarize` ignores both kinds, so counts and costs are unchanged.
+- **Reading it:** `scripts/show_game.py <game folder>` prints each round's start state, Jev's actions, plans and the board that fought.
+- **Cost:** no model calls; about 1 KB of trace per round.
+- **Dev 1 difference:** none in `runner.py`; the events come from the agents.
