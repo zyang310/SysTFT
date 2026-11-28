@@ -84,6 +84,7 @@ uv run systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
 
 uv run systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
 uv run systft show a 149905 --rounds 3-1 3-2
+uv run systft view a 149905 --open    # browser replay: the board on its hexes, bench, shop, lobby HP
 uv run systft inspect a 149905        # timing, cost, model latency, how rounds ended
 uv run systft list                    # every game played, with placement and cost
 ```
@@ -102,7 +103,9 @@ uv run systft list                    # every game played, with placement and co
 - **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`. Arm S needs none.
 - **Arm S games:** `show` has little to display for them, because the scripted seat records no decisions or board snapshots.
 
-Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
+Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER`, `scripts/view_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
+
+`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round and the board that fought, a card with each unit's items when you hover or tap it, and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games record no board snapshots, so they can't be drawn.
 
 ## Round timer
 
@@ -208,6 +211,7 @@ SysTFT/
 ├── scripts/
 │   ├── run.py              # run an arm: config file plus seed list
 │   ├── show_game.py        # one game round by round
+│   ├── view_game.py        # one game as a browser replay (view.html)
 │   ├── inspect_game.py     # one game's timing, cost and round endings
 │   ├── build_cheat_sheet.py
 │   └── analyze.py          # placement, tokens, time and effect size per arm

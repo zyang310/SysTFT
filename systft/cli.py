@@ -6,6 +6,7 @@
     uv run systft play a 149905 --again  # play a seed that already has a game
     uv run systft show a 149905          # round by round
     uv run systft show a 149905 --rounds 3-1 3-2
+    uv run systft view a 149905 --open   # browser replay: board, bench, shop, HP
     uv run systft inspect a 149905       # timing, cost, round endings
     uv run systft list                   # every game played this way
 
@@ -114,6 +115,11 @@ def show(args) -> int:
     return 0
 
 
+def view(args) -> int:
+    argv = [str(game_dir(args.arm, args.seed))]
+    return _script("view_game").main(argv + (["--open"] if args.open else []))
+
+
 def inspect(args) -> int:
     return _script("inspect_game").main([str(game_dir(args.arm, args.seed))])
 
@@ -169,6 +175,7 @@ def main(argv: list[str] | None = None) -> int:
 
     for name, fn, text in (
         ("show", show, "round by round: board, shop, actions, plans"),
+        ("view", view, "write a browser replay (view.html) of the game"),
         ("inspect", inspect, "timing, cost, latency and round endings"),
     ):
         p = sub.add_parser(name, help=f"{text}: ARM SEED, or a game folder")
@@ -178,6 +185,8 @@ def main(argv: list[str] | None = None) -> int:
             p.add_argument(
                 "--rounds", nargs="*", help="only these rounds, e.g. 3-1 3-2"
             )
+        if name == "view":
+            p.add_argument("--open", action="store_true", help="open it in a browser")
         p.set_defaults(fn=fn)
 
     sub.add_parser("list", help="every game under runs/play").set_defaults(

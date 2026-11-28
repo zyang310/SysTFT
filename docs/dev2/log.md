@@ -4,6 +4,21 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Phase 6, browser replay of a game (D-53)
+
+**Branch:** `feature/agents-and-evals`
+
+**Done:**
+- `board_snapshot()` keeps each board unit's hex. `tests/test_agents.py` expects it.
+- `scripts/view_game.py` and `systft view ARM SEED [--open]` write `view.html` into the game's folder. `tests/test_view_game.py` covers the embedded data, `</script>` escaping, and refusing a game with no snapshots.
+- README: the `view` command, and `view_game.py` in the project layout.
+
+**Checked:** `systft view a 69420` (played before D-53) renders all 23 rounds and lists board units without hexes. A copy of that trace with hexes added by hand draws the units on the right hexes in headless Chrome. `systft view s 149905` is refused with a message. No new game was played, so real hexes from a live game haven't been viewed yet.
+
+**Tests:** `pytest -m 'not slow'`: 169 passed, 5 deselected. `ruff check`: clean. The `.venv` lacked the dev extra, so `uv sync --extra dev` was run first.
+
+---
+
 ## 2026-11-28: Phase 6, first game with board snapshots (D-52)
 
 **Run:** `configs/arm_a_min10.toml` on random seed 149905, in `runs/board/arm_a/149905/`. 8th place, 22 rounds, 4.6 min. Read it with `scripts/show_game.py`.
