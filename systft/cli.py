@@ -1,13 +1,13 @@
-"""Short commands for playing and reading games: ``python -m systft ...``.
+"""Short commands for playing and reading games: ``python3 -m systft ...``.
 
-    python -m systft play s 149905          # scripted baseline, free
-    python -m systft play a 149905          # Sol plans, Jev acts
-    python -m systft play a10 149905,1013   # arm A with 10-second rounds
-    python -m systft play a 149905 --again  # play a seed that already has a game
-    python -m systft show a 149905          # round by round
-    python -m systft show a 149905 --rounds 3-1 3-2
-    python -m systft inspect a 149905       # timing, cost, round endings
-    python -m systft list                   # every game played this way
+    python3 -m systft play s 149905          # scripted baseline, free
+    python3 -m systft play a 149905          # Sol plans, Jev acts
+    python3 -m systft play a10 149905,1013   # arm A with 10-second rounds
+    python3 -m systft play a 149905 --again  # play a seed that already has a game
+    python3 -m systft show a 149905          # round by round
+    python3 -m systft show a 149905 --rounds 3-1 3-2
+    python3 -m systft inspect a 149905       # timing, cost, round endings
+    python3 -m systft list                   # every game played this way
 
 Games go to runs/play/<arm>/. These wrap scripts/run.py, scripts/show_game.py
 and scripts/inspect_game.py, which still work on their own (for example on a
@@ -65,7 +65,9 @@ def game_dir(arm: str, seed: str | None) -> Path:
         raise SystemExit(f"no game at {arm}: give ARM SEED or a game folder")
     matches = sorted((PLAY_ROOT / arm_name(arm)).glob(f"arm_*/{seed}"))
     if not matches:
-        raise SystemExit(f"no game for arm {arm} seed {seed}: run `play {arm} {seed}`")
+        raise SystemExit(
+            f"no game for arm {arm} seed {seed}: run `python3 -m systft play {arm} {seed}`"
+        )
     return matches[0]
 
 
@@ -94,7 +96,7 @@ def play(args) -> int:
     code = run.main(argv + (["--final"] if args.final else []))
     if not args.out:
         for seed in seeds:
-            print(f"  read it: python -m systft show {args.arm} {seed}")
+            print(f"  read it: python3 -m systft show {args.arm} {seed}")
     return code
 
 
@@ -129,7 +131,7 @@ def list_games(args) -> int:
             )
         )
     if not rows:
-        print("no games yet: try `python -m systft play s 149905`")
+        print("no games yet: try `python3 -m systft play s 149905`")
         return 0
     print(
         f"{'arm':6}{'seed':>8}  {'status':7}{'place':>6}{'rounds':>8}{'cost':>8}  ended (UTC)"
@@ -143,7 +145,7 @@ def list_games(args) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="python -m systft",
+        prog="python3 -m systft",
         description="Play and read SysTFT games.",
         epilog=f"Arms: {', '.join(f'{k} ({v})' for k, v in ARMS.items())}.",
     )

@@ -74,20 +74,18 @@ The simulator and round timer are in place. The harness has shared interfaces, a
 
 ## Playing a game
 
-One command plays games and reads them back. Set up the environment first (see [Simulator](#simulator)), then run from the repository root:
+One command plays games and reads them back. Set up `.venv` first (see [Simulator](#simulator)). After that, any `python3` works: the command restarts itself with `.venv`'s Python, so you don't need to activate it. It's only on `eval/runner-baseline` until that branch is merged.
 
 ```bash
-source .venv/bin/activate        # once per terminal; or write .venv/bin/python instead of python
+python3 -m systft play s 149905           # scripted baseline: free, about 1.5 minutes
+python3 -m systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
+python3 -m systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
+python3 -m systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
 
-python -m systft play s 149905           # scripted baseline: free, about 1.5 minutes
-python -m systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
-python -m systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
-python -m systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
-
-python -m systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
-python -m systft show a 149905 --rounds 3-1 3-2
-python -m systft inspect a 149905        # timing, cost, model latency, how rounds ended
-python -m systft list                    # every game played, with placement and cost
+python3 -m systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
+python3 -m systft show a 149905 --rounds 3-1 3-2
+python3 -m systft inspect a 149905        # timing, cost, model latency, how rounds ended
+python3 -m systft list                    # every game played, with placement and cost
 ```
 
 | Arm | Config | What plays the seat |
@@ -173,7 +171,7 @@ SysTFT/
 │   ├── tools.py            # MCP tool server and each agent's tool list
 │   ├── tracing.py          # logs every model call and action
 │   ├── runner.py           # runs one arm over a list of seeds
-│   ├── cli.py              # python -m systft: play, show, inspect, list
+│   ├── cli.py              # python3 -m systft: play, show, inspect, list
 │   └── env/
 │       ├── base.py         # the interface every environment implements
 │       ├── tft.py          # adapter around TFTEnv and its clock
