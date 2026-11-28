@@ -4,6 +4,108 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## Phase 1 integration on local main (2026-11-28)
+
+The `harness/d17-d22`, `agents/prompts`, and `eval/runner-baseline` branches follow the `feature/agents-and-evals` and `harness/core` merges. The integration reused Dev 2's Phase 1 work. The later prompt-tuning and CLI commits remain on the upstream branch.
+
+- The adapter drives the `STANDARD` scripted seat. Replans start in the current round and a busy planner produces a skipped trigger.
+- Both model backends validate legal indices, retry invalid replies once with the error, and count fallbacks. A failed Sol plan preserves the previous ledger version. The Arm A, B and C mock games use provider-shaped replies captured offline and replayed from exact request hashes.
+- The configured planner and executor keep the split plan's `sol.md` and `jev.md` paths. The generated `cheat_sheet.md` and Jev JSON distinguish runtime trait support from the pinned migration check. Seven traits miss the check. Elder Dragon's base ability passes at `bf0ddd3` and was partial in the earlier audit. Generation matched across two Python hash seeds.
+- D-13 measurement on dev seed 1000, under `sim` with `STANDARD`. At 2-1, 3-2, and 4-2, the peak legal counts were 47, 133, and 186. The largest label at those peaks had 47, 63, and 56 characters, respectively. No step exceeded 255 options or exposed a raw operand label. The seat was eliminated before 5-1. A separate input stress check reused dev seed 1000 with starting HP raised to 200 in memory. At 5-1 it had 286 legal actions, 12,375 label characters, and a 3,095-character JSON state (3,055 as text). Lists above 150 entries group repeated move labels for Sol. Jev's two-stage chooser retains every legal index, including when a category needs more than one page.
+- The CLI resumed both completed Arm S games. Seeds 1000 and 1001 reached 8th in 19 and 22 planning phases under `sim`, with zero model calls. Both wrote a ledger, trace, and successful result. The analyzer counted both and reused tft_rl's placement helpers through the adapter. Dev 2's earlier Arm S reports remain historical results. The current trace records the individual scripted actions.
+- The prompt merge passed 149 quick tests. The baseline integration passed 156 quick tests with 4 deselected, the dedicated two-game baseline test passed, and Ruff was clean. Verification used the existing `.venv`, with no live model calls or edits to the held-out seeds.
+
+Phase 2 starts by verifying the merged Arm A path under both wall clocks. Dev-seed tuning, prompt freeze, and final evaluation follow. Multi-seat lobbies, replay export, and the final report also remain.
+
+---
+
+## 2026-11-28: Phase 3 (arm S on dev and held-out seeds)
+
+**Branch:** `eval/runner-baseline` (local commit `047d409`).
+
+**Done:**
+- `scripts/run.py`: arms over a seed file, interleaved seed by seed (D-19), resume (a finished game is skipped), the held-out guard (D-21), a progress line per game, and the temporary scripted seat (D-17).
+- `scripts/analyze.py`: per-arm tables (bootstrap CI, Wilson intervals, LP, cost, latency, steps), paired contrasts with sign-flip p-values and Holm correction (D-20), and provenance checks. It writes `docs/results/results.md`, `arm_<x>.md` and `summary.json`.
+- `configs/arm_s.toml` (`sim` clock, `STANDARD`).
+- Arm S played all 20 dev seeds and all 50 held-out seeds, 6 workers, about 2 to 5 min per game. No game failed.
+
+| Seeds | Games | Mean placement (95% CI) | SD | Top-4 | Wins | Mean LP |
+|---|---|---|---|---|---|---|
+| dev | 20 | 7.95 (7.85 to 8.00) | 0.22 | 0% | 0 | -31.6 |
+| held-out | 50 | 7.36 (6.90 to 7.74) | **1.54** | 6% | 2 | -26.1 |
+
+- Held-out placements: 1st ×2, 4th, 5th, 6th, 7th ×9, 8th ×36. The tables are in `docs/results/` (held-out) and `docs/results/dev/`.
+- tft_rl's own `evaluate_scripted_parallel` also gives 8th on seeds 1000 to 1003, so the weak baseline is the policy, not the harness. Raised as `dev1-differences.md` item 10.
+
+**Tests:** `tests/test_runner_baseline.py`, 8 new (1 slow). Quick suite passed; `ruff check` clean.
+
+**For the power estimate (D-20):** the placement SD to plan with is 1.54 on held-out seeds. With 50 paired games, a paired difference SD around 2 would give a 95% CI half-width of about 0.55 places.
+
+---
+
+## 2026-11-28: Phase 5 (arm A integration, two live games)
+
+**Branch:** `eval/runner-baseline`. Seed 1000 (dev), arm A. `scripts/inspect_game.py` produced the numbers below. Runs are in `runs/phase5-paused/` and `runs/phase5-wall/`, which git ignores.
+
+| | `wall-paused` | `wall` |
+|---|---|---|
+| Status, placement | ok, 8th | ok, 8th |
+| Minutes per game | 1.1 | 1.3 |
+| Cost: Jev / Sol | $0.021 / $0.079 | $0.024 / $0.069 |
+| Calls: Jev / Sol | 50 / 7 | 53 / 8 |
+| Jev latency p50 / p95 | 0.15 / 0.34 s | 0.16 / 0.32 s |
+| Sol latency p50 / p95 | 3.2 / 24.7 s | 3.8 / 19.5 s |
+| Sol cache hit rate (input tokens) | 46% | 69% |
+| Rounds, steps per round (max) | 20, 2.5 (6) | 19, 2.8 (5) |
+| How rounds ended | END_PLANNING 20 of 20 | END_PLANNING 19 of 19 |
+| Timer cutoffs, fallbacks | 0, 0 | 0, 0 |
+| Plans written (all late), triggers skipped | 2, 8 | 3, 6 |
+| Jev's mean action confidence | 0.25 | 0.24 |
+
+**Findings:**
+- **The harness works end to end** with real models: no fallback, no failed call, no denied action. Nothing in Dev 1's or Dev 2's code needed a fix.
+- **Neither the timer nor the action cap ends rounds: Jev does.** It picks END_PLANNING after 2 or 3 actions, usually at about 0.2 confidence. This is the effect the plan warned about (step 2), and it's stronger than expected: arm A doesn't play "under a round timer" in any real sense yet. This is Phase 6 work (prompts, the plan in Jev's `state`, maybe an END_PLANNING threshold), on dev seeds only.
+- **Sol's plans are always late** because rounds are so short in wall time (about 4 s each). The plan based on 2-1 was written in 2-7; triggers in between were skipped as `planner_busy`. This should ease once Jev uses more of each round.
+- In the `wall` game Jev flagged one of Sol's own `replan_if` conditions ("HP falls below 65 ...") at 3-4, and Sol replanned. The replan path works live.
+- Sol's mock-state plan asked about "units outside the cheat sheet". That came from the mock state (Ashe, Braum, Lux aren't Set 18 champions) and doesn't happen in the real game.
+
+**Budget estimate (provisional, D-19):** it will change once Phase 6 makes Jev take more steps.
+- Arm A: about $0.10 and 1.3 min per game, so 50 games cost about $5.
+- Arm C: Jev in both roles, so under $0.10 per game; 50 games cost under $5.
+- Arm B: Sol in both roles with the planner's block (D-46). From arm A's Sol calls (about $0.009 each, p50 3 to 4 s), a game of 60 to 100 executor calls costs about $0.50 to $1, and under `wall` it is bounded by about 20 rounds of 30 s, about 10 min. 50 games: $25 to $50 and about 8 hours serially, or 2 hours on 4 workers.
+- Arm S: free; done.
+- The untimed control (`wall-paused`): about the same per game again for the arm(s) it covers.
+- **Total for the held-out runs: about $40 to $70 plus the control.** Phase 6 tuning adds arms A, B and C on 5 to 10 dev seeds per iteration, about $5 to $10 each, mostly arm B.
+- **Not yet agreed.** Phase 5 is done once the budget is agreed, so Phase 6 waits for the user.
+
+---
+
+## 2026-11-28: Phase 4 (agents, prompts, cheat sheets, arms A to C)
+
+**Branch:** `eval/runner-baseline` (local commit `c0e7dbb`). Nothing is pushed.
+
+**Done:**
+- `systft/agents.py`: `LlmPlanner`, `LlmExecutor`, `DecisionPlanner` and `DecisionExecutor`, plus `build_agents(config, ledger=, tracer=)`, `render_state`, a template `round_line` and the action categories for the two-stage path. Model failures in `step` and `pick` fall back and trace a `fallback` (D-16). A failed plan raises after one retry, so the round loop keeps the previous plan.
+- `prompts/planner.md` and `prompts/executor.md`, one task per role (D-30, D-45). `prompts/sol.md` and `prompts/jev.md` are gone.
+- `scripts/build_cheat_sheet.py` generates `cheat_sheet_sol.md` (14.4k characters), `cheat_sheet_jev.json` (20.5k) and `plan_menus.toml`. `--check` fails if any is stale. Trait support comes from the engine (D-43).
+- `configs/arm_b.toml` and `arm_c.toml`. All arms share one `[agents]` table, and the swapped role copies the other role's block exactly (D-46).
+- `scripts/measure_inputs.py` (Phase 4, step 1). Results:
+  - legal actions at 2-1, 3-2 and 4-2: 38, 121 and 184, mostly `Equip`; never over 255 (D-13)
+  - state as minified JSON: 1.5k to 2.8k characters (D-12)
+  - live Jev latency, without and with the sheet: 0.12 to 0.43 s and 0.15 to 0.18 s; the sheet adds about 7.5k tokens per call (D-15)
+- `summarize` accepts a `decision` event (D-42).
+- One live Sol plan call through the gateway: 16.7 s, 781 output tokens (302 reasoning); the prompt went to cache write on the first call. The plan validated.
+
+**Tests:** `tests/test_agents.py`, 35 new. Each arm plays the mock game through `run_game` against a mock HTTP API, and one recorded step replays offline. Quick suite: 152 passed, 4 deselected. `ruff check` clean.
+
+**Decisions:** D-41 to D-46 are new. D-11, D-14 and D-17 are revised; D-12, D-13 and D-15 are settled by the measurements.
+
+**Plan changes:**
+- The end-to-end test uses a mock transport in `live` mode, not `replay`. The background planner races the executor, so the exact requests (and their hashes) can differ between runs. Replay is tested per call instead.
+- Dev 1 differences 7 to 11 were added.
+
+---
+
 ## 2026-11-27: Phase 3 setup (Dev 1's core merged locally; summarize reads its events)
 
 **Branch:** `eval/runner-baseline`, from `feature/agents-and-evals` at `6ce4de1`, with `origin/harness/core` (`0882475`) merged in locally. Nothing is pushed.

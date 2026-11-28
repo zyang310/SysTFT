@@ -4,7 +4,7 @@ This plan splits the harness build between two developers, **Dev 1** and **Dev 2
 
 **Already done:** the Set 18 simulator, the round timer (`engine/clock.py`), `TFTEnv.legal_actions()` and `TFTEnv.step_batch()`.
 
-**Harness foundation:** the shared contracts, mock environment, scripted agents and arm A config. The production harness, prompts, seeds and scripts are still planned.
+**Harness foundation:** Phase 1 includes the TFT adapter and mock, ledger, MCP tools, background planner and round loop, tracing and results, model clients with offline replay, generated Set 18 references, arms A/B/C and scripted arm S, fixed seeds, and the run and analysis scripts.
 
 ## Ownership at a glance
 
@@ -182,7 +182,7 @@ Already settled in the README: on augment and carousel rounds, Sol picks first a
 - in `config.augments.rounds` (2-1, 3-2, 4-2),
 - in `config.realm.rounds` except 1-1 (2-4, 3-4, 4-4 and later x-4),
 - the first round of a stage, or
-- the round after the replan flag was raised.
+- the current round as soon as the executor raises the replan flag, if the planner is idle.
 
 Read these from `data/config.json`, never hard-code them.
 
@@ -193,7 +193,7 @@ Read these from `data/config.json`, never hard-code them.
   2. If the round triggers, start `planner.plan` in a background thread.
   3. Loop: call `executor.step` with the newest state, the legal actions and the rendered ledger, then `env.act`. Stop when the phase ends or the game is over. As soon as Sol's new plan lands, the next step uses it.
   4. If the deadline passes while both agents are still thinking, call `env.close_round()`.
-  5. After the fight, call `executor.round_line` and `ledger.append_round`. If a replan was requested, set the flag.
+  5. Handle any executor replan request in the current planning phase. After the fight, append the template round line to the ledger.
 - Cap executor steps at the engine's 50-action budget. Handle a planner that is still thinking when the next trigger fires: don't start a second call; record the trigger as skipped.
 - Emit a `TraceEvent` for every pick, trigger, plan, step and timeout.
 
@@ -235,7 +235,7 @@ In `systft/agents.py`: `ModelClient.call(system, messages, tools=None) -> ModelR
   - Shop odds by level
   - The Set 18 mechanics the agent can act on (Lucky Chests, Elderwood)
 
-  It is generated, never hand-written, so it can't drift from the engine. It must also mark the traits that don't pass the engine's checks yet (25 of 35 traits pass, and Elder Dragon is partial).
+  It is generated, never hand-written, so it can't drift from the engine. It must also mark the traits that don't pass the engine's checks yet (28 of 35 traits pass the pinned migration check). Keep the earlier partial Elder Dragon audit and the later base-ability pass distinct.
 - **Sol prompt** (`prompts/sol.md`): game state plus ledger in; a `Plan` out, as a tool call or strict JSON. Also picks augments and carousel units from the offer, quickly, since the pick comes before the plan.
 - **Jev prompt** (`prompts/jev.md`): state, numbered legal actions and current plan in; `StepDecision` out, meaning a list of action indices and an optional replan reason. Also writes the one-line round report.
 - **Parsing:**
@@ -366,7 +366,7 @@ The Phase 2 work below can't start until this branch is merged.
 
 ## Risks to watch
 
-- **Engine gaps:** 10 of the 35 Set 18 traits don't pass the engine's checks yet, Elder Dragon is partial, and level 11, summons and native PvE are still open. Mark these in the cheat sheet, and expect results to shift as tft_rl fixes them.
+- **Engine gaps:** Seven of the 35 Set 18 traits miss the pinned migration check. Elder Dragon was partial in the earlier audit, and its base ability passes the check at `bf0ddd3`. Level 11, summons and native PvE still have coverage gaps.
 - **Frozen simulator copy:** `engine/`, `rl/` and `data/` stay at tft_rl `bf0ddd3` until someone copies them again. Don't copy them again mid-experiment.
 - **Run time:** held-out runs are long. Start arm S early, and measure how long one arm A game takes before scheduling the rest.
 - **Same seed, different games:** two runs on the same seed diverge after their first different action. Plan around a sample size of about 50 games per arm.

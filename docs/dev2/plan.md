@@ -107,7 +107,7 @@ Phases 2 and 3 can swap: if `env/adapter` hasn't merged when Phase 1 is done, do
 1. **Role settings** (D-08). Keep Step 0's `model` and `prompt` keys under `[planner]` and `[executor]`, and add optional keys next to them: `provider` (`openai` or `typesafe`), `base_url`, `api_key_env`, `effort`, `max_output_tokens`, `timeout_s` and `max_retries` (D-33, D-36). The defaults are:
    - Jev's settings: `provider = "typesafe"`, `model = "jev-1.14.0"`, pinned to a version rather than the floating `jev-latest`, with `timeout_s = 3`, `max_retries = 1`, and no `effort` or `max_output_tokens`
    - Sol's settings: `provider = "openai"`, `model = "gpt-6.1-sol"`, `effort = "medium"`, `max_output_tokens = 16000`, `timeout_s = 60`, `max_retries = 2`, and `api_key_env = "OPENAI_API_KEY"`. `base_url` comes from `OPENAI_ENDPOINT` when not set.
-   
+
    `provider` is inferred from the model name: `gpt-` gives `openai`, `jev-` gives `typesafe`.
 
    **R. Replace the Claude backend** (D-36):
@@ -191,7 +191,7 @@ The four agent classes, one per role and backend:
 4. **One executor task, written two ways** (D-30). `prompts/executor.md` holds the task once: goals, how to follow the plan, and the timer and action budget. It's rendered into each backend's format:
    - For `DecisionExecutor`: the `instructions` of the `action` and `replan_*` questions.
    - For `LlmExecutor`: the system prompt, with the `step(actions, replan)` tool, whose schema comes from `systft/tools.py` (D-11).
-   
+
    `prompts/planner.md` is handled the same way, for `LlmPlanner` and `DecisionPlanner`. The per-backend wrappers stay a few lines long and identical across arms.
 5. **`DecisionExecutor`** (D-28, D-29). Each `step` is one `decide` call with these questions:
    - `action`: `choice`, with keys set to the legal action indices and `criteria` set to their labels. If more than 255 are legal, first a `category` choice (buy, sell, reroll, level, place, auto-place, items, end planning, other), then `action` within that category, two calls in all.
@@ -241,7 +241,7 @@ The four agent classes, one per role and backend:
    - steps per round
    - whether rounds end on the 50-action cap, the timer or `END_PLANNING`
    - cutoffs, and Sol's cache hit rate
-   
+
    Jev is fast enough that the action cap, not the timer, may end most rounds. If so, say so in the log, because it changes what "under a round timer" means for arm A.
 3. Fix what breaks. Each fix goes in the owner's files.
 4. Estimate the held-out budget from those numbers: hours, tokens and cost for 4 arms × 50 games, plus the untimed control. Record it in the log, and cut scope if it doesn't fit (D-19).

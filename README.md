@@ -5,7 +5,7 @@ Multi-Agent System that plays TFT
 
 SysTFT is a multi-agent harness in which two models share one seat of Teamfight Tactics (TFT):
 
-- **Jev**, a fast model, is the **executor**. It plays every step of every round: buying, selling, rerolling, leveling and placing units.
+- **Jev**, a fast decision model, is the **executor**. It plays every step of every round: buying, selling, rerolling, leveling and placing units.
 - **Sol**, a reasoning model, is the **planner**. It runs only at key moments and sets the game plan, such as fast 8 or slow roll at level 6, and which composition to play.
 
 The two coordinate through one shared **ledger**. The game runs in a copy of the [tft_rl](https://github.com/calebyhan/tft_rl) simulator with its Set 18 data, which plugs into the harness through an adapter. The harness doesn't depend on TFT, so another environment can use the same interface.
@@ -50,10 +50,10 @@ The simulator owns the game rules, the round timer, which actions are legal, the
 
 ### How a round runs
 
-1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and any round after Jev raises the replan flag. The augment and carousel rounds come from the engine's config. On an augment round, Sol makes the pick before it replans.
+1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and the current round when Jev raises the replan flag. The augment and carousel rounds come from the engine's config. On an augment round, Sol makes the pick before it replans.
 2. Jev takes a step using the newest state, including the time left.
 3. Jev repeats until it ends planning or time runs out. If Sol writes a new plan in the meantime, the next step uses it.
-4. The fight plays. Jev adds a line for the round to the ledger and raises the replan flag if the plan calls for it.
+4. The fight plays. The executor adds a template round line to the ledger.
 
 ### Evaluation
 
@@ -70,7 +70,15 @@ Everything runs in the simulator. Nothing sends input to a live TFT client, whic
 
 ## Status
 
-The simulator and round timer are in place. The harness has shared interfaces, a three-round mock game, scripted agents and an example arm config.
+Phase 1 includes the simulator adapter, the round loop and trace, model-backed
+agents with offline replay, and the scripted Arm S baseline. Run two dev
+games and generate a local report.
+
+```bash
+source .venv/bin/activate
+python scripts/run.py configs/arm_s.toml seeds/dev.txt --games 2 --workers 2
+python scripts/analyze.py runs/arm_s --out docs/results/local-dev
+```
 
 ## Round timer
 
@@ -123,7 +131,7 @@ python3.12 -m venv .venv
 
 ## Project structure
 
-This layout includes the simulator, the shared harness interfaces and the planned production modules.
+The harness and simulator are organized as follows.
 
 ```
 SysTFT/
@@ -138,7 +146,7 @@ SysTFT/
 │   ├── triggers.py         # the rule for when Sol runs
 │   ├── tools.py            # MCP tool server and each agent's tool list
 │   ├── tracing.py          # logs every model call and action
-│   ├── runner.py           # runs one arm over a list of seeds
+│   ├── runner.py           # plays one game
 │   └── env/
 │       ├── base.py         # the interface every environment implements
 │       ├── tft.py          # adapter around TFTEnv and its clock
@@ -159,7 +167,7 @@ SysTFT/
 │   ├── run.py              # run an arm: config file plus seed list
 │   ├── build_cheat_sheet.py
 │   └── analyze.py          # placement, tokens, time and effect size per arm
-├── tests/                  # simulator tests now; harness tests use the mock
+├── tests/                  # simulator, harness, replay and baseline tests
 ├── runs/                   # one folder per game: trace, ledger, result (gitignored)
 └── docs/                   # design notes; also the GitHub Pages site
     ├── original-approach.md

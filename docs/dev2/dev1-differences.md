@@ -12,6 +12,11 @@ Status: **handled** (Dev 2 adapted; Dev 1 only needs to know), **ask** (needs a 
 | 4 | Replan raised mid-round | ask |
 | 5 | Agent exceptions end the game | handled |
 | 6 | Dependencies in `pyproject.toml` | info |
+| 7 | Prompt paths in `configs/arm_a.toml` | info |
+| 8 | Executors get no `Plan`, only ledger text | handled |
+| 9 | Traits register only when a game is built | info |
+| 10 | The scripted seat places 8th every game | ask |
+| 11 | tft_rl's scripted flags crash in the engine | info |
 
 ---
 
@@ -55,3 +60,32 @@ Status: **handled** (Dev 2 adapted; Dev 1 only needs to know), **ask** (needs a 
 
 - `anthropic==2.14.0` is replaced by `openai==3.50.0` and `httpx2>=2.12,<3`, because Sol is OpenAI's GPT Sol (D-36). `pyproject.toml` came from Step 0, so Dev 1 should know.
 - The README still calls Jev "a fast model"; "a fast decision model" would be accurate (D-27).
+
+### 7. Prompt paths in `configs/arm_a.toml` (info)
+
+- **Step 0:** `[planner] prompt = "prompts/sol.md"` and `[executor] prompt = "prompts/jev.md"`.
+- **Dev 2 (D-45):** prompts are per role, so the paths are now `prompts/planner.md` and `prompts/executor.md`. Arms B and C use the same two files. Arm A also gained a shared `[agents]` table (thresholds and `max_batch`). The table is identical in every arm, and `TftEnvironment.from_arm_config` ignores it.
+- **Ask:** nothing, unless Dev 1's code reads `prompt`. It doesn't today.
+
+### 8. Executors get no `Plan`, only ledger text (handled)
+
+- **Dev 1's protocol:** `Executor.step(state, legal, ledger_text)`.
+- **Dev 2 needs:** the current plan's `replan_if` list, because Jev asks one yes/no question per condition (D-28).
+- **What Dev 2 did (D-44):** `build_agents(config, ledger=...)` hands the game's `Ledger` to `DecisionExecutor`, which reads `ledger.plans[-1]`. The protocol isn't changed.
+- **Ask:** nothing. If Dev 1 would rather pass the current `Plan` to `step`, that would also work.
+
+### 9. Traits register only when a game is built (info)
+
+- `engine.trait_capabilities.trait_capability` says Coven, Elderwood and Greenfather are `unimplemented` until a game exists, because `engine/set18_*.py` register their hooks lazily. After `TftEnvironment().reset()`, all 35 traits are modelled.
+- **What Dev 2 did (D-43):** the cheat-sheet builder resets one game before asking. This is engine behaviour, so it's only a note; no change is asked for.
+
+### 10. The scripted seat places 8th every game (ask)
+
+- **Seen:** arm S (tft_rl's `scripted_policy` with `STANDARD`) placed 8th in 19 of 20 dev games (mean 7.95) and in 36 of 50 held-out games (mean 7.36, SD 1.54; two wins). tft_rl's own `evaluate_scripted_parallel` gives the same 8th on seeds 1000 to 1003. So the cause is the policy against these opponents in this engine, not the adapter or `run.py`.
+- **Why it matters:** arm S is the floor that the agents are compared to (A - S). A floor that is nearly always 8th has little spread, so A - S mostly measures how often the agents avoid 8th.
+- **Ask:** is this expected from tft_rl? If a stronger scripted baseline exists (another `EconStrategy`, or the seat's improvement flags in item 11), Dev 2 can add it as arm S2 before the freeze.
+
+### 11. tft_rl's scripted flags crash in the engine (info)
+
+- `evaluate_scripted_parallel(..., buy_synergy=True, match_items=True, corner_carry=True, sell_bench=True)` on seeds 1000 to 1003 failed with `ValueError: native artifact occurrence inventory is not a bijection`. With the flags off, the same seeds play to the end.
+- Not used by any arm, so nothing is blocked. Worth knowing if item 10 leads to a stronger baseline.
