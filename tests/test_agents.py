@@ -8,6 +8,8 @@ import dataclasses
 import importlib.util
 import json
 import re
+import threading
+import time
 import tomllib
 from pathlib import Path
 
@@ -16,6 +18,7 @@ import pytest
 
 from systft import agents, models
 from systft.agents import (
+    AgentSettings,
     DecisionExecutor,
     DecisionPlanner,
     LlmExecutor,
@@ -675,3 +678,50 @@ def test_meta_snapshot_rejects_names_the_simulator_lacks(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "PROMPTS", tmp_path)
     with pytest.raises(ValueError, match="Rengar Prime"):
         build.meta_section()
+
+
+# --- minimum round time (D-51) ---------------------------------------------
+
+
+def _end_now(q):
+    return {"action": choice("0"), "replan_0": noul(0.0), "replan_1": noul(0.0)}
+
+
+def test_end_planning_is_held_until_the_minimum_round_time():
+    executor, _ = _executor(_end_now)
+    executor.settings = AgentSettings(min_round_s=0.4)
+    began = time.monotonic()
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([0], None)
+    assert time.monotonic() - began >= 0.35
+    # Later steps in the same round count from its first step, not their own.
+    began = time.monotonic()
+    executor.step(STATE, LEGAL, "ledger")
+    assert time.monotonic() - began < 0.2
+
+
+def test_a_plan_arriving_during_the_hold_gets_a_fresh_decision():
+    executor, _ = _executor(_end_now)
+    executor.settings = AgentSettings(min_round_s=5.0)
+    later = dataclasses.replace(PLAN, version=2, based_on_round="3-2")
+    threading.Timer(0.2, lambda: executor.ledger.write_plan(later, "3-2")).start()
+    began = time.monotonic()
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([], None)
+    assert time.monotonic() - began < 2.0
+
+
+def test_the_hold_never_runs_past_the_round_timer():
+    executor, _ = _executor(_end_now)
+    executor.settings = AgentSettings(min_round_s=30.0)
+    began = time.monotonic()
+    executor.step({**STATE, "seconds_left": 1.3}, LEGAL, "ledger")
+    assert time.monotonic() - began < 1.0
+
+
+def test_no_hold_by_default_or_for_other_actions():
+    executor, _ = _executor(_end_now)
+    began = time.monotonic()
+    executor.step(STATE, LEGAL, "ledger")
+    buy, _ = _executor(lambda q: {**_end_now(q), "action": choice("3")})
+    buy.settings = AgentSettings(min_round_s=5.0)
+    assert buy.step(STATE, LEGAL, "ledger") == StepDecision([3], None)
+    assert time.monotonic() - began < 0.5
