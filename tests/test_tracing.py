@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 import threading
+import tomllib
 
 import pytest
 
@@ -12,6 +13,7 @@ from systft.tracing import (
     RESULT_FIELDS,
     TraceEvent,
     Tracer,
+    call_cost,
     git_sha,
     prompts_sha,
     result_meta,
@@ -128,8 +130,8 @@ def test_result_meta_reads_the_arm_config():
     config = REPO_ROOT / "configs" / "arm_a.toml"
     meta = result_meta(config, seed=1000)
     assert (meta["arm"], meta["seed"], meta["clock"]) == ("a", 1000, "wall")
-    assert meta["planner_model"] == "claude-opus-5-5"
-    assert meta["executor_model"] == "claude-haiku-5-5"
+    assert meta["planner_model"] == "gpt-6.1-sol"
+    assert meta["executor_model"] == "jev-1.14.0"
     assert meta["config_sha"] == hashlib.sha256(config.read_bytes()).hexdigest()
 
 
@@ -206,14 +208,17 @@ EXPECTED_SUMMARY = {
             "tokens_out": 20,
             "tokens_cache_read": 0,
             "tokens_cache_write": 50,
+            "tokens_reasoning": 0,
         },
         "executor": {
             "tokens_in": 21,
             "tokens_out": 5,
             "tokens_cache_read": 80,
             "tokens_cache_write": 0,
+            "tokens_reasoning": 0,
         },
     },
+    "cost_usd": {"planner": None, "executor": None},  # model "m" has no price
     "model_calls": {"planner": 1, "executor": 4},
     "retries": 1,
     "fallbacks": 1,
@@ -249,3 +254,57 @@ def test_bad_event_never_loses_the_result(tmp_path, kind):
     assert "error" in result["summary"]
     with pytest.raises((KeyError, ValueError)):
         summarize(tmp_path / "trace.jsonl")
+
+
+def _priced(model, tokens, **extra):
+    names = ("tokens_in", "tokens_out", "tokens_cache_read", "tokens_cache_write")
+    return {"model": model, **dict(zip(names, tokens, strict=True)), **extra}
+
+
+def test_every_model_in_the_arm_config_has_a_price():
+    pricing = tomllib.loads((REPO_ROOT / "configs" / "pricing.toml").read_text())
+    arm = tomllib.loads((REPO_ROOT / "configs" / "arm_a.toml").read_text())
+    assert {arm["planner"]["model"], arm["executor"]["model"]} <= set(pricing["models"])
+    assert pricing["date"]
+
+
+def test_call_cost():
+    prices = tomllib.loads((REPO_ROOT / "configs" / "pricing.toml").read_text())[
+        "models"
+    ]
+    million = 1_000_000
+
+    def cost(*args, **extra):
+        return call_cost(_priced(*args, **extra), prices)
+
+    # Short of the long-context limit, each kind of token has its own price.
+    assert cost("gpt-6.1-sol", (1000, 2000, 3000, 4000)) == pytest.approx(0.0323)
+    assert cost("jev-1.14.0", (million, million, 0, 0)) == pytest.approx(0.042)
+    # Reasoning is already inside tokens_out, so it adds nothing.
+    assert cost("gpt-6.1-sol", (0, 1000, 0, 0), tokens_reasoning=900) == 0.01
+    assert cost("gpt-6.1-sol", (million, million, 0, 0)) == pytest.approx(19.0)
+    assert cost("unknown", (1, 1, 0, 0)) is None
+    assert cost("unknown", (0, 0, 0, 0)) == 0.0
+    assert cost("unknown", (1, 1, 0, 0), usd_reported=0.5) == 0.5
+
+
+def test_summary_prices_each_role(tmp_path):
+    with Tracer(tmp_path, "g") as tracer:
+        for role, model, reasoning in [
+            ("planner", "gpt-6.1-sol", 40),
+            ("executor", "jev-1.14.0", 0),
+            ("executor", "jev-1.14.0", 0),
+        ]:
+            payload = _priced(
+                model,
+                (1000, 100, 0, 0),
+                role=role,
+                outcome="ok",
+                tokens_reasoning=reasoning,
+            )
+            tracer.emit(_event("model_call", **payload))
+        tracer.write_result({"status": "ok"})
+
+    summary = _result(tmp_path)["summary"]
+    assert summary["cost_usd"] == {"planner": 0.003, "executor": 0.000084}
+    assert summary["tokens"]["planner"]["tokens_reasoning"] == 40

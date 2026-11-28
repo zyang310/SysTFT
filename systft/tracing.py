@@ -9,6 +9,7 @@ model_call  one per API attempt
     tokens_in (excluding cache), tokens_out,
     tokens_cache_read, tokens_cache_write
     latency_s
+    tokens_reasoning (already inside tokens_out) and usd_reported, optional
     outcome: "ok", "retry" (failed, will try again), "timeout",
         "rate_limited" or "error" (failed, gave up), or "fallback"
         (a marker that a reply was given up on; not an API attempt)
@@ -38,6 +39,7 @@ from pathlib import Path
 TRACE_FILE = "trace.jsonl"
 RESULT_FILE = "result.json"
 REPO_ROOT = Path(__file__).resolve().parents[1]
+PRICING_FILE = REPO_ROOT / "configs" / "pricing.toml"
 RESULT_FIELDS = (
     "game_id",
     "arm",
@@ -155,8 +157,32 @@ class Tracer:
             self.close()
 
 
-def summarize(trace_path: str | Path) -> dict:
-    """Count one game's trace. D-24 defines what each count includes."""
+def call_cost(payload: dict, prices: dict) -> float | None:
+    """USD for one model_call payload, or None if its model has no price (D-39)."""
+    if payload.get("usd_reported") is not None:
+        return payload["usd_reported"]
+    sent, out, read, write = (payload[field] for field in TOKEN_FIELDS)
+    if not (sent or out or read or write):
+        return 0.0
+    price = prices.get(payload["model"])
+    if price is None:
+        return None
+    input_factor = output_factor = 1.0
+    if sent + read + write > price.get("long_context_tokens", float("inf")):
+        input_factor = price["long_context_input_factor"]
+        output_factor = price["long_context_output_factor"]
+    inputs = (
+        sent * price["input"]
+        + read * price["cache_read"]
+        + write * price["cache_write"]
+    )
+    return (inputs * input_factor + out * price["output"] * output_factor) / 1e6
+
+
+def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict:
+    """Count one game's trace. D-24 and D-39 define what each count includes."""
+    prices = tomllib.loads(pricing_path.read_text(encoding="utf-8"))["models"]
+    costs: dict[str, float | None] = {}
     tokens: dict[str, Counter] = {}
     model_calls: Counter = Counter()
     steps: Counter = Counter()
@@ -178,6 +204,9 @@ def summarize(trace_path: str | Path) -> dict:
                 by_role = tokens.setdefault(role, Counter())
                 for field in TOKEN_FIELDS:
                     by_role[field] += payload[field]
+                by_role["tokens_reasoning"] += payload.get("tokens_reasoning", 0)
+                cost, total = call_cost(payload, prices), costs.get(role, 0.0)
+                costs[role] = None if cost is None or total is None else total + cost
             elif kind == "action":
                 steps[round_] += 1
                 counts["denied_actions"] += payload["status"] == "denied"
@@ -197,6 +226,10 @@ def summarize(trace_path: str | Path) -> dict:
 
     return {
         "tokens": {role: dict(by_role) for role, by_role in tokens.items()},
+        "cost_usd": {
+            role: None if cost is None else round(cost, 8)
+            for role, cost in costs.items()
+        },
         "model_calls": dict(model_calls),
         "retries": counts["retries"],
         "fallbacks": counts["fallbacks"],
