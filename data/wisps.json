@@ -1,0 +1,429 @@
+[
+  {
+    "id": "DA_18_AllFours",
+    "display_name": "All Fours",
+    "variant": "base",
+    "effect_id": "wisp_fixed_tier_shop",
+    "price_gold": 3,
+    "params": {
+      "TargetCostTier": 4
+    }
+  },
+  {
+    "id": "DA_18_AllFives",
+    "display_name": "All Fives",
+    "variant": "base",
+    "effect_id": "wisp_fixed_tier_shop",
+    "price_gold": 8,
+    "params": {
+      "TargetCostTier": 5
+    }
+  },
+  {
+    "id": "DA_FlashFire18",
+    "display_name": "Flash Fire",
+    "variant": "base",
+    "effect_id": "wisp_inferno_shop",
+    "price_gold": 1,
+    "params": {
+      "FireSlots": 2
+    }
+  },
+  {
+    "id": "DA_18_Payday",
+    "display_name": "Payday",
+    "variant": "base",
+    "effect_id": "wisp_survivor_gold",
+    "price_gold": 3,
+    "params": {
+      "GoldPerSurvivor": 2
+    }
+  },
+  {
+    "id": "DA_SlowStudy18",
+    "display_name": "Slow Study",
+    "variant": "base",
+    "effect_id": "wisp_timer_xp",
+    "price_gold": 2,
+    "params": {
+      "XPAdded": 2,
+      "WaitTime": 15
+    }
+  },
+  {
+    "id": "DA_RolyPolys18",
+    "display_name": "Roly-Polys",
+    "variant": "base",
+    "effect_id": "wisp_timer_rerolls",
+    "price_gold": 3,
+    "params": {
+      "WaitTime": 18,
+      "RerollsPerChampion": 1
+    }
+  },
+  {
+    "id": "DA_StartingTown18",
+    "display_name": "Starting Town",
+    "variant": "base",
+    "effect_id": "wisp_starred_fixed_tier_shop",
+    "price_gold": 2,
+    "params": {
+      "TargetCostTier": 1,
+      "OfferStarLevel": 2
+    }
+  },
+  {
+    "id": "DA_BorderVillage18",
+    "display_name": "Border Village",
+    "variant": "base",
+    "effect_id": "wisp_starred_fixed_tier_shop",
+    "price_gold": 3,
+    "params": {
+      "TargetCostTier": 2,
+      "OfferStarLevel": 2
+    }
+  },
+  {
+    "id": "DA_MiddlePath18",
+    "display_name": "Middle Path",
+    "variant": "base",
+    "effect_id": "wisp_starred_fixed_tier_shop",
+    "price_gold": 4,
+    "params": {
+      "TargetCostTier": 3,
+      "OfferStarLevel": 2
+    }
+  },
+  {
+    "id": "DA_SearchParty18",
+    "display_name": "Search Party",
+    "variant": "base",
+    "effect_id": "wisp_search_party",
+    "price_gold": 1,
+    "params": {
+      "TargetCostTier": 4
+    }
+  },
+  {
+    "id": "DA_18_YordleSpirit",
+    "display_name": "Yordle Spirit",
+    "variant": "base",
+    "effect_id": "wisp_combat_yordle_spirit",
+    "price_gold": 2,
+    "params": {
+      "DodgeChance": 99.0,
+      "Duration": 4.0
+    }
+  },
+  {
+    "id": "DA_18_BackrowStar",
+    "display_name": "Backrow Star",
+    "variant": "base",
+    "effect_id": "wisp_combat_backrow_star",
+    "price_gold": 1,
+    "params": {
+      "ASDuration": 7.0,
+      "ASMultiplier": 0.8500000238418579
+    }
+  },
+  {
+    "id": "DA_Barrier18",
+    "display_name": "Barrier",
+    "variant": "base",
+    "effect_id": "wisp_combat_barrier",
+    "price_gold": 3,
+    "params": {
+      "Duration": 6.0,
+      "Shield": 1250.0
+    }
+  },
+  {
+    "id": "DA_18_Supercritical",
+    "display_name": "Supercritical",
+    "variant": "base",
+    "effect_id": "wisp_combat_supercritical",
+    "price_gold": 2,
+    "params": {
+      "CritDamage": 0.25
+    }
+  },
+  {
+    "id": "DA_18_LightningStrike",
+    "display_name": "Lightning Strike",
+    "variant": "base",
+    "effect_id": "wisp_combat_lightning_strike",
+    "price_gold": 1,
+    "params": {
+      "HPPercentDamage": 0.10000000149011612
+    }
+  },
+  {
+    "id": "DA_18_Tremors",
+    "display_name": "Tremors",
+    "variant": "base",
+    "effect_id": "wisp_combat_tremors",
+    "price_gold": 3,
+    "params": {
+      "StunDuration": 1.0,
+      "StunInterval": 8.0
+    }
+  },
+  {
+    "id": "DA_ManaRichSoil18",
+    "display_name": "Mana-Rich Soil",
+    "variant": "base",
+    "effect_id": "wisp_combat_mana_rich_soil",
+    "price_gold": 2,
+    "params": {
+      "MaxManaMultiplier": 0.15
+    }
+  },
+  {
+    "id": "DA_18_LightningStorm",
+    "display_name": "Lightning Storm",
+    "variant": "base",
+    "effect_id": "wisp_combat_lightning_storm",
+    "price_gold": 3,
+    "params": {
+      "Frequency": 1.0,
+      "HPPercentDamage": 0.05000000074505806
+    }
+  },
+  {
+    "id": "DA_Ironwood18",
+    "display_name": "Ironwood",
+    "variant": "base",
+    "effect_id": "wisp_combat_ironwood",
+    "price_gold": 2,
+    "params": {
+      "DamageReduction": 0.14000000059604645
+    }
+  },
+  {
+    "id": "DA_SolitudesCloak18",
+    "display_name": "Solitude's Cloak",
+    "variant": "base",
+    "effect_id": "wisp_combat_solitudes_cloak",
+    "price_gold": 2,
+    "params": {
+      "DamageAmp": 0.10000000149011612,
+      "MaxHPBuff": 0.10000002384185791
+    }
+  },
+  {
+    "id": "DA_StandAlone18",
+    "display_name": "Stand Alone",
+    "variant": "base",
+    "effect_id": "wisp_combat_stand_alone",
+    "price_gold": 2,
+    "params": {
+      "DamageAmp": 0.15000000596046448,
+      "Health": 0.1499999761581421
+    }
+  },
+  {
+    "id": "DA_PetrifyShields18",
+    "display_name": "Petrify Shields",
+    "variant": "base",
+    "effect_id": "wisp_combat_petrify_shields",
+    "price_gold": 1,
+    "params": {
+      "Duration": 10.0,
+      "ShieldMultiplier": 0.19999998807907104,
+      "ChillAmount": 10.0
+    }
+  },
+  {
+    "id": "DA_IronCore18",
+    "display_name": "Iron Core",
+    "variant": "base",
+    "effect_id": "wisp_combat_iron_core",
+    "price_gold": 1,
+    "params": {
+      "MaxHealthPerFrontRowUnit": 0.059999942779541016
+    }
+  },
+  {
+    "id": "DA_Downpour18",
+    "display_name": "Downpour",
+    "variant": "base",
+    "effect_id": "wisp_combat_downpour",
+    "price_gold": 2,
+    "params": {
+      "ManaRegen": 2.0
+    }
+  },
+  {
+    "id": "DA_18_KillingFrenzy",
+    "display_name": "Killing Frenzy",
+    "variant": "base",
+    "effect_id": "wisp_combat_killing_frenzy",
+    "price_gold": 2,
+    "params": {
+      "ExecuteThreshold": 12.0,
+      "OnKillAtkSpdAmount": 0.1499999761581421
+    }
+  },
+  {
+    "id": "DA_Revenge18",
+    "display_name": "Revenge",
+    "variant": "base",
+    "effect_id": "wisp_combat_revenge",
+    "price_gold": 2,
+    "params": {
+      "DamageAmp": 0.03999999910593033
+    }
+  },
+  {
+    "id": "DA_KillersRegret18",
+    "display_name": "Killer's Regret",
+    "variant": "base",
+    "effect_id": "wisp_combat_killers_regret",
+    "price_gold": 1,
+    "params": {
+      "NumUnits": 3.0,
+      "StunDuration": 1.5
+    }
+  },
+  {
+    "id": "DA_Cutpurse18",
+    "display_name": "Cutpurse",
+    "variant": "base",
+    "effect_id": "wisp_combat_cutpurse",
+    "price_gold": 2,
+    "params": {
+      "Timer": 5.0,
+      "PercentChance": 0.2,
+      "GoldDrop": 1.0
+    }
+  },
+  {
+    "id": "DA_Combust18",
+    "display_name": "Combust",
+    "variant": "base",
+    "effect_id": "wisp_combat_combust",
+    "price_gold": 3,
+    "params": {
+      "maxHealthExplosionDamage": 0.15
+    }
+  },
+  {
+    "id": "DA_TreetopArchers",
+    "display_name": "Treetop Archers",
+    "variant": "base",
+    "effect_id": "wisp_combat_treetop_archers",
+    "price_gold": 3,
+    "params": {
+      "VolleyFrequencyInSeconds": 3.0,
+      "PhysicalDamagePerVolley": 500.0
+    }
+  },
+  {
+    "id": "DA_LateBloomer18",
+    "display_name": "Late Bloomer",
+    "variant": "base",
+    "effect_id": "wisp_temporary_champion",
+    "price_gold": 4,
+    "params": {
+      "UnitTier": 1,
+      "StarLevel": 3
+    }
+  },
+  {
+    "id": "DA_Smurfing18",
+    "display_name": "Smurfing",
+    "variant": "base",
+    "effect_id": "wisp_random_champion",
+    "price_gold": 6,
+    "params": {
+      "UnitTier": 5
+    }
+  },
+  {
+    "id": "DA_ThreeMe18",
+    "display_name": "Three Me",
+    "variant": "base",
+    "effect_id": "wisp_starred_champion",
+    "price_gold": 10,
+    "params": {
+      "UnitTier": 3,
+      "StarLevel": 2
+    }
+  },
+  {
+    "id": "DA_BunchOBelts18",
+    "display_name": "Bunch-o'-Belts",
+    "variant": "base",
+    "effect_id": "wisp_temporary_items",
+    "price_gold": 1,
+    "params": {
+      "NumBeltsToGrant": 7,
+      "ItemId": "DA_Component_GiantsBelt"
+    }
+  },
+  {
+    "id": "DA_BloodAndIron18",
+    "display_name": "Blood and Iron",
+    "variant": "base",
+    "effect_id": "wisp_death_anvil",
+    "price_gold": 4,
+    "params": {
+      "NumDeathsToProc": 20,
+      "AnvilsPerProc": 1,
+      "ChoicesPerAnvil": 4
+    }
+  },
+  {
+    "id": "DA_StartingTown18_Upgrade",
+    "display_name": "Starting Town",
+    "variant": "upgraded",
+    "effect_id": "wisp_starred_fixed_tier_shop",
+    "price_gold": 1,
+    "params": {
+      "TargetCostTier": 1,
+      "OfferStarLevel": 2
+    }
+  },
+  {
+    "id": "DA_BorderVillage18_Upgrade",
+    "display_name": "Border Village",
+    "variant": "upgraded",
+    "effect_id": "wisp_starred_fixed_tier_shop",
+    "price_gold": 2,
+    "params": {
+      "TargetCostTier": 2,
+      "OfferStarLevel": 2
+    }
+  },
+  {
+    "id": "DA_MiddlePath18_Upgrade",
+    "display_name": "Middle Path",
+    "variant": "upgraded",
+    "effect_id": "wisp_starred_fixed_tier_shop",
+    "price_gold": 3,
+    "params": {
+      "TargetCostTier": 3,
+      "OfferStarLevel": 2
+    }
+  },
+  {
+    "id": "DA_SearchParty18_Upgrade",
+    "display_name": "Search Party",
+    "variant": "upgraded",
+    "effect_id": "wisp_search_party",
+    "price_gold": 0,
+    "params": {
+      "TargetCostTier": 4
+    }
+  },
+  {
+    "id": "DA_Smurfing18_Upgrade",
+    "display_name": "Smurfing",
+    "variant": "upgraded",
+    "effect_id": "wisp_random_champion",
+    "price_gold": 5,
+    "params": {
+      "UnitTier": 5
+    }
+  }
+]

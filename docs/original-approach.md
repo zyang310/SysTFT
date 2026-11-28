@@ -43,12 +43,12 @@ flowchart LR
 | Time | Assumed, as in live TFT | The simulator rewrite keeps time in the game state | The current tft_rl is turn-based and waits for each seat, so model latency never counted. The timer belongs to the environment, not the harness. |
 | State delivery | JSON to Jev every second | The simulator refreshes the state, with time left, every second; Jev reads the newest state at each step | Calling Jev every second would overlap calls that take longer than a second, and comes to roughly 1,000 calls per game per seat. |
 | Jev's actions | One decision per input, free-form | A step is one Jev call that sends one action or a short batch, picked from a numbered list of legal actions | Batching cuts calls. A legal-action list means Jev can't invent units or make illegal moves; tft_rl already computes it. |
-| When Sol runs | "Key moments", timing open | A trigger rule: augment rounds (2-1, 3-2, 4-2), carousel rounds (1-1, 2-4, 3-4, 4-4), stage starts, and Jev's replan flag | These rounds come from tft_rl's config. About 10 to 15 Sol calls per game. |
+| When Sol runs | "Key moments", timing open | A trigger rule: augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4, 3-4, 4-4 and every later x-4), stage starts, and Jev's replan flag | The harness reads the augment and carousel rounds from `config.augments` and `config.realm`, so the trigger list can't drift from the game. 1-1 is left out because in Set 18 it's the opening encounter, which the engine resolves before the agent's first turn. About 10 to 15 Sol calls per game. |
 | What Sol outputs | Choices for Jev | A versioned plan: level targets, roll-down gold, target units and carry, item priorities, and conditions for a new plan | tft_rl's scripted players already describe strategies with these fields (`EconStrategy`). A structured plan can be checked and logged. |
 | Memory | Vector DB or RAG | A plain-text ledger, sent in full: plan, decision journal, one line per round, replan flag | A game is about 30 to 35 rounds, so the whole ledger is around 2,000 to 4,000 tokens. Sending it all is cheaper and more reliable than retrieval. |
 | How the agents talk | Direct messages between Sol and Jev | Only through the ledger | One shared record is simpler to build and debug, and it's also the replay log. Jev keeps playing the old plan while Sol thinks. |
 | The other seven players | Open question | Predetermined strategies from tft_rl while testing; up to eight agent seats later | tft_rl already fills empty seats with scripted strategies (standard, fast 8, slow roll at 6 or 7, hyper roll). |
-| Set knowledge | The models' own training | A cheat sheet built from the engine's data | The simulator runs Set 17 with some Set 18 values, which may not match what the models learned. |
+| Set knowledge | The models' own training | A cheat sheet built from the engine's data | The simulator runs Set 18, which is newer than what the models are likely to have learned. |
 
 ## Ideas we tried and dropped
 
@@ -78,5 +78,5 @@ flowchart LR
 ## Still open
 
 - **Positioning.** Should Jev place units itself, or should code handle placement? An earlier draft suggested code, because models struggle with hex coordinates and tft_rl found positioning search worth about 0.23 placement.
-- **Untimed mode.** It needs the simulator rewrite to pause its clock while agents think.
+- **Untimed mode.** Resolved: `SimulatedClock` charges a fixed cost per action, so thinking time is free unless the harness charges it with `advance()`.
 - **Which predetermined strategy** to use as the baseline seat.

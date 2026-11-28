@@ -1,0 +1,2379 @@
+{
+  "schema_version": 1,
+  "source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
+  "armories": {
+    "DA_ArmoryArtifacts": {
+      "native_package": "/Item_Shared/Armory/DA_ArmoryArtifacts",
+      "source_exports": [
+        {
+          "Type": "DF_RemoveItemsAfterRound_C",
+          "Name": "DF_RemoveItemsWithTagAfterRound_C_0",
+          "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "BlueprintGeneratedClass'/Set_Shared/DataFilters/DF_RemoveItemsAfterRound.DF_RemoveItemsAfterRound_C'",
+          "Outer": {
+            "ObjectName": "TFTDataTableArmoryData'DA_ArmoryArtifacts'",
+            "ObjectPath": "/Item_Shared/Armory/DA_ArmoryArtifacts.1"
+          },
+          "Template": {
+            "ObjectName": "DF_RemoveItemsAfterRound_C'Default__DF_RemoveItemsAfterRound_C'",
+            "ObjectPath": "/Set_Shared/DataFilters/DF_RemoveItemsAfterRound.1"
+          },
+          "Properties": {
+            "RoundToStopShowing": {
+              "X": 4,
+              "Y": 1
+            },
+            "ItemTagsToExclude": [
+              "Item.Equippable.Item.GoldGenerating"
+            ],
+            "SpecificItemsToExclude": [
+              {
+                "ObjectName": "TFTItemData'DA_Artifact_CappaJuice'",
+                "ObjectPath": "/Item_Shared/Item/Artifact_CappaJuice/DA_Artifact_CappaJuice.10"
+              }
+            ]
+          }
+        },
+        {
+          "Type": "TFTDataTableArmoryData",
+          "Name": "DA_ArmoryArtifacts",
+          "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTDataTableArmoryData'",
+          "Package": "/Item_Shared/Armory/DA_ArmoryArtifacts",
+          "Properties": {
+            "DataTableChoices": [
+              {
+                "bUseSetDataTable": true,
+                "SetDataTableType": "ETFTArmorySetDataType::Item",
+                "DataTable": {
+                  "AssetPathName": "",
+                  "SubPathString": ""
+                },
+                "TablePickStrategy": "ETFTDataTablePickStrategy::Unique",
+                "TableFilters": [
+                  {
+                    "ObjectName": "TFTItemTagDataTableFilter'DA_ArmoryArtifacts:TFTItemTagDataTableFilter_0'",
+                    "ObjectPath": "/Item_Shared/Armory/DA_ArmoryArtifacts.3"
+                  },
+                  {
+                    "ObjectName": "DF_RemoveItemsAfterRound_C'DA_ArmoryArtifacts:DF_RemoveItemsWithTagAfterRound_C_0'",
+                    "ObjectPath": "/Item_Shared/Armory/DA_ArmoryArtifacts.0"
+                  }
+                ],
+                "PickCount": 4,
+                "CostAmount": 0.0,
+                "CostCurrency": {
+                  "AttributeName": "",
+                  "Attribute": {
+                    "Path": [],
+                    "ResolvedOwner": null
+                  },
+                  "AttributeOwner": null
+                }
+              }
+            ],
+            "GameplayTagsComponent": {
+              "ObjectName": "TFTGameplayTagsDataComponent'DA_ArmoryArtifacts:GameplayTagsComponent'",
+              "ObjectPath": "/Item_Shared/Armory/DA_ArmoryArtifacts.2"
+            }
+          }
+        },
+        {
+          "Type": "TFTGameplayTagsDataComponent",
+          "Name": "GameplayTagsComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTGameplayTagsDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTDataTableArmoryData'DA_ArmoryArtifacts'",
+            "ObjectPath": "/Item_Shared/Armory/DA_ArmoryArtifacts.1"
+          }
+        },
+        {
+          "Type": "TFTItemTagDataTableFilter",
+          "Name": "TFTItemTagDataTableFilter_0",
+          "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTItemTagDataTableFilter'",
+          "Outer": {
+            "ObjectName": "TFTDataTableArmoryData'DA_ArmoryArtifacts'",
+            "ObjectPath": "/Item_Shared/Armory/DA_ArmoryArtifacts.1"
+          },
+          "Properties": {
+            "RequiredTags": [
+              "Item.Equippable.Item.Artifact"
+            ]
+          }
+        }
+      ],
+      "source_pool": [
+        {
+          "item_id": "DA_Artifact_Mittens",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_Mittens'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_Mittens/DA_Artifact_Mittens.8"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_32'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.74"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_32",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_RapidFireCannon",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_RapidFireCannon'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_RapidFireCannon/DA_Artifact_RapidFireCannon.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_35'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.77"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_35",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_InfinityForce",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_InfinityForce'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_InfinityForce/DA_Artifact_InfinityForce.8"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_44'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.87"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_44",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_MogulsMail",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_MogulsMail'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_MogulsMail/DA_Artifact_MogulsMail.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_47'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.90"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_47",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_GoldCollector",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_GoldCollector'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_GoldCollector/DA_Artifact_GoldCollector.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_91'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.132"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_91",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_GamblersBlade",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_GamblersBlade'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_GamblersBlade/DA_Artifact_GamblersBlade.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_109'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.13"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_109",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_HorizonFocus",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_HorizonFocus'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_HorizonFocus/DA_Artifact_HorizonFocus.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_110'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.15"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_110",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_LichBane",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_LichBane'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_LichBane/DA_Artifact_LichBane.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_112'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.16"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_112",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_TheIndomitable",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_TheIndomitable'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_TheIndomitable/DA_Artifact_TheIndomitable.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_113'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.17"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_113",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_Dawncore",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_Dawncore'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_Dawncore/DA_Artifact_Dawncore.10"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_114'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.18"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_114",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_NavoriFlickerblade",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_NavoriFlickerblade'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_NavoriFlickerblade/DA_Artifact_NavoriFlickerblade.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_115'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.19"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_115",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_LightshieldCrest",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_LightshieldCrest'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_LightshieldCrest/DA_Artifact_LightshieldCrest.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_116'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.20"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_116",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_LudensTempest",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_LudensTempest'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_LudensTempest/DA_Artifact_LudensTempest.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_117'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.21"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_117",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_Fishbones",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_Fishbones'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_Fishbones/DA_Artifact_Fishbones.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_120'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.23"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_120",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_SeekersArmguard",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_SeekersArmguard'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_SeekersArmguard/DA_Artifact_SeekersArmguard.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_121'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.24"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_121",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_StatikkShiv",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_StatikkShiv'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_StatikkShiv/DA_Artifact_StatikkShiv.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_122'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.25"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_122",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_WitsEnd",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_WitsEnd'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_WitsEnd/DA_Artifact_WitsEnd.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_125'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.26"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_125",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_ZhonyasParadox",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_ZhonyasParadox'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_ZhonyasParadox/DA_Artifact_ZhonyasParadox.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_126'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.27"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_126",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_SilvermereDawn",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_SilvermereDawn'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_SilvermereDawn/DA_Artifact_SilvermereDawn.10"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_127'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.28"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_127",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_TitanicHydra",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_TitanicHydra'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_TitanicHydra/DA_Artifact_TitanicHydra.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_0'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.2"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_0",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Item_Artifact_TalismanOfAscension",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Item_Artifact_TalismanOfAscension'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_TalismanOfAscension/DA_Item_Artifact_TalismanOfAscension.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_141'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.39"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_141",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_BlightingJewel",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_BlightingJewel'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_BlightingJewel/DA_Artifact_BlightingJewel.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_148'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.44"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_148",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_VoidGauntlet",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_VoidGauntlet'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_VoidGauntlet/DA_Artifact_VoidGauntlet.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_150'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.46"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_150",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_AegisOfDawn",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_AegisOfDawn'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_AegisOfDawn/DA_Artifact_AegisOfDawn.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_151'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.47"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_151",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_AegisOfDusk",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_AegisOfDusk'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_AegisOfDusk/DA_Artifact_AegisOfDusk.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_152'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.48"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_152",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_EternalPact",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_EternalPact'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_EternalPact/DA_Artifact_EternalPact.10"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_153'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.49"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_153",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_Manazane",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_Manazane'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_Manazane/DA_Artifact_Manazane.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_8'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.121"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_8",
+            "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_ForbiddenIdol",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_ForbiddenIdol'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_ForbiddenIdol/DA_Artifact_ForbiddenIdol.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_9'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.130"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_9",
+            "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_HellfireHatchet",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_HellfireHatchet'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_HellfireHatchet/DA_Artifact_HellfireHatchet.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_131'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.30"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_131",
+            "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        },
+        {
+          "item_id": "DA_Artifact_Hullcrusher",
+          "weight": 1.0,
+          "raw_row": {
+            "Data": {
+              "ObjectName": "TFTItemData'DA_Artifact_Hullcrusher'",
+              "ObjectPath": "/Item_Shared/Item/Artifact_Hullcrusher/DA_Artifact_Hullcrusher.9"
+            },
+            "TablePickStrategy": "ETFTDataTablePickStrategy::Normal",
+            "TablePickCount": 1,
+            "WeightCalculation": {
+              "ObjectName": "TFTDefaultWeightCalculation'DA_18_ItemsTable:TFTDefaultWeightCalculation_21'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.62"
+            },
+            "DataFilters": []
+          },
+          "weight_object": {
+            "Type": "TFTDefaultWeightCalculation",
+            "Name": "TFTDefaultWeightCalculation_21",
+            "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+            "Class": "UScriptClass'TFTDefaultWeightCalculation'",
+            "Outer": {
+              "ObjectName": "TFTDataTable'DA_18_ItemsTable'",
+              "ObjectPath": "/Set_18/Shared/DataTables/DA_18_ItemsTable.1"
+            },
+            "Properties": {
+              "Weight": 1.0
+            }
+          }
+        }
+      ],
+      "pick_count": 4,
+      "strategy": "Unique",
+      "cost": 0.0,
+      "late_round": [
+        4,
+        1
+      ],
+      "late_exclusions": [
+        "DA_Artifact_MogulsMail",
+        "DA_Artifact_GoldCollector",
+        "DA_Artifact_GamblersBlade"
+      ],
+      "configured_timeout": 30.0,
+      "timerless_progression": 1,
+      "timeout_order": "descending",
+      "consume_valid_on_failed_grant": true
+    }
+  },
+  "character_keys": {
+    "DA_AnvilArtifact": {
+      "native_package": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact",
+      "source_exports": [
+        {
+          "Type": "TFTAbilityDataComponent",
+          "Name": "AbilityComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTAbilityDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "Effects": [
+              {
+                "ObjectName": "BlueprintGeneratedClass'GE_HideHealthBar_C'",
+                "ObjectPath": "/Set_Shared/UnitInitialization/GE_HideHealthBar.0"
+              }
+            ]
+          }
+        },
+        {
+          "Type": "TFTArmoryKeyData",
+          "Name": "DA_AnvilArtifact",
+          "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTArmoryKeyData'",
+          "Package": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact",
+          "Properties": {
+            "ArmoryData": {
+              "ObjectName": "TFTDataTableArmoryData'DA_ArmoryArtifacts'",
+              "ObjectPath": "/Item_Shared/Armory/DA_ArmoryArtifacts.1"
+            },
+            "NameComponent": {
+              "ObjectName": "TFTNameDataComponent'DA_AnvilArtifact:NameComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.9"
+            },
+            "DescriptionComponent": {
+              "ObjectName": "TFTDescriptionDataComponent'DA_AnvilArtifact:DescriptionComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.5"
+            },
+            "IconComponent": {
+              "ObjectName": "TFTIconDataComponent'DA_AnvilArtifact:IconComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.8"
+            },
+            "ArmyActorComponent": {
+              "ObjectName": "TFTArmyActorDataComponent'DA_AnvilArtifact:ArmyActorComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.2"
+            },
+            "ShopComponent": {
+              "ObjectName": "TFTShopDataComponent'DA_AnvilArtifact:ShopComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.11"
+            },
+            "HealthBarComponent": {
+              "ObjectName": "TFTHealthBarDataComponent'DA_AnvilArtifact:TFTHealthBarDataComponent_0'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.7"
+            },
+            "DragComponent": {
+              "ObjectName": "TFTDragDataComponent'DA_AnvilArtifact:DragComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.6"
+            },
+            "CharacterComponent": {
+              "ObjectName": "TFTCharacterDataComponent'DA_AnvilArtifact:MeshComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.3"
+            },
+            "TooltipDataComponent": {
+              "ObjectName": "TFTTooltipDataComponent'DA_AnvilArtifact:TooltipDataComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.12"
+            },
+            "NiagaraDataComponent": {
+              "ObjectName": "TFTNiagaraDataComponent'DA_AnvilArtifact:NiagaraDataComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.10"
+            },
+            "AbilityComponent": {
+              "ObjectName": "TFTAbilityDataComponent'DA_AnvilArtifact:AbilityComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.0"
+            },
+            "CommentComponent": {
+              "ObjectName": "TFTCommentDataComponent'DA_AnvilArtifact:CommentComponent'",
+              "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.4"
+            }
+          }
+        },
+        {
+          "Type": "TFTArmyActorDataComponent",
+          "Name": "ArmyActorComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTArmyActorDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "RestrictedArmyLocations": 1
+          }
+        },
+        {
+          "Type": "TFTCharacterDataComponent",
+          "Name": "MeshComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTCharacterDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "AnimClass": {
+              "AssetPathName": "/Character_TFT_ArmoryKeyOrnn_Base/ABP_TFT_ArmoryKeyOrnn_Skin0.ABP_TFT_ArmoryKeyOrnn_Skin0_C",
+              "SubPathString": ""
+            },
+            "SkeletalMeshAsset": {
+              "AssetPathName": "/Character_TFT_ArmoryKeyOrnn_Base/SK_ArmoryKey_C.SK_ArmoryKey_C",
+              "SubPathString": ""
+            }
+          }
+        },
+        {
+          "Type": "TFTCommentDataComponent",
+          "Name": "CommentComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTCommentDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          }
+        },
+        {
+          "Type": "TFTDescriptionDataComponent",
+          "Name": "DescriptionComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTDescriptionDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "Description": {
+              "Namespace": "",
+              "Key": "1E812EFE4F9C45793E3DB3B0C753C8F3",
+              "SourceString": "Drag this to the Shop to open an Armory full of Artifact items!",
+              "LocalizedString": "Drag this to the Shop to open an Armory full of Artifact items!"
+            }
+          }
+        },
+        {
+          "Type": "TFTDragDataComponent",
+          "Name": "DragComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTDragDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "DragDropTags": [
+              "DragDrop.Draggable.BenchOnly"
+            ]
+          }
+        },
+        {
+          "Type": "TFTHealthBarDataComponent",
+          "Name": "TFTHealthBarDataComponent_0",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTHealthBarDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          }
+        },
+        {
+          "Type": "TFTIconDataComponent",
+          "Name": "IconComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTIconDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "Icon": {
+              "AssetPathName": "/Item_Shared/Armory/Textures/T_ArmoryKeyOrnn.T_ArmoryKeyOrnn",
+              "SubPathString": ""
+            }
+          }
+        },
+        {
+          "Type": "TFTNameDataComponent",
+          "Name": "NameComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTNameDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "Name": {
+              "Namespace": "",
+              "Key": "81A853834A5EDD12B49D01B58692B293",
+              "SourceString": "Artifact Item Anvil",
+              "LocalizedString": "Artifact Item Anvil"
+            }
+          }
+        },
+        {
+          "Type": "TFTNiagaraDataComponent",
+          "Name": "NiagaraDataComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTNiagaraDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          }
+        },
+        {
+          "Type": "TFTShopDataComponent",
+          "Name": "ShopComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTShopDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "ShopTier": "ETFTShopItemRarity::Empty",
+            "SellAreaTextOverride": {
+              "Namespace": "",
+              "Key": "81B439604BE5D49D78439BA450A4E23B",
+              "SourceString": "Open an Armory of artifact items",
+              "LocalizedString": "Open an Armory of artifact items"
+            }
+          }
+        },
+        {
+          "Type": "TFTTooltipDataComponent",
+          "Name": "TooltipDataComponent",
+          "Flags": "RF_Public | RF_Transactional | RF_DefaultSubObject | RF_WasLoaded | RF_LoadCompleted",
+          "Class": "UScriptClass'TFTTooltipDataComponent'",
+          "Outer": {
+            "ObjectName": "TFTArmoryKeyData'DA_AnvilArtifact'",
+            "ObjectPath": "/Item_Shared/Character/TFT_ArmoryKeyArtifact/DA_AnvilArtifact.1"
+          },
+          "Properties": {
+            "ViewModelClasses": [
+              {
+                "ObjectName": "Class'TFTGenericTooltipViewModel'",
+                "ObjectPath": "/Script/TFTTooltip"
+              }
+            ]
+          }
+        }
+      ],
+      "armory_id": "DA_ArmoryArtifacts",
+      "bench_only": true,
+      "permanent_lifetime": 0
+    }
+  },
+  "grant_policies": {
+    "forge": {
+      "destination": 3,
+      "fallback": 1,
+      "slot": -1,
+      "copies": 1,
+      "gold_orb_data": null
+    },
+    "orb_pickup": {
+      "destination": 0,
+      "fallback": 3,
+      "slot": -1,
+      "copies": 1,
+      "lifetime": 0
+    },
+    "selected_item": {
+      "destination": 0,
+      "fallback": 0,
+      "slot": -1,
+      "copies": 1,
+      "destroy_on_failed_equip": true
+    }
+  },
+  "currency_loot_routes": {
+    "TFTArmyAttributes.Gold": "/Set_Shared/Loot/DA_GoldCoin.DA_GoldCoin"
+  },
+  "inventory_item_policies": {
+    "DA_Component_BFSword": {
+      "native_package": "/Item_Shared/Item/Component_BFSword/DA_Component_BFSword",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_ChainVest": {
+      "native_package": "/Item_Shared/Item/Component_ChainVest/DA_Component_ChainVest",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_FryingPan": {
+      "native_package": "/Item_Shared/Item/Component_FryingPan/DA_Component_FryingPan",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_GiantsBelt": {
+      "native_package": "/Item_Shared/Item/Component_GiantsBelt/DA_Component_GiantsBelt",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_NeedlesslyLargeRod": {
+      "native_package": "/Item_Shared/Item/Component_NeedlesslyLargeRod/DA_Component_NeedlesslyLargeRod",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_NegatronCloak": {
+      "native_package": "/Item_Shared/Item/Component_NegatronCloak/DA_Component_NegatronCloak",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_RecurveBow": {
+      "native_package": "/Item_Shared/Item/Component_RecurveBow/DA_Component_RecurveBow",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_SparringGloves": {
+      "native_package": "/Item_Shared/Item/Component_SparringGloves/DA_Component_SparringGloves",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_Spatula": {
+      "native_package": "/Item_Shared/Item/Component_Spatula/DA_Component_Spatula",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Component_TearOfTheGoddess": {
+      "native_package": "/Item_Shared/Item/Component_TearOfTheGoddess/DA_Component_TearOfTheGoddess",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemBlackthorn": {
+      "native_package": "/Set_18/Traits/Blackthorn/Emblem/DA_18_EmblemBlackthorn",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemBlossom": {
+      "native_package": "/Set_18/Traits/Blossom/Emblem/DA_18_EmblemBlossom",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemBrawler": {
+      "native_package": "/Set_18/Traits/Brawler/Emblem/DA_18_EmblemBrawler",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemElderwood": {
+      "native_package": "/Set_18/Traits/Elderwood/Emblem/DA_18_EmblemElderwood",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemExecutioner": {
+      "native_package": "/Set_18/Traits/Executioner/Emblem/DA_18_EmblemExecutioner",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemFae": {
+      "native_package": "/Set_18/Traits/Fae/Emblem/DA_18_EmblemFae",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemHunter": {
+      "native_package": "/Set_18/Traits/Hunter/Emblem/DA_18_EmblemHunter",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemInferno": {
+      "native_package": "/Set_18/Traits/Inferno/Emblem/DA_18_EmblemInferno",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemInvoker": {
+      "native_package": "/Set_18/Traits/Invoker/Emblem/DA_18_EmblemInvoker",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemLunar": {
+      "native_package": "/Set_18/Traits/Lunar/Emblem/DA_18_EmblemLunar",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemPrimal": {
+      "native_package": "/Set_18/Traits/Primal/Emblem/DA_18_EmblemPrimal",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemRapidfire": {
+      "native_package": "/Set_18/Traits/Rapidfire/Emblem/DA_18_EmblemRapidfire",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemSlayer": {
+      "native_package": "/Set_18/Traits/Slayer/Emblem/DA_18_EmblemSlayer",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemSpellweaver": {
+      "native_package": "/Set_18/Traits/Spellweaver/Emblem/DA_18_EmblemSpellweaver",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemSprykin": {
+      "native_package": "/Set_18/Traits/Sprykin/Emblem/DA_18_EmblemSprykin",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_18_EmblemVanguard": {
+      "native_package": "/Set_18/Traits/Vanguard/Emblem/DA_18_EmblemVanguard",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_AdaptiveHelm": {
+      "native_package": "/Item_Shared/Item/AdaptiveHelm/Base/DA_AdaptiveHelm",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_ArchangelsStaff": {
+      "native_package": "/Item_Shared/Item/ArchangelsStaff/Base/DA_ArchangelsStaff",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Bloodthirster": {
+      "native_package": "/Item_Shared/Item/Bloodthirster/Base/DA_Bloodthirster",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_BlueBuff": {
+      "native_package": "/Item_Shared/Item/BlueBuff/Base/DA_BlueBuff",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_BrambleVest": {
+      "native_package": "/Item_Shared/Item/BrambleVest/Base/DA_BrambleVest",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Crownguard": {
+      "native_package": "/Item_Shared/Item/Crownguard/DA_Crownguard",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Deathblade": {
+      "native_package": "/Item_Shared/Item/Deathblade/Base/DA_Deathblade",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_DragonsClaw": {
+      "native_package": "/Item_Shared/Item/DragonsClaw/Base/DA_DragonsClaw",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_EdgeOfNight": {
+      "native_package": "/Item_Shared/Item/EdgeOfNight/Base/DA_EdgeOfNight",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Evenshroud": {
+      "native_package": "/Item_Shared/Item/Evenshroud/Base/DA_Evenshroud",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_GargoyleStoneplate": {
+      "native_package": "/Item_Shared/Item/GargoyleStoneplate/Base/DA_GargoyleStoneplate",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_GiantSlayer": {
+      "native_package": "/Item_Shared/Item/GiantSlayer/Base/DA_GiantSlayer",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_GuinsoosRageblade": {
+      "native_package": "/Item_Shared/Item/GuinsoosRageblade/Base/DA_GuinsoosRageblade",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_HandOfJustice": {
+      "native_package": "/Item_Shared/Item/HandOfJustice/Base/DA_HandOfJustice",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_HextechGunblade": {
+      "native_package": "/Item_Shared/Item/HextechGunblade/Base/DA_HextechGunblade",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_InfinityEdge": {
+      "native_package": "/Item_Shared/Item/InfinityEdge/Base/DA_InfinityEdge",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_IonicSpark": {
+      "native_package": "/Item_Shared/Item/IonicSpark/Base/DA_IonicSpark",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_JeweledGauntlet": {
+      "native_package": "/Item_Shared/Item/JeweledGauntlet/Base/DA_JeweledGauntlet",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_KrakensFury": {
+      "native_package": "/Item_Shared/Item/KrakensFury/Base/DA_KrakensFury",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_LastWhisper": {
+      "native_package": "/Item_Shared/Item/LastWhisper/Base/DA_LastWhisper",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Morellonomicon": {
+      "native_package": "/Item_Shared/Item/Morellonomicon/Base/DA_Morellonomicon",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_NashorsTooth": {
+      "native_package": "/Item_Shared/Item/NashorsTooth/Base/DA_NashorsTooth",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_ProtectorsVow": {
+      "native_package": "/Item_Shared/Item/ProtectorsVow/Base/DA_ProtectorsVow",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Quicksilver": {
+      "native_package": "/Item_Shared/Item/Quicksilver/Base/DA_Quicksilver",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_RabadonsDeathcap": {
+      "native_package": "/Item_Shared/Item/RabadonsDeathcap/Base/DA_RabadonsDeathcap",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_RedBuff": {
+      "native_package": "/Item_Shared/Item/RedBuff/BaseItem/DA_RedBuff",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_SpearOfShojin": {
+      "native_package": "/Item_Shared/Item/SpearOfShojin/Base/DA_SpearOfShojin",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_SpiritVisage": {
+      "native_package": "/Item_Shared/Item/SpiritVisage/Base/DA_SpiritVisage",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_SteadfastHeart": {
+      "native_package": "/Item_Shared/Item/SteadfastHeart/Base/DA_SteadfastHeart",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_SteraksGage": {
+      "native_package": "/Item_Shared/Item/SteraksGage/Base/DA_SteraksGage",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_StrikersFlail": {
+      "native_package": "/Item_Shared/Item/StrikersFlail/Base/DA_StrikersFlail",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_SunfireCape": {
+      "native_package": "/Item_Shared/Item/SunfireCape/DA_SunfireCape",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_TacticiansCape": {
+      "native_package": "/Item_Shared/Item/TacticiansCape/DA_TacticiansCape",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_TacticiansCrown": {
+      "native_package": "/Item_Shared/Item/TacticiansCrown/DA_TacticiansCrown",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_TacticiansShield": {
+      "native_package": "/Item_Shared/Item/TacticiansShield/DA_TacticiansShield",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_ThiefsGloves": {
+      "native_package": "/Item_Shared/Item/ThiefsGloves/Base/DA_ThiefsGloves",
+      "item_slots_taken": 3,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": true,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_TitansResolve": {
+      "native_package": "/Item_Shared/Item/TitansResolve/Base/DA_TitansResolve",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_VoidStaff": {
+      "native_package": "/Item_Shared/Item/VoidStaff/Base/DA_VoidStaff",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_WarmogsArmor": {
+      "native_package": "/Item_Shared/Item/WarmogsArmor/Base/DA_WarmogsArmor",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_Mittens": {
+      "native_package": "/Item_Shared/Item/Artifact_Mittens/DA_Artifact_Mittens",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_RapidFireCannon": {
+      "native_package": "/Item_Shared/Item/Artifact_RapidFireCannon/DA_Artifact_RapidFireCannon",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_InfinityForce": {
+      "native_package": "/Item_Shared/Item/Artifact_InfinityForce/DA_Artifact_InfinityForce",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_MogulsMail": {
+      "native_package": "/Item_Shared/Item/Artifact_MogulsMail/DA_Artifact_MogulsMail",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [
+        "DA_Artifact_MogulsMail"
+      ],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": true
+      }
+    },
+    "DA_Artifact_GoldCollector": {
+      "native_package": "/Item_Shared/Item/Artifact_GoldCollector/DA_Artifact_GoldCollector",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [
+        "DA_Artifact_GoldCollector"
+      ],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": true
+      }
+    },
+    "DA_Artifact_GamblersBlade": {
+      "native_package": "/Item_Shared/Item/Artifact_GamblersBlade/DA_Artifact_GamblersBlade",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [
+        "DA_Artifact_GamblersBlade"
+      ],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": true
+      }
+    },
+    "DA_Artifact_HorizonFocus": {
+      "native_package": "/Item_Shared/Item/Artifact_HorizonFocus/DA_Artifact_HorizonFocus",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_LichBane": {
+      "native_package": "/Item_Shared/Item/Artifact_LichBane/DA_Artifact_LichBane",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_TheIndomitable": {
+      "native_package": "/Item_Shared/Item/Artifact_TheIndomitable/DA_Artifact_TheIndomitable",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [
+        "DA_Artifact_TheIndomitable"
+      ],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": true
+      }
+    },
+    "DA_Artifact_Dawncore": {
+      "native_package": "/Item_Shared/Item/Artifact_Dawncore/DA_Artifact_Dawncore",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_NavoriFlickerblade": {
+      "native_package": "/Item_Shared/Item/Artifact_NavoriFlickerblade/DA_Artifact_NavoriFlickerblade",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_LightshieldCrest": {
+      "native_package": "/Item_Shared/Item/Artifact_LightshieldCrest/DA_Artifact_LightshieldCrest",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_LudensTempest": {
+      "native_package": "/Item_Shared/Item/Artifact_LudensTempest/DA_Artifact_LudensTempest",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_Fishbones": {
+      "native_package": "/Item_Shared/Item/Artifact_Fishbones/DA_Artifact_Fishbones",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_SeekersArmguard": {
+      "native_package": "/Item_Shared/Item/Artifact_SeekersArmguard/DA_Artifact_SeekersArmguard",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_StatikkShiv": {
+      "native_package": "/Item_Shared/Item/Artifact_StatikkShiv/DA_Artifact_StatikkShiv",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_WitsEnd": {
+      "native_package": "/Item_Shared/Item/Artifact_WitsEnd/DA_Artifact_WitsEnd",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_ZhonyasParadox": {
+      "native_package": "/Item_Shared/Item/Artifact_ZhonyasParadox/DA_Artifact_ZhonyasParadox",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [
+        "DA_Artifact_ZhonyasParadox"
+      ],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": true
+      }
+    },
+    "DA_Artifact_SilvermereDawn": {
+      "native_package": "/Item_Shared/Item/Artifact_SilvermereDawn/DA_Artifact_SilvermereDawn",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_TitanicHydra": {
+      "native_package": "/Item_Shared/Item/Artifact_TitanicHydra/DA_Artifact_TitanicHydra",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Item_Artifact_TalismanOfAscension": {
+      "native_package": "/Item_Shared/Item/Artifact_TalismanOfAscension/DA_Item_Artifact_TalismanOfAscension",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_BlightingJewel": {
+      "native_package": "/Item_Shared/Item/Artifact_BlightingJewel/DA_Artifact_BlightingJewel",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_VoidGauntlet": {
+      "native_package": "/Item_Shared/Item/Artifact_VoidGauntlet/DA_Artifact_VoidGauntlet",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [
+        "DA_Artifact_VoidGauntlet"
+      ],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": true
+      }
+    },
+    "DA_Artifact_AegisOfDawn": {
+      "native_package": "/Item_Shared/Item/Artifact_AegisOfDawn/DA_Artifact_AegisOfDawn",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_AegisOfDusk": {
+      "native_package": "/Item_Shared/Item/Artifact_AegisOfDusk/DA_Artifact_AegisOfDusk",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_EternalPact": {
+      "native_package": "/Item_Shared/Item/Artifact_EternalPact/DA_Artifact_EternalPact",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_Manazane": {
+      "native_package": "/Item_Shared/Item/Artifact_Manazane/DA_Artifact_Manazane",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_ForbiddenIdol": {
+      "native_package": "/Item_Shared/Item/Artifact_ForbiddenIdol/DA_Artifact_ForbiddenIdol",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_HellfireHatchet": {
+      "native_package": "/Item_Shared/Item/Artifact_HellfireHatchet/DA_Artifact_HellfireHatchet",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    },
+    "DA_Artifact_Hullcrusher": {
+      "native_package": "/Item_Shared/Item/Artifact_Hullcrusher/DA_Artifact_Hullcrusher",
+      "item_slots_taken": 1,
+      "stack_limit": 1,
+      "blocked_item_ids": [],
+      "serialized_presence": {
+        "ItemSlotsTaken": false,
+        "StackLimit": false,
+        "BlockedItems": false
+      }
+    }
+  },
+  "native_defaults": {
+    "character_bench_capacity": 9,
+    "item_holder_capacity": 50,
+    "item_ui_capacity": 20,
+    "item_slots_taken": 1,
+    "item_stack_limit": 1,
+    "loot_collection_timing": {
+      "Default": 0,
+      "VacuumOnSpawn": 1
+    }
+  }
+}

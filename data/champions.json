@@ -1,0 +1,4625 @@
+[
+  {
+    "id": "DA_18_Akali_AD",
+    "display_name": "Akali",
+    "cost": 1,
+    "traits": [
+      "DA_18_Inferno",
+      "DA_18_Adaptor",
+      "DA_18_Slayer"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        650.0,
+        1170.0,
+        2106.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 25.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Kunai Strike",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Akali_AD",
+      "params": {
+        "APDamage": [
+          10.0,
+          15.0,
+          25.0
+        ],
+        "Damage": [
+          145.0,
+          220.0,
+          380.0
+        ],
+        "BonusDamage": [
+          35.0,
+          52.0,
+          80.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_18_Camille",
+    "display_name": "Camille",
+    "cost": 1,
+    "traits": [
+      "DA_18_Coven",
+      "DA_18_Slayer"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        700.0,
+        1260.0,
+        2268.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 25.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Defensive Sweep",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Camille",
+      "params": {
+        "APDamage": [
+          10.0,
+          15.0,
+          25.0
+        ],
+        "Damage": [
+          150.0,
+          225.0,
+          375.0
+        ],
+        "Shield": [
+          60.0,
+          90.0,
+          200.0
+        ],
+        "ShieldDuration": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Kobuko",
+    "display_name": "Kobuko",
+    "cost": 1,
+    "traits": [
+      "DA_18_Sprykin",
+      "DA_18_Brawler"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        700.0,
+        1260.0,
+        2268.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        55.0,
+        82.5,
+        123.75
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 90.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Dance of Life",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Kobuko",
+      "params": {
+        "Heal": [
+          265,
+          315,
+          460
+        ],
+        "Damage": [
+          70.0,
+          105.0,
+          150.0
+        ],
+        "HealHPPercent": 0.07,
+        "PermanentHealthPerInterest": [
+          10.0,
+          12.0,
+          20.0
+        ],
+        "Duration": 2.0,
+        "DamageHPPercent": 0.1,
+        "HRHealthPerRound": [
+          60.0,
+          80.0,
+          200.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_18_Leona",
+    "display_name": "Leona",
+    "cost": 1,
+    "traits": [
+      "DA_18_Solar",
+      "DA_18_Defender"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        750.0,
+        1350.0,
+        2430.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 90.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Shield Bash",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Leona",
+      "params": {
+        "DecayingResists": [
+          60.0,
+          80.0,
+          100.0
+        ],
+        "Damage": [
+          1.5,
+          2.7,
+          4.05
+        ],
+        "DecayDuration": 12.0,
+        "StunDuration": 1.5
+      }
+    }
+  },
+  {
+    "id": "DA_18_Ornn",
+    "display_name": "Ornn",
+    "cost": 1,
+    "traits": [
+      "DA_18_Elderwood",
+      "DA_18_Defender"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        700.0,
+        1260.0,
+        2268.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 40.0,
+      "max_mana": 100.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Bellows Breath",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Ornn",
+      "params": {
+        "Shield": [
+          400.0,
+          460.0,
+          550.0
+        ],
+        "Damage": [
+          200.0,
+          300.0,
+          450.0
+        ],
+        "ShieldDuration": 4,
+        "OrnnNative": {
+          "SchemaVersion": 1,
+          "ProgramID": "native_ornn",
+          "SourceContractFingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99"
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_18_Rakan",
+    "display_name": "Rakan",
+    "cost": 1,
+    "traits": [
+      "DA_18_Fae",
+      "DA_Juggernaut18",
+      "DA_18_Vanguard"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        700.0,
+        1260.0,
+        2268.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        45.0,
+        67.5,
+        101.25
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 35.0,
+      "max_mana": 105.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Entrancing Dance",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Rakan",
+      "params": {
+        "Shield": [
+          270.0,
+          320.0,
+          415.0
+        ],
+        "AttackSpeed": [
+          1.9,
+          2.0,
+          2.3
+        ],
+        "ShieldDuration": 4.0,
+        "AttackSpeedDuration": 4.0,
+        "BonusAttackSpeed": [
+          0.9,
+          1.0,
+          1.3
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_18_RekSai",
+    "display_name": "Rek'Sai",
+    "cost": 1,
+    "traits": [
+      "DA_18_Blackthorn",
+      "DA_18_Brawler"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        700.0,
+        1260.0,
+        2268.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.55,
+      "attack_range": 1,
+      "starting_mana": 40.0,
+      "max_mana": 100.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Uproot",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_RekSai",
+      "params": {
+        "Heal": [
+          10.0,
+          14.0,
+          20.0
+        ],
+        "Damage": [
+          70.0,
+          105.0,
+          160.0
+        ],
+        "SpellMultiplierDuration": 3.0,
+        "KnockupDuration": 1.0,
+        "HealHPPercent": 0.01,
+        "PostCastHealMultiplier": 3.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Sentry",
+    "display_name": "Pebbles",
+    "cost": 1,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Invoker"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        500.0,
+        900.0,
+        1620.0
+      ],
+      "armor": 25.0,
+      "magic_resist": 25.0,
+      "attack_damage": [
+        35.0,
+        52.5,
+        78.75
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 4,
+      "starting_mana": 30.0,
+      "max_mana": 70.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Azure Laser",
+      "cast_mode": "channel",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Sentry",
+      "params": {
+        "Damage": [
+          160.0,
+          240.0,
+          360.0
+        ],
+        "PercentManaPerSecond": 0.35,
+        "MRReduction": 3.0,
+        "TraitManaRegenTooltip": 2.0,
+        "TraitChannelSecondsTooltip": 4.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Varus",
+    "display_name": "Varus",
+    "cost": 1,
+    "traits": [
+      "DA_18_Inferno",
+      "DA_18_Rapidfire"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        500.0,
+        900.0,
+        1620.0
+      ],
+      "armor": 25.0,
+      "magic_resist": 25.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 30.0,
+      "max_mana": 120.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Piercing Arrow",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Varus",
+      "params": {
+        "APDamage": [
+          30.0,
+          45.0,
+          70.0
+        ],
+        "Damage": [
+          415.0,
+          625.0,
+          1000.0
+        ],
+        "DamageReductionPerHit": 0.4,
+        "MinDamagePercent": 0.4
+      }
+    }
+  },
+  {
+    "id": "DA_18_Veigar",
+    "display_name": "Veigar",
+    "cost": 1,
+    "traits": [
+      "DA_18_Blackthorn",
+      "DA_18_Sprykin",
+      "DA_18_Spellweaver"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        500.0,
+        900.0,
+        1620.0
+      ],
+      "armor": 25.0,
+      "magic_resist": 25.0,
+      "attack_damage": [
+        25.0,
+        37.5,
+        56.25
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 30.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Primordial Burst",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Veigar",
+      "params": {
+        "Damage": [
+          200.0,
+          300.0,
+          450.0
+        ],
+        "LowHealthDamage": [
+          300.0,
+          450.0,
+          675.0
+        ],
+        "HPThreshold": 0.3,
+        "APOnKill": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Xayah",
+    "display_name": "Xayah",
+    "cost": 1,
+    "traits": [
+      "DA_18_Elderwood",
+      "DA_18_Fae",
+      "DA_18_Rapidfire"
+    ],
+    "role": "Marksman",
+    "stats": {
+      "health": [
+        450.0,
+        810.0,
+        1458.0
+      ],
+      "armor": 25.0,
+      "magic_resist": 25.0,
+      "attack_damage": [
+        45.0,
+        67.5,
+        101.25
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 50.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Deadly Plumage",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Xayah",
+      "params": {
+        "Damage": [
+          68.0,
+          102.0,
+          155.0
+        ],
+        "ArmorReduction": 2.0,
+        "AttackSpeed": 0.5,
+        "NumAttacks": 5.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Yorick",
+    "display_name": "Yorick",
+    "cost": 1,
+    "traits": [
+      "DA_18_Blossom",
+      "DA_Juggernaut18",
+      "DA_18_Summoner"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        650.0,
+        1170.0,
+        2106.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 50.0,
+      "max_mana": 110.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Last Rites",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Yorick",
+      "params": {
+        "SpiritWalkerHealth": [
+          200.0,
+          400.0,
+          750.0
+        ],
+        "Damage": [
+          150.0,
+          225.0,
+          340.0
+        ],
+        "Heal": [
+          280.0,
+          325.0,
+          435.0
+        ],
+        "YorickNative": {
+          "Version": 1,
+          "Damage": [
+            150.0,
+            225.0,
+            340.0
+          ],
+          "Heal": [
+            280.0,
+            325.0,
+            435.0
+          ],
+          "OrdinaryDamage": [
+            50.0,
+            75.0,
+            112.5
+          ],
+          "GhoulHealthBase": [
+            200.0,
+            400.0,
+            750.0
+          ],
+          "GhoulHealthMaxFraction": 0.2,
+          "ChildDataID": "DA_18_Yorick_Spirit",
+          "CastPhaseDuration": 0.89943576,
+          "StrikePhaseOffset": 0.34351382,
+          "HealPhaseOffset": 0.0,
+          "UnlockPhaseOffset": 0.9974236,
+          "SpawnCeremonyDuration": 1.0025359,
+          "SpawnActionLocked": true,
+          "SpawnInvulnerable": false,
+          "DamageSourceTag": "Damage.Source.Unit",
+          "DamageTypeTag": "Damage.Type.Physical",
+          "DamageTags": [
+            "Damage.Specifiers.AppliesOnSpell"
+          ],
+          "CritConditionTag": "Damage.CritCondition.RollIfCanSpellCrit",
+          "TauntPolicy": "OnePassEnemyOwnHexAttackRange",
+          "TauntForcedDuration": 0.0,
+          "NestingDollsAugmentIDs": [
+            "DA_NestingDolls",
+            "DA_NestingDollsPlus",
+            "DA_NestingDollsPlusPlus"
+          ],
+          "NestingDollsMinimumLevelExclusive": 1,
+          "SpiritsPerFight": 1,
+          "EngineAbilityPowerScale": 100.0,
+          "NativeInitialAbilityPower": 1.0,
+          "HealthMultAbsentTrait": 1.0,
+          "ModelQualifications": {
+            "Death": "Original deadparent once per fight; actual NestingDolls ownership controls retained slot; child independent thereafter.",
+            "Geometry": "Ordinary Hex reach and nearest distance/UID ties project native world range/target selector; no continuous collision conformance.",
+            "HealPhaseOffset": "Explicit phase-start projection for omitted RelativeOffset; not a claimed native default proof.",
+            "SourceDomain": "Native authored fourth rows archived; executable principal remains integer levels1-3."
+          }
+        },
+        "NativeOwnedCastLock": true
+      }
+    }
+  },
+  {
+    "id": "DA_Cinderling18",
+    "display_name": "Cinderling",
+    "cost": 1,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Hunter"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        500.0,
+        900.0,
+        1620.0
+      ],
+      "armor": 25.0,
+      "magic_resist": 25.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 50.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Razor Leaves",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Cinderling18",
+      "params": {
+        "APDamage": [
+          30.0,
+          45.0,
+          70.0
+        ],
+        "Damage": [
+          310.0,
+          465.0,
+          700.0
+        ],
+        "NumLeaves": 5.0,
+        "WoundLevel": 0.2,
+        "BurnAmount": 0.01,
+        "WoundDuration": 4.0,
+        "TraitADOnCast": 0.22
+      }
+    }
+  },
+  {
+    "id": "DA_Karma18",
+    "display_name": "Karma",
+    "cost": 1,
+    "traits": [
+      "DA_18_Blossom",
+      "DA_18_Spellweaver"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        500.0,
+        900.0,
+        1620.0
+      ],
+      "armor": 25.0,
+      "magic_resist": 25.0,
+      "attack_damage": [
+        25.0,
+        37.5,
+        56.25
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Karmic Bond",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Karma18",
+      "params": {
+        "Damage": [
+          280.0,
+          420.0,
+          630.0
+        ],
+        "BurstDamage": [
+          125.0,
+          185.0,
+          300.0
+        ],
+        "TetherDuration": 1.5,
+        "AoEHexRange": 1.0,
+        "SlowPercent": 0.3,
+        "SlowDuration": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Alistar",
+    "display_name": "Alistar",
+    "cost": 2,
+    "traits": [
+      "DA_18_Elderwood",
+      "DA_18_Brawler"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        950.0,
+        1710.0,
+        3078.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 90.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Triumphant Roar",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Alistar",
+      "params": {
+        "Heal": [
+          230.0,
+          300.0,
+          400.0
+        ],
+        "AllyHeal": [
+          80.0,
+          105.0,
+          130.0
+        ],
+        "Damage": [
+          180.0,
+          270.0,
+          420.0
+        ],
+        "SelfHealHealthRatio": 0.08,
+        "NumHealTargets": 2.0,
+        "StunDuration": 1.5
+      }
+    }
+  },
+  {
+    "id": "DA_18_Caitlyn",
+    "display_name": "Caitlyn",
+    "cost": 2,
+    "traits": [
+      "DA_18_Coven",
+      "DA_18_Hunter"
+    ],
+    "role": "Specialist",
+    "stats": {
+      "health": [
+        550.0,
+        990.0,
+        1782.0
+      ],
+      "armor": 30.0,
+      "magic_resist": 30.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 3.0,
+      "mana_per_attack": 0.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Headshot",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Caitlyn",
+      "params": {
+        "APDamage": [
+          20.0,
+          30.0,
+          45.0
+        ],
+        "Damage": [
+          190.0,
+          285.0,
+          470.0
+        ],
+        "HeadshotAttackCount": 3.0,
+        "CastProfile": "passive"
+      }
+    }
+  },
+  {
+    "id": "DA_18_Elise",
+    "display_name": "Elise",
+    "cost": 2,
+    "traits": [
+      "DA_18_Coven",
+      "DA_18_Vanguard"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        20.0,
+        30.0,
+        45.0
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 20.0,
+      "max_mana": 70.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Spider Queen",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Elise",
+      "params": {
+        "SpiderHealth": [
+          375.0,
+          475.0,
+          725.0
+        ],
+        "Damage": [
+          35.0,
+          50.0,
+          80.0
+        ],
+        "Heal": [
+          55.0,
+          90.0,
+          170.0
+        ],
+        "DecayingAS": 1.75,
+        "ASBuffDuration": 4.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Kayle",
+    "display_name": "Kayle",
+    "cost": 2,
+    "traits": [
+      "DA_18_Solar",
+      "DA_18_Rapidfire"
+    ],
+    "role": "Specialist",
+    "stats": {
+      "health": [
+        550.0,
+        990.0,
+        1782.0
+      ],
+      "armor": 30.0,
+      "magic_resist": 30.0,
+      "attack_damage": [
+        10.0,
+        15.0,
+        22.5
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 100.0,
+      "mana_per_attack": 0.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Solar Judgement",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Kayle",
+      "params": {
+        "Damage": [
+          62.0,
+          92.0,
+          105.0
+        ],
+        "SecondaryDamage": 35.0,
+        "ShredLevel": 0.2,
+        "ShredDuration": 2,
+        "AscensionStages": [
+          1,
+          2,
+          3
+        ],
+        "CastProfile": "passive",
+        "KayleNative": {
+          "Version": 1,
+          "DataID": "DA_18_Kayle",
+          "OrdinaryDamageByLevel": [
+            10.0,
+            15.0,
+            22.5,
+            33.75
+          ],
+          "PassiveMagicDamageByLevel": [
+            62.0,
+            92.0,
+            105.0,
+            115.0
+          ],
+          "WaveMagicDamageByLevel": [
+            35.0,
+            35.0,
+            35.0,
+            45.0
+          ],
+          "ShredPercentByLevel": [
+            20.0,
+            20.0,
+            20.0,
+            20.0
+          ],
+          "ShredDurationByLevel": [
+            2.0,
+            2.0,
+            2.0,
+            2.0
+          ],
+          "LargeWavePeriodByLevel": [
+            3.0,
+            3.0,
+            3.0,
+            3.0
+          ],
+          "ShredMinimumLevel": 2,
+          "WaveMinimumLevel": 3,
+          "LargeWaveLevel": 4,
+          "RangeMinimumLevel": 4,
+          "RangeBonus": 8.0,
+          "Projectiles": {
+            "Ordinary": {
+              "DataID": "DA_18_Kayle_AttackProjectile",
+              "MoveSpeed": 2800.0,
+              "CollisionShape": {
+                "Shape": "ETFTCollisionShape::Sphere",
+                "SphereRadius": 25.0
+              },
+              "Linger": null,
+              "LingerQualification": "None means omitted and unresolved native default, not zero",
+              "ResolvedNativeCollisionShape": "Sphere"
+            },
+            "Wave": {
+              "DataID": "DA_18_Kayle_WaveAttackProjectile",
+              "MoveSpeed": 2800.0,
+              "CollisionShape": {
+                "BoxExtent": {
+                  "X": 50.0,
+                  "Y": 214.5,
+                  "Z": 50.0
+                },
+                "SphereRadius": 25.0
+              },
+              "Linger": 0.5,
+              "LingerQualification": "None means omitted and unresolved native default, not zero",
+              "ResolvedNativeCollisionShape": "Box"
+            },
+            "LargeWave": {
+              "DataID": "DA_18_Kayle_WaveAttackProjectile_Large",
+              "MoveSpeed": 2800.0,
+              "CollisionShape": {
+                "BoxExtent": {
+                  "X": 50.0,
+                  "Y": 420.0,
+                  "Z": 50.0
+                },
+                "SphereRadius": 25.0
+              },
+              "Linger": 0.5,
+              "LingerQualification": "None means omitted and unresolved native default, not zero",
+              "ResolvedNativeCollisionShape": "Box"
+            }
+          },
+          "WaveEndpointBehindTarget": 214.0,
+          "WaveLifeSpan": 30.0,
+          "DamageApplications": {
+            "Ordinary": [
+              {
+                "DamageCalculation": [
+                  {
+                    "Value": {
+                      "MagnitudeCalculationType": "EGameplayEffectMagnitudeCalculation::AttributeBased",
+                      "ScalableFloatMagnitude": {
+                        "Value": 0.0,
+                        "Curve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        },
+                        "RegistryType": {
+                          "Name": "None"
+                        }
+                      },
+                      "AttributeBasedMagnitude": {
+                        "Coefficient": {
+                          "Value": 1.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PreMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PostMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "BackingAttribute": {
+                          "AttributeToCapture": {
+                            "AttributeName": "BasicAttackDamage",
+                            "Attribute": {
+                              "Path": [
+                                "BasicAttackDamage"
+                              ],
+                              "ResolvedOwner": {
+                                "ObjectName": "Class'TFTDamageAttributes'",
+                                "ObjectPath": "/Script/TFTDamage"
+                              }
+                            },
+                            "AttributeOwner": {
+                              "ObjectName": "Class'TFTDamageAttributes'",
+                              "ObjectPath": "/Script/TFTDamage"
+                            }
+                          },
+                          "AttributeSource": "EGameplayEffectAttributeCaptureSource::Source",
+                          "bSnapshot": false
+                        },
+                        "AttributeCurve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        },
+                        "AttributeCalculationType": "EAttributeBasedFloatCalculationType::AttributeMagnitude",
+                        "FinalChannel": "EGameplayModEvaluationChannel::Channel0",
+                        "SourceTagFilter": [],
+                        "TargetTagFilter": []
+                      },
+                      "CustomMagnitude": {
+                        "CalculationClassMagnitude": null,
+                        "Coefficient": {
+                          "Value": 1.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PreMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PostMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "FinalLookupCurve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        }
+                      },
+                      "SetByCallerMagnitude": {
+                        "DataName": "None",
+                        "DataTag": {
+                          "TagName": "None"
+                        }
+                      }
+                    },
+                    "Operation": "EGameplayModOp::Additive",
+                    "EvaluationChannelSettings": {
+                      "Channel": "EGameplayModEvaluationChannel::Channel1"
+                    }
+                  }
+                ],
+                "DamageTags": [
+                  "Damage.Specifiers.AppliesOnAttack",
+                  "Damage.Specifiers.CanBeDodged"
+                ],
+                "DamageType": {
+                  "TagName": "Damage.Type.Physical"
+                },
+                "DamageSource": {
+                  "TagName": "Damage.Source.Unit"
+                },
+                "DamageCritCondition": {
+                  "TagName": "Damage.CritCondition.PassInCritResult"
+                }
+              }
+            ],
+            "Passive": [
+              {
+                "DamageCalculation": [
+                  {
+                    "Value": {
+                      "MagnitudeCalculationType": "EGameplayEffectMagnitudeCalculation::AttributeBased",
+                      "ScalableFloatMagnitude": {
+                        "Value": 0.0,
+                        "Curve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        },
+                        "RegistryType": {
+                          "Name": "None"
+                        }
+                      },
+                      "AttributeBasedMagnitude": {
+                        "Coefficient": {
+                          "Value": 1.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PreMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PostMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "BackingAttribute": {
+                          "AttributeToCapture": {
+                            "AttributeName": "MagicDamageCalc1",
+                            "Attribute": {
+                              "Path": [
+                                "MagicDamageCalc1"
+                              ],
+                              "ResolvedOwner": {
+                                "ObjectName": "Class'TFTCalculationAttributes'",
+                                "ObjectPath": "/Script/TFTAbility"
+                              }
+                            },
+                            "AttributeOwner": {
+                              "ObjectName": "Class'TFTCalculationAttributes'",
+                              "ObjectPath": "/Script/TFTAbility"
+                            }
+                          },
+                          "AttributeSource": "EGameplayEffectAttributeCaptureSource::Source",
+                          "bSnapshot": false
+                        },
+                        "AttributeCurve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        },
+                        "AttributeCalculationType": "EAttributeBasedFloatCalculationType::AttributeMagnitude",
+                        "FinalChannel": "EGameplayModEvaluationChannel::Channel0",
+                        "SourceTagFilter": [],
+                        "TargetTagFilter": []
+                      },
+                      "CustomMagnitude": {
+                        "CalculationClassMagnitude": null,
+                        "Coefficient": {
+                          "Value": 1.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PreMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PostMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "FinalLookupCurve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        }
+                      },
+                      "SetByCallerMagnitude": {
+                        "DataName": "None",
+                        "DataTag": {
+                          "TagName": "None"
+                        }
+                      }
+                    },
+                    "Operation": "EGameplayModOp::Additive",
+                    "EvaluationChannelSettings": {
+                      "Channel": "EGameplayModEvaluationChannel::Channel1"
+                    }
+                  }
+                ],
+                "DamageTags": [
+                  "Damage.Specifiers.AppliesOnSpell"
+                ],
+                "DamageType": {
+                  "TagName": "Damage.Type.Magic"
+                },
+                "DamageSource": {
+                  "TagName": "Damage.Source.Unit"
+                },
+                "DamageCritCondition": {
+                  "TagName": "Damage.CritCondition.RollIfCanSpellCrit"
+                }
+              }
+            ],
+            "WaveCollateral": [
+              {
+                "DamageCalculation": [
+                  {
+                    "Value": {
+                      "MagnitudeCalculationType": "EGameplayEffectMagnitudeCalculation::AttributeBased",
+                      "ScalableFloatMagnitude": {
+                        "Value": 0.0,
+                        "Curve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        },
+                        "RegistryType": {
+                          "Name": "None"
+                        }
+                      },
+                      "AttributeBasedMagnitude": {
+                        "Coefficient": {
+                          "Value": 1.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PreMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PostMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "BackingAttribute": {
+                          "AttributeToCapture": {
+                            "AttributeName": "MagicDamageCalc2",
+                            "Attribute": {
+                              "Path": [
+                                "MagicDamageCalc2"
+                              ],
+                              "ResolvedOwner": {
+                                "ObjectName": "Class'TFTCalculationAttributes'",
+                                "ObjectPath": "/Script/TFTAbility"
+                              }
+                            },
+                            "AttributeOwner": {
+                              "ObjectName": "Class'TFTCalculationAttributes'",
+                              "ObjectPath": "/Script/TFTAbility"
+                            }
+                          },
+                          "AttributeSource": "EGameplayEffectAttributeCaptureSource::Source",
+                          "bSnapshot": false
+                        },
+                        "AttributeCurve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        },
+                        "AttributeCalculationType": "EAttributeBasedFloatCalculationType::AttributeMagnitude",
+                        "FinalChannel": "EGameplayModEvaluationChannel::Channel0",
+                        "SourceTagFilter": [],
+                        "TargetTagFilter": []
+                      },
+                      "CustomMagnitude": {
+                        "CalculationClassMagnitude": null,
+                        "Coefficient": {
+                          "Value": 1.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PreMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "PostMultiplyAdditiveValue": {
+                          "Value": 0.0,
+                          "Curve": {
+                            "CurveTable": null,
+                            "RowName": "None"
+                          },
+                          "RegistryType": {
+                            "Name": "None"
+                          }
+                        },
+                        "FinalLookupCurve": {
+                          "CurveTable": null,
+                          "RowName": "None"
+                        }
+                      },
+                      "SetByCallerMagnitude": {
+                        "DataName": "None",
+                        "DataTag": {
+                          "TagName": "None"
+                        }
+                      }
+                    },
+                    "Operation": "EGameplayModOp::Additive",
+                    "EvaluationChannelSettings": {
+                      "Channel": "EGameplayModEvaluationChannel::Channel1"
+                    }
+                  }
+                ],
+                "DamageTags": [
+                  "Damage.Specifiers.AppliesOnSpell",
+                  "Damage.Specifiers.AOE"
+                ],
+                "DamageType": {
+                  "TagName": "Damage.Type.Magic"
+                },
+                "DamageSource": {
+                  "TagName": "Damage.Source.Unit"
+                },
+                "DamageCritCondition": {
+                  "TagName": "Damage.CritCondition.RollIfCanSpellCrit"
+                }
+              }
+            ]
+          },
+          "LiveOrdinaryDamageAttribute": "BasicAttackDamage",
+          "LaunchSetByCallerAssignedButNotConsumedBySelectedGE": "SharedSets.SetByCaller.AutoAttackDamage",
+          "PhysicalCritCondition": "Damage.CritCondition.PassInCritResult",
+          "MagicCritCondition": "Damage.CritCondition.RollIfCanSpellCrit",
+          "PassiveFilterSource": "Damage.Source.Unit",
+          "PassiveFilterTag": "Damage.Specifiers.AppliesOnAttack",
+          "NativeInstancingPolicy": "InstancedPerExecution",
+          "NativeInstancingPolicyValue": 2,
+          "PrimaryPassedCritTag": "Damage.CritCondition.PassInCritResult",
+          "ActualCritResultTag": "Damage.Result.WasCrit",
+          "CritMultiplierAttribute": "CritDamage",
+          "CritMultiplierReadPoint": "SourceCurrentAtNativeCritMultiplierStep",
+          "PrimarySpecReadPoint": "LatestPersistentActivationDamageSpecAtOverlap",
+          "CritRollReadPoint": "InitialAttackActivationThenAfterEachEmittedLaunch",
+          "NativeDefaultBoardSlotSize": 214.0,
+          "SourceContractFingerprint": "88808d8d1c9c0dcc1e88054b878b7828fcd50aa7207e14513170076dd3fa0db3"
+        },
+        "NativeFourthPrincipal": {
+          "Version": 1,
+          "DataID": "DA_18_Kayle",
+          "SourceContractFingerprint": "88808d8d1c9c0dcc1e88054b878b7828fcd50aa7207e14513170076dd3fa0db3"
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_18_LeBlanc",
+    "display_name": "LeBlanc",
+    "cost": 2,
+    "traits": [
+      "DA_18_Elderwood",
+      "DA_18_Spellweaver"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        550.0,
+        990.0,
+        1782.0
+      ],
+      "armor": 30.0,
+      "magic_resist": 30.0,
+      "attack_damage": [
+        30.0,
+        45.0,
+        67.5
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Mirror Image",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_LeBlanc",
+      "params": {
+        "CopyChance": [
+          0.1,
+          0.15,
+          0.3
+        ],
+        "Damage": [
+          260.0,
+          390.0,
+          615.0
+        ],
+        "SecondaryDamage": [
+          100.0,
+          150.0,
+          230.0
+        ],
+        "PercentChanceToPrintKillBonus": 0.04
+      }
+    }
+  },
+  {
+    "id": "DA_18_Sejuani",
+    "display_name": "Sejuani",
+    "cost": 2,
+    "traits": [
+      "DA_18_Solar",
+      "DA_Juggernaut18"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 40.0,
+      "max_mana": 100.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Sun's Wrath",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Sejuani",
+      "params": {
+        "Shield": [
+          225.0,
+          250.0,
+          275.0
+        ],
+        "ConeDamage": [
+          90.0,
+          135.0,
+          205.0
+        ],
+        "LineDamage": [
+          120.0,
+          180.0,
+          270.0
+        ],
+        "ShieldDuration": 4.0,
+        "ShieldHPPercent": 0.1
+      }
+    }
+  },
+  {
+    "id": "DA_18_Shen",
+    "display_name": "Shen",
+    "cost": 2,
+    "traits": [
+      "DA_18_Inferno",
+      "DA_18_Defender"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 90.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Ki Barrier",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Shen",
+      "params": {
+        "SelfShield": [
+          350.0,
+          430.0,
+          550.0
+        ],
+        "AllyShield": [
+          200.0,
+          275.0,
+          375.0
+        ],
+        "Damage": [
+          35.0,
+          55.0,
+          80.0
+        ],
+        "MagicShieldDuration": 4.0,
+        "NumAttacksBuff": 3.0,
+        "AttackSpeedBuff": 0.4
+      }
+    }
+  },
+  {
+    "id": "DA_18_Teemo",
+    "display_name": "Teemo",
+    "cost": 2,
+    "traits": [
+      "DA_18_Sprykin",
+      "DA_18_Invoker"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        550.0,
+        990.0,
+        1782.0
+      ],
+      "armor": 30.0,
+      "magic_resist": 30.0,
+      "attack_damage": [
+        35.0,
+        52.5,
+        78.75
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 50.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Fungus Among Us",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Teemo",
+      "params": {
+        "Damage": [
+          55.0,
+          82.0,
+          130.0
+        ],
+        "GiantDamage": [
+          135.0,
+          200.0,
+          310.0
+        ],
+        "ChancetoForage": [
+          0.1,
+          0.12,
+          0.15
+        ],
+        "Clusters": 2,
+        "NearestEnemies": 3,
+        "TeemoNative": {
+          "Version": 1,
+          "CombatLevels": [
+            1,
+            2,
+            3
+          ],
+          "ThrowCount": 3,
+          "SmallVolleys": 2,
+          "ProjectilesPerSmallVolley": 3,
+          "Damage": [
+            55,
+            82,
+            130
+          ],
+          "BigDamage": [
+            135,
+            200,
+            310
+          ],
+          "DamageSourceTag": "Damage.Source.Unit",
+          "DamageTypeTag": "Damage.Type.Magic",
+          "DamageTags": [
+            "Damage.Specifiers.AppliesOnSpell"
+          ],
+          "CritConditionTag": "Damage.CritCondition.RollIfCanSpellCrit",
+          "LiveSourceAP": true,
+          "NativeAbilityPowerIdentity": 1,
+          "EngineAPDivisor": 100,
+          "CastPhaseDuration": 1.5953524,
+          "SmallThrowOffsets": [
+            0.11665136,
+            0.4401895
+          ],
+          "BigThrowOffset": 0.89065826,
+          "UnlockOffset": 0.99254805,
+          "CastSpeed": 1.0,
+          "ThrowIgnoreTags": [
+            "Damage.Status.Dead"
+          ],
+          "NativeGridSlotSize": 214,
+          "StrongestModelKey": [
+            "star_level",
+            "champion.cost",
+            "negative_uid"
+          ],
+          "SmallMissilePhaseDuration": 0.20940448,
+          "SmallMissiles": [
+            {
+              "DataID": "CD_18_Teemo_ShroomMis",
+              "MoveSpeed": 1100,
+              "Height": 500
+            },
+            {
+              "DataID": "CD_18_Teemo_ShroomMis_2",
+              "MoveSpeed": 900,
+              "Height": 400
+            },
+            {
+              "DataID": "CD_18_Teemo_ShroomMis_3",
+              "MoveSpeed": 1150,
+              "Height": 550
+            },
+            {
+              "DataID": "CD_18_Teemo_ShroomMis_4",
+              "MoveSpeed": 1000,
+              "Height": 300
+            }
+          ],
+          "BigMissileDataID": "CD_18_Teemo_ShroomMis_Big",
+          "BigMissilePhaseDuration": 1.00145,
+          "BigMissileMoveSpeed": 1200,
+          "SmallRetargetOnInvalid": true,
+          "BigChronoRetargetOnInvalid": true,
+          "SmallDamageOnArrivalOnly": true,
+          "BigDamageOnArrivalOnly": true,
+          "NumEnemiesHit": 3,
+          "Forage": {
+            "Chance": [
+              0.1,
+              0.12,
+              0.15
+            ],
+            "ColorWeights": [
+              0.33,
+              0.34,
+              0.33
+            ],
+            "ColorOrder": [
+              "red",
+              "green",
+              "yellow"
+            ],
+            "ThrowIndices": [
+              0,
+              1,
+              2
+            ],
+            "MaxSelectedGreenPerGame": 8,
+            "StrongestTag": "Strongest.OfSkin",
+            "RequirePvP": true,
+            "GreenAtCapConvertsTo": "red",
+            "GreenCapCounterPhase": "successful_foraging_color_selection_before_grant",
+            "ColorCounterPhase": "after_grant_call_regardless_success",
+            "CopiesAvailable": 1,
+            "NativeDestinationByte": 0,
+            "NativeFallbackByte": 1,
+            "SlotIndex": -1,
+            "UseSourcePosition": true,
+            "ReturnBehavior": "Collect",
+            "VacuumGreenOnly": true,
+            "VacuumHealthBaseDamageOffset": 10,
+            "VacuumDelay": 1.0,
+            "VacuumEligibilitySample": "immediately_after_grant_before_wait",
+            "CollectionPhaseDuration": 0.4989655,
+            "Colors": {
+              "red": {
+                "LootDataID": "DA_Teemo_18_MushroomRed",
+                "Payload": "/Set_Shared/Loot/DA_OneShopRerollPayload.DA_OneShopRerollPayload",
+                "Effect": "GE_RerollCostMod",
+                "NativeLevel": 1,
+                "NativeMissingSetByCallerFallback": 0,
+                "EffectDuration": "Infinite",
+                "Entitlements": 1,
+                "Consume": "one_uninhibited_level1_handle_on_actual_player_initiated_roll",
+                "OverrideTag": "Shop.RerollCostOverride",
+                "Priority": "ActiveIfLowest"
+              },
+              "green": {
+                "LootDataID": "DA_Teemo_18_MushroomGreen",
+                "Payload": "/Set_Shared/Loot/DA_OneMaxHealthPayload.DA_OneMaxHealthPayload",
+                "Effect": "GE_OneMaxHealth",
+                "AttributeOwner": "TFTArmyAttributes",
+                "Attribute": "HealthMax",
+                "Operation": "Additive",
+                "Magnitude": 1,
+                "CurrentHealthPolicy": "positive_max_delta_add_clamp_to_new_max"
+              },
+              "yellow": {
+                "LootDataID": "DA_Teemo_18_MushroomYellow",
+                "Payload": "/Set_Shared/Loot/DA_TwoXPPayload.DA_TwoXPPayload",
+                "Effect": "GE_TwoXP",
+                "AttributeOwner": "TFTArmyAttributes",
+                "Attribute": "Exp",
+                "Operation": "Additive",
+                "Magnitude": 2
+              }
+            }
+          }
+        },
+        "NativeOwnedCastLock": true
+      }
+    }
+  },
+  {
+    "id": "DA_18_Warwick",
+    "display_name": "Warwick",
+    "cost": 2,
+    "traits": [
+      "DA_18_Blackthorn",
+      "DA_18_Slayer"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        750.0,
+        1350.0,
+        2430.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        45.0,
+        67.5,
+        101.25
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Jaws of The Beast",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Warwick",
+      "params": {
+        "Damage": [
+          230.0,
+          345.0,
+          535.0
+        ],
+        "Heal": 0.25,
+        "AttackSpeedBuff": 0.2
+      }
+    }
+  },
+  {
+    "id": "DA_18_Yunara",
+    "display_name": "Yunara",
+    "cost": 2,
+    "traits": [
+      "DA_18_Blossom",
+      "DA_18_Executioner"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        550.0,
+        990.0,
+        1782.0
+      ],
+      "armor": 30.0,
+      "magic_resist": 30.0,
+      "attack_damage": [
+        42.0,
+        63.0,
+        94.5
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 35.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Cultivation of Spirit",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Yunara",
+      "params": {
+        "APDamage": [
+          10.0,
+          15.0,
+          25.0
+        ],
+        "Damage": [
+          160.0,
+          240.0,
+          370.0
+        ],
+        "SecondaryDamage": 0.35,
+        "NumSecondaryTargets": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_Gromp18_AP",
+    "display_name": "Gromp",
+    "cost": 2,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Adaptor"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        550.0,
+        990.0,
+        1782.0
+      ],
+      "armor": 30.0,
+      "magic_resist": 30.0,
+      "attack_damage": [
+        30.0,
+        45.0,
+        67.5
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 45.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Belchy Bubble",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Gromp18_AP",
+      "params": {
+        "Damage": [
+          225.0,
+          340.0,
+          535.0
+        ],
+        "AreaDamage": [
+          175.0,
+          265.0,
+          410.0
+        ],
+        "PoisonRadius": 1,
+        "PoisonDurationAP": 3,
+        "TraitTimer": 5,
+        "TraitTimedAP": 30
+      }
+    }
+  },
+  {
+    "id": "DA_Murkwolf18",
+    "display_name": "Murkwolf",
+    "cost": 2,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Slayer"
+    ],
+    "role": "Assassin",
+    "stats": {
+      "health": [
+        700.0,
+        1260.0,
+        2268.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Rending Claws",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Murkwolf18",
+      "params": {
+        "APDamage": [
+          20.0,
+          30.0,
+          45.0
+        ],
+        "Damage": [
+          100.0,
+          150.0,
+          225.0
+        ],
+        "EmpoweredDamage": [
+          65.0,
+          100.0,
+          160.0
+        ],
+        "LeapHexRadius": 3.0,
+        "NumEmpoweredAttacks": 2.0,
+        "EmpowerAspd": 1.75,
+        "TraitBaseCrit": 0.25,
+        "TraitBonusCrit": 0.75
+      }
+    }
+  },
+  {
+    "id": "DA_Scuttlecrab18",
+    "display_name": "Scuttlecrab",
+    "cost": 2,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_Juggernaut18"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        950.0,
+        1710.0,
+        3078.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 40.0,
+      "max_mana": 100.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Can You Dig It?",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Scuttlecrab18",
+      "params": {
+        "Damage": [
+          50.0,
+          75.0,
+          112.5
+        ],
+        "Heal": [
+          325.0,
+          400.0,
+          675.0
+        ],
+        "BurrowDurability": 0.15,
+        "BurrowDuration": 3.0,
+        "TraitHealthThreshold": 0.5,
+        "TraitPercentHeal": 0.15
+      }
+    }
+  },
+  {
+    "id": "DA_18_Azir",
+    "display_name": "Azir",
+    "cost": 3,
+    "traits": [
+      "DA_18_Blackthorn",
+      "DA_18_Executioner",
+      "DA_18_Summoner"
+    ],
+    "role": "Marksman",
+    "stats": {
+      "health": [
+        650.0,
+        1170.0,
+        2106.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        30.0,
+        45.0,
+        67.5
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 35.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Arise!",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Azir",
+      "params": {
+        "Damage": [
+          46.0,
+          69.0,
+          110.0
+        ],
+        "AzirNative": {
+          "Version": 1,
+          "Damage": [
+            46.0,
+            69.0,
+            110.0
+          ],
+          "SoldierDataID": "DA_18_AzirSoldier",
+          "Soldiers": 2,
+          "Commands": 6,
+          "FinalCallbacks": 2,
+          "CommandASFactor": 2.5,
+          "CommandRangeBonus": 8.0,
+          "DamageSourceTag": "Damage.Source.Unit.Summon",
+          "AttackApplyingDamageTags": [
+            "Damage.Specifiers.AppliesOnSpell",
+            "Damage.Specifiers.AppliesOnAttack"
+          ],
+          "SpellOnlyDamageTags": [
+            "Damage.Specifiers.AppliesOnSpell"
+          ],
+          "DamageCritCondition": "Damage.CritCondition.RollIfCanSpellCrit",
+          "CastPhaseDuration": 0.80008286,
+          "RiseDelay": 0.2993099018124818,
+          "CastUnlockDelay": 0.7913196324427059,
+          "CommandEnableEvent": "DefaultPhaseBegin",
+          "CastSpeedClamp": [
+            1.0,
+            2.0
+          ],
+          "BaseAttackSpeed": 0.75,
+          "SoldierAttackDelay": 0.33652034958652,
+          "DashThreshold": 250.0,
+          "DashEventDelay": 0.131452276722694,
+          "DashMoveSpeed": 2500.0,
+          "SoldierDespawnDelay": 0.8148937174042501,
+          "CornerCount": 6,
+          "CornerAngleDegrees": 60.0,
+          "CornerRadiusSlotFactor": 0.5,
+          "CornerIndexStep": 2,
+          "InitialApplyOnHit": true,
+          "CompanionOutgoingMultiplier": 1.0,
+          "NativeDefaultBoardSlotSize": 214.0
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_18_Cassiopeia",
+    "display_name": "Cassiopeia",
+    "cost": 3,
+    "traits": [
+      "DA_18_Coven",
+      "DA_18_Spellweaver"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        650.0,
+        1170.0,
+        2106.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        30.0,
+        45.0,
+        67.5
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 30.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Noxious Blast",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Cassiopeia",
+      "params": {
+        "Damage": [
+          425.0,
+          630.0,
+          1020.0
+        ],
+        "Duration": 15.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Diana",
+    "display_name": "Diana",
+    "cost": 3,
+    "traits": [
+      "DA_18_Lunar",
+      "DA_18_Slayer",
+      "DA_18_Vanguard"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 50.0,
+      "magic_resist": 50.0,
+      "attack_damage": [
+        30.0,
+        45.0,
+        67.5
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Pale Barrier",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Diana",
+      "params": {
+        "Damage": [
+          75.0,
+          115.0,
+          180.0
+        ],
+        "Shield": [
+          150.0,
+          275.0,
+          500.0
+        ],
+        "ShieldDuration": 2.0,
+        "NumOrbs": 6.0,
+        "OrbRangeHexes": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Hecarim",
+    "display_name": "Hecarim",
+    "cost": 3,
+    "traits": [
+      "DA_18_Elderwood",
+      "DA_18_Vanguard"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1100.0,
+        1980.0,
+        3564.0
+      ],
+      "armor": 50.0,
+      "magic_resist": 50.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 110.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Spirit of Dread",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Hecarim",
+      "params": {
+        "Heal": [
+          375.0,
+          475.0,
+          685.0
+        ],
+        "Damage": [
+          80.0,
+          120.0,
+          195.0
+        ],
+        "StunDuration": [
+          1.5,
+          1.5,
+          1.75
+        ],
+        "Resists": 50.0,
+        "Duration": 3.0,
+        "NumEnemies": 3.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_KhaZix",
+    "display_name": "Kha'Zix",
+    "cost": 3,
+    "traits": [
+      "DA_18_Rival"
+    ],
+    "role": "Assassin",
+    "stats": {
+      "health": [
+        950.0,
+        1710.0,
+        3078.0
+      ],
+      "armor": 55.0,
+      "magic_resist": 55.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.85,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 25.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Taste Their Fear",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_KhaZix",
+      "params": {
+        "Damage": [
+          265.0,
+          370.0,
+          535.0
+        ],
+        "IsolatedDamage": [
+          285.0,
+          410.0,
+          605.0
+        ],
+        "LeapRangeHexes": 3.0,
+        "IsolateManaGrant": 10.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_MasterYi_AD",
+    "display_name": "Master Yi",
+    "cost": 3,
+    "traits": [
+      "DA_18_Blossom",
+      "DA_18_Adaptor"
+    ],
+    "role": "Specialist",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 55.0,
+      "magic_resist": 55.0,
+      "attack_damage": [
+        60.0,
+        90.0,
+        135.0
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 3.0,
+      "mana_per_attack": 0.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Wuju Style",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_MasterYi_AD",
+      "params": {
+        "AttackSpeed": 0.03,
+        "CastProfile": "passive",
+        "DoubleStrikeAttackCount": 3,
+        "SecondStrikeDelayAttackFraction": 0.2,
+        "DoubleStrikeAttackSpeedFlat": 0.12,
+        "DoubleStrikeAttackSpeedAPRatio": 0.03,
+        "TakedownMovementSpeedBonus": 500.0,
+        "TakedownMovementSpeedDuration": 3.0,
+        "BaseMovementSpeed": 500.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Rammus",
+    "display_name": "Rammus",
+    "cost": 3,
+    "traits": [
+      "DA_18_Sprykin",
+      "DA_18_Defender"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1100.0,
+        1980.0,
+        3564.0
+      ],
+      "armor": 50.0,
+      "magic_resist": 50.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 80.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Defensive Ball Curl",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Rammus",
+      "params": {
+        "Shield": [
+          400.0,
+          550.0,
+          725.0
+        ],
+        "Damage": [
+          0.5,
+          0.75,
+          1.2
+        ],
+        "Duration": 4.0,
+        "ArmorMR": 60.0,
+        "DamageHexRange": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Rengar",
+    "display_name": "Rengar",
+    "cost": 3,
+    "traits": [
+      "DA_18_Rival"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 55.0,
+      "magic_resist": 55.0,
+      "attack_damage": [
+        60.0,
+        90.0,
+        135.0
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 1,
+      "starting_mana": 10.0,
+      "max_mana": 50.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Savagery",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Rengar",
+      "params": {
+        "Damage": [
+          255.0,
+          385.0,
+          615.0
+        ],
+        "MinimumHeal": [
+          60.0,
+          90.0,
+          150.0
+        ],
+        "MaximumHeal": [
+          120.0,
+          180.0,
+          300.0
+        ],
+        "JumpHexRange": 3.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Tristana",
+    "display_name": "Tristana",
+    "cost": 3,
+    "traits": [
+      "DA_18_Fae",
+      "DA_18_Sprykin",
+      "DA_18_Hunter"
+    ],
+    "role": "Marksman",
+    "stats": {
+      "health": [
+        650.0,
+        1170.0,
+        2106.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        55.0,
+        82.5,
+        123.75
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 60.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Explosive Charge",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Tristana",
+      "params": {
+        "AttackSpeed": 0.2,
+        "Damage": [
+          160.0,
+          240.0,
+          385.0
+        ],
+        "BonusDamagePerAttack": [
+          10.0,
+          15.0,
+          25.0
+        ],
+        "Duration": 4.0,
+        "BaseAttackSpeed": 0.4,
+        "ExplosionHexRadius": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_CrimsonRaptor18",
+    "display_name": "Mama Beak",
+    "cost": 3,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Summoner",
+      "DA_18_Rapidfire"
+    ],
+    "role": "Marksman",
+    "stats": {
+      "health": [
+        650.0,
+        1170.0,
+        2106.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        55.0,
+        82.5,
+        123.75
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 20.0,
+      "max_mana": 60.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Flock Family",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_CrimsonRaptor18",
+      "params": {
+        "Duration": 5.0,
+        "Damage": [
+          22.0,
+          33.0,
+          48.0
+        ],
+        "ArmorReduc": 2,
+        "MamaNative": {
+          "Version": 1,
+          "NativeDefaultBoardSlotSize": 214,
+          "APNormalizer": 100,
+          "Damage": [
+            22,
+            33,
+            48,
+            82
+          ],
+          "NativeAttackDamageBase": [
+            55,
+            82.5,
+            123.75,
+            185.625
+          ],
+          "ChildDataID": "DA_18_CrimsonRaptor_Mini",
+          "ChildCount": 4,
+          "DurationAPCoefficient": 5,
+          "CastDuration": 0.8605876,
+          "SpawnDelay": 0.27421909586292004,
+          "CastUnlockDelay": 0.8605876,
+          "CastSpeedClamp": [
+            1,
+            2
+          ],
+          "NativeMaximumAttackSpeed": 5,
+          "NativeBaseAttackSpeed": 0.75,
+          "AttackStartDelayFraction": 0.1,
+          "AttackLaunchFraction": 0.24091953,
+          "AttackPhaseDuration": 1.5,
+          "AttackLoopCount": -1,
+          "ParentAttackLoopCount": 500,
+          "ProjectileMoveSpeed": 2500,
+          "DespawnDelay": 0.99764574,
+          "ArmorReduction": 2,
+          "SummonerDamageMultByLevel": [
+            1,
+            1.45,
+            1.675,
+            1.7
+          ],
+          "DamageSourceTag": "Damage.Source.Unit",
+          "DamageTags": [
+            "Damage.Specifiers.AppliesOnSpell"
+          ],
+          "DamageCritCondition": "Damage.CritCondition.RollIfCanSpellCrit"
+        },
+        "NativeOwnedCastLock": true
+      }
+    }
+  },
+  {
+    "id": "DA_Fiddlesticks18",
+    "display_name": "Fiddlesticks",
+    "cost": 3,
+    "traits": [
+      "DA_FloraFatalis18",
+      "DA_18_Defender",
+      "DA_18_Spellweaver"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1000.0,
+        1800.0,
+        3240.0
+      ],
+      "armor": 55.0,
+      "magic_resist": 55.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 90.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Harvest",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Fiddlesticks18",
+      "params": {
+        "Heal": [
+          410.0,
+          485.0,
+          850.0
+        ],
+        "Damage": [
+          70.0,
+          105.0,
+          170.0
+        ],
+        "NumTargets": 3.0,
+        "MRReduction": 10.0,
+        "CastDuration": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_KogMaw18_AD",
+    "display_name": "Kog'Maw",
+    "cost": 3,
+    "traits": [
+      "DA_18_Caustic",
+      "DA_18_Adaptor",
+      "DA_18_Invoker"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        650.0,
+        1170.0,
+        2106.0
+      ],
+      "armor": 35.0,
+      "magic_resist": 35.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 4,
+      "starting_mana": 15.0,
+      "max_mana": 55.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Raining Artillery",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_KogMaw18_AD",
+      "params": {
+        "APDamage": [
+          20.0,
+          30.0,
+          50.0
+        ],
+        "Damage": [
+          145.0,
+          220.0,
+          375.0
+        ],
+        "LowHealthDamage": 1.4,
+        "ADBonusDamageThreshold": 0.5
+      }
+    }
+  },
+  {
+    "id": "DA_Krug18",
+    "display_name": "Krug",
+    "cost": 3,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Brawler"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1100.0,
+        1980.0,
+        3564.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        55.0,
+        82.5,
+        123.75
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 80.0,
+      "max_mana": 135.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Rock and Roll",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Krug18",
+      "params": {
+        "KrugletteHealth": [
+          50.0,
+          100.0,
+          180.0
+        ],
+        "BonusHealth": [
+          175.0,
+          225.0,
+          325.0
+        ],
+        "Damage": [
+          135.0,
+          200.0,
+          335.0
+        ],
+        "RollMaxHealthFraction": 0.08,
+        "KrugNative": {
+          "Version": 1,
+          "NativeDefaultBoardSlotSize": 214,
+          "APNormalizer": 100,
+          "GrowthHP": [
+            175,
+            225,
+            325,
+            425
+          ],
+          "Damage": [
+            135,
+            200,
+            335,
+            500
+          ],
+          "NativeAttackDamageBase": [
+            55,
+            82.5,
+            123.75,
+            185.625
+          ],
+          "HealthDamageRatio": 0.08,
+          "CastDuration": 1.7333333,
+          "HitDelay": 0.664556260553405,
+          "CastUnlockDelay": 1.7333333,
+          "ChildDataID": "DA_Krug18_MiniKrug",
+          "ChildCount": 2,
+          "ChildBaseHP": [
+            50,
+            100,
+            180,
+            300
+          ],
+          "ChildHealthRatio": 0.12,
+          "SlateShieldHealthRatio": 0.08,
+          "SlateTravelDelay": 0.75,
+          "SlateIncludesSource": false,
+          "SlateIncludesDead": false,
+          "DamageSourceTag": "Damage.Source.Unit",
+          "DamageTags": [
+            "Damage.Specifiers.AppliesOnSpell"
+          ],
+          "DamageCritCondition": "Damage.CritCondition.RollIfCanSpellCrit"
+        },
+        "NativeOwnedCastLock": true
+      }
+    }
+  },
+  {
+    "id": "DA_Vi18",
+    "display_name": "Vi",
+    "cost": 3,
+    "traits": [
+      "DA_Primal18",
+      "DA_Juggernaut18"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1100.0,
+        1980.0,
+        3564.0
+      ],
+      "armor": 50.0,
+      "magic_resist": 50.0,
+      "attack_damage": [
+        45.0,
+        67.5,
+        101.25
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 60.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Furious Fists",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Vi18",
+      "params": {
+        "PassiveHeal": 0.02,
+        "Heal": [
+          200.0,
+          265.0,
+          360.0
+        ],
+        "AttackSpeed": [
+          1.85,
+          2.0,
+          2.25
+        ],
+        "BonusAttackSpeed": [
+          0.85,
+          1.0,
+          1.25
+        ],
+        "SpellDurability": 0.15,
+        "SpellDuration": 3.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Ahri",
+    "display_name": "Ahri",
+    "cost": 4,
+    "traits": [
+      "DA_18_Blossom",
+      "DA_18_Spellweaver"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 4,
+      "starting_mana": 20.0,
+      "max_mana": 100.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Spirit Bomb",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Ahri",
+      "params": {
+        "Damage": [
+          455.0,
+          685.0,
+          3500.0
+        ],
+        "AbilityCenterHexRange": 4.0,
+        "HexRadius": 3.0,
+        "HexPercentDamageFalloffTooltip": 0.21
+      }
+    }
+  },
+  {
+    "id": "DA_18_Aphelios",
+    "display_name": "Aphelios",
+    "cost": 4,
+    "traits": [
+      "DA_18_Lunar",
+      "DA_18_Rapidfire"
+    ],
+    "role": "Marksman",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        60.0,
+        90.0,
+        135.0
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 4,
+      "starting_mana": 20.0,
+      "max_mana": 70.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Moonlight's Onslaught",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Aphelios",
+      "params": {
+        "Swipes": 5.0,
+        "SwipeDamage": [
+          70.0,
+          105.0,
+          850.0
+        ],
+        "APBlastDamage": [
+          40.0,
+          60.0,
+          225.0
+        ],
+        "BlastDamage": [
+          450.0,
+          675.0,
+          5000.0
+        ],
+        "Duration": 2.0,
+        "AoEHexRange": 2.0,
+        "BonusAttackSpeedPerSwipe": 0.2
+      }
+    }
+  },
+  {
+    "id": "DA_18_Ezreal",
+    "display_name": "Ezreal",
+    "cost": 4,
+    "traits": [
+      "DA_18_Elderwood",
+      "DA_18_Executioner"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        45.0,
+        67.5,
+        101.25
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 30.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Forest's Flurry",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Ezreal",
+      "params": {
+        "Damage": [
+          250.0,
+          375.0,
+          1200.0
+        ],
+        "AttackSpeed": [
+          0.3,
+          0.3,
+          1.0
+        ],
+        "EmpoweredDamage": [
+          385.0,
+          580.0,
+          2500.0
+        ],
+        "EmpoweredCastInterval": 4.0,
+        "DamageReductionPerHit": 0.25,
+        "MinDamagePercent": 0.5
+      }
+    }
+  },
+  {
+    "id": "DA_18_Lillia",
+    "display_name": "Lillia",
+    "cost": 4,
+    "traits": [
+      "DA_18_Fae",
+      "DA_18_Defender"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1300.0,
+        2340.0,
+        4212.0
+      ],
+      "armor": 60.0,
+      "magic_resist": 60.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 40.0,
+      "max_mana": 140.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Lilting Lullaby",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Lillia",
+      "params": {
+        "Heal": [
+          350.0,
+          525.0,
+          800.0
+        ],
+        "Damage": [
+          90.0,
+          135.0,
+          2000.0
+        ],
+        "SleepDuration": [
+          1.5,
+          1.75,
+          8.0
+        ],
+        "NumEnemiesToFireAt": 4.0,
+        "DamageNeededToAwaken": 1000.0,
+        "WakeupDamage": 0.1
+      }
+    }
+  },
+  {
+    "id": "DA_18_Malphite",
+    "display_name": "Malphite",
+    "cost": 4,
+    "traits": [
+      "DA_18_Blackthorn",
+      "DA_18_Battlemage"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1300.0,
+        2340.0,
+        4212.0
+      ],
+      "armor": 70.0,
+      "magic_resist": 70.0,
+      "attack_damage": [
+        70.0,
+        105.0,
+        157.5
+      ],
+      "attack_speed": 0.55,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 80.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Petrified Bark",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Malphite",
+      "params": {
+        "Shield": [
+          700.0,
+          850.0,
+          2000.0
+        ],
+        "APDamage": [
+          40.0,
+          60.0,
+          2000.0
+        ],
+        "Damage": [
+          0.3,
+          0.45,
+          9.99
+        ],
+        "ShieldDuration": 4.0,
+        "AoEHexRange": [
+          2.0,
+          2.0,
+          3.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_18_Morgana",
+    "display_name": "Morgana",
+    "cost": 4,
+    "traits": [
+      "DA_18_Coven",
+      "DA_18_Invoker"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        1100.0,
+        1980.0,
+        3564.0
+      ],
+      "armor": 60.0,
+      "magic_resist": 60.0,
+      "attack_damage": [
+        45.0,
+        67.5,
+        101.25
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 2,
+      "starting_mana": 0.0,
+      "max_mana": 65.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Withering Curse",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Morgana",
+      "params": {
+        "InitialDamage": [
+          60.0,
+          90.0,
+          500.0
+        ],
+        "ZoneDamage": [
+          33.0,
+          50.0,
+          500.0
+        ],
+        "CurseBonusDamage": [
+          22.0,
+          33.0,
+          240.0
+        ],
+        "Omnivamp": 0.25,
+        "NumEnemiesCursed": 3.0,
+        "SpellDuration": 4.0,
+        "HexRangeAOE": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Sett",
+    "display_name": "Sett",
+    "cost": 4,
+    "traits": [
+      "DA_18_Blossom",
+      "DA_18_Brawler"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1200.0,
+        2160.0,
+        3888.0
+      ],
+      "armor": 60.0,
+      "magic_resist": 60.0,
+      "attack_damage": [
+        80.0,
+        120.0,
+        180.0
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 60.0,
+      "max_mana": 135.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Haymaker",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Sett",
+      "params": {
+        "Heal": [
+          225.0,
+          275.0,
+          2000.0
+        ],
+        "Damage": [
+          150.0,
+          225.0,
+          5000.0
+        ],
+        "ManaHPThreshold": 0.4,
+        "ManaGrant": 100.0,
+        "HealHPPercent": 0.12,
+        "DamageHPPercent": 0.06
+      }
+    }
+  },
+  {
+    "id": "DA_18_Sivir",
+    "display_name": "Sivir",
+    "cost": 4,
+    "traits": [
+      "DA_Primal18",
+      "DA_18_Hunter"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Boomerang Blade",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Sivir",
+      "params": {
+        "APDamage": [
+          15.0,
+          20.0,
+          100.0
+        ],
+        "Damage": [
+          190.0,
+          285.0,
+          1050.0
+        ],
+        "BounceDamage": [
+          0.2,
+          0.2,
+          0.4
+        ],
+        "NumBounces": 8.0,
+        "BonusKillBounces": [
+          3.0,
+          3.0,
+          6.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_18_Soraka",
+    "display_name": "Soraka",
+    "cost": 4,
+    "traits": [
+      "DA_FloraFatalis18",
+      "DA_18_Executioner"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        30.0,
+        45.0,
+        67.5
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 30.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Starcall",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Soraka",
+      "params": {
+        "Damage": [
+          225.0,
+          335.0,
+          1000.0
+        ],
+        "SecondaryDamage": [
+          100.0,
+          150.0,
+          1000.0
+        ],
+        "NumAdditionalStars": 3.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Zyra",
+    "display_name": "Zyra",
+    "cost": 4,
+    "traits": [
+      "DA_18_ZyraUniqueTrait",
+      "DA_18_Summoner"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 45.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Rampant Growth",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Zyra",
+      "params": {
+        "Damage": [
+          35.0,
+          53.0,
+          225.0
+        ],
+        "ZyraNative": {
+          "Version": 1,
+          "Damage": [
+            35.0,
+            53.0,
+            225.0
+          ],
+          "PlantDataID": "DA_18_Zyra_ThornSpitter",
+          "PlantCount": [
+            2,
+            2,
+            4
+          ],
+          "BaseShotBudget": 10,
+          "DamageSourceTag": "Damage.Source.Unit.Summon",
+          "DamageTags": [
+            "Damage.Specifiers.AppliesOnSpell"
+          ],
+          "DamageCritCondition": "Damage.CritCondition.RollIfCanSpellCrit",
+          "CastSpawnDelay": 0.421793352,
+          "CastUnlockDelay": 1.2,
+          "PlantReadyDelay": 1.0,
+          "ShotPeriod": 0.8502976,
+          "ShotLaunchOffset": 0.242284716465408,
+          "TargetRetryDelay": 0.5,
+          "RetireDelay": 1.25,
+          "ProjectileMoveSpeed": 2500.0,
+          "PointsPerSide": 12,
+          "HorizontalOffset": 825.0,
+          "VerticalOffset": 750.0,
+          "PositionJitterXY": 15.0,
+          "NativeDefaultBoardSlotSize": 214.0,
+          "TargetsPerPlant": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_Amumu18",
+    "display_name": "Amumu",
+    "cost": 4,
+    "traits": [
+      "DA_18_Inferno",
+      "DA_Juggernaut18"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1300.0,
+        2340.0,
+        4212.0
+      ],
+      "armor": 60.0,
+      "magic_resist": 60.0,
+      "attack_damage": [
+        70.0,
+        105.0,
+        157.5
+      ],
+      "attack_speed": 0.7,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 125.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Tantrum",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Amumu18",
+      "params": {
+        "Heal": [
+          20.0,
+          25.0,
+          100.0
+        ],
+        "PassiveDamage": [
+          12.0,
+          18.0,
+          150.0
+        ],
+        "Damage": [
+          100.0,
+          150.0,
+          2000.0
+        ],
+        "StunDuration": [
+          1.0,
+          1.0,
+          6.0
+        ],
+        "PassiveHexRadius": 1.0,
+        "BigHexRadius": 2.0,
+        "HealHPPercent": [
+          0.025,
+          0.025,
+          0.04
+        ],
+        "BurningBonusStunDuration": [
+          0.5,
+          0.5,
+          3.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_Brambleback18",
+    "display_name": "Brambleback",
+    "cost": 4,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Slayer"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        1100.0,
+        1980.0,
+        3564.0
+      ],
+      "armor": 65.0,
+      "magic_resist": 65.0,
+      "attack_damage": [
+        120.0,
+        180.0,
+        270.0
+      ],
+      "attack_speed": 0.55,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Crimson Fury",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Brambleback18",
+      "params": {
+        "LeapDamage": [
+          155.0,
+          235.0,
+          1000.0
+        ],
+        "BonusAttackDamage": [
+          0.8,
+          0.8,
+          3.0
+        ],
+        "ArmorIgnore": [
+          0.3,
+          0.3,
+          0.7
+        ],
+        "Duration": 8,
+        "TraitMaxHealthHeal": 0.04,
+        "BrambleNative": {
+          "Version": 1,
+          "OrdinaryDamage": [
+            120.0,
+            180.0,
+            270.0
+          ],
+          "LeapDamage": [
+            155.0,
+            235.0,
+            1000.0
+          ],
+          "BonusAD": [
+            0.8,
+            0.8,
+            3.0
+          ],
+          "ArmorIgnoreFlat": 0.2,
+          "ArmorIgnoreAP": [
+            0.25,
+            0.25,
+            0.7
+          ],
+          "FrenzyDuration": 8.0,
+          "CastUnlockDelay": 0.8401922749999999,
+          "JumpDuration": 0.6997789,
+          "JumpHitDelay": 0.184556088958524,
+          "JumpUnlockDelay": 0.70593846050956,
+          "JumpAttackSpeedClamp": [
+            1.0,
+            3.0
+          ],
+          "NativeBaseAttackSpeed": 0.55,
+          "MinimumAfterAttack": 0.05,
+          "BurnFraction": 0.01,
+          "BurnDuration": 4.0,
+          "BurnPeriod": 1.0,
+          "HealMaxHPFraction": 0.04,
+          "DamageSourceTag": "Damage.Source.Unit",
+          "BurnSourceTag": "Damage.Source.Item",
+          "BurnAllowsOmnivamp": false,
+          "BurnResetPeriod": false
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_Nidalee18_AP",
+    "display_name": "Nidalee",
+    "cost": 4,
+    "traits": [
+      "DA_Primal18",
+      "DA_18_Adaptor"
+    ],
+    "role": "Marksman",
+    "stats": {
+      "health": [
+        850.0,
+        1530.0,
+        2754.0
+      ],
+      "armor": 30.0,
+      "magic_resist": 30.0,
+      "attack_damage": [
+        35.0,
+        52.5,
+        78.75
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 45.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Javelin Toss",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Nidalee18_AP",
+      "params": {
+        "Damage": [
+          170.0,
+          255.0,
+          2000.0
+        ],
+        "FinalDamage": [
+          330.0,
+          500.0,
+          3000.0
+        ],
+        "BonusAttackSpeed": 1.5,
+        "NumEmpoweredAttacks": 3.0
+      }
+    }
+  },
+  {
+    "id": "DA_Sentinel18",
+    "display_name": "Sentinel",
+    "cost": 4,
+    "traits": [
+      "DA_Riftbeast18",
+      "DA_18_Vanguard",
+      "DA_18_Invoker"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1300.0,
+        2340.0,
+        4212.0
+      ],
+      "armor": 60.0,
+      "magic_resist": 60.0,
+      "attack_damage": [
+        75.0,
+        112.5,
+        168.75
+      ],
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "starting_mana": 60.0,
+      "max_mana": 150.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Azure Shockwave",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Sentinel18",
+      "params": {
+        "Shield": [
+          350.0,
+          450.0,
+          2000.0
+        ],
+        "Damage": [
+          100.0,
+          150.0,
+          3500.0
+        ],
+        "ShieldMaxHealthFraction": 0.1,
+        "ShieldDuration": 4,
+        "ManaReaveFlat": 10,
+        "TraitAlliesManaRegen": 2,
+        "SentinelNative": {
+          "Version": 1,
+          "NativeDefaultBoardSlotSize": 214,
+          "APNormalizer": 100,
+          "Shield": [
+            350,
+            450,
+            2000,
+            5000
+          ],
+          "Damage": [
+            100,
+            150,
+            3500,
+            9999
+          ],
+          "ShieldHealthRatio": 0.1,
+          "ShieldDuration": 4,
+          "RawKnockupDuration": [
+            1,
+            1.25,
+            8,
+            8
+          ],
+          "KnockupEffectLevel": 1,
+          "KnockupDuration": 1,
+          "ManaReaveFlat": 10,
+          "BlueManaRegen": 2,
+          "BlueStackLimit": 99,
+          "CastDuration": 1.9969311,
+          "WaveStartDelay": 0.550019365753152,
+          "CastUnlockDelay": 1.6967673940312502,
+          "LineLength": 2200,
+          "LineWidth": 300,
+          "ProjectileMoveSpeed": 1500,
+          "ProjectileHalfLength": 50,
+          "ProjectileHalfWidth": 150,
+          "ProjectileLinger": 1,
+          "BlueIncludesSource": true,
+          "BlueIncludesDead": false,
+          "DamageSourceTag": "Damage.Source.Unit",
+          "DamageTags": [
+            "Damage.Specifiers.AppliesOnSpell",
+            "Damage.Specifiers.AOE"
+          ],
+          "DamageCritCondition": "Damage.CritCondition.RollIfCanSpellCrit"
+        },
+        "NativeOwnedCastLock": true
+      }
+    }
+  },
+  {
+    "id": "DA_18_Alune",
+    "display_name": "Alune",
+    "cost": 5,
+    "traits": [
+      "DA_AluneUniqueTrait18",
+      "DA_18_Lunar",
+      "DA_18_Spellweaver"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 4,
+      "starting_mana": 0.0,
+      "max_mana": 35.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Moonfall",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Alune",
+      "params": {
+        "Damage": [
+          55.0,
+          83.0,
+          500.0
+        ],
+        "FullMoonDamage": [
+          2350.0,
+          3600.0,
+          7500.0
+        ],
+        "MagicDamage": [
+          380.0,
+          570.0,
+          900.0
+        ],
+        "ShredDuration": 6.0,
+        "ShredPercent": 20.0,
+        "PrimaryMagicDamage": [
+          160.0,
+          240.0,
+          380.0
+        ],
+        "AttackSpeed": [
+          0.2,
+          0.25,
+          0.3
+        ],
+        "AttackSpeedDuration": 5.0,
+        "NumMoonshards": 9.0,
+        "NumEnemies": 3.0,
+        "MoonshardInterval": 0.1,
+        "ShardFireDelay": 0.7403096398019301,
+        "MoonfallImpactDelay": 2.0086207325582723,
+        "MoonfallCastDuration": 3.80483801321897,
+        "FinalMoonDamageFraction": 0.35,
+        "ThreeStarMoonCount": 50,
+        "ThreeStarMoonInterval": 1.0,
+        "ThreeStarStunDuration": 5.0,
+        "ThreeStarLevelThreshold": 2.5
+      }
+    }
+  },
+  {
+    "id": "DA_18_Ashe",
+    "display_name": "Ashe",
+    "cost": 5,
+    "traits": [
+      "DA_18_Blossom",
+      "DA_18_Hunter"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        75.0,
+        112.5,
+        168.75
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 6,
+      "starting_mana": 20.0,
+      "max_mana": 80.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Spirit Rift",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Ashe",
+      "params": {
+        "Damage": [
+          465.0,
+          700.0,
+          1000.0
+        ],
+        "APRiftDamage": [
+          2.0,
+          3.0,
+          20.0
+        ],
+        "RiftDamage": [
+          9.0,
+          14.0,
+          200.0
+        ],
+        "RiftMaxHealthDamage": [
+          0.02,
+          0.03,
+          0.1
+        ],
+        "TrailDuration": [
+          3.0,
+          3.0,
+          20.0
+        ],
+        "DamageFalloffPerEnemy": [
+          0.8,
+          0.8,
+          0.4
+        ],
+        "MinDamagePercent": 0.2,
+        "ChillPercent": 0.2
+      }
+    }
+  },
+  {
+    "id": "DA_18_ElderDragon",
+    "display_name": "Elder Dragon",
+    "cost": 5,
+    "traits": [
+      "DA_18_ApexPredator",
+      "DA_Riftbeast18"
+    ],
+    "role": "Fighter",
+    "stats": {
+      "health": [
+        1800.0,
+        3240.0,
+        5832.0
+      ],
+      "armor": 75.0,
+      "magic_resist": 75.0,
+      "attack_damage": [
+        125.0,
+        187.5,
+        281.25
+      ],
+      "attack_speed": 0.5,
+      "attack_range": 2,
+      "starting_mana": 20.0,
+      "max_mana": 60.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Heat Without Equal",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_ElderDragon",
+      "params": {
+        "APDamage": [
+          20.0,
+          30.0,
+          200.0
+        ],
+        "Damage": [
+          285.0,
+          435.0,
+          7000.0
+        ],
+        "AttackAoERatio": [
+          0.75,
+          0.75,
+          1.0
+        ],
+        "TraitExecuteThreshold": 0.12
+      }
+    },
+    "team_slots": 2,
+    "trait_contributions": {
+      "DA_Riftbeast18": 2
+    }
+  },
+  {
+    "id": "DA_18_GnarSmall",
+    "display_name": "Gnar",
+    "cost": 5,
+    "traits": [
+      "DA_18_Elderwood",
+      "DA_18_Sprykin",
+      "DA_18_Brawler"
+    ],
+    "role": "Specialist",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 55.0,
+      "magic_resist": 55.0,
+      "attack_damage": [
+        100.0,
+        150.0,
+        225.0
+      ],
+      "attack_speed": 0.9,
+      "attack_range": 2,
+      "starting_mana": 0.0,
+      "max_mana": 70.0,
+      "mana_per_attack": 0.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Rage Gene",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_GnarSmall",
+      "params": {
+        "LeapDamage": [
+          100.0,
+          150.0,
+          2000.0
+        ],
+        "ResistanceReduction": [
+          15.0,
+          20.0,
+          250.0
+        ],
+        "TransformHealth": [
+          400.0,
+          600.0,
+          15000.0
+        ],
+        "Damage": [
+          380.0,
+          570.0,
+          9000.0
+        ],
+        "SecondaryDamage": [
+          135.0,
+          205.0,
+          4500.0
+        ],
+        "RagePerSecond": [
+          5,
+          5,
+          50
+        ],
+        "RagePerAttack": [
+          5,
+          5,
+          20
+        ],
+        "TransformSearchRadius": 3,
+        "TransformHexRadius": [
+          2,
+          2,
+          10
+        ],
+        "StunDuration": [
+          1,
+          1,
+          15
+        ],
+        "ResourceKind": "rage"
+      }
+    }
+  },
+  {
+    "id": "DA_18_Ivern",
+    "display_name": "Ivern",
+    "cost": 5,
+    "traits": [
+      "DA_18_Greenfather"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        1000.0,
+        1800.0,
+        3240.0
+      ],
+      "armor": 55.0,
+      "magic_resist": 55.0,
+      "attack_damage": [
+        60.0,
+        90.0,
+        135.0
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 3,
+      "starting_mana": 50.0,
+      "max_mana": 80.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Triggerseed",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Ivern",
+      "params": {
+        "ShieldAmount": [
+          185.0,
+          350.0,
+          3000.0
+        ],
+        "DamageAmp": [
+          0.1,
+          0.15,
+          1.0
+        ],
+        "Damage": [
+          155.0,
+          235.0,
+          2000.0
+        ],
+        "NumAlliesToShield": [
+          2.0,
+          2.0,
+          10.0
+        ],
+        "ShieldDuration": 6.0,
+        "CastThreshold": 6.0,
+        "AttackSpeed": 1.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Kennen",
+    "display_name": "Kennen",
+    "cost": 5,
+    "traits": [
+      "DA_18_Inferno",
+      "DA_18_Executioner"
+    ],
+    "role": "Assassin",
+    "stats": {
+      "health": [
+        1200.0,
+        2160.0,
+        3888.0
+      ],
+      "armor": 60.0,
+      "magic_resist": 60.0,
+      "attack_damage": [
+        50.0,
+        75.0,
+        112.5
+      ],
+      "attack_speed": 0.85,
+      "attack_range": 2,
+      "starting_mana": 0.0,
+      "max_mana": 40.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Firestorm",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Kennen",
+      "params": {
+        "Shield": [
+          250.0,
+          350.0,
+          3000.0
+        ],
+        "Damage": [
+          80.0,
+          120.0,
+          1500.0
+        ],
+        "FirestormDamage": [
+          475.0,
+          715.0,
+          5000.0
+        ],
+        "APPerBurningEnemy": 15.0,
+        "ShieldDuration": 2.5,
+        "FirestormHexRadius": 2.0,
+        "FirestormDuration": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_18_Maokai",
+    "display_name": "Maokai",
+    "cost": 5,
+    "traits": [
+      "DA_18_Maokai_UniqueTrait",
+      "DA_Juggernaut18"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1150.0,
+        2070.0,
+        3726.0
+      ],
+      "armor": 60.0,
+      "magic_resist": 60.0,
+      "attack_damage": [
+        80.0,
+        120.0,
+        180.0
+      ],
+      "attack_speed": 0.65,
+      "attack_range": 1,
+      "starting_mana": 30.0,
+      "max_mana": 100.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Sow the Seeds",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_18_Maokai",
+      "params": {
+        "SaplingDamage": [
+          0.07,
+          0.07,
+          0.75
+        ],
+        "SaplingsonDeath": [
+          3.0,
+          5.0,
+          10.0
+        ],
+        "ActiveDamage": [
+          0.06,
+          0.06,
+          1.0
+        ],
+        "Heal": [
+          330.0,
+          400.0,
+          2000.0
+        ],
+        "DamageMitigatedPerSapling": [
+          650.0,
+          650.0,
+          300.0
+        ],
+        "ActiveMissingHealthHeal": [
+          0.1,
+          0.1,
+          1.0
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_Draven18",
+    "display_name": "Draven",
+    "cost": 5,
+    "traits": [
+      "DA_DravenUniqueTrait18"
+    ],
+    "role": "Marksman",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 45.0,
+      "magic_resist": 45.0,
+      "attack_damage": [
+        48.0,
+        72.0,
+        108.0
+      ],
+      "attack_speed": 0.85,
+      "attack_range": 6,
+      "starting_mana": 0.0,
+      "max_mana": 110.0,
+      "mana_per_attack": 10.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Whirling Death",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Draven18",
+      "params": {
+        "BleedDamage": [
+          140.0,
+          210.0,
+          3000.0
+        ],
+        "OutgoingAxeDamage": [
+          100.0,
+          150.0,
+          400.0
+        ],
+        "ReturningAxeDamage": [
+          30.0,
+          45.0,
+          100.0
+        ],
+        "BleedDuration": 12.0,
+        "SpinningAxeChance": 0.12,
+        "SpinningAxeDamageRatio": [
+          0.5,
+          0.5,
+          9.0
+        ],
+        "SpinningAxeBleedStacks": 2.0,
+        "NumAxes": 2.0
+      }
+    }
+  },
+  {
+    "id": "DA_Lux18_Base",
+    "display_name": "Lux",
+    "cost": 5,
+    "traits": [
+      "DA_18_LuxUniqueTrait"
+    ],
+    "role": "Caster",
+    "stats": {
+      "health": [
+        900.0,
+        1620.0,
+        2916.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_damage": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "attack_speed": 0.8,
+      "attack_range": 6,
+      "starting_mana": 20.0,
+      "max_mana": 70.0,
+      "mana_per_attack": 7.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Final Spark",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Lux18_Base",
+      "params": {
+        "Damage": [
+          375.0,
+          565.0,
+          6500.0
+        ],
+        "ManaGrant": [
+          3.0,
+          3.0,
+          100.0
+        ],
+        "DamageReductionPerUnit": [
+          0.25,
+          0.25,
+          0.1
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_Taric18",
+    "display_name": "Taric",
+    "cost": 5,
+    "traits": [
+      "DA_Emerald18",
+      "DA_18_Vanguard"
+    ],
+    "role": "Tank",
+    "stats": {
+      "health": [
+        1300.0,
+        2340.0,
+        4212.0
+      ],
+      "armor": 65.0,
+      "magic_resist": 65.0,
+      "attack_damage": [
+        55.0,
+        82.5,
+        123.75
+      ],
+      "attack_speed": 0.75,
+      "attack_range": 1,
+      "starting_mana": 0.0,
+      "max_mana": 65.0,
+      "mana_per_attack": 5.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.4
+    },
+    "ability": {
+      "name": "Emerald Radiance",
+      "cast_mode": "mana",
+      "cooldown_seconds": null,
+      "effect_id": "ability_DA_Taric18",
+      "params": {
+        "Shield": [
+          75.0,
+          150.0,
+          10000.0
+        ],
+        "Heal": [
+          275.0,
+          450.0,
+          3000.0
+        ],
+        "Damage": [
+          100.0,
+          150.0,
+          1000.0
+        ],
+        "PassivePercentHealthThreshold": 0.5,
+        "PassiveHexRadius": 3.0,
+        "PassiveShieldDuration": [
+          3.0,
+          3.0,
+          99.0
+        ],
+        "PassiveShieldHPPercent": [
+          0.15,
+          0.15,
+          1.0
+        ],
+        "NumAttacks": 2.0
+      }
+    }
+  }
+]

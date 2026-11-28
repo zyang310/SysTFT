@@ -1,0 +1,5716 @@
+{
+ "AugmentRounds": [
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   2
+  ]
+ ],
+ "Carousel": {
+  "Champions": {
+   "Layouts": {
+    "DA_18_AllFours": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_AllThrees": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_AllTwos": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_FoursAndFives": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_MoreFives": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_Stage2_Normal": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_Stage3_Normal": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_Stage4_Normal": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 1
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_Stage5_Normal": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [
+         "DA_18_LuxUniqueTrait",
+         "DA_18_Lux_Coven",
+         "DA_18_Lux_Elderwood",
+         "DA_18_Lux_Fae",
+         "DA_18_Lux_Inferno",
+         "DA_18_Lux_Moonbeam",
+         "DA_18_Lux_Primal",
+         "DA_18_Lux_Sunbeam",
+         "DA_Lux18_Base",
+         "DA_Lux18_Blackthorn",
+         "DA_Lux18_Blossom"
+        ],
+        "Tier": 5
+       },
+       {
+        "Excluded": [],
+        "Tier": 4
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_ThreesAndFours": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 4
+       },
+       {
+        "Excluded": [],
+        "Tier": 3
+       }
+      ],
+      "Unique": false
+     }
+    ],
+    "DA_18_TwosAndThrees": [
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 2
+       },
+       {
+        "Excluded": [],
+        "Tier": 1
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Choices": [
+       {
+        "Excluded": [],
+        "Tier": 3
+       },
+       {
+        "Excluded": [],
+        "Tier": 2
+       }
+      ],
+      "Unique": false
+     }
+    ]
+   },
+   "Stages": {
+    "1": [
+     [
+      "DA_18_AllTwos",
+      5.0
+     ],
+     [
+      "DA_18_Stage2_Normal",
+      87.0
+     ],
+     [
+      "DA_18_TwosAndThrees",
+      5.0
+     ],
+     [
+      "DA_18_AllThrees",
+      3.0
+     ]
+    ],
+    "2": [
+     [
+      "DA_18_AllTwos",
+      5.0
+     ],
+     [
+      "DA_18_Stage2_Normal",
+      87.0
+     ],
+     [
+      "DA_18_TwosAndThrees",
+      5.0
+     ],
+     [
+      "DA_18_AllThrees",
+      3.0
+     ]
+    ],
+    "3": [
+     [
+      "DA_18_Stage3_Normal",
+      92.0
+     ],
+     [
+      "DA_18_AllThrees",
+      5.0
+     ],
+     [
+      "DA_18_ThreesAndFours",
+      3.0
+     ]
+    ],
+    "4": [
+     [
+      "DA_18_Stage4_Normal",
+      85.0
+     ],
+     [
+      "DA_18_MoreFives",
+      5.0
+     ],
+     [
+      "DA_18_FoursAndFives",
+      5.0
+     ],
+     [
+      "DA_18_AllFours",
+      5.0
+     ],
+     [
+      "DA_18_ThreesAndFours",
+      0
+     ]
+    ],
+    "5": [
+     [
+      "DA_18_Stage5_Normal",
+      75.0
+     ],
+     [
+      "DA_18_MoreFives",
+      15.0
+     ],
+     [
+      "DA_18_FoursAndFives",
+      5.0
+     ],
+     [
+      "DA_18_AllFours",
+      5.0
+     ]
+    ],
+    "6": [
+     [
+      "DA_18_Stage5_Normal",
+      75.0
+     ],
+     [
+      "DA_18_MoreFives",
+      15.0
+     ],
+     [
+      "DA_18_FoursAndFives",
+      5.0
+     ],
+     [
+      "DA_18_AllFours",
+      5.0
+     ]
+    ],
+    "7": [
+     [
+      "DA_18_Stage5_Normal",
+      75.0
+     ],
+     [
+      "DA_18_MoreFives",
+      15.0
+     ],
+     [
+      "DA_18_FoursAndFives",
+      5.0
+     ],
+     [
+      "DA_18_AllFours",
+      5.0
+     ]
+    ]
+   }
+  },
+  "CountOdds": {
+   "1": [
+    [
+     9,
+     85
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     3
+    ]
+   ],
+   "2": [
+    [
+     9,
+     85
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     3
+    ]
+   ],
+   "3": [
+    [
+     9,
+     60
+    ],
+    [
+     11,
+     37
+    ],
+    [
+     13,
+     3
+    ]
+   ],
+   "4": [
+    [
+     9,
+     85
+    ],
+    [
+     11,
+     12
+    ],
+    [
+     13,
+     3
+    ]
+   ],
+   "5": [
+    [
+     9,
+     95
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     5
+    ]
+   ],
+   "6": [
+    [
+     9,
+     95
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     5
+    ]
+   ],
+   "7": [
+    [
+     9,
+     100
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     13,
+     0
+    ]
+   ]
+  },
+  "FallbackStages": {
+   "Champions": "7",
+   "CountOdds": "7",
+   "Items": "7"
+  },
+  "Items": {
+   "Layouts": {
+    "DA_18_AllRandomFull": [
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     }
+    ],
+    "DA_18_AllTacticianItems": [
+     {
+      "Item": "DA_TacticiansCrown",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCape",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansShield",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCrown",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCape",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansShield",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCrown",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCape",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansShield",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCrown",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCape",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansShield",
+      "Unique": false
+     },
+     {
+      "Item": "DA_TacticiansCrown",
+      "Unique": false
+     }
+    ],
+    "DA_18_BeltFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_GiantsBelt",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_BowFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_RecurveBow",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_CloakFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NegatronCloak",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_CompletedAnd2Emblems": [
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [
+       {
+        "From": [
+         5,
+         1
+        ],
+        "Items": [
+         "DA_18_EmblemCoven"
+        ]
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [
+       {
+        "From": [
+         5,
+         1
+        ],
+        "Items": [
+         "DA_18_EmblemCoven"
+        ]
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     }
+    ],
+    "DA_18_CompletedAnd3Emblems": [
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [
+       {
+        "From": [
+         5,
+         1
+        ],
+        "Items": [
+         "DA_18_EmblemCoven"
+        ]
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [
+       {
+        "From": [
+         5,
+         1
+        ],
+        "Items": [
+         "DA_18_EmblemCoven"
+        ]
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [
+       {
+        "From": [
+         5,
+         1
+        ],
+        "Items": [
+         "DA_18_EmblemCoven"
+        ]
+       }
+      ],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     }
+    ],
+    "DA_18_CompletedUnbuilt": [
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": true
+     }
+    ],
+    "DA_18_GlovesFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_SparringGloves",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_HalfFullHalfComp": [
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Emblem",
+       "Item.Equippable.Item.Tacticians"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Craftable"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     }
+    ],
+    "DA_18_OneOfAll": [
+     {
+      "Item": "DA_Component_BFSword",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_ChainVest",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_GiantsBelt",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_NeedlesslyLargeRod",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_NegatronCloak",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_RecurveBow",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_SparringGloves",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_TearOfTheGoddess",
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "RoundExclusions": [],
+      "Unique": true
+     }
+    ],
+    "DA_18_Opening": [
+     {
+      "Item": "DA_Component_BFSword",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_ChainVest",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_GiantsBelt",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_NeedlesslyLargeRod",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_NegatronCloak",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_RecurveBow",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_SparringGloves",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_TearOfTheGoddess",
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_RecurveBow",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_BFSword",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_NeedlesslyLargeRod",
+      "Unique": false
+     },
+     {
+      "Item": "DA_Component_SparringGloves",
+      "Unique": false
+     }
+    ],
+    "DA_18_RodFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_SpatsAndRandom": [
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "Required": [
+       "Item.Equippable.Item.Component"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Component.SpatOrPan"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_SwordFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_BFSword",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_TearFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ],
+    "DA_18_VestFull": [
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [
+       "Item.Equippable.Item.Emblem"
+      ],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_NegatronCloak"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_TearOfTheGoddess"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_SparringGloves"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_NeedlesslyLargeRod"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_BFSword"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_ChainVest"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_GiantsBelt"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     },
+     {
+      "Components": [
+       [
+        "DA_Component_ChainVest",
+        "DA_Component_RecurveBow"
+       ]
+      ],
+      "Excluded": [],
+      "Required": [],
+      "RoundExclusions": [],
+      "Unique": false
+     }
+    ]
+   },
+   "Stages": {
+    "1": [
+     [
+      "DA_18_Opening",
+      82.0
+     ],
+     [
+      "DA_18_OneOfAll",
+      15.0
+     ],
+     [
+      "DA_18_SpatsAndRandom",
+      3.0
+     ]
+    ],
+    "2": [
+     [
+      "DA_18_Opening",
+      82.0
+     ],
+     [
+      "DA_18_OneOfAll",
+      15.0
+     ],
+     [
+      "DA_18_SpatsAndRandom",
+      3.0
+     ]
+    ],
+    "3": [
+     [
+      "DA_18_Opening",
+      82.0
+     ],
+     [
+      "DA_18_OneOfAll",
+      15.0
+     ],
+     [
+      "DA_18_SpatsAndRandom",
+      3.0
+     ]
+    ],
+    "4": [
+     [
+      "DA_18_Opening",
+      82.0
+     ],
+     [
+      "DA_18_OneOfAll",
+      15.0
+     ],
+     [
+      "DA_18_SpatsAndRandom",
+      3.0
+     ]
+    ],
+    "5": [
+     [
+      "DA_18_CompletedUnbuilt",
+      35.0
+     ],
+     [
+      "DA_18_CompletedAnd2Emblems",
+      17.0
+     ],
+     [
+      "DA_18_CompletedAnd3Emblems",
+      12.0
+     ],
+     [
+      "DA_18_AllRandomFull",
+      35.4
+     ],
+     [
+      "DA_18_SwordFull",
+      0
+     ],
+     [
+      "DA_18_VestFull",
+      0
+     ],
+     [
+      "DA_18_BeltFull",
+      0
+     ],
+     [
+      "DA_18_BowFull",
+      0
+     ],
+     [
+      "DA_18_CloakFull",
+      0
+     ],
+     [
+      "DA_18_TearFull",
+      0
+     ],
+     [
+      "DA_18_GlovesFull",
+      0
+     ],
+     [
+      "DA_18_RodFull",
+      0
+     ],
+     [
+      "DA_18_AllTacticianItems",
+      0.6
+     ]
+    ],
+    "6": [
+     [
+      "DA_18_HalfFullHalfComp",
+      50.0
+     ],
+     [
+      "DA_18_CompletedUnbuilt",
+      25.0
+     ],
+     [
+      "DA_18_CompletedAnd2Emblems",
+      15.0
+     ],
+     [
+      "DA_18_CompletedAnd3Emblems",
+      10.0
+     ]
+    ],
+    "7": [
+     [
+      "DA_18_HalfFullHalfComp",
+      50.0
+     ],
+     [
+      "DA_18_CompletedUnbuilt",
+      25.0
+     ],
+     [
+      "DA_18_CompletedAnd2Emblems",
+      15.0
+     ],
+     [
+      "DA_18_CompletedAnd3Emblems",
+      10.0
+     ]
+    ]
+   }
+  }
+ },
+ "CarouselRounds": [
+  [
+   2,
+   4
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   8,
+   4
+  ]
+ ],
+ "ChampionPickupOverflowOffGrid": true,
+ "CombatLootOnDrop": true,
+ "EncounterRounds": [
+  [
+   1,
+   1
+  ]
+ ],
+ "Encounters": [
+  {
+   "Id": "DA_ComponentAnvils18",
+   "Program": {
+    "Count": 2,
+    "Item": "DA_AnvilComponent",
+    "Kind": "anvils"
+   },
+   "Weight": 6.0
+  },
+  {
+   "Id": "DA_PrismaticFinale18",
+   "Program": {
+    "Kind": "augment_tier",
+    "Rounds": "last",
+    "Tier": "prismatic"
+   },
+   "Weight": 4.0
+  },
+  {
+   "Id": "DA_18_GoldenGala",
+   "Program": {
+    "Kind": "augment_tier",
+    "Rounds": "all",
+    "Tier": "gold"
+   },
+   "Weight": 6.0
+  },
+  {
+   "Id": "DA_18_PrismaticParty",
+   "Program": {
+    "Kind": "augment_tier",
+    "Rounds": "all",
+    "Tier": "prismatic"
+   },
+   "Weight": 2.0
+  },
+  {
+   "Id": "DA_18_GoldSubscription",
+   "Program": {
+    "Kind": "gold_subscription",
+    "Odds": [
+     [
+      0.5,
+      0.15
+     ],
+     [
+      1.0,
+      0.35
+     ],
+     [
+      2.0,
+      0.25
+     ],
+     [
+      3.0,
+      0.23
+     ],
+     [
+      5.0,
+      0.0
+     ],
+     [
+      8.0,
+      0.02
+     ]
+    ]
+   },
+   "Weight": 4.0
+  },
+  {
+   "Id": "DA_18_HowlingAbyss",
+   "Program": {
+    "Count": 5,
+    "Kind": "starters",
+    "Tier": 1
+   },
+   "Weight": 6.0
+  },
+  {
+   "Id": "DA_18_NoEncounter",
+   "Program": {
+    "Kind": "none"
+   },
+   "Weight": 3.0
+  },
+  {
+   "Id": "DA_18_PrismaticOpener",
+   "Program": {
+    "Kind": "augment_tier",
+    "Rounds": "first",
+    "Tier": "prismatic"
+   },
+   "Weight": 4.0
+  },
+  {
+   "Id": "DA_18_ScoutingParty",
+   "Program": {
+    "Count": 1,
+    "Kind": "scouting"
+   },
+   "Weight": 4.0
+  },
+  {
+   "Id": "DA_FinalShowdown18",
+   "Program": {
+    "Gold": 70,
+    "Kind": "final_showdown"
+   },
+   "Weight": 6.0
+  },
+  {
+   "Id": "DA_18_UpgradedStart",
+   "Program": {
+    "Kind": "upgrade_starter",
+    "Level": 2
+   },
+   "Weight": 6.0
+  },
+  {
+   "Id": "DA_18_2CostStart",
+   "Program": {
+    "Count": 1,
+    "Kind": "starters",
+    "Tier": 2
+   },
+   "Weight": 6.0
+  },
+  {
+   "Id": "DA_18_3CostStart",
+   "Program": {
+    "Count": 1,
+    "Kind": "starters",
+    "Tier": 3
+   },
+   "Weight": 5.0
+  },
+  {
+   "Id": "DA_18_ItemForge",
+   "Program": {
+    "Count": 2,
+    "Item": "DA_AnvilCompletedItems",
+    "Kind": "anvils"
+   },
+   "Weight": 3.0
+  },
+  {
+   "Id": "DA_18_CheaperLevels",
+   "Program": {
+    "Delta": -2,
+    "Kind": "cheaper_levels"
+   },
+   "Weight": 4.0
+  },
+  {
+   "Id": "DA_18_GoldenPrelude",
+   "Program": {
+    "Kind": "augment_tier",
+    "Rounds": "first",
+    "Tier": "gold"
+   },
+   "Weight": 4.0
+  },
+  {
+   "Id": "DA_18_GoldenFinale",
+   "Program": {
+    "Kind": "augment_tier",
+    "Rounds": "last",
+    "Tier": "gold"
+   },
+   "Weight": 4.0
+  },
+  {
+   "Id": "DA_18_EmblemEnsemble",
+   "Program": {
+    "Count": 3,
+    "Kind": "emblems"
+   },
+   "Weight": 2.0
+  },
+  {
+   "Id": "DA_18_CompletedAnvil",
+   "Program": {
+    "Count": 1,
+    "Item": "DA_AnvilCompletedItems",
+    "Kind": "anvils"
+   },
+   "Weight": 6.0
+  },
+  {
+   "Id": "DA_18_RerollSubscription",
+   "Program": {
+    "Extra": 2,
+    "Kind": "reroll_subscription"
+   },
+   "Weight": 3.0
+  }
+ ],
+ "NoShopPhaseRounds": [
+  [
+   2,
+   5
+  ],
+  [
+   3,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   7,
+   5
+  ],
+  [
+   8,
+   5
+  ]
+ ],
+ "PvERounds": [
+  [
+   1,
+   2
+  ],
+  [
+   1,
+   3
+  ],
+  [
+   1,
+   4
+  ],
+  [
+   2,
+   7
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   4,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   7
+  ],
+  [
+   8,
+   7
+  ]
+ ],
+ "SourceEpoch": "Native 18.3/B revision 5599856 release 85BF576176126CA2",
+ "SourceSha256": {
+  "/Script/TFTCarousel:StageFallback": "422772e08a9d7665966c5ede713621b1c02aafae8692a2db3518a7638543ae19",
+  "/Script/TFTLoot:ChampionPickupOverflowOffGrid": "3a94c7030c0c6986a3917dcb44643fcd4f23477b20cc1446cd40e4c18e92e81e",
+  "/Script/TFTLoot:SpawnNativePvEDrops": "0c82114acfb8b92efd8fa236009119469b311f4e443fd7324803217fde7a0a3d",
+  "/Set_18/Carousel/Champions/DA_18_AllFours": "e2cee51cdb70860647379c284b03a1db024d47edb43fb4584f28595ffe259013",
+  "/Set_18/Carousel/Champions/DA_18_AllThrees": "84adf5464d1f010bf19382294259b8b561d982074904c9b032715ddd06c9467a",
+  "/Set_18/Carousel/Champions/DA_18_AllTwos": "c249b9d1f40710ce1d15ba7746462eea8475a47b7cd292bd9257d78afc649625",
+  "/Set_18/Carousel/Champions/DA_18_FoursAndFives": "c0ccdafd680c848858436c2f21a612446337a8da2f909d2ef1b6107ab20dd406",
+  "/Set_18/Carousel/Champions/DA_18_MoreFives": "2e33a0754af1eea6af76c4a928d0b22ea5272b143004884597e68115f112b8a6",
+  "/Set_18/Carousel/Champions/DA_18_Stage2_Arrangement": "b21aba6829fd77e053435c7a96e196d4657ad0c72931e38b33face20cd6dae17",
+  "/Set_18/Carousel/Champions/DA_18_Stage2_Normal": "863c2e83dbe96bd442e5f51ae10266880f9bbf2d378862c43351df7bb907874a",
+  "/Set_18/Carousel/Champions/DA_18_Stage3_Arrangement": "a745f528a62b7c74e5d8a7a7f0e5119ecc663b1ea19a3c711ad0e4df6e18cd75",
+  "/Set_18/Carousel/Champions/DA_18_Stage3_Normal": "00e7cbc0226f59672670d0d45c395343320691cf376d8add18d0baac621c43f0",
+  "/Set_18/Carousel/Champions/DA_18_Stage4_Arrangement": "35498798bde07b8f5f6ededd280c22a2c44ddba1699ace5ef8dc8c9b2635bdfe",
+  "/Set_18/Carousel/Champions/DA_18_Stage4_Normal": "cfa8da1347efc1d373b998153993266e718df1a1383cb09476d1565b6766d2fc",
+  "/Set_18/Carousel/Champions/DA_18_Stage5_Arrangement": "1e5b6a86cbd971fb55b86d523210446e7237ade1ea8846890edf3669ed5f1892",
+  "/Set_18/Carousel/Champions/DA_18_Stage5_Normal": "fc83e38f27d06263d65cbac5c69d4bd5ae6d476d84df548512966ee5999c6910",
+  "/Set_18/Carousel/Champions/DA_18_ThreesAndFours": "2b6f73c6a2cb3cb4170c7c1521a01b7ae8990684934db3a51283ed4f5a7a8460",
+  "/Set_18/Carousel/Champions/DA_18_TwosAndThrees": "f7d2d10e984e7b7a79a9cf6ddefd6c151d9a7beb51064fd676447e3a42211020",
+  "/Set_18/Carousel/Champions/DT_18_CarouselChampSpawnCount": "93e2a671179f954c8845c4e76d2536681f4acece61bf1e32bc352e990d9dd1d9",
+  "/Set_18/Carousel/Champions/TablePicks/DA_18_FiveCostChampionPick": "3a6c12bae615bb29421cbff4598115bf4c945ec4bf5ebd49b2c18a79c7869b4f",
+  "/Set_18/Carousel/Champions/TablePicks/DA_18_FourCostChampionPick": "a349b84603c3a48bf36f12454fc82e1c09bbb7018fbbc5756ddcfdc664eb1473",
+  "/Set_18/Carousel/Champions/TablePicks/DA_18_OneCostChampionPick": "14253e2817b7f9609008d7bd11b08ffdca9fbaa2d05aea1ff9c1793bb4504c28",
+  "/Set_18/Carousel/Champions/TablePicks/DA_18_ThreeCostChampionPick": "4b10644b48fbbe2f8ab296111bfca1755b6a766c2ce92e88e24092cd54380607",
+  "/Set_18/Carousel/Champions/TablePicks/DA_18_TwoCostChampionPick": "d1775f00e15dd25b284f42086c498d4410f1d6e84398d297ea6b11a70f746f8f",
+  "/Set_18/Carousel/Items/DA_18_AllRandomFull": "7cdcf28790a6259139f2a73a11fc7f18478edde406947842d145cecdcea72d22",
+  "/Set_18/Carousel/Items/DA_18_AllTacticianItems": "a1ae445e959ea3b2bbe8ed7494f89f299b9fb240ced95793b2bcf733c334fe1e",
+  "/Set_18/Carousel/Items/DA_18_BeltFull": "14ad493ecda895b132303ab2b8676965a06bf4c3b64f34dda22b6342b1e88d0b",
+  "/Set_18/Carousel/Items/DA_18_BowFull": "7d32753e659661d0a02910bd90f61cd970c591417335f86d082dbaf72519bd35",
+  "/Set_18/Carousel/Items/DA_18_CloakFull": "d5b9ca14b3e2d47dbd83be45a6ea70581855b3113fa31cc78252b5cb206f3cd0",
+  "/Set_18/Carousel/Items/DA_18_CompletedAnd2Emblems": "847243010d5292b2d9ccfd9a554e036c4c07cf6c3ed323b94c588d587df6640b",
+  "/Set_18/Carousel/Items/DA_18_CompletedAnd3Emblems": "91e224bb5b42cd287e216eaf69beb7ad0a1d5b2deda0a1881e6c483a9cfb7765",
+  "/Set_18/Carousel/Items/DA_18_CompletedUnbuilt": "9914564cc5b98576a91b981ab1788a4f324ecc5f652f95f34116de9538532d65",
+  "/Set_18/Carousel/Items/DA_18_GlovesFull": "56999911ac9410369f609be1480bf66adbda7e2a2a6c6eaa9c925e990753caae",
+  "/Set_18/Carousel/Items/DA_18_HalfFullHalfComp": "361cf5c618868b7437984e2039d76f23ca6684554dfe306fbc3b2131f0c22c4f",
+  "/Set_18/Carousel/Items/DA_18_OneOfAll": "a3bc9588b0c26ae559ec9e063f5360b21e9afe4d4460004f383e2a58f30abe09",
+  "/Set_18/Carousel/Items/DA_18_Opening": "67207281157d28fdc0b60f8bff36c618755f77ade80c0c0d517b431860e92ccf",
+  "/Set_18/Carousel/Items/DA_18_RodFull": "79797e04b4eb4ae993a40cbe49dddd7c704e3bcc23a1be6d92089d2aeb08dbae",
+  "/Set_18/Carousel/Items/DA_18_SpatsAndRandom": "73351736f7dea7016bc9a60bcf484b2ce117dcb570b03142809e842c4e1bf952",
+  "/Set_18/Carousel/Items/DA_18_Stage2_Item_Arrangement": "ab216d43dc8996e1b3aa0a24fc896a4d5310266bbda5cf40078522c4b58724c7",
+  "/Set_18/Carousel/Items/DA_18_Stage3_Item_Arrangement": "98a3bf02e2c5a5df97c7bc78715de11106c947b739768f318e59d7f21a054dcc",
+  "/Set_18/Carousel/Items/DA_18_Stage4_Item_Arrangement": "11a54a5df61445c9400c18831dbe847efbb38371492a7083f1268bc21064e6a4",
+  "/Set_18/Carousel/Items/DA_18_Stage5_Item_Arrangement": "5281f405b3532ca4ad74d78e647b19d78e4586a2dee624c9fa6a3842de879875",
+  "/Set_18/Carousel/Items/DA_18_Stage6_Item_Arrangement": "36389e8831faf221c154fb91a219d40a8cb2fe3c5aeb674d87133878e051baef",
+  "/Set_18/Carousel/Items/DA_18_SwordFull": "3334dcccba607cc45333f835ced29931ba296495dcc9141daa547455af38f650",
+  "/Set_18/Carousel/Items/DA_18_TearFull": "134eb6987a6330aaafb15f221758531c34cdbfe02a5c61c78ad571ff9ed3f9f1",
+  "/Set_18/Carousel/Items/DA_18_VestFull": "99ae2b5d550d4369c4049c3bc4cecea37522b3a95ad98f8157c9bdd0333b494d",
+  "/Set_18/Config/BP_Config_Carousel18": "20d7ab8f28babce63ece0e3a2ed0342d2f96889566b68f7943a82c164aaf0ae3",
+  "/Set_18/Config/BP_Config_Encounter18": "8ffa352738b1755244e31879a377d3594400ac80020865e36c0efd208a8e37ad",
+  "/Set_18/Config/DA_SetData_Standard18": "879357fc4812e30db901426e16c7c5b6c6c39bb7b40f48f6b3d180791b048fc0",
+  "/Set_18/Encounters/AllAugmentsAreTier/DA_18_GoldenGala": "1e0c8bb99164bbb696bd3cd95cac3a9505806dffb74367f5fb15fb74f8a4f968",
+  "/Set_18/Encounters/AllAugmentsAreTier/DA_18_PrismaticParty": "be3de47c5e2c476857e4db7b9054ae6b014c814261212d60f94269519efd16c1",
+  "/Set_18/Encounters/AllAugmentsAreTier/GA_18_AllAugmentsAreTier": "7e48f931e8b36dba817a85c03823ba51069cc32b8c4f515f3da07043227e211b",
+  "/Set_18/Encounters/CheaperLevels/DA_18_CheaperLevels": "7ec8195ebacb4c852fb4ebbefae3a9231a197aa28995ff7030927559be816794",
+  "/Set_18/Encounters/CheaperLevels/GE_18_CheaperLevels": "29477a325a02f668759295157c370dc80d706f028383ecb1348569cace7e2819",
+  "/Set_18/Encounters/CheaperLevels/GE_18_ReduceExpPerLevelAttribute": "b96c31f9a368f3d826ae5e32aeff8ff7644c67a7a2b954f7114d53305fdbfd07",
+  "/Set_18/Encounters/CompletedAnvil/DA_18_CompletedAnvil": "d5c08c5e41cfc1df6e02ea75862a4eb502ff9a378f02a89b653dc875f8fe453f",
+  "/Set_18/Encounters/CompletedAnvil/GA_18_CompletedAnvil": "a163a1236e339f3b540faacc99b466d0f3a09aa94b7063203188f0b8a40521cd",
+  "/Set_18/Encounters/ComponentAnvils/DA_ComponentAnvils18": "bdbf6a8050f7a2b14df6f7881097e69b4c81a7c37796432bca6a34c000776e9d",
+  "/Set_18/Encounters/ComponentAnvils/GA_ComponentAnvils18": "1f3f3e72acddd45d89a1f100c94ff95a02b48c0e50966105aff69a3386e9179c",
+  "/Set_18/Encounters/EmblemEnsemble/DA_18_EmblemEnsemble": "55c4802c4ca89c71641c9c115fafa53c75d42ecee2e81f77356ea3abc84fc1b6",
+  "/Set_18/Encounters/EmblemEnsemble/GA_18_EmblemEnsemble": "ee6128941df550d5d011de9e57d5fa8624219ec61b5b7cd9d018c47d6db5dcdb",
+  "/Set_18/Encounters/FinalShowdown/DA_FinalShowdown18": "aa2b6d00c43191f77c6704e0822878571f6ed71eb0eb6b78c76640f60dccad3b",
+  "/Set_18/Encounters/FinalShowdown/GA_FinalShowdown18": "7ef3fa49dfbafc2ff17ff5e8fa0ae49b20208098211af1c928dc6cdace69032a",
+  "/Set_18/Encounters/GoldSubscription/DA_18_GoldSubscription": "0a9cd9d91287a4b80df98014f59203158deeb42bb853925834683f59335520ae",
+  "/Set_18/Encounters/GoldSubscription/DT_GoldSub_Probabilities": "4259588a1ed28617ad9eda00d40fcd90fb9244ce1c559b00869c0ed56c08a9da",
+  "/Set_18/Encounters/GoldSubscription/GA_18_GoldSubscription": "8ada6acba416d5c4a442ad4d9e37e81028f880317d6492b806c99f482f79c411",
+  "/Set_18/Encounters/GoldenFinale/DA_18_GoldenFinale": "36d518d722da779b709b81b2d8779d49ca65af9377690d08b3a1bd7fca9e6022",
+  "/Set_18/Encounters/GoldenFinale/GA_18_GoldenFinale": "bb0829e56e26cc8724693000835709ebd3b52ba085aaed841a506ca24e7dd821",
+  "/Set_18/Encounters/GoldenPrelude/DA_18_GoldenPrelude": "25b1bcd3e5ac868073b7975fd53ad2b4fa0958ae5b934e456e15807eb7ff1c60",
+  "/Set_18/Encounters/GoldenPrelude/GA_18_GoldenPrelude": "196d3a49a4572404a2abfee71e037b3ef0b3004f2da1ba3558e7d6434d30ee03",
+  "/Set_18/Encounters/HowlingAbyss/DA_18_HowlingAbyss": "b4f3e74e2d8e8e36a5853edd5a12c4a82915bb6e15a587f43331ab395476adbb",
+  "/Set_18/Encounters/HowlingAbyss/GA_18_HowlingAbyss": "982e53eb106975246aae1d3992963428c1a945c7b1642be74aff65f8370d9bb7",
+  "/Set_18/Encounters/ItemForge/CT_18_ItemForge": "f1dced6426c9cceb61f0fdaf4c9535460364db7ec2f3a6d520bd9d768825cc58",
+  "/Set_18/Encounters/ItemForge/DA_18_ItemForge": "662ad4609e03dd061148a3277a84fc967f4759cebc9d637d8f8759f70e719895",
+  "/Set_18/Encounters/ItemForge/GA_18_ItemForge": "d21983c0f9f58a94d91c3c59384a5a3835f6a7cde1a6667bcf634e6b46817e09",
+  "/Set_18/Encounters/LastAugmentPrismatic/DA_PrismaticFinale18": "499641233b73842bf0f1c0a68f94afae9e2ef12ede7cd60f1889d4b8a777b5f7",
+  "/Set_18/Encounters/LastAugmentPrismatic/GA_18_LastAugmentPrismatic": "4554561495753e41c023043904be91e715cc53216b2ecc7ec61ba7f3433cd7e7",
+  "/Set_18/Encounters/NoEncounter/DA_18_NoEncounter": "e587323cf8e690b9deff20f09d184584ba8a68cf23d47976a00913b184c50d31",
+  "/Set_18/Encounters/NoEncounter/GA_18_NoEncounter": "3871eaee38b7443c9f0cf8009dc101bccf74265e1faab686eab2edbb5308c5a2",
+  "/Set_18/Encounters/PrismaticOpener/DA_18_PrismaticOpener": "75b0f805a3825ee75ec9edebccea2332de606599cbe1928e704dd1f9416cede1",
+  "/Set_18/Encounters/PrismaticOpener/GA_18_PrismaticOpener": "51b0dfc90630cbe125d1d40b58d04f145bee5daf0d63b2ab2f72ff03c0b8d73f",
+  "/Set_18/Encounters/RerollSubscription/DA_18_RerollSubscription": "94c8dcdb96e744d0062cbb42ed67e07d8ecf879b6176456eb9a88bfc54d4d9cb",
+  "/Set_18/Encounters/RerollSubscription/GA_18_RerollSubscription": "266cb66f5111e7be490ab17ca82e1ef3e7bba03aba314dfea821fa75f30b5960",
+  "/Set_18/Encounters/ScoutingParty/DA_18_ScoutingParty": "e3ae6848d6585fe3fe2bc2f6b144fa2e4e965c6bee897eb4fd82e11f13bb1ca2",
+  "/Set_18/Encounters/ScoutingParty/GA_18_ScoutingParty": "36c188e65fb7ee37aff6f23fa2ca38532c9ce29757e662db1b4aabb7456540ae",
+  "/Set_18/Encounters/UpgradedStart/DA_18_UpgradedStart": "4f5ca13b706783c2a2382f0f05b0590e81385e86918daec354d1da5344785762",
+  "/Set_18/Encounters/UpgradedStart/GA_18_UpgradedStart": "62b8573291d16f37b49151c77b7e96f22d006676a8a17ef2fbb6fb1f04e16009",
+  "/Set_18/Encounters/XCostStart/DA_18_2CostStart": "868c2432e141812abd6cc49eb3e20591dfa7c458704b59e107a6eab80b97cc8c",
+  "/Set_18/Encounters/XCostStart/DA_18_3CostStart": "4822e18ab2948b463d9b83f7813b033c56ff45f947847a6381e31e580fdfd8fa",
+  "/Set_18/Encounters/XCostStart/GA_18_XCostStart": "adcec9eb5250a0a1269f9549b3e8c4c7e479b37a3809a94136e697c3d4d661c2",
+  "/Set_18/Rounds/CT_Round_MatchupScores": "e548deef4f6c8543f69ef77dad41808196414e26dfb342830639e8656660fa21",
+  "/Set_18/Rounds/DA_Round_Augment": "2449c02035c0516a3bbc279e9c98f388cb94d86e88d63b72bd1c20f206b28a07",
+  "/Set_18/Rounds/DA_Round_Carousel": "39c9a6862fec8a2b75dd0a5ddbf495fbf1448bdc5aed91d3d20e6fb63b673118",
+  "/Set_18/Rounds/DA_Round_Combat": "4076fb8dc319c4c9d644dc1a1723e55868e575ae7fe8ab5074ea9b70c09fec13",
+  "/Set_18/Rounds/DA_Round_Dragon": "fa83af3c5eba94bb0d0bfd2be421cf9b0af3aefaf42a3bd831fcfb2b2ec523f4",
+  "/Set_18/Rounds/DA_Round_Encounter": "058a86416b05aa823a904fef52b6e25b203a54466d66a635b695ba69b37edf31",
+  "/Set_18/Rounds/DA_Round_Intro1": "c403638976a6ce01ba05a608c61bad7e863129de24fa4f5f38812e1f6f86bae5",
+  "/Set_18/Rounds/DA_Round_Intro2": "76199a0e00757de7add2b053fc03bd2a0b5a363a779a9c9c9af5e88176722bec",
+  "/Set_18/Rounds/DA_Round_Intro3": "002f6138587073e3207dc9ee3deeec9cc22f9606466fc247cfa098c29d7ac140",
+  "/Set_18/Rounds/DA_Round_Krugs": "7cd3ea32b00e0759708a2efc9b32e7d4a00a24f71f256ba3945e86502c8428bd",
+  "/Set_18/Rounds/DA_Round_Raptors": "a67d90da1c53234bfa4c27d41dec192b8af34ce50154fe782313cd7b25feb0a8",
+  "/Set_18/Rounds/DA_Round_Wolves": "4ccc672edcccbcd76c3eed6f243aecd89dd12e74226dfc6f51704d97c5dbd659",
+  "/Set_18/Rounds/DA_StageList18_Standard": "cdfabcc100f24c7f29feaf5ff326e808ad93bd1375e60d7f24282c7f4ed3fce3",
+  "/Set_18/Rounds/DA_Stage_1": "567a3682d158108a071a408b7e53ba4e2f0ecc1de5c00366cb1aaeabbbccbc44",
+  "/Set_18/Rounds/DA_Stage_2": "1fa80016c55f2e225bac449328e60a130568d016098a8447696f7dd183fac892",
+  "/Set_18/Rounds/DA_Stage_3": "65e21ac1d588fdccfc9589b5cbff0ea74fb4ce4f963c621902fbc4177fd79c48",
+  "/Set_18/Rounds/DA_Stage_4": "5c898b802bf469f619e9e69568cde8b0add8d58c8447305e72ace6aada2b2ceb",
+  "/Set_18/Rounds/DA_Stage_AllCombat": "b8bdc17d09502ce221ad38fddd877a6c2e5ac3d3c8339aeac68365132dd7d175",
+  "/Set_18/Rounds/DA_Stage_LateGame": "9ab8495170bcb456961900011d9da71d1aa472ab8649033064e5963cf0e6aa28",
+  "/Set_18/Shared/DataTables/DA_18_EncountersTable": "20da93befaf9987adbdbddb059f1f759657554fb674026ed63707c4c1797749c"
+ },
+ "StageCount": 8,
+ "Stages": [
+  {
+   "asset": "DA_Stage_1",
+   "rounds": [
+    {
+     "asset": "DA_Round_Encounter",
+     "augment": false,
+     "kind": "encounter",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Intro1",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Intro2",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Intro3",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 4
+    }
+   ],
+   "stage": 1
+  },
+  {
+   "asset": "DA_Stage_2",
+   "rounds": [
+    {
+     "asset": "DA_Round_Augment",
+     "augment": true,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Carousel",
+     "augment": false,
+     "kind": "carousel",
+     "modifiers": [],
+     "round": 4
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [
+      "TFTDisableShopPhaseRoundModifier"
+     ],
+     "round": 5
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 6
+    },
+    {
+     "asset": "DA_Round_Krugs",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 7
+    }
+   ],
+   "stage": 2
+  },
+  {
+   "asset": "DA_Stage_3",
+   "rounds": [
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Augment",
+     "augment": true,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Carousel",
+     "augment": false,
+     "kind": "carousel",
+     "modifiers": [],
+     "round": 4
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [
+      "TFTDisableShopPhaseRoundModifier"
+     ],
+     "round": 5
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 6
+    },
+    {
+     "asset": "DA_Round_Wolves",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 7
+    }
+   ],
+   "stage": 3
+  },
+  {
+   "asset": "DA_Stage_4",
+   "rounds": [
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Augment",
+     "augment": true,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Carousel",
+     "augment": false,
+     "kind": "carousel",
+     "modifiers": [],
+     "round": 4
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [
+      "TFTDisableShopPhaseRoundModifier"
+     ],
+     "round": 5
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 6
+    },
+    {
+     "asset": "DA_Round_Raptors",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 7
+    }
+   ],
+   "stage": 4
+  },
+  {
+   "asset": "DA_Stage_LateGame",
+   "rounds": [
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Carousel",
+     "augment": false,
+     "kind": "carousel",
+     "modifiers": [],
+     "round": 4
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [
+      "TFTDisableShopPhaseRoundModifier"
+     ],
+     "round": 5
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 6
+    },
+    {
+     "asset": "DA_Round_Dragon",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 7
+    }
+   ],
+   "stage": 5
+  },
+  {
+   "asset": "DA_Stage_LateGame",
+   "rounds": [
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Carousel",
+     "augment": false,
+     "kind": "carousel",
+     "modifiers": [],
+     "round": 4
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [
+      "TFTDisableShopPhaseRoundModifier"
+     ],
+     "round": 5
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 6
+    },
+    {
+     "asset": "DA_Round_Dragon",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 7
+    }
+   ],
+   "stage": 6
+  },
+  {
+   "asset": "DA_Stage_LateGame",
+   "rounds": [
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Carousel",
+     "augment": false,
+     "kind": "carousel",
+     "modifiers": [],
+     "round": 4
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [
+      "TFTDisableShopPhaseRoundModifier"
+     ],
+     "round": 5
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 6
+    },
+    {
+     "asset": "DA_Round_Dragon",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 7
+    }
+   ],
+   "stage": 7
+  },
+  {
+   "asset": "DA_Stage_LateGame",
+   "rounds": [
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 1
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 2
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 3
+    },
+    {
+     "asset": "DA_Round_Carousel",
+     "augment": false,
+     "kind": "carousel",
+     "modifiers": [],
+     "round": 4
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [
+      "TFTDisableShopPhaseRoundModifier"
+     ],
+     "round": 5
+    },
+    {
+     "asset": "DA_Round_Combat",
+     "augment": false,
+     "kind": "pvp",
+     "modifiers": [],
+     "round": 6
+    },
+    {
+     "asset": "DA_Round_Dragon",
+     "augment": false,
+     "kind": "pve",
+     "modifiers": [],
+     "round": 7
+    }
+   ],
+   "stage": 8
+  }
+ ],
+ "Version": 1
+}

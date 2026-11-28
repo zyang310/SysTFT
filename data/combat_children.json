@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "profiles": {
+    "DA_Krug18_MiniKrug": {
+      "data_id": "DA_Krug18_MiniKrug",
+      "parent_data_id": "DA_Krug18",
+      "display_name": "Kruglette",
+      "health_base_by_level": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "attack_damage_by_level": [
+        40.0,
+        60.0,
+        90.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_speed": 0.6,
+      "attack_range": 1,
+      "movement_speed": 500.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.399999976158142,
+      "mana_per_attack": 0.0,
+      "team_slots": 0,
+      "tactician_damage": 0.0,
+      "damage_source_tag": "Damage.Source.Unit.Summon",
+      "manaless": true,
+      "ignore_star_scaling": true,
+      "native_attack_damage_base": 1.0,
+      "native_ability_power_base": 1.0,
+      "lifetime": "CombatOnly",
+      "source_fourth_star_archived": true,
+      "ceremony": {
+        "owner": "combat_children",
+        "phase_duration": 0.80044967,
+        "targetable_delay": 0.348916011153,
+        "unlock_delay": 0.501388465868445,
+        "untargetable_safety_duration": 2.0,
+        "taunt_at_targetable": true,
+        "action_lock": true
+      }
+    },
+    "DA_18_Yorick_Spirit": {
+      "data_id": "DA_18_Yorick_Spirit",
+      "parent_data_id": "DA_18_Yorick",
+      "display_name": "Spirit Walker",
+      "health_base_by_level": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "attack_damage_by_level": [
+        60.0,
+        90.0,
+        135.0
+      ],
+      "armor": 40.0,
+      "magic_resist": 40.0,
+      "attack_speed": 0.8,
+      "attack_range": 1,
+      "movement_speed": 500.0,
+      "crit_chance": 0.25,
+      "crit_damage": 1.399999976158142,
+      "mana_per_attack": 0.0,
+      "team_slots": 0,
+      "tactician_damage": 0.0,
+      "damage_source_tag": "Damage.Source.Unit.Summon",
+      "manaless": true,
+      "ignore_star_scaling": true,
+      "native_attack_damage_base": 1.0,
+      "native_ability_power_base": 1.0,
+      "lifetime": "CombatOnly",
+      "source_fourth_star_archived": true,
+      "ceremony": {
+        "owner": "yorick_principal",
+        "phase_duration": 1.0025359,
+        "targetable_delay": null,
+        "unlock_delay": 1.0025359,
+        "untargetable_safety_duration": null,
+        "taunt_at_targetable": false,
+        "action_lock": true
+      }
+    }
+  },
+  "qualifications": [
+    "Engine star domain1–3; complete source4th rows retained without executable4star behavior.",
+    "Nearestfree placement uses global(distance,q,r) engineprojection, not exactnativecollision/nav.",
+    "Inputhealth is finalcaller-owned sourcecalculation; no ownedpool/inventory grants.",
+    "Physicalchild sourceASC/procs are itsown; originalparent attribution is separate."
+  ]
+}

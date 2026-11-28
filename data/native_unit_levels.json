@@ -1,0 +1,3695 @@
+{
+  "version": 1,
+  "profiles": {
+    "DA_18_Akali_AD": {
+      "Version": 1,
+      "DataID": "DA_18_Akali_AD",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 650.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        120.0
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Akali_AD",
+        "EffectID": "ability_DA_18_Akali_AD",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Akali/Abilities/GA_18_Akali_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Camille": {
+      "Version": 1,
+      "DataID": "DA_18_Camille",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 700.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        135.0
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Camille",
+        "EffectID": "ability_DA_18_Camille",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Camille/GA_18_Camille_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Kobuko": {
+      "Version": 1,
+      "DataID": "DA_18_Kobuko",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 700.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        55.0,
+        82.5,
+        123.75,
+        185.625
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Kobuko",
+        "EffectID": "ability_DA_18_Kobuko",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Kobuko/Abilities/GA_18_Kobuko_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Leona": {
+      "Version": 1,
+      "DataID": "DA_18_Leona",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 750.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Leona",
+        "EffectID": "ability_DA_18_Leona",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Leona/GameplayAbility/GA_18_Leona_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Ornn": {
+      "Version": 1,
+      "DataID": "DA_18_Ornn",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 700.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        155.0
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Ornn",
+        "EffectID": "ability_DA_18_Ornn",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Ornn/Ability/GA_18_Ornn_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Rakan": {
+      "Version": 1,
+      "DataID": "DA_18_Rakan",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 700.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        45.0,
+        67.5,
+        101.25,
+        151.875
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Rakan",
+        "EffectID": "ability_DA_18_Rakan",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Rakan/Abilities/GA_18_Rakan_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_RekSai": {
+      "Version": 1,
+      "DataID": "DA_18_RekSai",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 700.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_RekSai",
+        "EffectID": "ability_DA_18_RekSai",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/RekSai/Abilities/GA_18_Reksai_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Sentry": {
+      "Version": 1,
+      "DataID": "DA_18_Sentry",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 500.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        35.0,
+        52.5,
+        78.75,
+        102.375
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Sentry",
+        "EffectID": "ability_DA_18_Sentry",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Sentry/Ability/GA_18_Sentry_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Varus": {
+      "Version": 1,
+      "DataID": "DA_18_Varus",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 500.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        135.0
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Varus",
+        "EffectID": "ability_DA_18_Varus",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Varus/Ability/GA_18_Varus_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Veigar": {
+      "Version": 1,
+      "DataID": "DA_18_Veigar",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 500.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        25.0,
+        37.5,
+        56.25,
+        95.625
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Veigar",
+        "EffectID": "ability_DA_18_Veigar",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Veigar/Abilities/GA_18_VeigarSpell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Xayah": {
+      "Version": 1,
+      "DataID": "DA_18_Xayah",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 450.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        45.0,
+        67.5,
+        101.25,
+        135.0
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Xayah",
+        "EffectID": "ability_DA_18_Xayah",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Xayah/GameplayAbility/GA_18_Xayah_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Yorick": {
+      "Version": 1,
+      "DataID": "DA_18_Yorick",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 650.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Yorick",
+        "EffectID": "ability_DA_18_Yorick",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Yorick/Abilities/GA_18_Yorick_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Cinderling18": {
+      "Version": 1,
+      "DataID": "DA_Cinderling18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 500.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        120.0
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Cinderling18",
+        "EffectID": "ability_DA_Cinderling18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Cinderling/Ability/GA_Cinderling18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Karma18": {
+      "Version": 1,
+      "DataID": "DA_Karma18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 500.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        25.0,
+        37.5,
+        56.25,
+        84.375
+      ],
+      "ShopTier": 1,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Karma18",
+        "EffectID": "ability_DA_Karma18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Karma/GA_Karma18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Alistar": {
+      "Version": 1,
+      "DataID": "DA_18_Alistar",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 950.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Alistar",
+        "EffectID": "ability_DA_18_Alistar",
+        "AbilityTags": [
+          "Combat.CastingCCImune"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Alistar/Abilities/GA_Alistar18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Caitlyn": {
+      "Version": 1,
+      "DataID": "DA_18_Caitlyn",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 550.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        149.625
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": null
+    },
+    "DA_18_Elise": {
+      "Version": 1,
+      "DataID": "DA_18_Elise",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        20.0,
+        30.0,
+        45.0,
+        67.5
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Elise",
+        "EffectID": "ability_DA_18_Elise",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Elise/Base/Abilities/GA_18_EliseBase_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Kayle": {
+      "Version": 1,
+      "DataID": "DA_18_Kayle",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 550.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        10.0,
+        15.0,
+        22.5,
+        33.75
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": true,
+      "CastProtocol": null
+    },
+    "DA_18_LeBlanc": {
+      "Version": 1,
+      "DataID": "DA_18_LeBlanc",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 550.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        30.0,
+        45.0,
+        67.5,
+        90.0
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_LeBlanc",
+        "EffectID": "ability_DA_18_LeBlanc",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Leblanc/Abilities/GA_18_LeBlanc_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Sejuani": {
+      "Version": 1,
+      "DataID": "DA_18_Sejuani",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Sejuani",
+        "EffectID": "ability_DA_18_Sejuani",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Sejuani/Abilities/GA_18_Sejuani_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Shen": {
+      "Version": 1,
+      "DataID": "DA_18_Shen",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Shen",
+        "EffectID": "ability_DA_18_Shen",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Shen/Abilities/GA_18_Shen_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Teemo": {
+      "Version": 1,
+      "DataID": "DA_18_Teemo",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 550.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        35.0,
+        52.5,
+        78.75,
+        118.125
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Teemo",
+        "EffectID": "ability_DA_18_Teemo",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Teemo/Ability/GA_18_Teemo_ActiveAbility"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Warwick": {
+      "Version": 1,
+      "DataID": "DA_18_Warwick",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 750.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        45.0,
+        67.5,
+        101.25,
+        151.875
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Warwick",
+        "EffectID": "ability_DA_18_Warwick",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Warwick/Abilities/GA_18_Warwick_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Yunara": {
+      "Version": 1,
+      "DataID": "DA_18_Yunara",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 550.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        42.0,
+        63.0,
+        94.5,
+        141.75
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Yunara",
+        "EffectID": "ability_DA_18_Yunara",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Yunara/Ability/GA_18_Yunara_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Gromp18_AP": {
+      "Version": 1,
+      "DataID": "DA_Gromp18_AP",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 550.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        30.0,
+        45.0,
+        67.5,
+        101.25
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Gromp18_AP",
+        "EffectID": "ability_DA_Gromp18_AP",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Gromp/Abilities/GA_Gromp18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Murkwolf18": {
+      "Version": 1,
+      "DataID": "DA_Murkwolf18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 700.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Murkwolf18",
+        "EffectID": "ability_DA_Murkwolf18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Murkwolf/Abilities/GA_Murkwolf18_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Scuttlecrab18": {
+      "Version": 1,
+      "DataID": "DA_Scuttlecrab18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 950.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 2,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Scuttlecrab18",
+        "EffectID": "ability_DA_Scuttlecrab18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Scuttlecrab/Abilities/GA_Scuttlecrab18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Azir": {
+      "Version": 1,
+      "DataID": "DA_18_Azir",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 650.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        30.0,
+        45.0,
+        67.5,
+        101.25
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Azir",
+        "EffectID": "ability_DA_18_Azir",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Azir/Ability/GA_18_Azir_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Cassiopeia": {
+      "Version": 1,
+      "DataID": "DA_18_Cassiopeia",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 650.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        30.0,
+        45.0,
+        67.5,
+        90.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Cassiopeia",
+        "EffectID": "ability_DA_18_Cassiopeia",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Cassiopeia/Ability/GA_18_Cassiopeia_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Diana": {
+      "Version": 1,
+      "DataID": "DA_18_Diana",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        30.0,
+        45.0,
+        67.5,
+        90.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Diana",
+        "EffectID": "ability_DA_18_Diana",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Diana/Abilities/GA_18_Diana_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Hecarim": {
+      "Version": 1,
+      "DataID": "DA_18_Hecarim",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1100.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        150.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Hecarim",
+        "EffectID": "ability_DA_18_Hecarim",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Hecarim/Abilities/GA_18_Hecarim_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_KhaZix": {
+      "Version": 1,
+      "DataID": "DA_18_KhaZix",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 950.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        120.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_KhaZix",
+        "EffectID": "ability_DA_18_KhaZix",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/KhaZix/Abilities/GA_18_KhaZix_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_MasterYi_AD": {
+      "Version": 1,
+      "DataID": "DA_18_MasterYi_AD",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        60.0,
+        90.0,
+        135.0,
+        180.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": null
+    },
+    "DA_18_Rammus": {
+      "Version": 1,
+      "DataID": "DA_18_Rammus",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1100.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        150.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Rammus",
+        "EffectID": "ability_DA_18_Rammus",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Rammus/Abilities/GA_18_Rammus_HoldDamage",
+          "/Set_18/Champions/Rammus/Abilities/GA_18_Rammus_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "CommonCandidateTags",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Rengar": {
+      "Version": 1,
+      "DataID": "DA_18_Rengar",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        60.0,
+        90.0,
+        135.0,
+        202.5
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Rengar",
+        "EffectID": "ability_DA_18_Rengar",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Rengar/Ability/GA_18_Rengar_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Tristana": {
+      "Version": 1,
+      "DataID": "DA_18_Tristana",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 650.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        55.0,
+        82.5,
+        123.75,
+        185.625
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Tristana",
+        "EffectID": "ability_DA_18_Tristana",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Tristana/Abilities/GA_18_Tristana_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_CrimsonRaptor18": {
+      "Version": 1,
+      "DataID": "DA_CrimsonRaptor18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 650.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        55.0,
+        82.5,
+        123.75,
+        185.625
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_CrimsonRaptor18",
+        "EffectID": "ability_DA_CrimsonRaptor18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/CrimsonRaptor/Ability/GA_18_CrimsonRaptor_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Fiddlesticks18": {
+      "Version": 1,
+      "DataID": "DA_Fiddlesticks18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1000,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        150.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Fiddlesticks18",
+        "EffectID": "ability_DA_Fiddlesticks18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Fiddlesticks/GA_Fiddlesticks18_NewSpell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_KogMaw18_AD": {
+      "Version": 1,
+      "DataID": "DA_KogMaw18_AD",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 650.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        135.0
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_KogMaw18_AD",
+        "EffectID": "ability_DA_KogMaw18_AD",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/KogMaw/Ability/GA_KogMaw18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Krug18": {
+      "Version": 1,
+      "DataID": "DA_Krug18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1100.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        55.0,
+        82.5,
+        123.75,
+        185.625
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Krug18",
+        "EffectID": "ability_DA_Krug18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Krug/Abilities/GA_Krug18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Vi18": {
+      "Version": 1,
+      "DataID": "DA_Vi18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1100.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        45.0,
+        67.5,
+        101.25,
+        151.875
+      ],
+      "ShopTier": 3,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Vi18",
+        "EffectID": "ability_DA_Vi18",
+        "AbilityTags": [
+          "Combat.Casting",
+          "Combat.CastingCCImune"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Vi/GA_Vi18_SpellNEW"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Ahri": {
+      "Version": 1,
+      "DataID": "DA_18_Ahri",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        135.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Ahri",
+        "EffectID": "ability_DA_18_Ahri",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Ahri/Abilities/GA_18_Ahri_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Aphelios": {
+      "Version": 1,
+      "DataID": "DA_18_Aphelios",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        60.0,
+        90.0,
+        135.0,
+        202.5
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Aphelios",
+        "EffectID": "ability_DA_18_Aphelios",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Aphelios/Ability/GA_18_Aphelios_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Ezreal": {
+      "Version": 1,
+      "DataID": "DA_18_Ezreal",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        45.0,
+        67.5,
+        101.25,
+        135.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Ezreal",
+        "EffectID": "ability_DA_18_Ezreal",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Ezreal/Ability/GA_18_Ezreal_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Lillia": {
+      "Version": 1,
+      "DataID": "DA_18_Lillia",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1300.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        120.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Lillia",
+        "EffectID": "ability_DA_18_Lillia",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Lillia/Abilities/GA_18_Lillia_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Malphite": {
+      "Version": 1,
+      "DataID": "DA_18_Malphite",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1300.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        70.0,
+        105.0,
+        157.5,
+        236.25
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Malphite",
+        "EffectID": "ability_DA_18_Malphite",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Malphite/Ability/GA_18_Malphite_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Morgana": {
+      "Version": 1,
+      "DataID": "DA_18_Morgana",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1100.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        45.0,
+        67.5,
+        101.25,
+        135.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Morgana",
+        "EffectID": "ability_DA_18_Morgana",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Morgana/Abilities/GA_18_Morgana_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Sett": {
+      "Version": 1,
+      "DataID": "DA_18_Sett",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1200.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        80.0,
+        120.0,
+        180.0,
+        240.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Sett",
+        "EffectID": "ability_DA_18_Sett",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Sett/Ability/GA_18_Sett_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Sivir": {
+      "Version": 1,
+      "DataID": "DA_18_Sivir",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Sivir",
+        "EffectID": "ability_DA_18_Sivir",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Sivir/Abilities/GA_18_Sivir_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Soraka": {
+      "Version": 1,
+      "DataID": "DA_18_Soraka",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        30.0,
+        45.0,
+        67.5,
+        90.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Soraka",
+        "EffectID": "ability_DA_18_Soraka",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Soraka/Abilities/GA_18_Soraka_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Zyra": {
+      "Version": 1,
+      "DataID": "DA_18_Zyra",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        135.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Zyra",
+        "EffectID": "ability_DA_18_Zyra",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Zyra/Ability/GA_18_Zyra_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Amumu18": {
+      "Version": 1,
+      "DataID": "DA_Amumu18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1300.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        70.0,
+        105.0,
+        157.5,
+        210.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Amumu18",
+        "EffectID": "ability_DA_Amumu18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Amumu/Ability/GA_Amumu18_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Brambleback18": {
+      "Version": 1,
+      "DataID": "DA_Brambleback18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1100.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        120.0,
+        180.0,
+        270.0,
+        360.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Brambleback18",
+        "EffectID": "ability_DA_Brambleback18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Brambleback/Abilities/GA_Brambleback18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Nidalee18_AP": {
+      "Version": 1,
+      "DataID": "DA_Nidalee18_AP",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 850.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        35.0,
+        52.5,
+        78.75,
+        105.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Nidalee18_AP",
+        "EffectID": "ability_DA_Nidalee18_AP",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Nidalee/BaseHumanForm/Ability/GA_18_Nidalee_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Sentinel18": {
+      "Version": 1,
+      "DataID": "DA_Sentinel18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1300.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        75.0,
+        112.5,
+        168.75,
+        225.0
+      ],
+      "ShopTier": 4,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Sentinel18",
+        "EffectID": "ability_DA_Sentinel18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Sentinel/Abilities/GA_Sentinel18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Alune": {
+      "Version": 1,
+      "DataID": "DA_18_Alune",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        135.0
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Alune",
+        "EffectID": "ability_DA_18_Alune",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Alune/GA_18_Alune_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Ashe": {
+      "Version": 1,
+      "DataID": "DA_18_Ashe",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        75.0,
+        112.5,
+        168.75,
+        253.125
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Ashe",
+        "EffectID": "ability_DA_18_Ashe",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Ashe/Abilities/GA_18_Ashe_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_ElderDragon": {
+      "Version": 1,
+      "DataID": "DA_18_ElderDragon",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1800.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        125.0,
+        187.5,
+        281.25,
+        375.0
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_ElderDragon",
+        "EffectID": "ability_DA_18_ElderDragon",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/ElderDragon/GA_18_ElderDragon_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_GnarSmall": {
+      "Version": 1,
+      "DataID": "DA_18_GnarSmall",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        100.0,
+        150.0,
+        225.0,
+        295.0
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_GnarSmall",
+        "EffectID": "ability_DA_18_GnarSmall",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Gnar/Small/Ability/GA_18_GnarSmall_Transform"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Ivern": {
+      "Version": 1,
+      "DataID": "DA_18_Ivern",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1000,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        60.0,
+        90.0,
+        135.0,
+        202.5
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Ivern",
+        "EffectID": "ability_DA_18_Ivern",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Ivern/GA_18_Ivern_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Kennen": {
+      "Version": 1,
+      "DataID": "DA_18_Kennen",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1200.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        50.0,
+        75.0,
+        112.5,
+        168.75
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Kennen",
+        "EffectID": "ability_DA_18_Kennen",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Kennen/Abilities/GA_18_Kennen_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_18_Maokai": {
+      "Version": 1,
+      "DataID": "DA_18_Maokai",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1150.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        80.0,
+        120.0,
+        180.0,
+        240.0
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_18_Maokai",
+        "EffectID": "ability_DA_18_Maokai",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Maokai/Ability/GA_18_Maokai_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Draven18": {
+      "Version": 1,
+      "DataID": "DA_Draven18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        48.0,
+        72.0,
+        108.0,
+        162.0
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Draven18",
+        "EffectID": "ability_DA_Draven18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Draven/GA_Draven18"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Lux18_Base": {
+      "Version": 1,
+      "DataID": "DA_Lux18_Base",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 900.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        40.0,
+        60.0,
+        90.0,
+        135.0
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Lux18_Base",
+        "EffectID": "ability_DA_Lux18_Base",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Lux/Ability/GA_18_Lux_Ability"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    },
+    "DA_Taric18": {
+      "Version": 1,
+      "DataID": "DA_Taric18",
+      "NativeLevelMax": 4,
+      "NativeFreshLevel": 1,
+      "HealthBase": 1300.0,
+      "HealthScaleByLevel": [
+        1,
+        1.8,
+        3.24,
+        4.68
+      ],
+      "OrdinaryDamageByLevel": [
+        55.0,
+        82.5,
+        123.75,
+        165.0
+      ],
+      "ShopTier": 5,
+      "SharedCostHealthByLevel": [
+        0,
+        0,
+        5000,
+        5000
+      ],
+      "SharedCostManaPerSecondByLevel": [
+        0,
+        0,
+        25,
+        25
+      ],
+      "SharedCostScaleByLevel": [
+        1,
+        1,
+        1.5,
+        1.5
+      ],
+      "NormalizedFreshAD": 1,
+      "NormalizedFreshAP": 1,
+      "Basis": "native18.3B source layer only",
+      "WholeFourthPrincipalApproved": false,
+      "CastProtocol": {
+        "Version": 1,
+        "DataID": "DA_Taric18",
+        "EffectID": "ability_DA_Taric18",
+        "AbilityTags": [
+          "Combat.Casting"
+        ],
+        "SourcePackages": [
+          "/Set_18/Champions/Taric/Abilities/GA_Taric18_Spell"
+        ],
+        "TriggerTag": "Combat.Event.CastSpell",
+        "TriggerSource": "EGameplayAbilityTriggerSource::GameplayEvent",
+        "Selection": "SinglePrimary",
+        "SourceFingerprint": "8dea659b5aecda81f3e1e03b56a2f450f74cd3633ce6d2ac8eca3bb683684158"
+      }
+    }
+  },
+  "programs": {
+    "SolarAddLevel": {
+      "Attribute": "Level",
+      "Op": "Additive",
+      "Channel": 1,
+      "Magnitude": 1,
+      "Stacking": "IndependentActiveHandle",
+      "UnapplyWhenLeaving": [
+        "Combat"
+      ]
+    },
+    "ElderFreshLevelFloor": {
+      "Attribute": "Level",
+      "Op": "Maximum",
+      "Channel": 1,
+      "Magnitude": 3,
+      "ActorBaseRouteResolved": true
+    },
+    "ElderExistingLevelFloor": {
+      "Attribute": "Level",
+      "Op": "Maximum",
+      "Channel": 1,
+      "Magnitude": 4
+    }
+  }
+}

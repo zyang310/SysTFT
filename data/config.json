@@ -1,0 +1,337 @@
+{
+  "shop_odds": {
+    "1": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "2": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "3": [
+      0.75,
+      0.25,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "4": [
+      0.55,
+      0.3,
+      0.15,
+      0.0,
+      0.0
+    ],
+    "5": [
+      0.45,
+      0.33,
+      0.2,
+      0.02,
+      0.0
+    ],
+    "6": [
+      0.3,
+      0.4,
+      0.25,
+      0.05,
+      0.0
+    ],
+    "7": [
+      0.16,
+      0.3,
+      0.43,
+      0.1,
+      0.01
+    ],
+    "8": [
+      0.15,
+      0.2,
+      0.32,
+      0.3,
+      0.03
+    ],
+    "9": [
+      0.1,
+      0.17,
+      0.25,
+      0.33,
+      0.15
+    ],
+    "10": [
+      0.05,
+      0.1,
+      0.2,
+      0.4,
+      0.25
+    ]
+  },
+  "pool_sizes": {
+    "1": 30,
+    "2": 25,
+    "3": 18,
+    "4": 10,
+    "5": 9
+  },
+  "xp_to_next_level": {
+    "1": 2,
+    "2": 2,
+    "3": 6,
+    "4": 10,
+    "5": 20,
+    "6": 36,
+    "7": 56,
+    "8": 68,
+    "9": 68
+  },
+  "max_level": 10,
+  "passive_xp_per_round": 2,
+  "xp_purchase_gold": 4,
+  "xp_purchase_amount": 4,
+  "base_income": 5,
+  "income_ramp": {
+    "1-1": 0,
+    "1-2": 2,
+    "1-3": 2,
+    "1-4": 3,
+    "2-1": 4
+  },
+  "interest_per_gold": 10,
+  "interest_cap": 5,
+  "streak_bonus": [
+    [
+      2,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      6,
+      3
+    ]
+  ],
+  "pvp_win_gold": 1,
+  "reroll_cost": 2,
+  "shop_slots": 5,
+  "shop_draw_weighting": "by_copies",
+  "bench_size": 9,
+  "max_items_per_unit": 3,
+  "starting_gold": 0,
+  "starting_hp": 100,
+  "role_mana_per_attack": {
+    "Assassin": 10,
+    "Marksman": 10,
+    "Fighter": 10,
+    "Caster": 7,
+    "Tank": 5,
+    "Specialist": 0
+  },
+  "stage_base_damage": {
+    "1": 0,
+    "2": 2,
+    "3": 5,
+    "4": 7,
+    "5": 10,
+    "6": 12,
+    "7": 17,
+    "8": 150
+  },
+  "round_structure": {
+    "players": 8,
+    "rounds_per_stage": 7,
+    "stage_one_rounds": 4,
+    "pve_rounds_per_stage": [
+      7
+    ],
+    "max_stages": 9
+  },
+  "combat": {
+    "tick_seconds": 0.05,
+    "movement_hexes_per_second": 2.0,
+    "projectile_hexes_per_second": 12.0,
+    "max_duration_seconds": 60.0,
+    "sudden_death_start_seconds": 30.0,
+    "sudden_death_damage_pct_per_second": 0.03,
+    "armor_mitigation_constant": 100.0,
+    "damage_mana_roles": [
+      "Tank"
+    ],
+    "damage_mana_pre_mitigation_pct": 0.01,
+    "damage_mana_post_mitigation_pct": 0.03,
+    "damage_mana_cap_per_instance": 42.5,
+    "damage_mana_post_mitigation_basis": "hp_lost",
+    "role_mana_per_second": {
+      "Caster": 2
+    },
+    "role_omnivamp": {
+      "Fighter": 0.1
+    },
+    "mana_lock_seconds": 1.0,
+    "overtime_attack_speed_pct": 3.0,
+    "overtime_damage_amp": 2.0,
+    "overtime_healing_reduction": 0.66
+  },
+  "provenance": {
+    "set18_xp_mid_patch": {
+      "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-2/",
+      "section": "Mid-Patch Update / September 14 / Systems",
+      "verified_on": "2026-10-02",
+      "values": "7->8 remains 56; 8->9 and 9->10 reverted from 64 to 68. Supersedes the launch-patch XP cuts cited below; doc 99 entry 161.17."
+    },
+    "_comment": "Where each group of constants comes from. scripts/fetch_cdragon.py regenerates champions/traits/items/VERSION only -- it never writes this file, because Riot publishes none of the tables below (see docs/99_judgement_calls.md 2.1). xp_to_next_level and stage_base_damage were corrected on 2026-08-03 against the LoL wiki (TFT:Experience, Teamfight Tactics (game)); the previous values were invented and both favoured levelling -- see doc 99 entry 36.4. Note the wiki and community trackers disagree on stage 4-6 base damage (wiki 7/9/11, some trackers 8/10/12); the wiki is used. Set 18 (2026-09-24, docs/99_judgement_calls.md 161.11): level 7 odds (tftflow 18.2, esportstales), XP 7-10 (official 18.2 notes), 2-streak gold (op.gg, tft-lab) and stage 5-6 damage (op.gg, tftflow) were changed; income, interest, PvP gold, pool sizes and the other odds rows were re-confirmed against Set 18 sources. Stage 3-4 and 8+ damage and the level cap stay as shipped and are flagged unverified.",
+    "riot_published": [],
+    "community_documented": [
+      "shop_odds",
+      "pool_sizes",
+      "xp_to_next_level",
+      "max_level",
+      "passive_xp_per_round",
+      "xp_purchase_gold",
+      "xp_purchase_amount",
+      "base_income",
+      "income_ramp",
+      "interest_per_gold",
+      "interest_cap",
+      "streak_bonus",
+      "pvp_win_gold",
+      "reroll_cost",
+      "shop_slots",
+      "bench_size",
+      "max_items_per_unit",
+      "starting_gold",
+      "starting_hp",
+      "stage_base_damage",
+      "round_structure",
+      "role_mana_per_attack",
+      "combat.armor_mitigation_constant",
+      "combat.damage_mana_roles",
+      "combat.damage_mana_pre_mitigation_pct",
+      "combat.damage_mana_post_mitigation_pct",
+      "combat.damage_mana_cap_per_instance",
+      "combat.role_mana_per_second",
+      "combat.role_omnivamp",
+      "damage_per_surviving_unit",
+      "minimum_round_damage",
+      "combat.mana_lock_seconds",
+      "combat.overtime_attack_speed_pct",
+      "combat.overtime_damage_amp",
+      "combat.overtime_healing_reduction",
+      "planning_timer"
+    ],
+    "engine_artifact": [
+      "augments",
+      "augments.json tiers (docs/99_judgement_calls.md 152.4: the pool itself is fetched from CDragon since 17.1 was corrected, but Riot ships no tier field, so tiers are read off icon paths)",
+      "shop_draw_weighting",
+      "combat.tick_seconds",
+      "combat.movement_hexes_per_second",
+      "combat.projectile_hexes_per_second",
+      "combat.max_duration_seconds",
+      "combat.sudden_death_start_seconds",
+      "combat.sudden_death_damage_pct_per_second",
+      "combat.damage_mana_post_mitigation_basis"
+    ]
+  },
+  "augments": {
+    "rounds": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "tiers": [
+      "silver",
+      "gold",
+      "prismatic"
+    ],
+    "choices": 3
+  },
+  "realm": {
+    "rounds": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        4
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "cost_tiers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "extra_offerings": 1
+  },
+  "unverified": [
+    "realm.cost_tiers (doc 99 entry 98: the schedule now covers every x-4, which real match data confirms is a no-combat round at every stage. The tier *offered* at 5-4 and later is not sourced -- 'cost = stage, capped at 5' continues the documented 1/2/3/4 pattern and is an assumption)",
+    "augments.rounds (doc 01 sec 9 explicitly flags the 2-1/3-2/4-2 reveal pattern as unconfirmed for the current patch)",
+    "augments (doc 99 entry 161.9: augments.json is the fetched pool, but 169 of its augments have no modelled behaviour and warn once when picked)",
+    "stage_base_damage (doc 99 entry 161.11: stages 5-6 are sourced for Set 18; stage 3 (5 vs 6), stage 4 (7 vs 8) and stage 8+ (150) are disputed between op.gg and tftflow and kept as shipped)",
+    "max_level (doc 99 entry 161.11: tft-lab gives a natural cap of 10, tftraits a cap of 11, and both odds sources print a level-11 row; how level 11 is reached is not sourced, so the cap stays 10)",
+    "realm (doc 99 entry 161.11: Set 18 replaces the Realm draft with a carousel at every x-4, and 1-1 is an opening encounter, not a draft; the schedule here is Set 17's until the carousel is modelled)",
+    "combat.movement_hexes_per_second (doc 01 sec 9: not publicly documented, approximated)",
+    "combat.projectile_hexes_per_second (doc 01 sec 3.1: travel time approximated)",
+    "combat.armor_mitigation_constant (doc 01 sec 9: exact curve coefficient unconfirmed)",
+    "combat.sudden_death_* (doc 01 sec 3.1: stall-breaker shape approximated)",
+    "round_structure.pve_rounds_per_stage (doc 01 sec 1: 'periodic PvE rounds' -- exact schedule not pinned)",
+    "combat.damage_mana_post_mitigation_basis (doc 99 entry 5.4: sources give the 1%/3%/42.5 numbers but do not say whether shield-absorbed damage counts toward the post-mitigation term; both readings are implemented)",
+    "role_mana_per_attack.Specialist (doc 99 entry 9.2: Riot states Specialists 'generate resources in their own unique way' without publishing per-champion rules; 0 models the documented Kayle case of generating none)",
+    "planning_timer (SysTFT: 30 s per planning phase is the long-standing community figure; no Set 18 source found, and per-round extensions such as augment rounds are not modelled)"
+  ],
+  "damage_per_surviving_unit": 1,
+  "minimum_round_damage": 1,
+  "planning_timer": {
+    "default_seconds": 30,
+    "overrides": {}
+  }
+}

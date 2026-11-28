@@ -1,0 +1,368 @@
+{
+  "monsters": [
+    {
+      "id": "DA_Minion_ChaosMelee",
+      "display_name": "Minion_ChaosMelee",
+      "cost": 1,
+      "traits": [],
+      "role": "Specialist",
+      "stats": {
+        "health": 300.0,
+        "armor": 0.0,
+        "magic_resist": 0.0,
+        "attack_damage": 20.0,
+        "attack_speed": 0.65,
+        "attack_range": 1,
+        "starting_mana": 0.0,
+        "max_mana": 0.0,
+        "mana_per_attack": 0.0,
+        "crit_chance": 0.25,
+        "crit_damage": 1.399999976158142
+      },
+      "ability": {
+        "name": "DA_Minion_ChaosMelee",
+        "cast_mode": "mana",
+        "effect_id": "pve_native_basic",
+        "params": {
+          "NativeAbilityLevel": 1,
+          "MovementSpeed": 500.0,
+          "BaseMovementSpeed": 500.0,
+          "CastProfile": "passive"
+        }
+      }
+    },
+    {
+      "id": "DA_Minion_ChaosRanged",
+      "display_name": "Minion_ChaosRanged",
+      "cost": 1,
+      "traits": [],
+      "role": "Specialist",
+      "stats": {
+        "health": 150.0,
+        "armor": 10.0,
+        "magic_resist": 10.0,
+        "attack_damage": 40.0,
+        "attack_speed": 0.8,
+        "attack_range": 3,
+        "starting_mana": 0.0,
+        "max_mana": 0.0,
+        "mana_per_attack": 0.0,
+        "crit_chance": 0.25,
+        "crit_damage": 1.399999976158142
+      },
+      "ability": {
+        "name": "DA_Minion_ChaosRanged",
+        "cast_mode": "mana",
+        "effect_id": "pve_native_basic",
+        "params": {
+          "NativeAbilityLevel": 1,
+          "MovementSpeed": 450.0,
+          "BaseMovementSpeed": 500.0,
+          "CastProfile": "passive"
+        }
+      }
+    },
+    {
+      "id": "DA_MinionNautilus18",
+      "display_name": "MinionNautilus18",
+      "cost": 1,
+      "traits": [],
+      "role": "Specialist",
+      "stats": {
+        "health": 1500.0,
+        "armor": 30.0,
+        "magic_resist": 30.0,
+        "attack_damage": 350.0,
+        "attack_speed": 0.55,
+        "attack_range": 1,
+        "starting_mana": 0.0,
+        "max_mana": 0.0,
+        "mana_per_attack": 0.0,
+        "crit_chance": 0.25,
+        "crit_damage": 1.399999976158142
+      },
+      "ability": {
+        "name": "DA_MinionNautilus18",
+        "cast_mode": "mana",
+        "effect_id": "pve_native_shield",
+        "params": {
+          "NativeAbilityLevel": 1,
+          "MovementSpeed": 500.0,
+          "BaseMovementSpeed": 500.0,
+          "CastProfile": "passive",
+          "HealthThreshold": 0.5,
+          "Shield": 1700.0
+        }
+      }
+    },
+    {
+      "id": "DA_MinionRenekton18",
+      "display_name": "MinionRenekton18",
+      "cost": 1,
+      "traits": [],
+      "role": "Specialist",
+      "stats": {
+        "health": 5500.0,
+        "armor": 45.0,
+        "magic_resist": 45.0,
+        "attack_damage": 250.0,
+        "attack_speed": 0.8,
+        "attack_range": 1,
+        "starting_mana": 0.0,
+        "max_mana": 0.0,
+        "mana_per_attack": 0.0,
+        "crit_chance": 0.25,
+        "crit_damage": 1.399999976158142
+      },
+      "ability": {
+        "name": "DA_MinionRenekton18",
+        "cast_mode": "mana",
+        "effect_id": "pve_native_enrage",
+        "params": {
+          "NativeAbilityLevel": 1,
+          "MovementSpeed": 500.0,
+          "BaseMovementSpeed": 500.0,
+          "CastProfile": "passive",
+          "HealthThreshold": 0.75,
+          "AttackSpeedMultiplier": 3.0,
+          "AttackDamageRatio": 0.5,
+          "TriggerDelay": 0.65000004
+        }
+      }
+    },
+    {
+      "id": "DA_MinionChogath18",
+      "display_name": "MinionChogath18",
+      "cost": 1,
+      "traits": [],
+      "role": "Tank",
+      "stats": {
+        "health": 8000.0,
+        "armor": 60.0,
+        "magic_resist": 60.0,
+        "attack_damage": 200.0,
+        "attack_speed": 0.75,
+        "attack_range": 1,
+        "starting_mana": 30.0,
+        "max_mana": 90.0,
+        "mana_per_attack": 5.0,
+        "crit_chance": 0.25,
+        "crit_damage": 1.399999976158142
+      },
+      "ability": {
+        "name": "DA_MinionChogath18",
+        "cast_mode": "mana",
+        "effect_id": "pve_native_chomp",
+        "params": {
+          "NativeAbilityLevel": 1,
+          "MovementSpeed": 500.0,
+          "BaseMovementSpeed": 500.0,
+          "Damage": 3500.0,
+          "DamageDelay": 0.1314160416,
+          "CastDuration": 0.48,
+          "NativeOwnedCastLock": true,
+          "DamageSourceTag": "Damage.Source.Unit"
+        }
+      }
+    },
+    {
+      "id": "DA_MinionXerath18",
+      "display_name": "MinionXerath18",
+      "cost": 1,
+      "traits": [],
+      "role": "Tank",
+      "stats": {
+        "health": 10000.0,
+        "armor": 70.0,
+        "magic_resist": 70.0,
+        "attack_damage": 100.0,
+        "attack_speed": 0.75,
+        "attack_range": 4,
+        "starting_mana": 0.0,
+        "max_mana": 15.0,
+        "mana_per_attack": 5.0,
+        "crit_chance": 0.25,
+        "crit_damage": 1.399999976158142
+      },
+      "ability": {
+        "name": "DA_MinionXerath18",
+        "cast_mode": "mana",
+        "effect_id": "pve_native_bolt",
+        "params": {
+          "NativeAbilityLevel": 4,
+          "MovementSpeed": 500.0,
+          "BaseMovementSpeed": 500.0,
+          "Damage": 1200.0,
+          "HexRange": 1,
+          "CastSpellDelay": 0.45000002,
+          "CastDuration": 1.0,
+          "BoltDamageDelay": 0.14920153,
+          "NativeOwnedCastLock": true,
+          "DamageSourceTag": "Damage.Source.Unit"
+        }
+      }
+    }
+  ],
+  "waves": [
+    {
+      "stage": 1,
+      "round": 2,
+      "display_name": "DA_Round_Intro1",
+      "units": [
+        {
+          "creep_id": "DA_Minion_ChaosMelee",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "creep_id": "DA_Minion_ChaosMelee",
+          "row": 2,
+          "col": 4
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 1,
+      "round": 3,
+      "display_name": "DA_Round_Intro2",
+      "units": [
+        {
+          "creep_id": "DA_Minion_ChaosMelee",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "creep_id": "DA_Minion_ChaosMelee",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "creep_id": "DA_Minion_ChaosRanged",
+          "row": 1,
+          "col": 5
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 1,
+      "round": 4,
+      "display_name": "DA_Round_Intro3",
+      "units": [
+        {
+          "creep_id": "DA_Minion_ChaosMelee",
+          "row": 2,
+          "col": 2
+        },
+        {
+          "creep_id": "DA_Minion_ChaosMelee",
+          "row": 2,
+          "col": 4
+        },
+        {
+          "creep_id": "DA_Minion_ChaosRanged",
+          "row": 1,
+          "col": 5
+        },
+        {
+          "creep_id": "DA_Minion_ChaosRanged",
+          "row": 1,
+          "col": 2
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 2,
+      "round": 7,
+      "display_name": "DA_Round_Krugs",
+      "units": [
+        {
+          "creep_id": "DA_MinionNautilus18",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 3,
+      "round": 7,
+      "display_name": "DA_Round_Wolves",
+      "units": [
+        {
+          "creep_id": "DA_MinionRenekton18",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 4,
+      "round": 7,
+      "display_name": "DA_Round_Raptors",
+      "units": [
+        {
+          "creep_id": "DA_MinionChogath18",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 5,
+      "round": 7,
+      "display_name": "DA_Round_Dragon",
+      "units": [
+        {
+          "creep_id": "DA_MinionXerath18",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 6,
+      "round": 7,
+      "display_name": "DA_Round_Dragon",
+      "units": [
+        {
+          "creep_id": "DA_MinionXerath18",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 7,
+      "round": 7,
+      "display_name": "DA_Round_Dragon",
+      "units": [
+        {
+          "creep_id": "DA_MinionXerath18",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "loot": []
+    },
+    {
+      "stage": 8,
+      "round": 7,
+      "display_name": "DA_Round_Dragon",
+      "units": [
+        {
+          "creep_id": "DA_MinionXerath18",
+          "row": 2,
+          "col": 3
+        }
+      ],
+      "loot": []
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+ "abilities": {
+  "DA_18_Akali_AD": {
+   "AkaliAdaptorNative": {
+    "AD": "DA_18_Akali_AD",
+    "AP": "TFT18_Akali",
+    "Tie": "AD",
+    "Version": 1
+   },
+   "AkaliNativeAP": {
+    "AttackDamageByLevel": [
+     30.0,
+     45.0,
+     67.5,
+     90.0
+    ],
+    "DataID": "TFT18_Akali",
+    "MagicDamageByLevel": [
+     140.0,
+     210.0,
+     365.0,
+     620.0
+    ],
+    "RecastMultiplier": 0.7,
+    "RefundByLevel": [
+     40.0,
+     40.0,
+     40.0,
+     40.0
+    ],
+    "TankMultiplier": 1.5,
+    "Version": 1
+   }
+  },
+  "DA_18_ElderDragon": {
+   "ElderNative": {
+    "AreaHexRange": 10,
+    "BreathBoxExtent": {
+     "X": 50.0,
+     "Y": 300.0,
+     "Z": 50.0
+    },
+    "BreathDamageAt": 0.44533013813269495,
+    "BreathMoveSpeed": 2000.0,
+    "BreathProjectDistance": 3000.0,
+    "BreathUnlockAt": 1.20548037097875,
+    "CritCondition": "Damage.CritCondition.RollIfCanSpellCrit",
+    "DamageReductionPerHitByLevel": [
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "DamageType": "Damage.Type.Physical",
+    "DataID": "DA_18_ElderDragon",
+    "ExistingLevelFloor": 4,
+    "ExistingLevelProgram": "ElderExistingLevelFloor",
+    "FireRainMoveSpeed": 1800.0,
+    "FireballDamageAPByLevel": [
+     20.0,
+     30.0,
+     200.0,
+     300.0
+    ],
+    "FireballDamageByLevel": [
+     285.0,
+     435.0,
+     7000.0,
+     50000.0
+    ],
+    "FreshLevelFloor": 3,
+    "FreshLevelProgram": "ElderFreshLevelFloor",
+    "FreshTacticianDamage": 0.0,
+    "FreshTeamSizeContribution": 0.0,
+    "IgniteCritCondition": "Damage.CritCondition.RollIfCanSpellCrit",
+    "IgniteDamageType": "Damage.Type.Physical",
+    "IgniteDuration": 3.0,
+    "IgniteMaxHealthDamageByLevel": [
+     0.02,
+     0.02,
+     0.2,
+     0.2
+    ],
+    "IgnitePeriod": 0.5,
+    "IgniteTotalDurationFactor": 3.0,
+    "InvulnerableGrantedTags": [
+     "Character.HideHealthBar",
+     "Combat.Status.InvulnerableToEnemies",
+     "Combat.Status.UntargetableByEnemies"
+    ],
+    "LandFireballsAt": 0.93835737342856,
+    "LandStunAt": 0.839290490726944,
+    "LandUnlockAt": 1.85111414369784,
+    "LineLength": 3000.0,
+    "LineWidth": 600.0,
+    "MinimumDamageThresholdByLevel": [
+     0.2,
+     0.2,
+     0.2,
+     0.2
+    ],
+    "MustIncludeAutoAttackTarget": true,
+    "NativeDefaultBoardSlotSize": 214.0,
+    "PostFlightOmnivamp": 0.15,
+    "Riftbeasts": [
+     "DA_Cinderling18",
+     "DA_18_Sentry",
+     "DA_Scuttlecrab18",
+     "DA_Gromp18_AP",
+     "DA_Murkwolf18",
+     "DA_CrimsonRaptor18",
+     "DA_Krug18",
+     "DA_Brambleback18",
+     "DA_Sentinel18"
+    ],
+    "SourceContractFingerprint": "3a8780c224bac7e1a1109c8e0bc93670a2e53268159b72f8b13ddabbb6bfc6a2",
+    "SpawnEventTimes": [
+     0.263542972139496,
+     0.49766530253361596,
+     0.7477905255043439,
+     0.9987074892631199,
+     1.248041271404424,
+     1.496584212633552,
+     1.7498753738978399,
+     1.99794740508384,
+     2.24876255788632
+    ],
+    "StunDurationByLevel": [
+     1.25,
+     1.25,
+     99.0,
+     99.0
+    ],
+    "SummonJumpDuration": 0.3995768,
+    "TakeoffEndFlightAt": 1.97814058784753,
+    "TakeoffInvulnerableAt": 0.6254648128999061,
+    "ThreeStarMinimumLevel": 3,
+    "ThreeStarTakeoffEndFlightAt": 1.97814058784753,
+    "ThreeStarTakeoffInvulnerableAt": 0.1401592032764885,
+    "Version": 1
+   }
+  },
+  "DA_Lux18_Base": {
+   "LuxNative": {
+    "BlackthornStunDuration": 1.0,
+    "BlossomBonusDamageRatio": 0.1,
+    "CovenResistOnly": true,
+    "CovenResistReduction": 8.0,
+    "ElderwoodHealthIncrease": 1.025,
+    "ElderwoodScalePerCast": 0.05,
+    "FaeHealRatio": 0.18,
+    "InfernoManaRestore": 10.0,
+    "InfernoTakedownWindow": 10.0,
+    "LunarVulnerableDuration": 4.0,
+    "LunarVulnerablePercent": 8.0,
+    "MinimumFalloffDamageRatio": 0.4,
+    "PrimalASDuration": 6.0,
+    "PrimalAttackSpeed": 1.6,
+    "SolarBonusDamagePer3StarRadio": 0.15,
+    "SolarEligibleShopTiers": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "SolarMaxLevel": 100.0,
+    "SolarMinLevel": 2.5,
+    "Version": 1
+   }
+  }
+ },
+ "source_epoch": "Native 18.3/B 5599856",
+ "source_sha256": {
+  "/Script/GameplayAbilities:EffectApplication": "fcccee7912ed2047ffe68486fa09a6640f1cf689b9e1b5166445aca7cd47677e",
+  "/Set_18/Champions/Akali/Abilities/GA_18_Akali_Spell": "58523c97586501bf5f81a953cab1b957152c25d3797cd301706bf559172b3245",
+  "/Set_18/Champions/Akali/CT_18_Akali_Ability": "953f000cc17004544fde7775dafc021d809b6f2dbf977999cfba58787e92a431",
+  "/Set_18/Champions/Akali/DA_18_Akali_AP": "0134a5eaca2e1a4bd4b35b61367077692cc05b76d3589d3e2f7cb698960e9ad8",
+  "/Set_18/Champions/Akali/Effects/GE_18_Akali_APSpellDamage": "0c6c1b9d9fb5d15452a92eb6ba29d46456a62fe45f3c71f1cf29ce0bdbf32c30",
+  "/Set_18/Champions/Akali/Effects/GE_18_Akali_ManaGain": "01c842585825698b3c68bc882c94a58bc90a885892baf47318487ceeb7071190",
+  "/Set_18/Champions/Akali/Effects/GE_18_Akali_StackTracker": "052434bcb8bf5f4d60c6f6c3778b5a6ba21090abcd93933ef12eee833279bd3d",
+  "/Set_18/Champions/ElderDragon/3Star5Cost/CD_ElderDragon18_CombatStartTakeoff_3Star5Cost": "f4720dd3cf29cd2e53f2645fbfb969c63096b8d62eab224b2d85eee4399ab0f5",
+  "/Set_18/Champions/ElderDragon/3Star5Cost/CD_ElderDragon18_FireRainMissile_3Star5Cost": "c08146b1779dff0f3bdbf25602fe3f426a0b631782ba0b76113013a2ea538709",
+  "/Set_18/Champions/ElderDragon/3Star5Cost/CD_ElderDragon18_Land_3Star5Cost": "f0f59093cd904f08e3513378e6a7680777c57366c3882e6d0e240fc10ee45011",
+  "/Set_18/Champions/ElderDragon/3Star5Cost/CD_ElderDragon18_RiftbeastSpawnTimer": "25828043b87366cc9ac0ff4b9b4b94d939ed502db7a94784c5e184e44dcfa3b6",
+  "/Set_18/Champions/ElderDragon/3Star5Cost/CD_ElderDragon18_SummonJump": "411c7b90d1166bf8512666f792367f8ee84c6f32d54037fc9de78812c7d23175",
+  "/Set_18/Champions/ElderDragon/3Star5Cost/GE_ElderDragon18_3StarSummonEffect": "b62502cdbaa59c6c40d9b9387f272e911391577d4948dde1207f874d3a35b77b",
+  "/Set_18/Champions/ElderDragon/3Star5Cost/GE_ElderDragon18_4StarEffect": "c3ff12d862631790dc47ad419b330e6dcef9ec538d231985f917ed27dd42e831",
+  "/Set_18/Champions/ElderDragon/CT_18_ElderDragon": "cc25a83e9e2146977998b61975ea549c5d97f745fe0d2c133d860a4d71dfb00b",
+  "/Set_18/Champions/ElderDragon/Chrono/CD_ElderDragon18_APfireball": "0cae66b3da7f2a0fb31546ba99c32d14ed35837715c051b4920ad11486fdfd60",
+  "/Set_18/Champions/ElderDragon/Chrono/CD_ElderDragon18_Breath": "79b9ef388cb7dbfe798fd145582f157450322f115db1e6d4fbc4d144f9a231d3",
+  "/Set_18/Champions/ElderDragon/Chrono/CD_ElderDragon18_CombatStartTakeoff": "64255a33192448add0e214269ce122ebb8b99b14a576a3c1aaa942b99803326c",
+  "/Set_18/Champions/ElderDragon/Chrono/CD_ElderDragon18_FireRainMissile": "8667fa043762aa7f0373ebbf26008cfcd549ab54f79f45bf500d86f1651b4930",
+  "/Set_18/Champions/ElderDragon/Chrono/CD_ElderDragon18_Land": "dda2fe65a86dadbb6e8fb97929c46d9aedab7161a96cc1502e51540918971644",
+  "/Set_18/Champions/ElderDragon/DA_18_ElderDragon": "0ce94af275223a54d5df9e20c3903b52b19bd5c29c157b573a7d3045b29e0cd0",
+  "/Set_18/Champions/ElderDragon/Effects/GE_ElderDragon18_Damage": "34840b01ff3d236b965ece9113e9598f1f2fa6ab154df633eafa32be85ba4f3c",
+  "/Set_18/Champions/ElderDragon/Effects/GE_ElderDragon18_IgniteDamage": "e51fd2728d362cd8a3264b2a7b4c535929e7a2d9d039e6312101704b068e4fef",
+  "/Set_18/Champions/ElderDragon/Effects/GE_ElderDragon18_PostFlightBuff": "d584486bdf33e92641825b8f2aa8a9c694f2608634508cbf7908f1beccd476b8",
+  "/Set_18/Champions/ElderDragon/Effects/GE_ElderDragon18_ReduceArmorMR": "ba42188184b503d4e4f34e56a60a4cfa5828e5a70ad8ee492b405411b428f9c2",
+  "/Set_18/Champions/ElderDragon/Effects/GE_ElderDragon_Invulnerable": "448f48ee9507d1c8d7c1566e2bf47486faf87176d570cc082eb0e87a34bc76db",
+  "/Set_18/Champions/ElderDragon/Effects/GE_ElderDragon_NoAttackMoveCast": "b91367b954fff003f5ab68b5319eafa3dd643e1f8747360ae4e7db8ba9e8d55e",
+  "/Set_18/Champions/ElderDragon/Effects/GE_ElderDragon_NoTarget": "37ddfce660144e1909a3540fd3449706b1b1b78b2b3b30d37cf4f5c0acccf7ab",
+  "/Set_18/Champions/ElderDragon/GA_18_ElderDragon_Spell": "a320eda4a888fb5078de7f131cad7527eb24482a8a98d6c4531c219efd7de6a2",
+  "/Set_18/Champions/Lux/Ability/GA_18_Lux_Ability": "876ee883e18fdbc852a14d3e6bad1a9e30a7c39a6c99fa0fe3887db1b2991e1f",
+  "/Set_18/Champions/Lux/CT_18_Lux": "9e1a0e4e25dcaa1c2e5fe0e30279a68cd2904c84415bb67021a56adf211fa945",
+  "/Set_18/Champions/Lux/Effect/GE_18_LuxDamage": "1e208f4fdebea603ada2a74e2597df4b4b686f98ab36f4de9b0a93c88c0a806d",
+  "/Set_18/Champions/Lux/Luxes/Blackthorn/GA_Lux18_Blackthorn_BonusEffect": "f6fbc0f9246b2e02d83686dfcff6b529587d825cebee7813aa8fec5957de31c1",
+  "/Set_18/Champions/Lux/Luxes/Blackthorn/GE_Lux18_Blackthorn_Stun": "8165d8c144afa3bab0ab70a123b0570eaabad042106dffe9c4764c11ea2fbc60",
+  "/Set_18/Champions/Lux/Luxes/Coven/GA_Lux18_Coven_BonusEffect": "37ac0cb74cd708ea21a2f0ac44690efaaf06f43d7628be4e0fb65d395b3a6fcf",
+  "/Set_18/Champions/Lux/Luxes/Coven/GE_Lux18_Coven_ResistReduction": "f89e7b6e76468100fbf0c7b5496c631c71c63ad4df8148ffae0480dcb249f6a2",
+  "/Set_18/Champions/Lux/Luxes/Elderwood/GA_Lux18_Elderwood_BonusEffect": "1cdaf101b84ae65af92d782ec863580371a40b7c681c9849f62dfdf026fe6a6d",
+  "/Set_18/Champions/Lux/Luxes/Elderwood/GE_Lux18_Elderwood_BonusEffect_Health": "469cfe842247f1e018edaa7de0c6e2e89116db1b8e9c099a07537361df0cb1a5",
+  "/Set_18/Champions/Lux/Luxes/Fae/CD_Lux18_Fae_BonusEffect_Heal": "5a4c12ed44b5927cea78147c51753566f2e5a2aaf7c30924e2af5042666a3ccf",
+  "/Set_18/Champions/Lux/Luxes/Fae/GA_Lux18_Fae_BonusEffect": "ab36ad1c5e03477ab88356dd0aa4049c564170a5902bc2f5869402716c44e033",
+  "/Set_18/Champions/Lux/Luxes/Fae/GE_Lux18_Fae_BonusEffect_Heal": "99a61cca02f6b4a4817cc69ec7e0e20bb212f394b7665a4d5cfbbefd7a688468",
+  "/Set_18/Champions/Lux/Luxes/Inferno/GA_Lux18_Inferno_BonusEffect": "6723813708f1fb902b951e6699290831109638d61a853c4b7b0a385650688dd8",
+  "/Set_18/Champions/Lux/Luxes/Inferno/GE_Lux18_Inferno_BonusEffect_Mana": "ce502442816857927bcb7103cb4887cd8c6c934ac1fd7136af202d877f4b0925",
+  "/Set_18/Champions/Lux/Luxes/Moonbeam/GA_Lux18_Lunar_BonusEffect": "6b9e77f6b4a40d1c930cbcf298e8fb4a15d580b8550390eccc163d70478b03f9",
+  "/Set_18/Champions/Lux/Luxes/Primal/GA_Lux18_Primal_BonusEffect": "4b5c4fde2e9e698b173747e09ff920fab313c4f86c6cad42ad974af51fd9ee82",
+  "/Set_18/Champions/Lux/Luxes/Primal/GE_Lux18_Primal_BonusEffect_AttackSpeed": "da13d56f47667f0c33d61d0ee12dc7c6259146b3a0077da82d92a026ff66ebb0",
+  "/Set_18/Traits/Adaptor/Trait/GA_18_Adaptor_AddGameplayTagsEachCombat": "f5b9849d76b5b5cfeb4dff95196d6261aab3e99e16e683f156c2b90f5f8d6347"
+ },
+ "version": 1
+}

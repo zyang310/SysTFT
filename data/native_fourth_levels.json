@@ -1,0 +1,1577 @@
+{
+ "basis": "native18.3B curve tables, installed per-level params matched at levels 1-3",
+ "principals": {
+  "DA_18_Ahri": {
+   "EffectID": "ability_DA_18_Ahri",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Ahri/CT_18_Ahri:OrbDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 5000.0
+   }
+  },
+  "DA_18_Akali_AD": {
+   "EffectID": "ability_DA_18_Akali_AD",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Akali/CT_18_Akali_Ability:PhysicalDamageAP"
+    ],
+    "BonusDamage": [
+     "/Set_18/Champions/Akali/CT_18_Akali_Ability:BonusPhysicalDamage"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Akali/CT_18_Akali_Ability:PhysicalDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 40.0,
+    "BonusDamage": 135.0,
+    "Damage": 645.0
+   }
+  },
+  "DA_18_Alistar": {
+   "EffectID": "ability_DA_18_Alistar",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "AllyHeal": [
+     "/Set_18/Champions/Alistar/CT_18_Alistar:AllyHeal"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Alistar/CT_18_Alistar:Damage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Alistar/CT_18_Alistar:HealBaseValue"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "AllyHeal": 155.0,
+    "Damage": 715.0,
+    "Heal": 500.0
+   }
+  },
+  "DA_18_Alune": {
+   "EffectID": "ability_DA_18_Alune",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Alune/CT_18_Alune:MoonshardDamage"
+    ],
+    "FullMoonDamage": [
+     "/Set_18/Champions/Alune/CT_18_Alune:MoonDamage"
+    ]
+   },
+   "Unread": [
+    "AttackSpeed",
+    "MagicDamage",
+    "PrimaryMagicDamage"
+   ],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 9999.0,
+    "FullMoonDamage": 12750.0
+   }
+  },
+  "DA_18_Aphelios": {
+   "EffectID": "ability_DA_18_Aphelios",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APBlastDamage": [
+     "/Set_18/Champions/Aphelios/CT_18_Aphelios:LunarBlastAPDamage"
+    ],
+    "BlastDamage": [
+     "/Set_18/Champions/Aphelios/CT_18_Aphelios:LunarBlastADDamage"
+    ],
+    "SwipeDamage": [
+     "/Set_18/Champions/Aphelios/CT_18_Aphelios:SwipeDamage"
+    ],
+    "Swipes": [
+     "/Set_18/Champions/Aphelios/CT_18_Aphelios:NumAttacksBase"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APBlastDamage": 375.0,
+    "BlastDamage": 9001.0,
+    "SwipeDamage": 1500.0,
+    "Swipes": 12.0
+   }
+  },
+  "DA_18_Ashe": {
+   "EffectID": "ability_DA_18_Ashe",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APRiftDamage": [
+     "/Set_18/Champions/Ashe/CT_18_Ashe:RiftDamagePerSecondAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Ashe/CT_18_Ashe:ArrowDamage"
+    ],
+    "DamageFalloffPerEnemy": [
+     "/Set_18/Champions/Ashe/CT_18_Ashe:DamageFalloffPerEnemy"
+    ],
+    "RiftDamage": [
+     "/Set_18/Champions/Ashe/CT_18_Ashe:RiftDamagePerSecond"
+    ],
+    "RiftMaxHealthDamage": [
+     "/Set_18/Champions/Ashe/CT_18_Ashe:MaxHealthDamagePerSecond"
+    ],
+    "TrailDuration": [
+     "/Set_18/Champions/Ashe/CT_18_Ashe:RiftDuration"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APRiftDamage": 20.0,
+    "Damage": 1000.0,
+    "DamageFalloffPerEnemy": 0.4,
+    "RiftDamage": 200.0,
+    "RiftMaxHealthDamage": 0.1,
+    "TrailDuration": 20.0
+   }
+  },
+  "DA_18_Azir": {
+   "EffectID": "ability_DA_18_Azir",
+   "NativeRows": {
+    "AzirNative": {
+     "Damage": [
+      "/Set_18/Champions/Azir/CT_18_Azir:SoldierDamage"
+     ]
+    }
+   },
+   "NativeValues": {
+    "AzirNative": {
+     "Damage": 185.0
+    }
+   },
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Azir/CT_18_Azir:SoldierDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 185.0
+   }
+  },
+  "DA_18_Caitlyn": {
+   "EffectID": "ability_DA_18_Caitlyn",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Caitlyn/CT_18_Caitlyn:SpellDamageAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Caitlyn/CT_18_Caitlyn:SpellDamageAD"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 75.0,
+    "Damage": 800.0
+   }
+  },
+  "DA_18_Camille": {
+   "EffectID": "ability_DA_18_Camille",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Camille/CT_18_Camille:APDamage"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Camille/CT_18_Camille:AbilityDamage"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Camille/CT_18_Camille:AbilityShield"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 40.0,
+    "Damage": 640.0,
+    "Shield": 310.0
+   }
+  },
+  "DA_18_Cassiopeia": {
+   "EffectID": "ability_DA_18_Cassiopeia",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Cassiopeia/CT_18_Cassiopeia:Damage (levels_2_3)"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 1750.0
+   }
+  },
+  "DA_18_Diana": {
+   "EffectID": "ability_DA_18_Diana",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Diana/CT_18_Diana:OrbDamage"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Diana/CT_18_Diana:ShieldAmount"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 305.0,
+    "Shield": 725.0
+   }
+  },
+  "DA_18_ElderDragon": {
+   "EffectID": "ability_DA_18_ElderDragon",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/ElderDragon/CT_18_ElderDragon:FireballDamageAP"
+    ],
+    "AttackAoERatio": [
+     "/Set_18/Champions/ElderDragon/CT_18_ElderDragon:AttackAoERatio"
+    ],
+    "Damage": [
+     "/Set_18/Champions/ElderDragon/CT_18_ElderDragon:FireballDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 300.0,
+    "AttackAoERatio": 1.0,
+    "Damage": 50000.0
+   }
+  },
+  "DA_18_Elise": {
+   "EffectID": "ability_DA_18_Elise",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Elise/Shifted/CT_18_EliseSpider:DamageOnAttack"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Elise/Shifted/CT_18_EliseSpider:HealOnAttack"
+    ],
+    "SpiderHealth": [
+     "/Set_18/Champions/Elise/Shifted/CT_18_EliseSpider:SpiderHealthBuff"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 110.0,
+    "Heal": 250.0,
+    "SpiderHealth": 975.0
+   }
+  },
+  "DA_18_Ezreal": {
+   "EffectID": "ability_DA_18_Ezreal",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "AttackSpeed": [
+     "/Set_18/Champions/Ezreal/CT_18_Ezreal:AP_AttackSpeed"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Ezreal/CT_18_Ezreal:NormalCastADDamage"
+    ],
+    "EmpoweredDamage": [
+     "/Set_18/Champions/Ezreal/CT_18_Ezreal:BigCastADDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "AttackSpeed": 1.0,
+    "Damage": 1530.0,
+    "EmpoweredDamage": 5000.0
+   }
+  },
+  "DA_18_GnarSmall": {
+   "EffectID": "ability_DA_18_GnarSmall",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:PrimaryTargetDamage"
+    ],
+    "LeapDamage": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:TransformDamage"
+    ],
+    "RagePerAttack": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:RagePerAttack"
+    ],
+    "RagePerSecond": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:RagePerSecond"
+    ],
+    "ResistanceReduction": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:ArmorMRReduction"
+    ],
+    "SecondaryDamage": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:SecondaryTargetDamage"
+    ],
+    "StunDuration": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:StunDuration"
+    ],
+    "TransformHealth": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:TransformHealth"
+    ],
+    "TransformHexRadius": [
+     "/Set_18/Champions/Gnar/CT_18_Gnar:TransformHexRadius"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 90000.0,
+    "LeapDamage": 2000.0,
+    "RagePerAttack": 20.0,
+    "RagePerSecond": 10.0,
+    "ResistanceReduction": 250.0,
+    "SecondaryDamage": 9001.0,
+    "StunDuration": 15.0,
+    "TransformHealth": 15000.0,
+    "TransformHexRadius": 10.0
+   }
+  },
+  "DA_18_Hecarim": {
+   "EffectID": "ability_DA_18_Hecarim",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Hecarim/CT_18_Hecarim:SpellDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Hecarim/CT_18_Hecarim:Heal"
+    ],
+    "StunDuration": [
+     "/Set_18/Champions/Hecarim/CT_18_Hecarim:StunDuration"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 265.0,
+    "Heal": 895.0,
+    "StunDuration": 3.0
+   }
+  },
+  "DA_18_Ivern": {
+   "EffectID": "ability_DA_18_Ivern",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Ivern/CT_18_Ivern:MagicDamage"
+    ],
+    "DamageAmp": [
+     "/Set_18/Champions/Ivern/CT_18_Ivern:DamageAmpAmount"
+    ],
+    "NumAlliesToShield": [
+     "/Set_18/Champions/Ivern/CT_18_Ivern:NumAlliesToShield"
+    ],
+    "ShieldAmount": [
+     "/Set_18/Champions/Ivern/CT_18_Ivern:ShieldAmount"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 9999.0,
+    "DamageAmp": 2.0,
+    "NumAlliesToShield": 10.0,
+    "ShieldAmount": 9999.0
+   }
+  },
+  "DA_18_Kayle": {
+   "EffectID": "ability_DA_18_Kayle",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Kayle/CT_18_Kayle:MagicDamage"
+    ],
+    "SecondaryDamage": [
+     "/Set_18/Champions/Kayle/CT_18_Kayle:SwordDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [
+    "AscensionStages"
+   ],
+   "Values": {
+    "Damage": 115.0,
+    "SecondaryDamage": 45.0
+   }
+  },
+  "DA_18_Kennen": {
+   "EffectID": "ability_DA_18_Kennen",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Kennen/CT_18_Kennen:DashDamage"
+    ],
+    "FirestormDamage": [
+     "/Set_18/Champions/Kennen/CT_18_Kennen:FirestormDamage"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Kennen/CT_18_Kennen:ShieldAP"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 2550.0,
+    "FirestormDamage": 10000.0,
+    "Shield": 1000.0
+   }
+  },
+  "DA_18_KhaZix": {
+   "EffectID": "ability_DA_18_KhaZix",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/KhaZix/CT_18_KhaZix:BaseDamage"
+    ],
+    "IsolatedDamage": [
+     "/Set_18/Champions/KhaZix/CT_18_KhaZix:IsolateDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 860.0,
+    "IsolatedDamage": 1060.0
+   }
+  },
+  "DA_18_Kobuko": {
+   "EffectID": "ability_DA_18_Kobuko",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Kobuko/CT_18_Kobuko:FlatDamageAmount"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Kobuko/CT_18_Kobuko:FlatHealAmount"
+    ]
+   },
+   "Unread": [
+    "HRHealthPerRound",
+    "PermanentHealthPerInterest"
+   ],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 0.0,
+    "Heal": 575.0
+   }
+  },
+  "DA_18_LeBlanc": {
+   "EffectID": "ability_DA_18_LeBlanc",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "CopyChance": [
+     "/Set_18/Champions/Leblanc/CT_18_LeBlanc:PercentChanceToPrint"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Leblanc/CT_18_LeBlanc:SingleTargetDamage"
+    ],
+    "SecondaryDamage": [
+     "/Set_18/Champions/Leblanc/CT_18_LeBlanc:AOEDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "CopyChance": 1.0,
+    "Damage": 1045.0,
+    "SecondaryDamage": 390.0
+   }
+  },
+  "DA_18_Leona": {
+   "EffectID": "ability_DA_18_Leona",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Leona/CT_18_Leona:PercentArmorDamage"
+    ],
+    "DecayingResists": [
+     "/Set_18/Champions/Leona/CT_18_Leona:DecayingArmorAndMagicResist"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 8.0,
+    "DecayingResists": 130.0
+   }
+  },
+  "DA_18_Lillia": {
+   "EffectID": "ability_DA_18_Lillia",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Lillia/CT_18_Lillia:EnemyInitialDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Lillia/CT_18_Lillia:HealAmount"
+    ],
+    "SleepDuration": [
+     "/Set_18/Champions/Lillia/CT_18_Lillia:SleepDuration"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 5000.0,
+    "Heal": 3800.0,
+    "SleepDuration": 20.0
+   }
+  },
+  "DA_18_Malphite": {
+   "EffectID": "ability_DA_18_Malphite",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Malphite/CT_18_Malphite:SpellDamageAP"
+    ],
+    "AoEHexRange": [
+     "/Set_18/Champions/Malphite/CT_18_Malphite:AoEHexRange"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Malphite/CT_18_Malphite:SpellDamageRatioArmorMR"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Malphite/CT_18_Malphite:ShieldAP"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 3600.0,
+    "AoEHexRange": 3.0,
+    "Damage": 20.0,
+    "Shield": 3500.0
+   }
+  },
+  "DA_18_Maokai": {
+   "EffectID": "ability_DA_18_Maokai",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "ActiveDamage": [
+     "/Set_18/Champions/Maokai/CT_18_Maokai:ActiveDamageHealthScalar"
+    ],
+    "ActiveMissingHealthHeal": [
+     "/Set_18/Champions/Maokai/CT_18_Maokai:ActiveMissingHealthHeal"
+    ],
+    "DamageMitigatedPerSapling": [
+     "/Set_18/Champions/Maokai/CT_18_Maokai:DamageMitigatedPerSapling"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Maokai/CT_18_Maokai:ActiveBaseHeal"
+    ],
+    "SaplingDamage": [
+     "/Set_18/Champions/Maokai/CT_18_Maokai:SaplingDamageHealthScalar"
+    ],
+    "SaplingsonDeath": [
+     "/Set_18/Champions/Maokai/CT_18_Maokai:SaplingsOnDeath"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "ActiveDamage": 2.0,
+    "ActiveMissingHealthHeal": 1.0,
+    "DamageMitigatedPerSapling": 200.0,
+    "Heal": 3000.0,
+    "SaplingDamage": 1.0,
+    "SaplingsonDeath": 10.0
+   }
+  },
+  "DA_18_MasterYi_AD": {
+   "EffectID": "ability_DA_18_MasterYi_AD",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {},
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {}
+  },
+  "DA_18_Morgana": {
+   "EffectID": "ability_DA_18_Morgana",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "CurseBonusDamage": [
+     "/Set_18/Champions/Morgana/CT_18_Morgana:AdditionalDamagePerCurse"
+    ],
+    "InitialDamage": [
+     "/Set_18/Champions/Morgana/CT_18_Morgana:InitialDamageAP"
+    ],
+    "ZoneDamage": [
+     "/Set_18/Champions/Morgana/CT_18_Morgana:ZoneDPS"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "CurseBonusDamage": 400.0,
+    "InitialDamage": 375.0,
+    "ZoneDamage": 800.0
+   }
+  },
+  "DA_18_Ornn": {
+   "EffectID": "ability_DA_18_Ornn",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Ornn/CT_18_Ornn:MagicDamage"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Ornn/CT_18_Ornn:ShieldAmount"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 765.0,
+    "Shield": 640.0
+   }
+  },
+  "DA_18_Rakan": {
+   "EffectID": "ability_DA_18_Rakan",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "AttackSpeed": [
+     "/Set_18/Champions/Rakan/CT_18_Rakan:DecayingAttackSpeed"
+    ],
+    "BonusAttackSpeed": [
+     "/Set_18/Champions/Rakan/CT_18_Rakan:DecayingAttackSpeed (minus_one)"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Rakan/CT_18_Rakan:ShieldAmount"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "AttackSpeed": 2.6,
+    "BonusAttackSpeed": 1.6,
+    "Shield": 490.0
+   }
+  },
+  "DA_18_Rammus": {
+   "EffectID": "ability_DA_18_Rammus",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Rammus/CT_18_Rammus:ArmorMRDamageRatio"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Rammus/CT_18_Rammus:Shield"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 1.65,
+    "Shield": 900.0
+   }
+  },
+  "DA_18_RekSai": {
+   "EffectID": "ability_DA_18_RekSai",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/RekSai/Data/CT_18_Reksai:SpellDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/RekSai/Data/CT_18_Reksai:HealthRegenFlat"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 270.0,
+    "Heal": 26.0
+   }
+  },
+  "DA_18_Rengar": {
+   "EffectID": "ability_DA_18_Rengar",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Rengar/CT_18_Rengar:StabDamage"
+    ],
+    "MaximumHeal": [
+     "/Set_18/Champions/Rengar/CT_18_Rengar:HealMax"
+    ],
+    "MinimumHeal": [
+     "/Set_18/Champions/Rengar/CT_18_Rengar:HealMin"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 1050.0,
+    "MaximumHeal": 420.0,
+    "MinimumHeal": 210.0
+   }
+  },
+  "DA_18_Sejuani": {
+   "EffectID": "ability_DA_18_Sejuani",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "ConeDamage": [
+     "/Set_18/Champions/Sejuani/CT_18_Sejuani:ConeDamage"
+    ],
+    "LineDamage": [
+     "/Set_18/Champions/Sejuani/CT_18_Sejuani:SlamDamage"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Sejuani/CT_18_Sejuani:ShieldAP"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "ConeDamage": 345.0,
+    "LineDamage": 460.0,
+    "Shield": 300.0
+   }
+  },
+  "DA_18_Sentry": {
+   "EffectID": "ability_DA_18_Sentry",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Sentry/CT_18_Sentry:SpellDamagePerSecond"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 615.0
+   }
+  },
+  "DA_18_Sett": {
+   "EffectID": "ability_DA_18_Sett",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Sett/CT_18_Sett:ConeDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Sett/CT_18_Sett:BaseHeal"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 9000.0,
+    "Heal": 2500.0
+   }
+  },
+  "DA_18_Shen": {
+   "EffectID": "ability_DA_18_Shen",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "AllyShield": [
+     "/Set_18/Champions/Shen/CT_18_Shen:AllyShieldAmount"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Shen/CT_18_Shen:AttackMagicDamageBuff"
+    ],
+    "SelfShield": [
+     "/Set_18/Champions/Shen/CT_18_Shen:MagicShieldAmount"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "AllyShield": 0.0,
+    "Damage": 135.0,
+    "SelfShield": 700.0
+   }
+  },
+  "DA_18_Sivir": {
+   "EffectID": "ability_DA_18_Sivir",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Sivir/CT_18_Sivir:InitialDamageAP"
+    ],
+    "BonusKillBounces": [
+     "/Set_18/Champions/Sivir/CT_18_Sivir:BonusKillBounces"
+    ],
+    "BounceDamage": [
+     "/Set_18/Champions/Sivir/CT_18_Sivir:BouncePercent"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Sivir/CT_18_Sivir:InitialDamageAD"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 250.0,
+    "BonusKillBounces": 10.0,
+    "BounceDamage": 0.6,
+    "Damage": 2000.0
+   }
+  },
+  "DA_18_Soraka": {
+   "EffectID": "ability_DA_18_Soraka",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Soraka/CT_18_Soraka:DamageAP"
+    ],
+    "SecondaryDamage": [
+     "/Set_18/Champions/Soraka/CT_18_Soraka:AdditionalStarDamageAP"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 2200.0,
+    "SecondaryDamage": 1150.0
+   }
+  },
+  "DA_18_Teemo": {
+   "EffectID": "ability_DA_18_Teemo",
+   "NativeRows": {
+    "TeemoNative": {
+     "BigDamage": [
+      "/Set_18/Champions/Teemo/CT_18_Teemo:BigMushroomDamage"
+     ],
+     "Damage": [
+      "/Set_18/Champions/Teemo/CT_18_Teemo:APDamage"
+     ]
+    }
+   },
+   "NativeValues": {
+    "TeemoNative": {
+     "BigDamage": 515.0,
+     "Damage": 215.0
+    }
+   },
+   "Rows": {
+    "ChancetoForage": [
+     "/Set_18/Champions/Teemo/CT_18_Teemo:PercentChanceOfForage"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Teemo/CT_18_Teemo:APDamage"
+    ],
+    "GiantDamage": [
+     "/Set_18/Champions/Teemo/CT_18_Teemo:BigMushroomDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "ChancetoForage": 0.2,
+    "Damage": 215.0,
+    "GiantDamage": 515.0
+   }
+  },
+  "DA_18_Tristana": {
+   "EffectID": "ability_DA_18_Tristana",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "BonusDamagePerAttack": [
+     "/Set_18/Champions/Tristana/CT_18_Tristana:AOEDamagePerStack"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Tristana/CT_18_Tristana:AOEDamageBase"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "BonusDamagePerAttack": 42.0,
+    "Damage": 680.0
+   }
+  },
+  "DA_18_Varus": {
+   "EffectID": "ability_DA_18_Varus",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Varus/CT_18_Varus:APDamage"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Varus/CT_18_Varus:ADDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 115.0,
+    "Damage": 1700.0
+   }
+  },
+  "DA_18_Veigar": {
+   "EffectID": "ability_DA_18_Veigar",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Veigar/CT_18_Veigar:HighHPSpellDamage"
+    ],
+    "LowHealthDamage": [
+     "/Set_18/Champions/Veigar/CT_18_Veigar:LowHPSpellDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 765.0,
+    "LowHealthDamage": 1015.0
+   }
+  },
+  "DA_18_Warwick": {
+   "EffectID": "ability_DA_18_Warwick",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Warwick/CT_18_Warwick:BiteDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 915.0
+   }
+  },
+  "DA_18_Xayah": {
+   "EffectID": "ability_DA_18_Xayah",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Xayah/CT_18_Xayah:FeatherADRatio"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 165.0
+   }
+  },
+  "DA_18_Yorick": {
+   "EffectID": "ability_DA_18_Yorick",
+   "NativeRows": {
+    "YorickNative": {
+     "Damage": [
+      "/Set_18/Champions/Yorick/CT_18_Yorick:StrikeDamage"
+     ],
+     "GhoulHealthBase": [
+      "/Set_18/Champions/Yorick/CT_18_Yorick:GhoulHealthBase"
+     ],
+     "Heal": [
+      "/Set_18/Champions/Yorick/CT_18_Yorick:StrikeHeal"
+     ],
+     "OrdinaryDamage": [
+      "/Set_18/Champions/Yorick/CT_18_Yorick:AutoAttackDamage"
+     ]
+    }
+   },
+   "NativeValues": {
+    "YorickNative": {
+     "Damage": 575.0,
+     "GhoulHealthBase": 1100.0,
+     "Heal": 545.0,
+     "OrdinaryDamage": 168.75
+    }
+   },
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Yorick/CT_18_Yorick:StrikeDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Yorick/CT_18_Yorick:StrikeHeal"
+    ],
+    "SpiritWalkerHealth": [
+     "/Set_18/Champions/Yorick/CT_18_Yorick:GhoulHealthBase"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 575.0,
+    "Heal": 545.0,
+    "SpiritWalkerHealth": 1100.0
+   }
+  },
+  "DA_18_Yunara": {
+   "EffectID": "ability_DA_18_Yunara",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Yunara/CT_18_Yunara:SecondaryDamageAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Yunara/CT_18_Yunara:PrimaryDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 40.0,
+    "Damage": 630.0
+   }
+  },
+  "DA_18_Zyra": {
+   "EffectID": "ability_DA_18_Zyra",
+   "NativeRows": {
+    "ZyraNative": {
+     "Damage": [
+      "/Set_18/Champions/Zyra/CT_18_Zyra:ThornSpitterDamagePerAttack"
+     ],
+     "PlantCount": [
+      "/Set_18/Champions/Zyra/CT_18_Zyra:NumPlantsToSpawn"
+     ]
+    }
+   },
+   "NativeValues": {
+    "ZyraNative": {
+     "Damage": 425.0,
+     "PlantCount": 4.0
+    }
+   },
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Zyra/CT_18_Zyra:ThornSpitterDamagePerAttack"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 425.0
+   }
+  },
+  "DA_Amumu18": {
+   "EffectID": "ability_DA_Amumu18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "BurningBonusStunDuration": [
+     "/Set_18/Champions/Amumu/CT_Amumu18:StunDuration*/Set_18/Champions/Amumu/CT_Amumu18:IncreasedStunDurationPercent (product)"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Amumu/CT_Amumu18:DamageBig"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Amumu/CT_Amumu18:PassiveHeal"
+    ],
+    "HealHPPercent": [
+     "/Set_18/Champions/Amumu/CT_Amumu18:PassiveHealPercent"
+    ],
+    "PassiveDamage": [
+     "/Set_18/Champions/Amumu/CT_Amumu18:PassiveDamage"
+    ],
+    "StunDuration": [
+     "/Set_18/Champions/Amumu/CT_Amumu18:StunDuration"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "BurningBonusStunDuration": 3.0,
+    "Damage": 1000.0,
+    "Heal": 100.0,
+    "HealHPPercent": 0.04,
+    "PassiveDamage": 300.0,
+    "StunDuration": 6.0
+   }
+  },
+  "DA_Brambleback18": {
+   "EffectID": "ability_DA_Brambleback18",
+   "NativeRows": {
+    "BrambleNative": {
+     "ArmorIgnoreAP": [
+      "/Set_18/Champions/Brambleback/CT_Brambleback18:FrenzyArmorIgnorePercent"
+     ],
+     "BonusAD": [
+      "/Set_18/Champions/Brambleback/CT_Brambleback18:FrenzyADPercent"
+     ],
+     "LeapDamage": [
+      "/Set_18/Champions/Brambleback/CT_Brambleback18:TargetChangeDamage"
+     ],
+     "OrdinaryDamage": [
+      "/Set_18/Champions/Brambleback/CT_Brambleback18:AutoAttackDamage"
+     ]
+    }
+   },
+   "NativeValues": {
+    "BrambleNative": {
+     "ArmorIgnoreAP": 0.8,
+     "BonusAD": 4.0,
+     "LeapDamage": 1500.0,
+     "OrdinaryDamage": 360.0
+    }
+   },
+   "Rows": {
+    "BonusAttackDamage": [
+     "/Set_18/Champions/Brambleback/CT_Brambleback18:FrenzyADPercent"
+    ],
+    "LeapDamage": [
+     "/Set_18/Champions/Brambleback/CT_Brambleback18:TargetChangeDamage"
+    ]
+   },
+   "Unread": [
+    "ArmorIgnore"
+   ],
+   "Unresolved": [],
+   "Values": {
+    "BonusAttackDamage": 4.0,
+    "LeapDamage": 1500.0
+   }
+  },
+  "DA_Cinderling18": {
+   "EffectID": "ability_DA_Cinderling18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Cinderling/CT_Cinderling18:SpellDamageAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Cinderling/CT_Cinderling18:SpellDamageAD"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 115.0,
+    "Damage": 1200.0
+   }
+  },
+  "DA_CrimsonRaptor18": {
+   "EffectID": "ability_DA_CrimsonRaptor18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/CrimsonRaptor/CT_CrimsonRaptor18:MiniDamagePerAttack"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 82.0
+   }
+  },
+  "DA_Draven18": {
+   "EffectID": "ability_DA_Draven18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "BleedDamage": [
+     "/Set_18/Champions/Draven/CT_Draven18:BleedDamage"
+    ],
+    "OutgoingAxeDamage": [
+     "/Set_18/Champions/Draven/CT_Draven18:GiantAxeDamage"
+    ],
+    "ReturningAxeDamage": [
+     "/Set_18/Champions/Draven/CT_Draven18:GiantAxeReturnDamage"
+    ],
+    "SpinningAxeDamageRatio": [
+     "/Set_18/Champions/Draven/CT_Draven18:SpinningAxeDamageRatio (minus_one)"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "BleedDamage": 4000.0,
+    "OutgoingAxeDamage": 9999.0,
+    "ReturningAxeDamage": 1111.0,
+    "SpinningAxeDamageRatio": 9.0
+   }
+  },
+  "DA_Fiddlesticks18": {
+   "EffectID": "ability_DA_Fiddlesticks18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Fiddlesticks/CT_Fiddlesticks18:TotalDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Fiddlesticks/CT_Fiddlesticks18:Healing"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 300.0,
+    "Heal": 1200.0
+   }
+  },
+  "DA_Gromp18_AP": {
+   "EffectID": "ability_DA_Gromp18_AP",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "AreaDamage": [
+     "/Set_18/Champions/Gromp/CT_Gromp18:SecondaryDamageAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Gromp/CT_Gromp18:MainTargetDamageAP"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "AreaDamage": 700.0,
+    "Damage": 910.0
+   }
+  },
+  "DA_Karma18": {
+   "EffectID": "ability_DA_Karma18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "BurstDamage": [
+     "/Set_18/Champions/Karma/CT_Karma18:DamageAoEAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Karma/CT_Karma18:DamageTetherAP"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "BurstDamage": 515.0,
+    "Damage": 1070.0
+   }
+  },
+  "DA_KogMaw18_AD": {
+   "EffectID": "ability_DA_KogMaw18_AD",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/KogMaw/Data/CT_KogMaw18:ADSpellDamageAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/KogMaw/Data/CT_KogMaw18:ADSpellDamage"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 85.0,
+    "Damage": 650.0
+   }
+  },
+  "DA_Krug18": {
+   "EffectID": "ability_DA_Krug18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "BonusHealth": [
+     "/Set_18/Champions/Krug/CT_Krug18:SpellHealthIncrease"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Krug/CT_Krug18:ADDamage"
+    ],
+    "KrugletteHealth": [
+     "/Set_18/Champions/Krug/CT_Krug18:HPBaseMini"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "BonusHealth": 425.0,
+    "Damage": 500.0,
+    "KrugletteHealth": 300.0
+   }
+  },
+  "DA_Lux18_Base": {
+   "EffectID": "ability_DA_Lux18_Base",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Lux/CT_18_Lux:LaserDamage"
+    ],
+    "DamageReductionPerUnit": [
+     "/Set_18/Champions/Lux/CT_18_Lux:DamageReductionPerUnit"
+    ],
+    "ManaGrant": [
+     "/Set_18/Champions/Lux/CT_18_Lux:ManaForAllies"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 9999.0,
+    "DamageReductionPerUnit": 0.1,
+    "ManaGrant": 999.0
+   }
+  },
+  "DA_Murkwolf18": {
+   "EffectID": "ability_DA_Murkwolf18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "APDamage": [
+     "/Set_18/Champions/Murkwolf/CT_Murkwolf18:LeapDamageAP"
+    ],
+    "Damage": [
+     "/Set_18/Champions/Murkwolf/CT_Murkwolf18:LeapDamageAD"
+    ],
+    "EmpoweredDamage": [
+     "/Set_18/Champions/Murkwolf/CT_Murkwolf18:EmpoweredDamageAD"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "APDamage": 75.0,
+    "Damage": 380.0,
+    "EmpoweredDamage": 275.0
+   }
+  },
+  "DA_Nidalee18_AP": {
+   "EffectID": "ability_DA_Nidalee18_AP",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Nidalee/BaseHumanForm/CT_18_Nidalee:EmpoweredDamage"
+    ],
+    "FinalDamage": [
+     "/Set_18/Champions/Nidalee/BaseHumanForm/CT_18_Nidalee:ThirdAttackEmpoweredDamage"
+    ],
+    "NumEmpoweredAttacks": [
+     "/Set_18/Champions/Nidalee/BaseHumanForm/CT_18_Nidalee:NumEmpoweredAttacks"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 3000.0,
+    "FinalDamage": 5000.0,
+    "NumEmpoweredAttacks": 99.0
+   }
+  },
+  "DA_Scuttlecrab18": {
+   "EffectID": "ability_DA_Scuttlecrab18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Scuttlecrab/CT_Scuttlecrab18:AutoAttackDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Scuttlecrab/CT_Scuttlecrab18:BurrowTotalHeal"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 168.75,
+    "Heal": 850.0
+   }
+  },
+  "DA_Sentinel18": {
+   "EffectID": "ability_DA_Sentinel18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Sentinel/CT_Sentinel18:SlamDamage"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Sentinel/CT_Sentinel18:ShieldAmount"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 9999.0,
+    "Shield": 5000.0
+   }
+  },
+  "DA_Taric18": {
+   "EffectID": "ability_DA_Taric18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "Damage": [
+     "/Set_18/Champions/Taric/CT_Taric18:ShatterBonusDamage"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Taric/CT_Taric18:HealAmount"
+    ],
+    "PassiveShieldDuration": [
+     "/Set_18/Champions/Taric/CT_Taric18:PassiveShieldDuration"
+    ],
+    "PassiveShieldHPPercent": [
+     "/Set_18/Champions/Taric/CT_Taric18:PassiveShieldHealthScalar"
+    ],
+    "Shield": [
+     "/Set_18/Champions/Taric/CT_Taric18:PassiveShield"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "Damage": 1000.0,
+    "Heal": 9000.0,
+    "PassiveShieldDuration": 99.0,
+    "PassiveShieldHPPercent": 1.0,
+    "Shield": 10000.0
+   }
+  },
+  "DA_Vi18": {
+   "EffectID": "ability_DA_Vi18",
+   "NativeRows": {},
+   "NativeValues": {},
+   "Rows": {
+    "AttackSpeed": [
+     "/Set_18/Champions/Vi/CT_Vi18:SpellAS"
+    ],
+    "BonusAttackSpeed": [
+     "/Set_18/Champions/Vi/CT_Vi18:SpellAS (minus_one)"
+    ],
+    "Heal": [
+     "/Set_18/Champions/Vi/CT_Vi18:SpellInstantHeal"
+    ]
+   },
+   "Unread": [],
+   "Unresolved": [],
+   "Values": {
+    "AttackSpeed": 2.25,
+    "BonusAttackSpeed": 1.25,
+    "Heal": 500.0
+   }
+  }
+ },
+ "source_epoch": "Native 18.3/B revision 5599856 release 85BF576176126CA2",
+ "source_sha256": {
+  "/Set_18/Champions/Ahri/CT_18_Ahri": "7c8b2c421ab0e14a1a5234537e9e720787c26ed0c94a58b0207eb5b7cdcfe8fc",
+  "/Set_18/Champions/Akali/CT_18_Akali_Ability": "953f000cc17004544fde7775dafc021d809b6f2dbf977999cfba58787e92a431",
+  "/Set_18/Champions/Alistar/CT_18_Alistar": "254057aeb105e1de77e4a7a441cbdb1e822eb0d6b75df540c82f0cc548802b68",
+  "/Set_18/Champions/Alune/CT_18_Alune": "759d5012248d4c433211e8fd1952f59177716b528c6c261e69de896feed44685",
+  "/Set_18/Champions/Amumu/CT_Amumu18": "a97d932cf482d1afc83b3353c0839cee4dfe8db28f59150531a86123c8408fae",
+  "/Set_18/Champions/Aphelios/CT_18_Aphelios": "731b5a4267ab3d64570cee03d9e07b56f26528b16b2624d7b72e3363773d53d4",
+  "/Set_18/Champions/Ashe/CT_18_Ashe": "eb682958bcf772c10c8bc3b49391f4eb83631fdad2ae562fb34ba42dd09be354",
+  "/Set_18/Champions/Azir/CT_18_Azir": "0dac59adca6eb7918986dc620b06eb97b86829ac00bf4e1299fbbaca5225153f",
+  "/Set_18/Champions/Brambleback/CT_Brambleback18": "83149e452cf69cfe79ba12196596287fb34fd9a0cac19f3b3e3033a58f383fa6",
+  "/Set_18/Champions/Caitlyn/CT_18_Caitlyn": "37d4e83cc4db783a372c8adcf4f3e3e45e83fb058ef066d52ce0fbf4e85729db",
+  "/Set_18/Champions/Camille/CT_18_Camille": "81fd39733112218d63cb83bc44d10268a354c50a89e530ebf26a3c121625494a",
+  "/Set_18/Champions/Cassiopeia/CT_18_Cassiopeia": "c5dd53823b3b0d51df3e9194e56eb62d190aa0961848826b8a6d5fa92125f5e8",
+  "/Set_18/Champions/Cinderling/CT_Cinderling18": "e7c68eee2e96800ef32eff9704ae8b9a865195b1d7bfe9a6ea6acf8de161fa3e",
+  "/Set_18/Champions/CrimsonRaptor/CT_CrimsonRaptor18": "78aa4345259b44ec8432a7f445997e979c82097003ede0008337913a16a0c780",
+  "/Set_18/Champions/Diana/CT_18_Diana": "4b7633cdac45af7d927fc282fb04035fefdb5d805b205975ffb98a6fac8f91f6",
+  "/Set_18/Champions/Draven/CT_Draven18": "3a52d891af1348eef557c8ce31851c94ff937e8ae0fca44e610173940823fb04",
+  "/Set_18/Champions/ElderDragon/CT_18_ElderDragon": "cc25a83e9e2146977998b61975ea549c5d97f745fe0d2c133d860a4d71dfb00b",
+  "/Set_18/Champions/Elise/Base/CT_18_Elise": "57d95337cc10f63c565ede24b45b9593ff7bce0e5660f0a9a85402cfdbc5816e",
+  "/Set_18/Champions/Elise/Shifted/CT_18_EliseSpider": "a9718d2041f2444b833c8a9c2cac5940110614857629ce04c16232d19ee0947a",
+  "/Set_18/Champions/Ezreal/CT_18_Ezreal": "0a3a9d4b3d689e4ad8354e0d1279638759eaabc4021799dfb7cf8335ada0f09d",
+  "/Set_18/Champions/Fiddlesticks/CT_Fiddlesticks18": "37d6b6b7c8d713ebda50f65bd18eeb90579e0d65ba70a69292bad6d366d71a91",
+  "/Set_18/Champions/Gnar/CT_18_Gnar": "3001a7c6405fb45ea1b54da5d93d6c19a989fc51ac10151887ec168afef0118c",
+  "/Set_18/Champions/Gromp/CT_Gromp18": "d87923b758ebcd3c07341e060b40fe4dc54bcbed3a9b890ac4e50801d527a949",
+  "/Set_18/Champions/Hecarim/CT_18_Hecarim": "f9d65f335f59eb8a2ce3e58ce56c7c428b5a14c795df7a9663dde517b3c543a9",
+  "/Set_18/Champions/Ivern/CT_18_Ivern": "c5bd817a0cdf655ca523f68728c7a1416da7503f132f906f61dee0fc25b1cf80",
+  "/Set_18/Champions/Karma/CT_Karma18": "d71e6f82a7686d47c1475159a63e9329e8207a76d7f73051756c5d71cbdc4cc9",
+  "/Set_18/Champions/Kayle/CT_18_Kayle": "72d1bd48b569eb703d03342cdd1f51abc0115e3c29c49bc3d0c56b947cdf8ad6",
+  "/Set_18/Champions/Kennen/CT_18_Kennen": "490bbbbfa26ae5e4bfcc52a28d96c6e9103891c68ecbe4a171b035c7e6b6420e",
+  "/Set_18/Champions/KhaZix/CT_18_KhaZix": "93a7b61c224b727f3258b112a60bc0ee1e8bbd65f2841dcb941f2101537ea55e",
+  "/Set_18/Champions/Kobuko/CT_18_Kobuko": "ae4da13975c369c415b06dd3a5f351ef283a47e08d358ffb021c5c5f33c1a6c5",
+  "/Set_18/Champions/KogMaw/Data/CT_KogMaw18": "a71fd33fd5e792a5ef3dfc931ba709ca075c7cbb1016ddacf11ccd5f1b726ad2",
+  "/Set_18/Champions/Krug/CT_Krug18": "187396f88aa918f69adbb661d497d22f9faac5c22de0acb58727bfdc2de26d19",
+  "/Set_18/Champions/Leblanc/CT_18_LeBlanc": "8383a714463191f12612072e90f681afaa667ee3fb6966c66a6c00350ade4918",
+  "/Set_18/Champions/Leona/CT_18_Leona": "3f3c338a6ccbed029310ec15cc92856808007cb09570bc1ebb27c1ab556e4d58",
+  "/Set_18/Champions/Lillia/CT_18_Lillia": "6fe2fa4823e08788ba952734814b28014763fbcab845c1fe7e28ca5eaf18be9e",
+  "/Set_18/Champions/Lux/CT_18_Lux": "9e1a0e4e25dcaa1c2e5fe0e30279a68cd2904c84415bb67021a56adf211fa945",
+  "/Set_18/Champions/Malphite/CT_18_Malphite": "faa36ddaf11ce8f13e6a3497b1214349a56e7e0bc135e998d9bec58cbf526677",
+  "/Set_18/Champions/Maokai/CT_18_Maokai": "ff24672f62ac3bb9ba5d1ab434f84bed6edf29db14e19d845991c5608ca9ce72",
+  "/Set_18/Champions/MasterYi/CT_18_MasterYi": "e7b6fe02c12e635dae3fd3f2baa72e40164f4da636190bcdb9516ef6183843e8",
+  "/Set_18/Champions/Morgana/CT_18_Morgana": "5c8ae9af78a2e6da0ef44180584363d37a1d6b5e4df66fae4608716424bb2237",
+  "/Set_18/Champions/Murkwolf/CT_Murkwolf18": "2646d232ec4cd29bd7aa5c191018704f17015a98c1e7c4ffd3b517e158260ebb",
+  "/Set_18/Champions/Nidalee/BaseHumanForm/CT_18_Nidalee": "94249998387c48c3927db526c06fec4b45010f26bc64d4a1e096813343676da3",
+  "/Set_18/Champions/Ornn/CT_18_Ornn": "55c493d467b7bff2fc8083945f36d3ba4d73adf0168d8d799d32e54d693e8461",
+  "/Set_18/Champions/Rakan/CT_18_Rakan": "1301e79244e162cdb17d379e68d3fdc30518f5ab8e286baf09574d68031ad691",
+  "/Set_18/Champions/Rammus/CT_18_Rammus": "63581c1e8392f8bdcdec8b7ec39b8305f1c13c711c8cae9f10e2f1defe606969",
+  "/Set_18/Champions/RekSai/Data/CT_18_Reksai": "48afa78c1beaa8c5537755ae12642c0af1de566e3b7c26c2d76f19c5a671902e",
+  "/Set_18/Champions/Rengar/CT_18_Rengar": "762daf79ee1ce2dfd402ff367650a32274a58fd6a61a8bc52b857552b4c6a2ed",
+  "/Set_18/Champions/Scuttlecrab/CT_Scuttlecrab18": "fb9b3342224bb0a47ac74fc33bd3257bb25e0af2eceb1e2f969e2c1b8431c50e",
+  "/Set_18/Champions/Sejuani/CT_18_Sejuani": "7cd87b62b5afd68bbdb591bcccdb86d93022813ce11860439307ee3747477cd4",
+  "/Set_18/Champions/Sentinel/CT_Sentinel18": "5261a853ef3708e57d5e8b6e39bbe7a927d0c6b493b42aacbf2199ed9f9fccc6",
+  "/Set_18/Champions/Sentry/CT_18_Sentry": "6703d406977ebd1de4a37d3b0c588b21c8a4eddce2bd27c1b3287c6ecf4c09b7",
+  "/Set_18/Champions/Sett/CT_18_Sett": "dc5257a044dd538c603f076285ec2488d2e5ad760269427e25ba580615fd3a2f",
+  "/Set_18/Champions/Shen/CT_18_Shen": "d9f50d3ddcae5dcffab3e61bcc684cf3be80028793b947cf0b7b09deb9cfe0bd",
+  "/Set_18/Champions/Sivir/CT_18_Sivir": "41848246064fbb5a3758b1d2304b95058adbe6045a4f968d3e3b97069047aec6",
+  "/Set_18/Champions/Soraka/CT_18_Soraka": "aa33b09b10dbb0c3bfb41e770c1a538b28249327dcae1ae1c4c935f19f81d841",
+  "/Set_18/Champions/Taric/CT_Taric18": "a283fb9340895e8bd5d04ef5dfc443367ca22494a88cc253195c75bdfb0df74d",
+  "/Set_18/Champions/Teemo/CT_18_Teemo": "4b3ade30a42290b3f74bd289b97e8ce23b6bb236dcb4e875561bdbe4c37f4dbe",
+  "/Set_18/Champions/Tristana/CT_18_Tristana": "5c797e3cedb548268fb3f5af6dc5d17e1b8e3657e37d100f33a2450512d352e1",
+  "/Set_18/Champions/Varus/CT_18_Varus": "fb2b9cfad9fea1d5dcfb1e59b503240a10d506dc8bfd104a038b4f0c9ca309bf",
+  "/Set_18/Champions/Veigar/CT_18_Veigar": "cb2079025d6e8c04f5cba6b02c281e8e52b177b6e24877fe72a72f513941d136",
+  "/Set_18/Champions/Vi/CT_Vi18": "95ad2a3431e20fbf741b28bebecc34e3717f69a582e52f7c9261cb2ca57046ec",
+  "/Set_18/Champions/Warwick/CT_18_Warwick": "5fd70db63f669a2253eadb0d4006db3443ba01ceb8b071ab046119514697d028",
+  "/Set_18/Champions/Xayah/CT_18_Xayah": "63f186db5635aa19608027cd3702a3af7ef4d16a9dd4f88f6444bf32785e7be3",
+  "/Set_18/Champions/Yorick/CT_18_Yorick": "812862eb96d8b8d0a122c87196255deb40d9dd14f049ab02bb3a949bf73a3b45",
+  "/Set_18/Champions/Yunara/CT_18_Yunara": "2d33797168f83fe73b8abc742b354c5489d5aeccc72089d15de74b400f611224",
+  "/Set_18/Champions/Zyra/CT_18_Zyra": "ad44e040ee2e634b7424d22c0ada2b7f69ac9f0124465c6a06ef7ba41faafe0b"
+ },
+ "version": 1
+}

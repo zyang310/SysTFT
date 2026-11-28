@@ -1,0 +1,28 @@
+[project]
+name = "systft"
+version = "0.1.0"
+description = "Multi-agent harness that plays TFT in the tft_rl Set 18 simulator"
+requires-python = ">=3.12"
+dependencies = ["gymnasium>=1.0", "numpy>=1.26"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-xdist>=3.6,<4", "ruff>=0.6"]
+# Only rl/policy.py and rl/scout_policy.py (tft_rl's learned policies) need these.
+learned = ["torch>=2.2", "sb3-contrib>=2.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+markers = ["slow: whole-game simulation checks"]
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.setuptools.packages.find]
+include = ["engine*", "rl*"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+ignore = ["E501"]

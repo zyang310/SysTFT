@@ -1,0 +1,2703 @@
+{
+ "inventory": {
+  "DA_18_EmblemCoven": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Traits/Coven/Emblem/DA_18_EmblemCoven",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_18_EmblemDefender": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Traits/Defender/Emblem/DA_18_EmblemDefender",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_18_EmblemFloraFatalis": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Traits/FloraFatalis/Emblem/DA_18_EmblemFloraFatalis",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_18_EmblemFloraFatalisAugment": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Traits/FloraFatalis/Augment/DA_18_EmblemFloraFatalisAugment",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_18_EmblemJuggernaut": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Traits/Juggernaut/Emblem/DA_18_EmblemJuggernaut",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_AdaptiveHelm_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/AdaptiveHelm/Radiant/DA_AdaptiveHelm_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_ArchangelsStaffRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/ArchangelsStaff/Radiant/DA_ArchangelsStaffRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_BlastPotion18": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Items/Potion_BlastPotion/Normal/DA_BlastPotion18",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_BlastPotion18_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Items/Potion_BlastPotion/Radiant/DA_BlastPotion18_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_BloodthirsterRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/Bloodthirster/Radiant/DA_BloodthirsterRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_BlueBuffRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/BlueBuff/Radiant/DA_BlueBuffRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_BrambleVestRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/BrambleVest/Radiant/DA_BrambleVestRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_Consumable_ChampionDuplicator": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/Consumable_ChampionDuplicator/DA_Consumable_ChampionDuplicator",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_Consumable_GoldenItemRemover": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/Consumable_ItemRemover/GoldenItemRemover/DA_Consumable_GoldenItemRemover",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_Consumable_ItemRemover": {
+   "blocked_item_ids": [
+    "DA_ThiefsGloves",
+    "DA_ThiefsGlovesRadiant"
+   ],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/Consumable_ItemRemover/DA_Consumable_ItemRemover",
+   "serialized_presence": {
+    "BlockedItems": true,
+    "ItemSlotsTaken": true,
+    "StackLimit": true
+   },
+   "stack_limit": 99
+  },
+  "DA_Consumable_LesserChampionDuplicator": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/Consumable_ChampionDuplicator/LesserChampionDuplicator/DA_Consumable_LesserChampionDuplicator",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_Consumable_TinyChampionDuplicator": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/Consumable_ChampionDuplicator/TinyChampionDuplicator/DA_Consumable_TinyChampionDuplicator",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_CrownguardRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/Crownguard/Radiant/DA_CrownguardRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_DeathbladeRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/Deathblade/Radiant/DA_DeathbladeRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_DragonsClawRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/DragonsClaw/Radiant/DA_DragonsClawRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_EdgeOfNightRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/EdgeOfNight/Radiant/DA_EdgeOfNightRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_EvenshroudRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/Evenshroud/Radiant/DA_EvenshroudRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_GargoyleStoneplate_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/GargoyleStoneplate/Radiant/DA_GargoyleStoneplate_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_GiantSlayer_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/GiantSlayer/Radiant/DA_GiantSlayer_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_GuinsoosRagebladeRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/GuinsoosRageblade/Radiant/DA_GuinsoosRagebladeRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_HandOfJusticeRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/HandOfJustice/Radiant/DA_HandOfJusticeRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_HealthPotion18": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Items/Potion_HealthPotion/Normal/DA_HealthPotion18",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_HealthPotion18_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Items/Potion_HealthPotion/Radiant/DA_HealthPotion18_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_HextechGunbladeRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/HextechGunblade/Radiant/DA_HextechGunbladeRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_InfinityEdgeRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/InfinityEdge/Radiant/DA_InfinityEdgeRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_IonicSparkRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/IonicSpark/Radiant/DA_IonicSparkRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_JeweledGauntletRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/JeweledGauntlet/Radiant/DA_JeweledGauntletRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_KrakensFury_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/KrakensFury/Radiant/DA_KrakensFury_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_LastWhisperRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/LastWhisper/Radiant/DA_LastWhisperRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_LuckyItemChest": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/LuckyItemChest/Base/DA_LuckyItemChest",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_ManaPotion18": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Set_18/Items/Potion_ManaPotion/Normal/DA_ManaPotion18",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_MorellonomiconRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/Morellonomicon/Radiant/DA_MorellonomiconRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_NashorsToothRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/NashorsTooth/Radiant/DA_NashorsToothRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_ProtectorsVowRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/ProtectorsVow/Radiant/DA_ProtectorsVowRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_QuicksilverRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/Quicksilver/Radiant/DA_QuicksilverRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_RabadonsDeathcap_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/RabadonsDeathcap/Radiant/DA_RabadonsDeathcap_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_RadiantLuckyItemChest": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/LuckyItemChest/Radiant/DA_RadiantLuckyItemChest",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_RedBuffRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/RedBuff/Radiant/DA_RedBuffRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_Reforger": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 0,
+   "native_package": "/Item_Shared/Item/Reforger/DA_Reforger",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": true
+   },
+   "stack_limit": 99
+  },
+  "DA_SpearOfShojinRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/SpearOfShojin/Radiant/DA_SpearOfShojinRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_SpiritVisage_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/SpiritVisage/Radiant/DA_SpiritVisage_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_SteadfastHeartRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/SteadfastHeart/Radiant/DA_SteadfastHeartRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_SteraksGageRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/SteraksGage/Radiant/DA_SteraksGageRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_StrikersFlailRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/StrikersFlail/Radiant/DA_StrikersFlailRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_SunfireCape_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/SunfireCape/DA_SunfireCape_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_ThiefsGlovesRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 3,
+   "native_package": "/Item_Shared/Item/ThiefsGloves/Radiant/DA_ThiefsGlovesRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": true,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_TitansResolve_Radiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/TitansResolve/Radiant/DA_TitansResolve_Radiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_VoidStaffRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/VoidStaff/Radiant/DA_VoidStaffRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  },
+  "DA_WarmogsArmorRadiant": {
+   "blocked_item_ids": [],
+   "item_slots_taken": 1,
+   "native_package": "/Item_Shared/Item/WarmogsArmor/Radiant/DA_WarmogsArmorRadiant",
+   "serialized_presence": {
+    "BlockedItems": false,
+    "ItemSlotsTaken": false,
+    "StackLimit": false
+   },
+   "stack_limit": 1
+  }
+ },
+ "items": [
+  {
+   "category": "emblem",
+   "display_name": "Coven Emblem",
+   "effect_id": "emblem_DA_18_Coven",
+   "id": "DA_18_EmblemCoven",
+   "is_component": false,
+   "stats": {
+    "health": 150.0
+   }
+  },
+  {
+   "category": "emblem",
+   "display_name": "Defender Emblem",
+   "effect_id": "emblem_DA_18_Defender",
+   "id": "DA_18_EmblemDefender",
+   "is_component": false,
+   "params": {
+    "ASPerFrontlineAlly": 0.06
+   },
+   "stats": {
+    "armor": 30.0,
+    "magic_resist": 30.0
+   }
+  },
+  {
+   "category": "emblem",
+   "display_name": "Flora Fatalis Emblem",
+   "effect_id": "emblem_DA_FloraFatalis18",
+   "id": "DA_18_EmblemFloraFatalis",
+   "is_component": false,
+   "stats": {
+    "health": 250.0,
+    "mana_regen": 2.0
+   }
+  },
+  {
+   "category": "emblem",
+   "display_name": "Flora Fatalis Emblem",
+   "effect_id": "emblem_DA_FloraFatalis18",
+   "id": "DA_18_EmblemFloraFatalisAugment",
+   "is_component": false,
+   "stats": {
+    "health": 250.0,
+    "mana_regen": 2.0
+   }
+  },
+  {
+   "category": "emblem",
+   "display_name": "Juggernaut Emblem",
+   "effect_id": "emblem_DA_Juggernaut18",
+   "id": "DA_18_EmblemJuggernaut",
+   "is_component": false,
+   "params": {
+    "ManaPerDeath": 10.0
+   },
+   "stats": {
+    "health": 250.0
+   }
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Adaptive Helm",
+   "effect_id": "item_TFT_Item_AdaptiveHelm",
+   "id": "DA_AdaptiveHelm_Radiant",
+   "is_component": false,
+   "params": {
+    "BacklineADAP": 40.0,
+    "FrontlineResists": 80.0,
+    "NativeItemStats": {
+     "ManaMultiplier": 1.3
+    }
+   },
+   "radiant_version_of": "DA_AdaptiveHelm",
+   "stats": {
+    "magic_resist": 40.0,
+    "mana_regen": 7.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Archangel's Staff",
+   "effect_id": "item_TFT_Item_ArchangelsStaff",
+   "id": "DA_ArchangelsStaffRadiant",
+   "is_component": false,
+   "params": {
+    "APPerInterval": 40.0,
+    "IntervalSeconds": 5.0,
+    "NativeFirstTickAfterInterval": true
+   },
+   "radiant_version_of": "DA_ArchangelsStaff",
+   "stats": {
+    "ability_power": 60.0,
+    "mana_regen": 2.0
+   },
+   "unique": false
+  },
+  {
+   "category": "consumable",
+   "display_name": "Blast Potion",
+   "effect_id": "item_set18_blast_potion",
+   "id": "DA_BlastPotion18",
+   "is_component": false,
+   "params": {
+    "Delay": 8.0,
+    "Knockup": 1.75,
+    "Radius": 3.0
+   },
+   "stats": {}
+  },
+  {
+   "category": "consumable",
+   "display_name": "Radiant Blast Potion",
+   "effect_id": "item_set18_blast_potion",
+   "id": "DA_BlastPotion18_Radiant",
+   "is_component": false,
+   "params": {
+    "Delay": 8.0,
+    "Knockup": 2.0,
+    "Radius": 4.0
+   },
+   "stats": {}
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Bloodthirster",
+   "effect_id": "item_TFT_Item_Bloodthirster",
+   "id": "DA_BloodthirsterRadiant",
+   "is_component": false,
+   "params": {
+    "HealthThreshold": 50.0,
+    "ShieldDuration": 5.0,
+    "ShieldHealthPercent": 60.0
+   },
+   "radiant_version_of": "DA_Bloodthirster",
+   "stats": {
+    "ability_power": 40.0,
+    "attack_damage_pct": 0.4,
+    "magic_resist": 40.0,
+    "omnivamp": 0.4
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Blue Buff",
+   "effect_id": "item_TFT_Item_BlueBuff",
+   "id": "DA_BlueBuffRadiant",
+   "is_component": false,
+   "params": {
+    "ModifiedADAP": 0.19999999999999996
+   },
+   "radiant_version_of": "DA_BlueBuff",
+   "stats": {
+    "ability_power": 30.0,
+    "attack_damage_pct": 0.3,
+    "mana_regen": 10.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Bramble Vest",
+   "effect_id": "item_TFT_Item_BrambleVest",
+   "id": "DA_BrambleVestRadiant",
+   "is_component": false,
+   "params": {
+    "AutoDamageReduction": 0.09999999999999998,
+    "HexRange": 1.0,
+    "ICD": 2.0,
+    "NativeAoEDamage": 200.0,
+    "NativeItemStats": {
+     "HealthMultiplier": 1.12
+    },
+    "NativeRetaliationSource": "Damage.Source.Unit"
+   },
+   "radiant_version_of": "DA_BrambleVest",
+   "stats": {
+    "armor": 100.0
+   },
+   "unique": false
+  },
+  {
+   "category": "consumable",
+   "display_name": "Champion Duplicator",
+   "effect_id": "item_set18_native_DA_Consumable_ChampionDuplicator",
+   "id": "DA_Consumable_ChampionDuplicator",
+   "is_component": false,
+   "params": {
+    "ChampionCosts": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "InstantUse": "duplicate_champion"
+   },
+   "stats": {}
+  },
+  {
+   "category": "consumable",
+   "display_name": "Golden Item Remover",
+   "effect_id": "item_set18_native_DA_Consumable_GoldenItemRemover",
+   "id": "DA_Consumable_GoldenItemRemover",
+   "is_component": false,
+   "params": {
+    "IgnoreTags": [
+     "Item.Equippable.CantRemove",
+     "Item.Equippable.Consumable"
+    ],
+    "InstantUse": "remove_items",
+    "Reusable": true
+   },
+   "stats": {}
+  },
+  {
+   "category": "consumable",
+   "display_name": "Item Remover",
+   "effect_id": "item_set18_native_DA_Consumable_ItemRemover",
+   "id": "DA_Consumable_ItemRemover",
+   "is_component": false,
+   "params": {
+    "IgnoreTags": [
+     "Item.Equippable.CantRemove",
+     "Item.Equippable.Consumable"
+    ],
+    "InstantUse": "remove_items"
+   },
+   "stats": {}
+  },
+  {
+   "category": "consumable",
+   "display_name": "Lesser Champion Duplicator",
+   "effect_id": "item_set18_native_DA_Consumable_LesserChampionDuplicator",
+   "id": "DA_Consumable_LesserChampionDuplicator",
+   "is_component": false,
+   "params": {
+    "ChampionCosts": [
+     1,
+     2,
+     3
+    ],
+    "InstantUse": "duplicate_champion"
+   },
+   "stats": {}
+  },
+  {
+   "category": "consumable",
+   "display_name": "Tiny Champion Duplicator",
+   "effect_id": "item_set18_native_DA_Consumable_TinyChampionDuplicator",
+   "id": "DA_Consumable_TinyChampionDuplicator",
+   "is_component": false,
+   "params": {
+    "ChampionCosts": [
+     1
+    ],
+    "InstantUse": "duplicate_champion"
+   },
+   "stats": {}
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Crownguard",
+   "effect_id": "item_TFT_Item_Crownguard",
+   "id": "DA_CrownguardRadiant",
+   "is_component": false,
+   "params": {
+    "ShieldBonusAP": 50.0,
+    "ShieldDuration": 8.0,
+    "ShieldSize": 50.0
+   },
+   "radiant_version_of": "DA_Crownguard",
+   "stats": {
+    "ability_power": 40.0,
+    "armor": 40.0,
+    "health": 200.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Deathblade",
+   "effect_id": "item_set18_native_radiant_stats",
+   "id": "DA_DeathbladeRadiant",
+   "is_component": false,
+   "params": {},
+   "radiant_version_of": "DA_Deathblade",
+   "stats": {
+    "attack_damage_pct": 1.0,
+    "damage_amp": 0.2
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Dragon's Claw",
+   "effect_id": "item_TFT_Item_DragonsClaw",
+   "id": "DA_DragonsClawRadiant",
+   "is_component": false,
+   "params": {
+    "HealthRegenInterval": 2.0,
+    "NativeFirstTickAfterInterval": true,
+    "NativeItemStats": {
+     "HealthMultiplier": 1.28
+    },
+    "PercentHealthDamage": 5.0
+   },
+   "radiant_version_of": "DA_DragonsClaw",
+   "stats": {
+    "magic_resist": 120.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Edge of Night",
+   "effect_id": "item_set18_native_radiant_edge_of_night",
+   "id": "DA_EdgeOfNightRadiant",
+   "is_component": false,
+   "params": {
+    "HealthFloorDuration": 0.1,
+    "HealthThreshold": 0.4,
+    "MissingHealthRestore": 0.15,
+    "ProtectionTags": [
+     "Combat.Status.UntargetableByEnemies",
+     "Combat.Status.InvulnerableToEnemies"
+    ],
+    "StealthDuration": 1.0
+   },
+   "radiant_version_of": "DA_EdgeOfNight",
+   "stats": {
+    "ability_power": 30.0,
+    "armor": 40.0,
+    "attack_damage_pct": 0.3,
+    "attack_speed_pct": 0.30000000000000004
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Evenshroud",
+   "effect_id": "item_TFT_Item_SpectralGauntlet",
+   "id": "DA_EvenshroudRadiant",
+   "is_component": false,
+   "params": {
+    "ARReductionAmount": 30.0,
+    "BonusResistDuration": 20.0,
+    "BonusResists": 50.0,
+    "HexRange": 3.0
+   },
+   "radiant_version_of": "DA_Evenshroud",
+   "stats": {
+    "health": 500.0,
+    "magic_resist": 40.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Gargoyle Stoneplate",
+   "effect_id": "item_TFT_Item_GargoyleStoneplate",
+   "id": "DA_GargoyleStoneplate_Radiant",
+   "is_component": false,
+   "params": {
+    "ArmorPerEnemy": 20.0,
+    "MRPerEnemy": 20.0
+   },
+   "radiant_version_of": "DA_GargoyleStoneplate",
+   "stats": {
+    "armor": 50.0,
+    "health": 400.0,
+    "magic_resist": 50.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Giant Slayer",
+   "effect_id": "item_TFT_Item_MadredsBloodrazor",
+   "id": "DA_GiantSlayer_Radiant",
+   "is_component": false,
+   "params": {
+    "NativeHitSource": "Damage.Source.Unit",
+    "NativeTankAmp": 0.3
+   },
+   "radiant_version_of": "DA_GiantSlayer",
+   "stats": {
+    "ability_power": 30.0,
+    "attack_damage_pct": 0.3,
+    "attack_speed_pct": 0.30000000000000004,
+    "damage_amp": 0.3
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Guinsoo's Rageblade",
+   "effect_id": "guinsoos_stacking_attack_speed",
+   "id": "DA_GuinsoosRagebladeRadiant",
+   "is_component": false,
+   "params": {
+    "AttackSpeedPerStack": 16.0,
+    "NativeFirstTickAfterInterval": true
+   },
+   "radiant_version_of": "DA_GuinsoosRageblade",
+   "stats": {
+    "ability_power": 20.0,
+    "attack_speed_pct": 0.25
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Hand of Justice",
+   "effect_id": "item_set18_native_radiant_hoj",
+   "id": "DA_HandOfJusticeRadiant",
+   "is_component": false,
+   "params": {
+    "AboveStats": {
+     "ability_power": 70.0,
+     "attack_damage_pct": 0.7,
+     "omnivamp": 0.3
+    },
+    "BelowStats": {
+     "ability_power": 35.0,
+     "attack_damage_pct": 0.35,
+     "omnivamp": 0.6
+    },
+    "HealthThreshold": 0.5
+   },
+   "radiant_version_of": "DA_HandOfJustice",
+   "stats": {
+    "crit_chance": 0.4,
+    "mana_regen": 2.0
+   },
+   "unique": false
+  },
+  {
+   "category": "consumable",
+   "display_name": "Health Potion",
+   "effect_id": "item_set18_health_potion",
+   "id": "DA_HealthPotion18",
+   "is_component": false,
+   "params": {
+    "Amount": 750.0,
+    "Duration": 3.0,
+    "HealthThreshold": 0.5,
+    "Period": 0.25
+   },
+   "stats": {}
+  },
+  {
+   "category": "consumable",
+   "display_name": "Radiant Health Potion",
+   "effect_id": "item_set18_health_potion",
+   "id": "DA_HealthPotion18_Radiant",
+   "is_component": false,
+   "params": {
+    "AllyAmount": 150.0,
+    "Amount": 850.0,
+    "Duration": 3.0,
+    "HealthThreshold": 0.5,
+    "Period": 0.25
+   },
+   "stats": {}
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Hextech Gunblade",
+   "effect_id": "item_TFT_Item_HextechGunblade",
+   "id": "DA_HextechGunbladeRadiant",
+   "is_component": false,
+   "params": {
+    "AllyHealing": 0.4,
+    "NativeHitSource": "Damage.Source.Unit"
+   },
+   "radiant_version_of": "DA_HextechGunblade",
+   "stats": {
+    "ability_power": 40.0,
+    "attack_damage_pct": 0.4,
+    "omnivamp": 0.3
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Infinity Edge",
+   "effect_id": "item_TFT_Item_InfinityEdge",
+   "id": "DA_InfinityEdgeRadiant",
+   "is_component": false,
+   "params": {},
+   "radiant_version_of": "DA_InfinityEdge",
+   "stats": {
+    "attack_damage_pct": 0.75,
+    "crit_chance": 0.75
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Ionic Spark",
+   "effect_id": "item_TFT_Item_IonicSpark",
+   "id": "DA_IonicSparkRadiant",
+   "is_component": false,
+   "params": {
+    "HexRange": 2.0,
+    "MRShred": 30.0,
+    "ManaRatio": 300.0,
+    "NativeManaMaxBasis": true
+   },
+   "radiant_version_of": "DA_IonicSpark",
+   "stats": {
+    "ability_power": 30.0,
+    "health": 500.0,
+    "magic_resist": 70.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Jeweled Gauntlet",
+   "effect_id": "item_TFT_Item_JeweledGauntlet",
+   "id": "DA_JeweledGauntletRadiant",
+   "is_component": false,
+   "params": {},
+   "radiant_version_of": "DA_JeweledGauntlet",
+   "stats": {
+    "ability_power": 75.0,
+    "crit_chance": 0.75
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Kraken's Fury",
+   "effect_id": "item_set18_native_radiant_kraken",
+   "id": "DA_KrakensFury_Radiant",
+   "is_component": false,
+   "params": {
+    "ADOnAttack": 0.07,
+    "ASCapstone": 0.30000000000000004,
+    "MaxStacks": 15.0
+   },
+   "radiant_version_of": "DA_KrakensFury",
+   "stats": {
+    "attack_damage_pct": 0.2,
+    "attack_speed_pct": 0.19999999999999996,
+    "magic_resist": 40.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Last Whisper",
+   "effect_id": "item_TFT_Item_LastWhisper",
+   "id": "DA_LastWhisperRadiant",
+   "is_component": false,
+   "params": {
+    "ArmorBreakDuration": 50.0,
+    "ArmorReductionPercent": 30.0,
+    "NativeHitSource": "Damage.Source.Unit"
+   },
+   "radiant_version_of": "DA_LastWhisper",
+   "stats": {
+    "attack_damage_pct": 0.45,
+    "attack_speed_pct": 0.3999999999999999,
+    "crit_chance": 0.4
+   },
+   "unique": false
+  },
+  {
+   "category": "consumable",
+   "display_name": "Lucky Item Chest",
+   "effect_id": "item_set18_native_DA_LuckyItemChest",
+   "id": "DA_LuckyItemChest",
+   "is_component": false,
+   "params": {
+    "InstantUse": "open_lucky_chest"
+   },
+   "stats": {}
+  },
+  {
+   "category": "consumable",
+   "display_name": "Mana Potion",
+   "effect_id": "item_set18_mana_potion",
+   "id": "DA_ManaPotion18",
+   "is_component": false,
+   "params": {
+    "Amount": 80.0,
+    "Duration": 5.0,
+    "Period": 0.25
+   },
+   "stats": {
+    "mana": 20.0
+   }
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Morellonomicon",
+   "effect_id": "item_TFT_Item_Morellonomicon",
+   "id": "DA_MorellonomiconRadiant",
+   "is_component": false,
+   "params": {
+    "BurnDuration": 10.0,
+    "BurnPercent": 2.0,
+    "GrievousWoundsPercent": 33.0,
+    "NativeHitSource": "Damage.Source.Unit",
+    "NativeHitSpecifiers": [
+     "Damage.Specifiers.AppliesOnAttack",
+     "Damage.Specifiers.AppliesOnSpell"
+    ]
+   },
+   "radiant_version_of": "DA_Morellonomicon",
+   "stats": {
+    "ability_power": 35.0,
+    "health": 300.0,
+    "mana_regen": 2.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Nashor's Tooth",
+   "effect_id": "item_set18_native_radiant_nashor",
+   "id": "DA_NashorsToothRadiant",
+   "is_component": false,
+   "params": {
+    "ManaOnCrit": 2.0,
+    "NativeItemStats": {
+     "ManaPerAttack": 4.0
+    }
+   },
+   "radiant_version_of": "DA_NashorsTooth",
+   "stats": {
+    "ability_power": 30.0,
+    "attack_speed_pct": 0.19999999999999996,
+    "crit_chance": 0.4,
+    "health": 300.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Protector's Vow",
+   "effect_id": "item_set18_native_radiant_protectors_vow",
+   "id": "DA_ProtectorsVowRadiant",
+   "is_component": false,
+   "params": {
+    "CombatStartMana": 40.0,
+    "HealthThreshold": 0.4,
+    "ShieldHealthFraction": 0.5,
+    "ShieldSource": "Shield.Source.Item",
+    "TriggerMana": 30.0
+   },
+   "radiant_version_of": "DA_ProtectorsVow",
+   "stats": {
+    "armor": 50.0,
+    "magic_resist": 50.0,
+    "mana_regen": 2.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Quicksilver",
+   "effect_id": "item_TFT_Item_Quicksilver",
+   "id": "DA_QuicksilverRadiant",
+   "is_component": false,
+   "params": {
+    "AttackSpeedInterval": 1.0,
+    "NativeFirstTickAfterInterval": true,
+    "ProcAttackSpeed": 0.06000000000000005,
+    "SpellShieldDuration": 45.0
+   },
+   "radiant_version_of": "DA_Quicksilver",
+   "stats": {
+    "attack_speed_pct": 0.3999999999999999,
+    "crit_chance": 0.4,
+    "magic_resist": 40.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Rabadon's Deathcap",
+   "effect_id": "item_set18_native_radiant_stats",
+   "id": "DA_RabadonsDeathcap_Radiant",
+   "is_component": false,
+   "params": {},
+   "radiant_version_of": "DA_RabadonsDeathcap",
+   "stats": {
+    "ability_power": 100.0,
+    "damage_amp": 0.3
+   },
+   "unique": false
+  },
+  {
+   "category": "consumable",
+   "display_name": "Radiant Lucky Item Chest",
+   "effect_id": "item_set18_native_DA_RadiantLuckyItemChest",
+   "id": "DA_RadiantLuckyItemChest",
+   "is_component": false,
+   "params": {
+    "InstantUse": "open_lucky_chest"
+   },
+   "stats": {}
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Red Buff",
+   "effect_id": "item_TFT_Item_RapidFireCannon",
+   "id": "DA_RedBuffRadiant",
+   "is_component": false,
+   "params": {
+    "BurnPercent": 2.0,
+    "Duration": 5.0,
+    "HealingReductionPct": 33.0,
+    "NativeHitSource": "Damage.Source.Unit",
+    "NativeHitSpecifiers": [
+     "Damage.Specifiers.AppliesOnAttack",
+     "Damage.Specifiers.AppliesOnSpell"
+    ]
+   },
+   "radiant_version_of": "DA_RedBuff",
+   "stats": {
+    "attack_speed_pct": 0.8,
+    "damage_amp": 0.06
+   },
+   "unique": false
+  },
+  {
+   "category": "consumable",
+   "display_name": "Reforger",
+   "effect_id": "item_set18_native_DA_Reforger",
+   "id": "DA_Reforger",
+   "is_component": false,
+   "params": {
+    "CategoryTags": [
+     "Item.Equippable.Item.Craftable",
+     "Item.Equippable.Item.Artifact",
+     "Item.Equippable.Item.Radiant",
+     "Item.Equippable.Item.Tacticians",
+     "Item.Equippable.Item.Emblem",
+     "Item.Equippable.Item.Component"
+    ],
+    "IgnoreTags": [
+     "Item.Equippable.CantReforge",
+     "Item.Equippable.Consumable",
+     "Item.Equippable.CantRemove",
+     "Item.Equippable.Item.Temporary"
+    ],
+    "InstantUse": "reforge_items"
+   },
+   "stats": {}
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Spear of Shojin",
+   "effect_id": "item_set18_native_radiant_stats",
+   "id": "DA_SpearOfShojinRadiant",
+   "is_component": false,
+   "params": {
+    "NativeItemStats": {
+     "ManaPerAttack": 10.0
+    }
+   },
+   "radiant_version_of": "DA_SpearOfShojin",
+   "stats": {
+    "ability_power": 30.0,
+    "attack_damage_pct": 0.3,
+    "mana_regen": 2.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Spirit Visage",
+   "effect_id": "item_TFT_Item_Redemption",
+   "id": "DA_SpiritVisage_Radiant",
+   "is_component": false,
+   "params": {
+    "HealTickRate": 1.0,
+    "MissingHealthHeal": 0.04,
+    "NativeFirstTickAfterInterval": true
+   },
+   "radiant_version_of": "DA_SpiritVisage",
+   "stats": {
+    "durability": 0.15000000000000002,
+    "health": 700.0,
+    "mana_regen": 4.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Steadfast Heart",
+   "effect_id": "item_set18_native_radiant_steadfast",
+   "id": "DA_SteadfastHeartRadiant",
+   "is_component": false,
+   "params": {
+    "BaseDurability": 0.1,
+    "EmpoweredDurability": 0.3,
+    "ThresholdForEmpower": 0.5
+   },
+   "radiant_version_of": "DA_SteadfastHeart",
+   "stats": {
+    "armor": 40.0,
+    "crit_chance": 0.4,
+    "health": 500.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Sterak's Gage",
+   "effect_id": "item_TFT_Item_SteraksGage",
+   "id": "DA_SteraksGageRadiant",
+   "is_component": false,
+   "params": {
+    "HealthThreshold": 60.0,
+    "PercentHealthShield": 0.8,
+    "ShieldDuration": 4.0
+   },
+   "radiant_version_of": "DA_SteraksGage",
+   "stats": {
+    "attack_damage_pct": 0.9,
+    "health": 600.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Striker's Flail",
+   "effect_id": "item_TFT_Item_PowerGauntlet",
+   "id": "DA_StrikersFlailRadiant",
+   "is_component": false,
+   "params": {
+    "BuffDamageAmp": 0.1,
+    "Duration": 5.0,
+    "MaxStacks": 4.0
+   },
+   "radiant_version_of": "DA_StrikersFlail",
+   "stats": {
+    "attack_speed_pct": 0.19999999999999996,
+    "crit_chance": 0.4,
+    "damage_amp": 0.2,
+    "health": 300.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Sunfire Cape",
+   "effect_id": "item_TFT_Item_RedBuff",
+   "id": "DA_SunfireCape_Radiant",
+   "is_component": false,
+   "params": {
+    "BurnDuration": 10.0,
+    "BurnPercent": 2.0,
+    "GrievousWoundsPercent": 33.0,
+    "HexRange": 2.0,
+    "ICD": 2.0,
+    "NativeItemStats": {
+     "HealthMultiplier": 1.16
+    },
+    "NativeUnburnedNearestTarget": true
+   },
+   "radiant_version_of": "DA_SunfireCape",
+   "stats": {
+    "armor": 40.0,
+    "health": 300.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Thief's Gloves",
+   "effect_id": "item_TFT_Item_ThiefsGloves",
+   "id": "DA_ThiefsGlovesRadiant",
+   "is_component": false,
+   "params": {
+    "NativeRoundItemPairs": [
+     {
+      "Items": [
+       "DA_DeathbladeRadiant",
+       "DA_BlueBuffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_GiantSlayer_Radiant",
+       "DA_GargoyleStoneplate_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_EdgeOfNightRadiant",
+       "DA_NashorsToothRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_BloodthirsterRadiant",
+       "DA_ArchangelsStaffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_HextechGunbladeRadiant",
+       "DA_ProtectorsVowRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SpearOfShojinRadiant",
+       "DA_StrikersFlailRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteraksGageRadiant",
+       "DA_SunfireCape_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_InfinityEdgeRadiant",
+       "DA_MorellonomiconRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_RedBuffRadiant",
+       "DA_TitansResolve_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SpearOfShojinRadiant",
+       "DA_TitansResolve_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_KrakensFury_Radiant",
+       "DA_SpiritVisage_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_GuinsoosRagebladeRadiant",
+       "DA_BrambleVestRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_BloodthirsterRadiant",
+       "DA_VoidStaffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_RabadonsDeathcap_Radiant",
+       "DA_NashorsToothRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_LastWhisperRadiant",
+       "DA_EvenshroudRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_BrambleVestRadiant",
+       "DA_HandOfJusticeRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_LastWhisperRadiant",
+       "DA_GargoyleStoneplate_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_CrownguardRadiant",
+       "DA_VoidStaffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_InfinityEdgeRadiant",
+       "DA_ProtectorsVowRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_DeathbladeRadiant",
+       "DA_SunfireCape_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteadfastHeartRadiant",
+       "DA_DragonsClawRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_GiantSlayer_Radiant",
+       "DA_DragonsClawRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_IonicSparkRadiant",
+       "DA_QuicksilverRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_KrakensFury_Radiant",
+       "DA_AdaptiveHelm_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_GuinsoosRagebladeRadiant",
+       "DA_EvenshroudRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_JeweledGauntletRadiant",
+       "DA_QuicksilverRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_RedBuffRadiant",
+       "DA_RabadonsDeathcap_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteraksGageRadiant",
+       "DA_ArchangelsStaffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteadfastHeartRadiant",
+       "DA_MorellonomiconRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_JeweledGauntletRadiant",
+       "DA_WarmogsArmorRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_EdgeOfNightRadiant",
+       "DA_BlueBuffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_HextechGunbladeRadiant",
+       "DA_SpiritVisage_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_CrownguardRadiant",
+       "DA_HandOfJusticeRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_WarmogsArmorRadiant",
+       "DA_AdaptiveHelm_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_IonicSparkRadiant",
+       "DA_StrikersFlailRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_DeathbladeRadiant",
+       "DA_EvenshroudRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_GiantSlayer_Radiant",
+       "DA_WarmogsArmorRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_RedBuffRadiant",
+       "DA_EvenshroudRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_BloodthirsterRadiant",
+       "DA_SpiritVisage_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_HextechGunbladeRadiant",
+       "DA_MorellonomiconRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SpearOfShojinRadiant",
+       "DA_DragonsClawRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteraksGageRadiant",
+       "DA_IonicSparkRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_InfinityEdgeRadiant",
+       "DA_NashorsToothRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_RedBuffRadiant",
+       "DA_GargoyleStoneplate_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_AdaptiveHelm_Radiant",
+       "DA_TitansResolve_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_KrakensFury_Radiant",
+       "DA_BlueBuffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_GuinsoosRagebladeRadiant",
+       "DA_QuicksilverRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_VoidStaffRadiant",
+       "DA_TitansResolve_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_LastWhisperRadiant",
+       "DA_NashorsToothRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_LastWhisperRadiant",
+       "DA_VoidStaffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_BrambleVestRadiant",
+       "DA_HextechGunbladeRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SpearOfShojinRadiant",
+       "DA_GargoyleStoneplate_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_CrownguardRadiant",
+       "DA_StrikersFlailRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteraksGageRadiant",
+       "DA_ProtectorsVowRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SunfireCape_Radiant",
+       "DA_ArchangelsStaffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteadfastHeartRadiant",
+       "DA_BloodthirsterRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_JeweledGauntletRadiant",
+       "DA_DragonsClawRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_IonicSparkRadiant",
+       "DA_GuinsoosRagebladeRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_DeathbladeRadiant",
+       "DA_AdaptiveHelm_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_ProtectorsVowRadiant",
+       "DA_EvenshroudRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_BrambleVestRadiant",
+       "DA_QuicksilverRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SteadfastHeartRadiant",
+       "DA_RabadonsDeathcap_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_CrownguardRadiant",
+       "DA_ArchangelsStaffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_MorellonomiconRadiant",
+       "DA_EdgeOfNightRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_JeweledGauntletRadiant",
+       "DA_KrakensFury_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_GiantSlayer_Radiant",
+       "DA_BlueBuffRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_InfinityEdgeRadiant",
+       "DA_SpiritVisage_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_HandOfJusticeRadiant",
+       "DA_SunfireCape_Radiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_HandOfJusticeRadiant",
+       "DA_WarmogsArmorRadiant"
+      ],
+      "Weight": 1.0
+     },
+     {
+      "Items": [
+       "DA_SpearOfShojinRadiant",
+       "DA_StrikersFlailRadiant"
+      ],
+      "Weight": 1.0
+     }
+    ],
+    "RandomItemCount": 2,
+    "ReservedItemSlots": 3
+   },
+   "radiant_version_of": "DA_ThiefsGloves",
+   "stats": {
+    "crit_chance": 0.2,
+    "health": 150.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Titan's Resolve",
+   "effect_id": "item_set18_native_radiant_titans",
+   "id": "DA_TitansResolve_Radiant",
+   "is_component": false,
+   "params": {
+    "NativeHitSpecifiers": [
+     "Damage.Specifiers.AppliesOnAttack",
+     "Damage.Specifiers.AppliesOnSpell"
+    ],
+    "StackCap": 25.0,
+    "StackedAmp": 0.2,
+    "StackedScale": 0.2,
+    "StackingAD": 0.04,
+    "StackingSP": 4.0
+   },
+   "radiant_version_of": "DA_TitansResolve",
+   "stats": {
+    "armor": 40.0,
+    "attack_speed_pct": 0.19999999999999996
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Void Staff",
+   "effect_id": "item_TFT_Item_StatikkShiv",
+   "id": "DA_VoidStaffRadiant",
+   "is_component": false,
+   "params": {
+    "MRShred": 30.0,
+    "MRShredDuration": 60.0,
+    "NativeHitSource": "Damage.Source.Unit"
+   },
+   "radiant_version_of": "DA_VoidStaff",
+   "stats": {
+    "ability_power": 75.0,
+    "attack_speed_pct": 0.30000000000000004,
+    "mana_regen": 2.0
+   },
+   "unique": false
+  },
+  {
+   "category": "radiant",
+   "display_name": "Radiant Warmog's Armor",
+   "effect_id": "item_set18_native_radiant_stats",
+   "id": "DA_WarmogsArmorRadiant",
+   "is_component": false,
+   "params": {
+    "NativeItemStats": {
+     "HealthMultiplier": 1.36
+    }
+   },
+   "radiant_version_of": "DA_WarmogsArmor",
+   "stats": {
+    "health": 1200.0
+   },
+   "unique": false
+  }
+ ],
+ "loot_items": [
+  "DA_Consumable_ChampionDuplicator",
+  "DA_Consumable_GoldenItemRemover",
+  "DA_Consumable_ItemRemover",
+  "DA_Consumable_LesserChampionDuplicator",
+  "DA_Consumable_TinyChampionDuplicator",
+  "DA_LuckyItemChest",
+  "DA_RadiantLuckyItemChest",
+  "DA_Reforger"
+ ],
+ "lucky_chests": {
+  "ChampionTables": {
+   "DA_18_Ahri": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Akali_AD": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_18_Alistar": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Alune": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Aphelios": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman",
+   "DA_18_Ashe": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster",
+   "DA_18_Azir": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_MagicMarksman",
+   "DA_18_Caitlyn": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman",
+   "DA_18_Camille": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_18_Cassiopeia": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Diana": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_MagicFighter",
+   "DA_18_ElderDragon": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_18_Elise": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Ezreal": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster",
+   "DA_18_GnarSmall": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_18_Hecarim": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Ivern": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Kayle": "/Set_18/Champions/Kayle/DA_RecommendedItemsTable_Kayle",
+   "DA_18_Kennen": "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_MagicAssassin",
+   "DA_18_KhaZix": "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_MagicAssassin",
+   "DA_18_Kobuko": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_LeBlanc": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Leona": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Lillia": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Lux_Coven": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Lux_Elderwood": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Lux_Fae": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Lux_Inferno": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Lux_Moonbeam": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Lux_Primal": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Lux_Sunbeam": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Malphite": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Maokai": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_MasterYi_AD": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_18_Morgana": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_MagicFighter",
+   "DA_18_Ornn": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Rakan": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Rammus": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank",
+   "DA_18_RekSai": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Rengar": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_18_Sejuani": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Sentry": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Sett": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank",
+   "DA_18_Shen": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_18_Sivir": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster",
+   "DA_18_Soraka": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Teemo": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Tristana": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman",
+   "DA_18_Varus": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster",
+   "DA_18_Veigar": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_18_Warwick": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_18_Xayah": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman",
+   "DA_18_Yorick": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank",
+   "DA_18_Yunara": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster",
+   "DA_18_Zyra": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_Amumu18": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_Brambleback18": "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter",
+   "DA_Cinderling18": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster",
+   "DA_CrimsonRaptor18": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman",
+   "DA_Draven18": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman",
+   "DA_Fiddlesticks18": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_Gromp18_AP": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_Karma18": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_KogMaw18_AD": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster",
+   "DA_Krug18": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank",
+   "DA_Lux18_Base": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_Lux18_Blackthorn": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_Lux18_Blossom": "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster",
+   "DA_Murkwolf18": "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_AttackAssassin",
+   "DA_Nidalee18_AP": "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_MagicMarksman",
+   "DA_Scuttlecrab18": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank",
+   "DA_Sentinel18": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_Taric18": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank",
+   "DA_Vi18": "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank"
+  },
+  "Chests": {
+   "DA_LuckyItemChest": {
+    "Count": 4,
+    "Inventory": {
+     "blocked_item_ids": [],
+     "item_slots_taken": 0,
+     "native_package": "/Item_Shared/Item/LuckyItemChest/Base/DA_LuckyItemChest",
+     "serialized_presence": {
+      "BlockedItems": false,
+      "ItemSlotsTaken": true,
+      "StackLimit": false
+     },
+     "stack_limit": 1
+    },
+    "Name": "Lucky Item Chest",
+    "Priority": 2,
+    "Radiant": false,
+    "Timerless": false
+   },
+   "DA_RadiantLuckyItemChest": {
+    "Count": 4,
+    "Inventory": {
+     "blocked_item_ids": [],
+     "item_slots_taken": 0,
+     "native_package": "/Item_Shared/Item/LuckyItemChest/Radiant/DA_RadiantLuckyItemChest",
+     "serialized_presence": {
+      "BlockedItems": false,
+      "ItemSlotsTaken": true,
+      "StackLimit": false
+     },
+     "stack_limit": 1
+    },
+    "Name": "Radiant Lucky Item Chest",
+    "Priority": 2,
+    "Radiant": true,
+    "Timerless": false
+   }
+  },
+  "Tables": {
+   "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_AttackAssassin": [
+    "DA_InfinityEdge",
+    "DA_HandOfJustice",
+    "DA_GiantSlayer",
+    "DA_EdgeOfNight",
+    "DA_SteraksGage",
+    "DA_LastWhisper",
+    "DA_StrikersFlail",
+    "DA_Bloodthirster"
+   ],
+   "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_MagicAssassin": [
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet",
+    "DA_IonicSpark",
+    "DA_EdgeOfNight",
+    "DA_HextechGunblade",
+    "DA_GiantSlayer",
+    "DA_RabadonsDeathcap",
+    "DA_Bloodthirster"
+   ],
+   "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster": [
+    "DA_BlueBuff",
+    "DA_SpearOfShojin",
+    "DA_InfinityEdge",
+    "DA_Deathblade",
+    "DA_HandOfJustice",
+    "DA_RedBuff",
+    "DA_GiantSlayer",
+    "DA_StrikersFlail"
+   ],
+   "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster": [
+    "DA_BlueBuff",
+    "DA_AdaptiveHelm",
+    "DA_JeweledGauntlet",
+    "DA_HextechGunblade",
+    "DA_Morellonomicon",
+    "DA_RabadonsDeathcap",
+    "DA_VoidStaff",
+    "DA_NashorsTooth"
+   ],
+   "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter": [
+    "DA_Bloodthirster",
+    "DA_SteraksGage",
+    "DA_TitansResolve",
+    "DA_Quicksilver",
+    "DA_GiantSlayer",
+    "DA_HandOfJustice",
+    "DA_EdgeOfNight",
+    "DA_LastWhisper"
+   ],
+   "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_MagicFighter": [
+    "DA_HandOfJustice",
+    "DA_JeweledGauntlet",
+    "DA_IonicSpark",
+    "DA_EdgeOfNight",
+    "DA_GiantSlayer",
+    "DA_TitansResolve",
+    "DA_RabadonsDeathcap",
+    "DA_Bloodthirster"
+   ],
+   "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman": [
+    "DA_GuinsoosRageblade",
+    "DA_KrakensFury",
+    "DA_Deathblade",
+    "DA_LastWhisper",
+    "DA_GiantSlayer",
+    "DA_InfinityEdge",
+    "DA_StrikersFlail",
+    "DA_RedBuff"
+   ],
+   "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_MagicMarksman": [
+    "DA_GuinsoosRageblade",
+    "DA_NashorsTooth",
+    "DA_VoidStaff",
+    "DA_ArchangelsStaff",
+    "DA_RabadonsDeathcap",
+    "DA_HextechGunblade",
+    "DA_JeweledGauntlet",
+    "DA_GiantSlayer"
+   ],
+   "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank": [
+    "DA_WarmogsArmor",
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_Evenshroud",
+    "DA_DragonsClaw",
+    "DA_BrambleVest",
+    "DA_SunfireCape",
+    "DA_ProtectorsVow"
+   ],
+   "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank": [
+    "DA_WarmogsArmor",
+    "DA_GargoyleStoneplate",
+    "DA_SpiritVisage",
+    "DA_IonicSpark",
+    "DA_DragonsClaw",
+    "DA_BrambleVest",
+    "DA_SunfireCape",
+    "DA_ProtectorsVow"
+   ],
+   "/Set_18/Champions/Kayle/DA_RecommendedItemsTable_Kayle": [
+    "DA_GuinsoosRageblade",
+    "DA_RedBuff",
+    "DA_JeweledGauntlet",
+    "DA_GiantSlayer",
+    "DA_ArchangelsStaff",
+    "DA_HextechGunblade",
+    "DA_RabadonsDeathcap",
+    "DA_Morellonomicon"
+   ]
+  }
+ },
+ "source_epoch": "Native 18.3/B revision 5599856 release 85BF576176126CA2",
+ "source_sha256": {
+  "/Item_Shared/Item/AdaptiveHelm/GA_AdaptiveHelm": "e1cab6e33fa537903d8d6813d398dd2384457b7df58ba6dc517bdad1eb494b50",
+  "/Item_Shared/Item/AdaptiveHelm/Radiant/CT_AdaptiveHelm_Radiant": "f6c75ab1861c1c221a36ead4e23c9b8647eced146d998a9d85d94e81872675e1",
+  "/Item_Shared/Item/AdaptiveHelm/Radiant/DA_AdaptiveHelm_Radiant": "6320b4bc6e1b729f0f7fa6fe122ad729d43916bf62bcf75828973116996017a1",
+  "/Item_Shared/Item/AdaptiveHelm/Radiant/GE_AdaptiveHelm_OtherRoles_Radiant": "83e4314abee3c2bea952d40a668ba30659b0e4267fbd9f93870089aa9567898a",
+  "/Item_Shared/Item/AdaptiveHelm/Radiant/GE_AdaptiveHelm_Stats_Radiant": "4af4607498dffe396536a4bd4ee9639b35f47fad7d383b3a92612c070ca647bf",
+  "/Item_Shared/Item/AdaptiveHelm/Radiant/GE_AdaptiveHelm_TankFighter_Radiant": "505e139dfc048028d59c006c1e004dc72ed8f48a893825688f5dc4b549233cbd",
+  "/Item_Shared/Item/ArchangelsStaff/GA_ArchangelsStaff_RampingStats": "0fe674c932099935950376f909816e4965d064bbb6a3f731ef5d82c3de7edf6b",
+  "/Item_Shared/Item/ArchangelsStaff/Radiant/CT_ArchangelsStaffRadiant": "0b283caef8b1413fe6e5462974dc2ba5df6635b6cd7e5d3bdace352f57d19eb4",
+  "/Item_Shared/Item/ArchangelsStaff/Radiant/DA_ArchangelsStaffRadiant": "599cdd8e12210b89548cc13b12d0bad9421fb7b1e7b6c04724cca7961d962031",
+  "/Item_Shared/Item/ArchangelsStaff/Radiant/GE_ArchangelsStaffRadiant_RampingStats": "0d37aacd7edae8271cbc0a6349f77851e81d210f8e1edacf7fdb20f0e27db09b",
+  "/Item_Shared/Item/ArchangelsStaff/Radiant/GE_ArchangelsStaffRadiant_Stats": "470527fcdf0ef7eaad35784a7e2ed7d8f0075ad0a7bf60a75acd7f6eefddbf1a",
+  "/Item_Shared/Item/Bloodthirster/GA_Bloodthirster": "1526cf14909d858888a6cff532a4eb62d6e2b2cae74c236ca9415003b08303c5",
+  "/Item_Shared/Item/Bloodthirster/Radiant/CT_BloodthirsterRadiant": "9831e4ab9a5912ab7a3c553166f90cd3f958b2a4fb459abb0e550f018e2d9439",
+  "/Item_Shared/Item/Bloodthirster/Radiant/DA_BloodthirsterRadiant": "baca7d86245fb1ebdbb8078f3341f1c79d1a34fa59552f8cf940f04d7a67a935",
+  "/Item_Shared/Item/Bloodthirster/Radiant/GE_BloodthirsterRadiant_Shield": "8f32593f9fc057dd16cdf2db4ca24682dc3fe942e3055ed452d49b0776430d85",
+  "/Item_Shared/Item/Bloodthirster/Radiant/GE_BloodthirsterRadiant_Stats": "944c09f50b2f9a223ccdb9d40e47c3e9b48d8463e7023cef3f0ef7dbf10a7988",
+  "/Item_Shared/Item/BlueBuff/Radiant/CT_BlueBuffRadiant": "9cedb10da150ba59f83eac2abd45416f43a48433d6a6a452d7be0973ba2da35a",
+  "/Item_Shared/Item/BlueBuff/Radiant/DA_BlueBuffRadiant": "615505511e506c0470c72411327a26dd7db8a4cb644fce9df6fabeaa8552650d",
+  "/Item_Shared/Item/BlueBuff/Radiant/GE_BlueBuff_Radiant_Stats": "815b2b9a11d53c27cd3a85ab69e40ac7c9ff5a21d23862cb512fd349fc69f987",
+  "/Item_Shared/Item/BrambleVest/GA_BrambleVest": "34d26a321ade11c76b812db31ab20170b6b77829a201a249d8aeb36aee9f6ee5",
+  "/Item_Shared/Item/BrambleVest/Radiant/CT_BrambleVestRadiant": "c1664d2cbfae11c5af75b5f18818f05940a1a8167a59a17745036d464b814505",
+  "/Item_Shared/Item/BrambleVest/Radiant/DA_BrambleVestRadiant": "3af980d86ad77f9dbc3a7b947f0b15cac91f6a4fc7a9bb91d868f2d091c02b47",
+  "/Item_Shared/Item/BrambleVest/Radiant/GE_BrambleVestRadiant_DamageWhenHit": "dd17ab72d95967542a52866034177afb0e9435be063e4528237131c73f013898",
+  "/Item_Shared/Item/BrambleVest/Radiant/GE_BrambleVestRadiant_IncomingAttackDurability": "309dfac5c4e574d3c8edaada077bc5246e5dc85933304997e0f5894ac17dfd22",
+  "/Item_Shared/Item/BrambleVest/Radiant/GE_BrambleVestRadiant_Stats": "eb3f13b3c281408ade15a89b9ef9a640c19be8d7ca005521465a9648ca394bd8",
+  "/Item_Shared/Item/Consumable_ChampionDuplicator/DA_Consumable_ChampionDuplicator": "8d645615ff41857b2273f4e4ea5e27953711f9e456013d8f1a4c5c6f7e2c231f",
+  "/Item_Shared/Item/Consumable_ChampionDuplicator/GA_Consumable_ChampionDuplicator": "5aa34d9115c61b69682125222cbfe0fecd211a66629ff8564fb99e20d5de1e0c",
+  "/Item_Shared/Item/Consumable_ChampionDuplicator/LesserChampionDuplicator/DA_Consumable_LesserChampionDuplicator": "9c6f9fd26c373e01821e7931bf30453585b0a15f00584cd58235fc6ab35070f7",
+  "/Item_Shared/Item/Consumable_ChampionDuplicator/TR_Add_ChampionsInTier": "dca0a02090236e5680df9a9b4fe959f08d080ffe81187c72f672ce43d343e6ef",
+  "/Item_Shared/Item/Consumable_ChampionDuplicator/TinyChampionDuplicator/DA_Consumable_TinyChampionDuplicator": "7c6c9416e016df86a8f7df36af8fcfa468ef2ed58f2eb17ca238f2a83d6bc786",
+  "/Item_Shared/Item/Consumable_ItemRemover/DA_Consumable_ItemRemover": "d2f4baef495844b31752de67ac204a734406aa17e1ddf373e2b6622dc3be1681",
+  "/Item_Shared/Item/Consumable_ItemRemover/GA_Consumable_ItemRemover": "ac7dc8b26a510e6245b0adda34cd8031c85ff0e98034aaddfb4a265836b3eda0",
+  "/Item_Shared/Item/Consumable_ItemRemover/GoldenItemRemover/DA_Consumable_GoldenItemRemover": "6dd94b34410c68ff212ed244a7a0eadf2cfabd2cbd0b87248cd9d711931e009c",
+  "/Item_Shared/Item/Consumable_ItemRemover/GoldenItemRemover/GA_Consumable_GoldenItemRemover": "5e315a805595059172dfe430fc55d68cdeaf6428c64f4d51051d4d059cfe614c",
+  "/Item_Shared/Item/Consumable_ItemRemover/GoldenItemRemover/GA_GoldenRemover_ConvertRemoversToReforgers": "2f31ce8f6f9c3097eaaec7e2e2e92561ae19d943f8d77e20c7a3f2af7c4d5bbe",
+  "/Item_Shared/Item/Consumable_ItemRemover/GoldenItemRemover/GE_GoldenRemover_Army": "242be29e242c8faa4ad68279ab5a275892d2dec2973286885bbe99b058be6257",
+  "/Item_Shared/Item/Consumable_ItemRemover/TR_Add_RemoverableAllies": "ca847ac9cdea2586516654fffd6a2599f893d2c3bb14305c3e58321c28e9c64a",
+  "/Item_Shared/Item/Crownguard/CT_Crownguard": "7f390b92518c25662c41c167803137f637df75c954d299c6f2324aebffd6f2fe",
+  "/Item_Shared/Item/Crownguard/GA_Crownguard": "45ad9ecab38dc63abfa02a158d5115a1d9a601bbf23dc63d6e38f182eed19662",
+  "/Item_Shared/Item/Crownguard/Radiant/CT_CrownguardRadiant": "12f69db87893da02a93a1933ac1c6e80fa0dc8a9b36eceeee22474290b97a959",
+  "/Item_Shared/Item/Crownguard/Radiant/DA_CrownguardRadiant": "7b051c78805711681d334d9b998558d51d57d2cf693de4475c02c2caf357bb18",
+  "/Item_Shared/Item/Crownguard/Radiant/GE_CrownguardRadiant": "94d4d21622f260c98900c9254ddce83f0c6891ac96a3db1aeb68de7afaddf1e8",
+  "/Item_Shared/Item/Crownguard/Radiant/GE_CrownguardRadiant_AP": "f512213887dd88a10bf606d4f1b812894f10e3928da62c5f7e0e722792e73842",
+  "/Item_Shared/Item/Crownguard/Radiant/GE_CrownguardRadiant_Shield": "e0d843268436b218a5e4a0e7568c007db0f2061b7c3df3cf17ee94e58763621a",
+  "/Item_Shared/Item/Deathblade/Radiant/CT_DeathbladeRadiant": "7a47aa6054ab62539420debbca08669e67264f5e48d881bd94741f59cf8a201e",
+  "/Item_Shared/Item/Deathblade/Radiant/DA_DeathbladeRadiant": "e963af655011782d94277af03b78d22758bcc0b26dafe251d31500d2de7db973",
+  "/Item_Shared/Item/Deathblade/Radiant/GE_DeathbladeRadiant": "f6fc705d61c1f8222d57d56fce50291bbbe0c550ffe0dbfc9ba9fd8a2a7acbb3",
+  "/Item_Shared/Item/DragonsClaw/Radiant/CT_DragonsClawRadiant": "21b818379b8d7bf6a5d88b62f60394ea700df4b9603e110ebf4ef290240c850b",
+  "/Item_Shared/Item/DragonsClaw/Radiant/DA_DragonsClawRadiant": "a9376185868f6d35d778b3b740d16e58d681c3c3c6b7dbbfe70883b037c2c00e",
+  "/Item_Shared/Item/DragonsClaw/Radiant/GE_DragonsClawRadiant_HPRegen": "74f537f18139eab689971fbb61a7bed4f69d9ba2a74518d1716952fef00670cc",
+  "/Item_Shared/Item/DragonsClaw/Radiant/GE_DragonsClawRadiant_Stats": "8dad761353ac1cec8883666638ad1b7cdd413be780f3643a0f2754a7dd4b6f68",
+  "/Item_Shared/Item/EdgeOfNight/Base/CT_EdgeOfNight": "2853b006946f9d517739d99878fa36ce3b8873bf7767b4bdbd4f5a9e24d224f1",
+  "/Item_Shared/Item/EdgeOfNight/Base/GE_EdgeOfNight_Heal": "7ab8b6c71713dff5302c7f2b89746e84aec642b32a8675bd14713c24cf88588a",
+  "/Item_Shared/Item/EdgeOfNight/Base/GE_EdgeOfNight_MinHealthBuff": "d5a344b4c14b009374bf12e657a506a2ad29098762875318f2791f42600c30dc",
+  "/Item_Shared/Item/EdgeOfNight/Base/GE_EdgeOfNight_Untargetable": "395f140aa985a9211d5d8f3ee4e0e13aab0df27dd57c1eccf766d98c22c18563",
+  "/Item_Shared/Item/EdgeOfNight/CD_EdgeOfNight_Activate": "e31de20b96687bbcac2db22a9457836da511c702655274f4e71617953ec6f820",
+  "/Item_Shared/Item/EdgeOfNight/GA_EdgeOfNight": "bd97aa5bd7408ae6e01d540942f08d83d1ecdc8ef1ab4fd1b8fd59464841ba04",
+  "/Item_Shared/Item/EdgeOfNight/GA_EdgeOfNightRadiant": "c1532f98c5d0de85616fb97c34291d160921c456ba704e1560f83551df6cb4c1",
+  "/Item_Shared/Item/EdgeOfNight/Radiant/CT_EdgeOfNightRadiant": "fe468289e3f948134413a5c88a5af13e87571aeba1f1ce84340b401c82410f6c",
+  "/Item_Shared/Item/EdgeOfNight/Radiant/DA_EdgeOfNightRadiant": "0335f931a6e9da33d3b8b47a3063ace72690a64eed506e845af876db16e91e50",
+  "/Item_Shared/Item/EdgeOfNight/Radiant/GE_EdgeOfNightRadiant_Heal": "ef758bc69aac3a7bdd28c506d2f55c7b6c31ff7c5f4ff3616d3d5c820ea74756",
+  "/Item_Shared/Item/EdgeOfNight/Radiant/GE_EdgeOfNightRadiant_Stats": "912da64d5dd4e87498c70afea28cc9e26cc2e0c3ad152cd5c4de29e4b442cba7",
+  "/Item_Shared/Item/Evenshroud/Radiant/CD_EvenshroudRadiantAreaTrigger": "6f7a9fd762cc38df6d219daefff17f89dbdbf713e275619853ff28d57de16aa2",
+  "/Item_Shared/Item/Evenshroud/Radiant/CT_EvenshroudRadiant": "cfd313bdf56a45cf8d1a91451c67de257ef7f6e1c256c09cda985031eb3f4339",
+  "/Item_Shared/Item/Evenshroud/Radiant/DA_EvenshroudRadiant": "f9f0ff8ccf8766055c98bb951e6b35f9992c53c9536aaddc1d9fdbd554c90343",
+  "/Item_Shared/Item/Evenshroud/Radiant/GE_EvenshroudRadiant_StatBonusOnBattleStart": "3824c8fc3285e27a32dfd853b7a88b6e57b2b1afe00cd0b6af292fa7a50c0a6f",
+  "/Item_Shared/Item/Evenshroud/Radiant/GE_EvenshroudRadiant_Stats": "d8fd05916bc4d4aceb0d035f8dbab07d8c195b8c8ea9bd3b35e05be2f8b9d97e",
+  "/Item_Shared/Item/Evenshroud/Radiant/GE_Evenshroud_ApplyGA_Radiant": "4a03be3e5b6355a49a4d031f52c6bd6f07f466852a125d8aac0cb3c41ebe55ce",
+  "/Item_Shared/Item/GargoyleStoneplate/Radiant/CT_GargoyleStoneplate_Radiant": "f26011a426f2d90b664788ea70cad3c4b86863fed6848fa4590cabd3bbc8d382",
+  "/Item_Shared/Item/GargoyleStoneplate/Radiant/DA_GargoyleStoneplate_Radiant": "bd0b3fb7f1ac2aa670f10b3195b611b224b1b446c68246f2a6dbd014834ad391",
+  "/Item_Shared/Item/GargoyleStoneplate/Radiant/GE_GargoyleStoneplate_Radiant_Stats": "de71b6cd4cd5e6f06c89e233641f777b930ec5a1316da020cb112591e2541542",
+  "/Item_Shared/Item/GargoyleStoneplate/Radiant/GE_GargoyleStoneplate_Radiant_TargetedBuff": "bc8f1049a786b67f56e0fb288347554b31924c9597084d005f43eda6239a65f8",
+  "/Item_Shared/Item/GiantSlayer/GA_GiantSlayer": "c48a4a8f76af6feb04772f49fdf4da54b6bfc53cbd61299a811d448cdb7ac68f",
+  "/Item_Shared/Item/GiantSlayer/Radiant/CT_GiantSlayer_Radiant": "eefe3412634471e05cca8e0902036c0fd93991b0681634075a07bcf57e304157",
+  "/Item_Shared/Item/GiantSlayer/Radiant/DA_GiantSlayer_Radiant": "4c22f4bd360517c0f3a47eb1f2194dc8a6e1bc7134260129375d8d612bb2479d",
+  "/Item_Shared/Item/GiantSlayer/Radiant/GE_GiantSlayer_Radiant_Stats": "a4340c2962195ee07ccdbe4744aaeccd872034797b0ad567e78fc820ed091532",
+  "/Item_Shared/Item/GiantSlayer/Radiant/GE_GiantSlayer__Radiant_ConditionalAmp": "ea362396330d56b3e4de732a6013e818f0dbea68d579b03d74a79256666c2853",
+  "/Item_Shared/Item/GuinsoosRageblade/GA_GuinsoosRageblade": "678cfd0b87097a51c1e01526336cb3db2a4e68d858ccfc0bf3a33de00deeb764",
+  "/Item_Shared/Item/GuinsoosRageblade/Radiant/CT_GuinsoosRagebladeRadiant": "228db5d78b930a9ff61a4f762479b62fff61c3dfd3cc1e5dfbebb93486f8de67",
+  "/Item_Shared/Item/GuinsoosRageblade/Radiant/DA_GuinsoosRagebladeRadiant": "e86c3d1f651c385863d5a3bda419e8881e79fb23bf998e68f28937df5a7ca92b",
+  "/Item_Shared/Item/GuinsoosRageblade/Radiant/GE_GuinsoosRagebladeRadiant_Base": "293824052e1612f3d32caec837a7c862533377fcb38873ccb1261f9960864bb6",
+  "/Item_Shared/Item/GuinsoosRageblade/Radiant/GE_GuinsoosRagebladeRadiant_ItemStack": "cdebb2c4cca4c987c332ca4362c1429d0451b659cfb16c146918dea3dbb8a5dc",
+  "/Item_Shared/Item/HandOfJustice/Base/CT_HandOfJustice": "4a4a7849894b72644db0e9f6cf4b18cd00a528eb6943629e665ac6a9fb32b534",
+  "/Item_Shared/Item/HandOfJustice/GA_HandOfJustice": "96a2fdc17ec404aa162908069b1fabc32e7edcecd6ef0357cf6226229c845d04",
+  "/Item_Shared/Item/HandOfJustice/Radiant/CT_HandOfJusticeRadiant": "02d9295a29b894b95dae5194e02d3e0a0f55e103b231953a0420505b5d86c410",
+  "/Item_Shared/Item/HandOfJustice/Radiant/DA_HandOfJusticeRadiant": "69c81a5aafe1d054a8076e1852da10d0a029df2d74e5cb02fb5905704a225fc3",
+  "/Item_Shared/Item/HandOfJustice/Radiant/GE_HandOfJusticeRadiant_HighHealthEffect": "56cbd0dd1760e4c522691060dc8099258090ac409c7992d363c48bbfb565f0ab",
+  "/Item_Shared/Item/HandOfJustice/Radiant/GE_HandOfJusticeRadiant_LowHealthEffect": "707d84875ce374a9d65eb503072d05563ad5c04a43df8b3372d2ea66a4ad1e9c",
+  "/Item_Shared/Item/HandOfJustice/Radiant/GE_HandOfJusticeRadiant_Stats": "ec785a8448f9002228021d3b4276b1e51c3f43d9ac28439fbd56ee62305c97bb",
+  "/Item_Shared/Item/HextechGunblade/GA_HextechGunblade": "5ef4bd99f3ded6dbed75f4a027ae934d2797645233cf542e6bcfa06f63c19905",
+  "/Item_Shared/Item/HextechGunblade/Radiant/CT_HextechGunbladeRadiant": "6c510a6c128fa16f400f4a240fb7b8ba96a539ade59bdf3b56e44bc01e8edc0a",
+  "/Item_Shared/Item/HextechGunblade/Radiant/DA_HextechGunbladeRadiant": "e365bee2479a436175caba027924f7776a94c2fad9e33e1044b2b2572cfeced6",
+  "/Item_Shared/Item/HextechGunblade/Radiant/GE_HextechGunbladeRadiant_Stats": "8d642cdc9fbc25c7bbdea413c13a2bd9627f2bca1e435bb96715cbee57b85dc2",
+  "/Item_Shared/Item/InfinityEdge/Radiant/CT_InfinityEdgeRadiant": "91b8354607abb7c882e87ec4e9526bd8c0f4f3ffc1ee02960b6a130aaaabeecc",
+  "/Item_Shared/Item/InfinityEdge/Radiant/DA_InfinityEdgeRadiant": "c3d500c3da680606d1b33467c6685f99f1b67160968ca86cb7d287c433471a04",
+  "/Item_Shared/Item/InfinityEdge/Radiant/GE_InfinityEdgeRadiant": "4004613e45fbc3aa3b0f5c13f91a49905ea71047f9887391637dedfb24404cba",
+  "/Item_Shared/Item/IonicSpark/GE_IonicSpark_ApplyGA_Radiant": "32ea486f200a4646ceac6d175ac7a910168cb84536619ebf99ddf073cf28a12c",
+  "/Item_Shared/Item/IonicSpark/Radiant/CD_IonicSparkRadiantAreaTrigger": "c95b51b12b591b141329db489637735a52178c38b1e46ca2fe17c025e3c6328c",
+  "/Item_Shared/Item/IonicSpark/Radiant/CT_IonicSparkRadiant": "4d134a44f89abc473713157b2ef9a4c99c505cecd78c89c7be4e2d2b471703fc",
+  "/Item_Shared/Item/IonicSpark/Radiant/DA_IonicSparkRadiant": "e506000b8e6e626bf58b5765cb7511ba5bf67c5a8424324823f80588820ec97b",
+  "/Item_Shared/Item/IonicSpark/Radiant/GE_IonicSparkRadiant_Damage": "70b0f17071569d7555480d77bd4ef12ac6c5c099917270f433252f1822c4964a",
+  "/Item_Shared/Item/IonicSpark/Radiant/GE_IonicSparkRadiant_DamageTracker": "295007d98c40790c5e2462114438c460e6d0a75aa01c1e557d2b4a450bc89d4e",
+  "/Item_Shared/Item/IonicSpark/Radiant/GE_IonicSparkRadiant_Stats": "6cccd0c90f86200d588374349fc334df33676a636d151503290aeb715d99b683",
+  "/Item_Shared/Item/JeweledGauntlet/Radiant/CT_JeweledGauntletRadiant": "3533608ed2677aaaa14cfbd0e70e0ce9a9a868a19d2dcca4d54dac04ba5a12da",
+  "/Item_Shared/Item/JeweledGauntlet/Radiant/DA_JeweledGauntletRadiant": "d681c276d15ffce276754a10ee1fbf9750797fc6e2b232b113db483f6a8dbc34",
+  "/Item_Shared/Item/JeweledGauntlet/Radiant/GE_JeweledGauntletRadiant": "9b016669d3f6f23bfb14b175b189c83dd4a013d7e4015f971f50bc42d919c6f6",
+  "/Item_Shared/Item/KrakensFury/Base/CT_KrakensFury": "cce2f0a8e9f7d545d1ce162f237c43268864ca41ba5069adf31986b5656fc83e",
+  "/Item_Shared/Item/KrakensFury/Base/GE_KrakensFury_ItemStackCounter": "255bb439d6e46130162a23b06172a377f65c3f4c67d7850b6df1e2f8be8dd659",
+  "/Item_Shared/Item/KrakensFury/GA_KrakensFury": "850b443d06ca8f0cccd148bb904a2bf698ff9fb37f24842c62b5cecf7bec7a1b",
+  "/Item_Shared/Item/KrakensFury/GE_KrakensFury_StackingAD": "c7e730c30169af8b4d00c8d79ea6f60bcb840d81af3d19c48259cc24483809a5",
+  "/Item_Shared/Item/KrakensFury/Radiant/CT_KrakensFury_Radiant": "fe6175e4cbdc4d00cd5c7424bfe82edd358b068c6a79a46b033f39e0d9b6c2b0",
+  "/Item_Shared/Item/KrakensFury/Radiant/DA_KrakensFury_Radiant": "db42cd098e5a041c5640a1840a39cd2b6d3f428ceb390afd97f7350953e9c401",
+  "/Item_Shared/Item/KrakensFury/Radiant/GE_KrakensFury_BonusAS_Radiant": "5eb63b3d820be92b96fa68d945eb6c758f51990d0816a354750dc6c126e9549e",
+  "/Item_Shared/Item/KrakensFury/Radiant/GE_KrakensFury_ItemStack_Radiant": "1a00ab760b379b0c6da429864989ac8590e418cdaa291492202869ce0fbeb1a3",
+  "/Item_Shared/Item/KrakensFury/Radiant/GE_KrakensFury_Stats_Radiant": "2702b0991835f6637d1b68919c87734e8edd94e89c0287526097c1570a684038",
+  "/Item_Shared/Item/LastWhisper/GA_LastWhisper": "5c74c553b33e4a4302b0f3a60707fc0d6e77552cf8bc5647f9dff0e7f6b353d1",
+  "/Item_Shared/Item/LastWhisper/Radiant/CT_LastWhisperRadiant": "f12e667696466100fb3310c3f94db0892f3cbfb5adaaea5c3123349eed90baac",
+  "/Item_Shared/Item/LastWhisper/Radiant/DA_LastWhisperRadiant": "b295f57f344e9c228349ee8763253006d10d63e4d678ad3d75772ede67bbe740",
+  "/Item_Shared/Item/LastWhisper/Radiant/GE_LastWhisperRadiant_Stats": "fc11496488d97cb3ffcd485d9ca0ffaeffa3387e91297af2dca58862e0a75681",
+  "/Item_Shared/Item/LuckyItemChest/Base/DA_LuckyItemChest": "e8359087c46329619ad1ad3c6545fe9198f2903c6fa6e18117e9fda570578ef6",
+  "/Item_Shared/Item/LuckyItemChest/GA_LuckyItemChest": "e9866a4532791d7724399263170cf8a61cd52f2dea9b4e5a5a1beab93b498397",
+  "/Item_Shared/Item/LuckyItemChest/Radiant/DA_RadiantLuckyItemChest": "d0d945512ba567d127565b07238e0fdf26c6234a163cba52c9c41bb61419b0b8",
+  "/Item_Shared/Item/Morellonomicon/GA_Morellonomicon": "64158219b4f0eb4a59f7d1df1db90e14ccf65a4c33dfc2120c10ea32873d0b28",
+  "/Item_Shared/Item/Morellonomicon/Radiant/CT_MorellonomiconRadiant": "fc9802d500688db50b7314ca7d9b9129fb395535fd868a615b341fa9835f3c98",
+  "/Item_Shared/Item/Morellonomicon/Radiant/DA_MorellonomiconRadiant": "7fe54e59c20113818cf8f8abfe3efe02bcb43ea5bb0c921cc2593241cb773982",
+  "/Item_Shared/Item/Morellonomicon/Radiant/GE_MorellonomiconRadiant": "4bfb241c073d1ea3adff4b4138fa03b1f45c54f01eadf9a6cb1b844e3f5bb1aa",
+  "/Item_Shared/Item/NashorsTooth/GA_NashorsTooth": "a78ede81512e17a2e496fb861212766fdea5ca8f064587e1b7f8f4a2c5335712",
+  "/Item_Shared/Item/NashorsTooth/Radiant/CT_NashorsToothRadiant": "b32201be4862e59536f74da26d6e6d949d804c58f02362d5ee7573a2c4c3302d",
+  "/Item_Shared/Item/NashorsTooth/Radiant/DA_NashorsToothRadiant": "c45cf94c3f11e67f9b2baec3a253f721c70a7ca565a565873bd01a82b474eb15",
+  "/Item_Shared/Item/NashorsTooth/Radiant/GE_NashorsToothRadiant_Mana": "6bcf78d1c468d000a861a3c66d63f79d43f219964e7328cbdab15d7879f81eb7",
+  "/Item_Shared/Item/NashorsTooth/Radiant/GE_NashorsToothRadiant_Stats": "2c7eaabccb2ef03c5a5be8f41f4dbaaa92b73155f3c351e212468796f674d6e7",
+  "/Item_Shared/Item/ProtectorsVow/Base/CT_ProtectorsVow": "f12f05acc5d199b8685e8412d16c92ed641e41c2eb83673952d925d75a71db9a",
+  "/Item_Shared/Item/ProtectorsVow/GA_ProtectorsVow": "82ebc5bfec4ed4346d51eabaec8db6105a3b6316c066e62cf150bb18648954a0",
+  "/Item_Shared/Item/ProtectorsVow/Radiant/CT_ProtectorsVowRadiant": "9d8c4f2c45620aa4af4e07eabaa39569c7b598d7bba8d2298274b61c1d5c25c8",
+  "/Item_Shared/Item/ProtectorsVow/Radiant/DA_ProtectorsVowRadiant": "22026f775e44653b68f34a2616a9a51624278d4c4def2ec55d04df5257ef1749",
+  "/Item_Shared/Item/ProtectorsVow/Radiant/GE_18_ProtectorsVowRadiant_ManaGain": "90d53b5ac65d2bb21149aab191df6feb162d2a0221e97876f8bd43a802a52fa9",
+  "/Item_Shared/Item/ProtectorsVow/Radiant/GE_ProtectorsVowRadiant_ManaProc": "a51d450ce3acdda53f910863d68617459ca43854b0a185563e8732bf37db6045",
+  "/Item_Shared/Item/ProtectorsVow/Radiant/GE_ProtectorsVowRadiant_ShieldProc": "4196b479325a10dd6ffb498952ca30fbc8f3c8d51decaf6139b2d4b7dfe96d82",
+  "/Item_Shared/Item/ProtectorsVow/Radiant/GE_ProtectorsVowRadiant_Stats": "b294b55c7e8d7b4682c024ded0348bc906dd1a9459a4e6dbf567b809eb7875cd",
+  "/Item_Shared/Item/Quicksilver/GA_Quicksilver": "d020ec2282505ed47e41dd07b088e2f310e17424d6eede9141c63fb345f76c49",
+  "/Item_Shared/Item/Quicksilver/GE_Quicksilver_PrecombatUnstoppable": "d4cf2653c0ad0cfaaa648ea7ad94418276d3fc4d3859f84f4ae65c6569751036",
+  "/Item_Shared/Item/Quicksilver/Radiant/CT_QuicksilverRadiant": "e34db01f654edca6c7283dd6617cb302feba85953826c5dd53efaf69e6ea40af",
+  "/Item_Shared/Item/Quicksilver/Radiant/DA_QuicksilverRadiant": "41c5807c70b102a14710f1c4077cf25eb559c076be29ee18f809b76fb97da4a3",
+  "/Item_Shared/Item/Quicksilver/Radiant/GE_QuicksilverRadiant_StacksToAttackSpeed": "43a83c3d513587b320b392a4b29b1991496a3025819c8dc9d23dbaf0177cce84",
+  "/Item_Shared/Item/Quicksilver/Radiant/GE_QuicksilverRadiant_Stats": "9107f8ec9f99243ea7c153eecca4737165b6cb520be244ca214ea8ecacf9640a",
+  "/Item_Shared/Item/Quicksilver/Radiant/GE_QuicksilverRadiant_Unstoppable": "47c58926914a66b82d091a19b01f46ae406b9da7f9693c1b5549485349a4864f",
+  "/Item_Shared/Item/RabadonsDeathcap/Radiant/CT_RabadonsDeathcap_Radiant": "f40532831e107b7446cd6dd1cc8b95b3918315c2065e497557a0ec5d571e6f11",
+  "/Item_Shared/Item/RabadonsDeathcap/Radiant/DA_RabadonsDeathcap_Radiant": "132261b736d2a6afc6c62481fbbc4454e44d026ca343d84d2ca13c588ec455a2",
+  "/Item_Shared/Item/RabadonsDeathcap/Radiant/GE_RabadonsDeathcap_Radiant_Stats": "33eeb0a500febf587d11253eb2cd22f4ff152275b313d0931a3fb9e4ed316907",
+  "/Item_Shared/Item/RedBuff/GA_RedBuff": "df1e4a5f72cab06a94b172f15ff88887bff6690db58e4b6831b4d19f7c1c33f7",
+  "/Item_Shared/Item/RedBuff/Radiant/CT_RedBuffRadiant": "700351ad76ba83efb219b598c9c5a5e8853a801bcf118d2b4bd16bcc9251dd04",
+  "/Item_Shared/Item/RedBuff/Radiant/DA_RedBuffRadiant": "f3950585e2f8f0c334de5f8986448b3a6e360d94d96679e6a58b8314d062807e",
+  "/Item_Shared/Item/RedBuff/Radiant/GE_RedBuffRadiant": "84ee9606e9bc1d3f43324683f46a06255f5f6e262011db4511cd12c2629e524d",
+  "/Item_Shared/Item/Reforger/DA_Reforger": "9a2b5f677f76c7d6f43c25b7ec87246b6799bda15b7d4ee1b7aeb5b871601c9b",
+  "/Item_Shared/Item/Reforger/GA_ReforgeItemsInHolder": "906e2048e1268d6a6c602e6497ef62eaef8f2e56d5245cdb6e679db4eac50e71",
+  "/Item_Shared/Item/Reforger/GA_Reforger": "c201188f9b38426b0d518749c13e1fc2a983acc81095480f4fa74190979c9c5c",
+  "/Item_Shared/Item/Reforger/GE_ReforgeItems": "41cc1591b4accc88df503ce18942a29ff7b58d984aae693194a3ad05e569c43b",
+  "/Item_Shared/Item/SpearOfShojin/Radiant/CT_SpearOfShojinRadiant": "e0f85fd52211327d58a9ddd2c43d75ea22e39c886e5124bb6f74dc3ca4a6242a",
+  "/Item_Shared/Item/SpearOfShojin/Radiant/DA_SpearOfShojinRadiant": "f9ea9924b83dae8e0f0ac76af8b20c48ec700b94f0b82530abb3f9e6a1d0d62f",
+  "/Item_Shared/Item/SpearOfShojin/Radiant/GE_SpearOfShojinRadiant": "044f2d5810bc3318df1e4556add4401b56da32ac6d3a9fb7afe3874d6d883f03",
+  "/Item_Shared/Item/SpiritVisage/GA_SpiritVisage": "4ad0de11f9694b5800d55e3bbe658b9e79d63b21a4cdb654a9b7f6723c5627f5",
+  "/Item_Shared/Item/SpiritVisage/Radiant/CT_SpiritVisage_Radiant": "dce8c47d7b2d83abcf68a49e3c65d5fd519c646277febeb29d3c0b9bbf0620d2",
+  "/Item_Shared/Item/SpiritVisage/Radiant/DA_SpiritVisage_Radiant": "6a4e3b455447ce21ed1b0e1df65ee28b1217faa1251c9d58a329c08d446ed867",
+  "/Item_Shared/Item/SpiritVisage/Radiant/GE_SpiritVisage_Radiant_Base": "0c51857fe402f34e0dc8173a2bd24b82395ac59c0245d6046bdb46cc6264e096",
+  "/Item_Shared/Item/SpiritVisage/Radiant/GE_SpiritVisage_Radiant_Heal": "906257b2d1a597b1750f28965e1d4bee12f25376daa2ec0687f9f4a45099db75",
+  "/Item_Shared/Item/SteadfastHeart/Radiant/CT_SteadfastHeartRadiant": "2efc229f0e5c68c834800a7eb8fe4fe9aaf57af2d9fd416c24754c542929110f",
+  "/Item_Shared/Item/SteadfastHeart/Radiant/DA_SteadfastHeartRadiant": "d9f7899f201347562ff411ab583050af101c7f2a7450b7d1d178787177016556",
+  "/Item_Shared/Item/SteadfastHeart/Radiant/GE_SteadfastHeart_Radiant": "67f473eb29a33a018866b2227eaff44b4876045f18f7a731b55118cea4e232ef",
+  "/Item_Shared/Item/SteadfastHeart/Radiant/MMC_SteadfastHeart_Radiant": "3be2be0082d12e3934b9feda4db6cd1bfa07ff8e73a79d1197bcf49e83dae50b",
+  "/Item_Shared/Item/SteraksGage/Base/CT_SteraksGage": "06165651f784e8497263d35c21a0826705729c0f93b79f53ca040000b53ccd91",
+  "/Item_Shared/Item/SteraksGage/GA_SteraksGage": "7e32741f40dbdac73b81f0e318e0774ecc94ebf874d41be42bc77125afd4677e",
+  "/Item_Shared/Item/SteraksGage/Radiant/CT_SteraksGageRadiant": "00532d280194641c1db2c926ea47ab6fce46f3f94f7a94c191828bde2e48c27d",
+  "/Item_Shared/Item/SteraksGage/Radiant/DA_SteraksGageRadiant": "686df149387aa6014a06e8301094b4786e39f634bba29a58ab741f462dd88400",
+  "/Item_Shared/Item/SteraksGage/Radiant/GE_SteraksGageRadiant_Proc": "eeedbe92e8f11e1fc1c9482ba6a8c2c6e6c029851726fcc999cc6c2242a008d6",
+  "/Item_Shared/Item/SteraksGage/Radiant/GE_SteraksGageRadiant_Stats": "3fe822487d6427ce366fef342d6cd18e655d855a1cfed791b9c45ccbee4fb79c",
+  "/Item_Shared/Item/StrikersFlail/GA_StrikersFlail": "e38a0a4eead39d785a5b4ca6dba9c520d80086f3f4f87a04463618ceb12933d8",
+  "/Item_Shared/Item/StrikersFlail/Radiant/CT_StrikersFlailRadiant": "9daef095bf2000c7647d21f1c601e54e63b65a09003e38b63fa0475ccbb35737",
+  "/Item_Shared/Item/StrikersFlail/Radiant/DA_StrikersFlailRadiant": "a132780ee5da36ee4d40cc51d149acca32bd257fe55a5acd95025f24c4677c88",
+  "/Item_Shared/Item/StrikersFlail/Radiant/GE_StrikersFlailRadiant_Buff": "479350bf3f7831e2aa4bde4ab15d84df557bc3252bafa413272b9165f507be5a",
+  "/Item_Shared/Item/StrikersFlail/Radiant/GE_StrikersFlailRadiant_Stats": "14fef6623dae06bcd11a77d8dbf2cec4f50eeda20b3de934c9781bfb905728e4",
+  "/Item_Shared/Item/SunfireCape/CT_SunfireCape_Radiant": "6ed944a59994fe4df726f7eae0f697fd48929b76d343cab2505fa2c897cfffc4",
+  "/Item_Shared/Item/SunfireCape/DA_SunfireCape_Radiant": "ad8591cb95e92f0dc352e267bcbade4e0452f009c81391b5f09b16f8eb4cd5ad",
+  "/Item_Shared/Item/SunfireCape/GA_SunfireCape": "842e69fb559daf57ca9ce81a701536ed084cd7effca71ec694a66336dfde0789",
+  "/Item_Shared/Item/SunfireCape/GE_SunfireCape_Stats_Radiant": "e93ef1f21f36e99e76524135c5039d6882ebf7ab8e7bf485de7993a7537e8700",
+  "/Item_Shared/Item/ThiefsGloves/GA_ThiefsGloves": "0da4170bc652fbd096747091231af04ceb16397508ec8755386af2ebace16c1a",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/CT_ThiefsGlovesRadiant": "4a04316bcdb54445e81bf0a7e27f2a9b81ad1339e920eda6006cffb284f0c527",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DA_ThiefsGlovesRadiant": "b5e47662460380d7a0d26b0ff7a36d4485d85c235f6f5a6747cd79e749a688ec",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/DA_RadiantThiefsGloves_DataTable": "6ba11e7d777c3b06e832ef33ebf754ac47a21a2aa38673d3dbc35050c49c7461",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_AdaptiveHelm_Deathblade": "fd80c60b6ae3bbdef1f6fcdeb85de43de7ed59559bcf6ae93f9ed8abfb8ea36e",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_AdaptiveHelm_KrakensFury": "b1cbc730624c9ac8f5656653db0828bc13f86f673de9d2455a01179c26a95508",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_AdaptiveHelm_WarmogsArmor": "63eaa82475636ba1bc0b117ea70296a4bbf2d9801abd8da0657fd983e7d0c57f",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_ArchangelsStaff_Crownguard": "1a60a8a6ab0a35b3862804e588936fc42fa0024788bfb1086232b7d3371c2b4d",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_ArchangelsStaff_SteraksGage": "fdde21819a5360dea62f03bf15243cf0cf3f29aaa211661a44588eeeabd1300c",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_ArchangelsStaff_SunfireCape": "b6c3af61025340f1f1928843e9e8fbfddff2003ed9e05483d36520ca84fccf2e",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Bloodthirster_ArchangelsStaff": "c912c968a91767a6d1452018aa6c8cfe68b79251a8a95e2d1f4bde2733422c85",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Bloodthirster_SpiritVisage": "d5f2d2cf062b474bf5bd2264b3a335798d6d06f9d51ac3d56ef25021b7e67ce9",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Bloodthirster_VoidStaff": "bcabf28ded21ebf519776706329304f710ff817760dc92f07399f7b1b57c6fac",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_BlueBuff_EdgeOfNight": "ef218034b00beb44d31fff076be0d59db0d62c3eb5b1570c3289e63e5874a3d8",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_BlueBuff_GiantSlayer": "85adb072245fbc92719422b70605188cf15585ed37177089e5fde93a9121510b",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_BrambleVest_HandOfJustice": "e9620967109a45c05d1105dd967226ebd2d6a07b0d9eac5a4065019b648ccb4e",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_BrambleVest_HextechGunblade": "0855492e3a7ff532c4b2d35ef97fd083afec64d40fc8fd8576125eddc932606c",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Crownguard_HandOfJustice": "9edac25d25dca009b6a97c6375dc98ea2fc525822484352fd5a66bdc2a1da193",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Crownguard_StrikersFlail": "2c4e2cbde31c983e5c6c1cf1e273da2a488ea69289d25e0dfe87bfbf0511ebb3",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Crownguard_VoidStaff": "44e067acf936bc577f1ce9e77f1dfbc3adc3f8e0d997c64d19c330e02bc3c613",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Deathblade_BlueBuff": "7f07bdf7cc622d0ab59299ec02fb224055dd13b063588c302f49bada9d3a6d85",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Deathblade_Evenshroud": "08ce75f0252ea073e7ab06eebb93686a9aa8a593a785f5b842846264ce723ee5",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Deathblade_SunfireCape": "706b4b1275e46a21614cf47b86d0951dffa87b7ec049006d7a5a73bb14c6c9e6",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_EdgeOfNight_NashorsTooth": "2aef69647fff6bfaf6e94984e140fe64986f83aa2a7a2776738e7dacc3d92605",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Evenshroud_ProtectorsVow": "2a6986cb15555c34d6900f172a27f325c89ff2bd8c77af0bfa8d856ffbdb6a38",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Evenshroud_RedBuff": "5566dbf66113109f42170dce5209cdcd67c79a3c6dcece50d5ccf89ccb20aa8e",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GargoyleStoneplate_LastWhisper": "910d7e6ea605037cd2f67f3cd23febed01e0b26a2ef6bc8ecfa50758c204dacd",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GargoyleStoneplate_SpearOfShojin": "a8a1b82db5997c914393ff04ecd729378e522f33dc85bad8a49062d1f3005a1d",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GiantSLayer_GargoyleStoneplate": "187a7cb7f9d0b9baef091331d6596ada9fa77b3b12e0b1f33cd322afab25f773",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GiantSlayer_DragonsClaw": "2eb5090d70f4cfa67da86d646320c4d353385a60ba389eecddddd26adfeeef4c",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GiantSlayer_WarmogsArmor": "112b5c23f0da11d38e4acecb7aad1656506b986b56fcc9f57ede9a59e5a83033",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GuinsoosRageblade_BrambleVest": "59abb38dfc8ed07bde5219fc9696a1c57345fdc4e012509803e0214c909c2574",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GuinsoosRageblade_Evenshroud": "04bda70b814e168a3f2a31ac823327bdaf4e339003a25a54a9d0961e12b6d640",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_GuinsoosRageblade_Quicksilver": "4c75f0b5747f80d622c22a989b19173db6883b5aabc4d3863dc616e7a10760ac",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_HandOfJustice_SunfireCape": "1a365b63b5f130a86e97e1ad527566f634414c327b29daf9e68bdbe95cf2e5c3",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_HandOfJustice_WarmogsArmor": "5cc579f34cdab7806c86ea030df168daeddfc31bf27dd5c9f806e93f69e08613",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_HextechGunblade_Morellonomicon": "8867d4c66da9b0859172f6d34b266f40daf724ad88b388d30bbb22ebf59a31e5",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_HextechGunblade_ProtectorsVow": "dfd87f33eab22f8ff5e2ab943a1b4a1cc96a6e1ad9e722fd3bca19524cfffb82",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_HextechGunblade_SpiritVisage": "db186388303fb62b3fcdaa194f8db2d1a00fc36471af3561411537d4afca27c5",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_InfinityEdge_Morellonomicon": "de533ddd7e5000611bcb46c975a6f4c619d461abf9f7744eebe453f1ddcf2746",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_InfinityEdge_NashorsTooth": "1aa14c205fa1545d12092670dd123403636e68078d04e8f59441d43358ae45f6",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_InfinityEdge_ProtectorsVow": "9491d8f54be880fa23a366f24b5c87c2e8dc4aaf605aa48d51870483b02ae05d",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_InfinityEdge_SpiritVisage": "846c36e029569c290bd49594be0c5e4829e95de0818d3f6549e43dc746e424fd",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_IonicSpark_GuinsoosRageblade": "a7e3e5b0735e865cbd2f10bfda09a321e0962c385094373c07b7fdb947df64ee",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_IonicSpark_Quicksilver": "8cfeba0fde4cdfab06475b7e97079ae0ce677954e1a05b7dcaa993e76b36d5c8",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_IonicSpark_StrikersFlail": "b3384eb5309079c2c38d4488646887933be0437b48290865525424859f45f1a4",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_JeweledGauntlet_DragonsClaw": "54d2921eab6b9d4388d0a1a19cb99a7f8b2d25d9ce5e3f3b13843fc5e0e741d5",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_JeweledGauntlet_KrakensFury": "3f71d4e11fb55522300c329ca89ba6e397cef067c5da20024a17e5e2d306db00",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_JeweledGauntlet_WarmogsArmor": "ca21ee4756f2f0575e07eeee6a4d25a79f4fd20d9634448c9a16c4bd89b7dd86",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_KrakensFury_BlueBuff": "8a4c4414afb7e11574956033be75dfa5c50744034a50c02d9461cc2d3c7e338b",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_KrakensFury_SpiritVisage": "a109f3f924a9f3b8c3181f3c7857c1dd5b513ea069c12fd98d8f6d9b5e970793",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_LastWhisper_Evenshroud": "9b3cf8b68cefe4ce1ff1f523b6048d47ed16931ebaf9fc58d8255b7ca9bf2b47",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_LastWhisper_VoidStaff": "ac712e3998623f142363338428acfc32083f662e9754a023224ba50986a1a1a6",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Morellonomicon_EdgeOfNight": "9052dc54afd4185b61c4ed7326944e710f4ca0feef736bf845be42e005912ba7",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Morellonomicon_SteadfastHeart": "a1873a2d6185037f17d37d07f97729c75ea6c6c986c194237267300ef33652cd",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_NashorsTooth_LastWhisper": "14ad7a7d45c245443873597cdd2fa5ebe85636a4dadcece571fcdcb17afaffcd",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_NashorsTooth_RabadonsDeathcap": "a84994732568a99639a94dc96ee337b0de2e7752e5773217d8b68884bfb79dba",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Quicksilver_BrambleVest": "d35e383ce8a20196ef710431700633aa5c8b8414cecf42e46914a06ab06c8afe",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_Quicksilver_JeweledGauntlet": "6d82fd1896113b12e7a050b8ba782b18b65a07fc48671be98f4e34d0bfa7885c",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_RedBuff_GargoyleStoneplate": "30eb1a72f2b7fcc27524b36c483eec96ef7294daf3171de197305b13c166f3ed",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_RedBuff_RabadonsDeathcap": "28ae0529f56983468ce71aa9060477db6915317388e8acdb638f4cd1754660fc",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_RedBuff_TitansResolve": "143e607623f9c7e205ff17028ebdf3ad1d7749425eff187c0447d78025a077bd",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SpearOfShojin_DragonsClaw": "0027eab87f4520008a55b9287a6db1a5d31c77f1f5217e5dadce7823613616da",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SpearOfShojin_StrikersFlail": "b3a335f999115ea088ed1814a19a89d3277028ac09c14b2fb78e2c0e8d6e8aae",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SteadfastHeart_Bloodthirster": "6f8f3b1be3aa80e28a89d28d6e4d56cf59d6cd39026152df3450a8856d2af6f8",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SteadfastHeart_DragonsClaw": "94df4b3fab1fc590845477138a5d647524a5b77fb3647f69ef7a2b1c4f1fe9f5",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SteadfastHeart_RabadonsDeathcap": "96c40150d2f93d2611a9bb05731886d2c3f941ce901f135a11faa1a8b7b26c5c",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SteraksGage_IonicSpark": "f1b2a5720f520ba170061b171d01bcecd28b24c0904cf150c906cac6c980c0f9",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SteraksGage_ProtectorsVow": "3add888f6d2a5c45b3d4a6699b29bc9ffbd0a98e1fa97f5801574558457e8a4d",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_SteraksGage_SunfireCape": "8af8f8a40b8454f6a21fc9adc2f56e01267207295c2fdf1794e4a05e82f3f06f",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_StrikersFlail_RabadonsDeathcap": "211e811b2a08ed90e01b2aae2171519d7c6ede4d70cbc905cc70d98be489947a",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_TitansResolve_AdaptiveHelm": "8208fc19e26f854b273b476addd0ab2b3bd096c1b23efff225284ddbdab6e348",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_TitansResolve_SpearOfShojin": "b8391694ec04b7511e3baa3c5018da2a1f1279c55d5437fa2c2dcdc43ed531a7",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/DataTables/ItemCombinations/DA_RadiantThiefsGloves_TitansResolve_VoidStaff": "8cc30a4bb857ca718fa789bce5d9b4b3e616238937c098bf30ed9875d25829d2",
+  "/Item_Shared/Item/ThiefsGloves/Radiant/GE_ThiefsGlovesRadiant_Stats": "0b9aa82db32a33435f939f5a561d154d47e4341176dd53bf109c368390dca9c3",
+  "/Item_Shared/Item/TitansResolve/GA_TitansResolve": "d23d09c8c8d86c1b8f18b232cb05b38626b6c016b3af0b37df69b2bcb77ee44b",
+  "/Item_Shared/Item/TitansResolve/Radiant/CT_TitansResolve_Radiant": "5262790779705a75623a620da22d29d87e04f3fe01c03989d08341967d491d10",
+  "/Item_Shared/Item/TitansResolve/Radiant/DA_TitansResolve_Radiant": "daf51faf53f6272778d85804673a85095ff5ea8eb6b68071d38f3727ea4bb6e5",
+  "/Item_Shared/Item/TitansResolve/Radiant/GE_TitansResolve_Radiant_FullStacks": "d345b26747e41e9c2b64763740b82e1d58324e09f1a36a70d68f2dd43b5b670b",
+  "/Item_Shared/Item/TitansResolve/Radiant/GE_TitansResolve_Radiant_StackingStats": "e3e8ae6d19685e0bfca064aa69f3a028589df0311824dd257c4366821b1003f4",
+  "/Item_Shared/Item/TitansResolve/Radiant/GE_TitansResolve_Radiant_Stats": "e984700cbc1b4af0f183e5937f9db5ccc4d53aaeb5cddfcdec793a9cca70a206",
+  "/Item_Shared/Item/VoidStaff/GA_VoidStaff": "c4cbbd11f6d05340ff8119d242457ace6a9a0cc09731dba84d4660e02cb086a5",
+  "/Item_Shared/Item/VoidStaff/Radiant/CT_VoidStaffRadiant": "215686b57fce446121018d514da7744d0d5b4d23145466bfaeb7dd73b551cbf4",
+  "/Item_Shared/Item/VoidStaff/Radiant/DA_VoidStaffRadiant": "09b49e35c0dd91bfad57890fdb5c6666505651eb94e9105b50afb93c4484e1ee",
+  "/Item_Shared/Item/VoidStaff/Radiant/GE_VoidStaffRadiant_Stats": "f72f73048855d645132b6cac7feab51b470b1d481087864b176b1fcac6079827",
+  "/Item_Shared/Item/WarmogsArmor/Radiant/CT_WarmogsArmorRadiant": "496394415487e7c92f05d7275c3de5d7970c05c7db3aac56e613aa245540bd07",
+  "/Item_Shared/Item/WarmogsArmor/Radiant/DA_WarmogsArmorRadiant": "61ff11561d33b21bb09c9e3877b5b986a1cbd487a3ea2b4604f01ed9ac389377",
+  "/Item_Shared/Item/WarmogsArmor/Radiant/GE_WarmogsArmorRadiant_Stats": "4644307954a6cfdd861e41950f0441f80caa960d00da101a97f4941d85ad8795",
+  "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_AttackAssassin": "6490af244ebb63c4d744f03ce2d33c2bb97a765c361fb2616989ccbfb81cf8fc",
+  "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_HybridAssassin": "8433afcd3c2e5cbef61563314a318b0f0606e29c0ce3eaf10baf07238491d582",
+  "/Item_Shared/Role/Assassin/DA_RecommendedItemsTable_MagicAssassin": "bbb14f1c9c4e6bbaf844634fae8021b5af6585742fd5ab68955ab77d08c94e2b",
+  "/Item_Shared/Role/Assassin/DA_Role_AttackAssassin": "4ecd153f27b8831ba2543bb72745d19d0b357e3cc22a1c97cda1999f4f587371",
+  "/Item_Shared/Role/Assassin/DA_Role_MagicAssassin": "75b320868da248b97b2e3ed6571a39b48de55ea06e5eb1cf52adc4ad3d9e3f50",
+  "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_AttackCaster": "27dbd9c05a2026c28b347db42b69883328927e40384dcb825bb8e7d3eaed7d98",
+  "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_HybridCaster": "50c7559f4e44bf71f828813b1bfc5cc2ee8f32e6dd1d90b75f75b2780af22f7e",
+  "/Item_Shared/Role/Caster/DA_RecommendedItemsTable_MagicCaster": "116b3d062856bf21f3f574e7ed2f561ec1d3236de312e2ad7b23bb8917a3ab42",
+  "/Item_Shared/Role/Caster/DA_Role_AttackCaster": "4b35a50113f5a8ee1d723ce0afbdb17a5da15c0cef998833961ee7fb93d8b947",
+  "/Item_Shared/Role/Caster/DA_Role_MagicCaster": "a87bbc3c4ebaa8120e0c0287ec72e267c1ced315d03dfb5d9d865a05fa1434b4",
+  "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_AttackFighter": "6ff23a2793817f6225c12c6eacaec0fb25880d4fc48e34a31563a9f74345b303",
+  "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_HybridFighter": "f7faf767b7b9f896204e7d11b3350340f7c6d1fc751e35f3ddfc46611790716b",
+  "/Item_Shared/Role/Fighter/DA_RecommendedItemsTable_MagicFighter": "db8ab306ef7ffd98d034b6cdac138266cfbb735505dbb399062347041733c422",
+  "/Item_Shared/Role/Fighter/DA_Role_AttackFighter": "264ae25f60758776391547888e41e4f971bcf6292f41a1601ceddaff83901513",
+  "/Item_Shared/Role/Fighter/DA_Role_MagicFighter": "d19ac40d08b784f254479a68deecee22beff1f715a3ebf36a71bf8d8c2ca3033",
+  "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_AttackMarksman": "6b27a2779b3313a6968a821e929e1041abe18a96304823c897a48447963e0555",
+  "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_HybridMarksman": "69c2ca65f7595dd6abbfe7675864f1b04c748a2e39c75d416bb0d3d757791d45",
+  "/Item_Shared/Role/Marksman/DA_RecommendedItemsTable_MagicMarksman": "ebc6505b2f83bdb9cf533b1410b7d9e6f2e551a3863933613ce12453845a35a6",
+  "/Item_Shared/Role/Marksman/DA_Role_AttackMarksman": "08065d3424c782743f37cf8ecc5b275c5dffdcade7bd94d16bfa294c988d9b89",
+  "/Item_Shared/Role/Marksman/DA_Role_MagicMarksman": "df5a6833a03ff7d4ff27f5b73099572671bf226ddfc7cf53c09ba0da29dde222",
+  "/Item_Shared/Role/Specialist/Ammo/DA_Role_AttackSpecialist_Ammo": "8efa44e81edf23bc3a47a0dbd16be245d2a48a76ee961d3e49b5191311865e18",
+  "/Item_Shared/Role/Specialist/DA_RecommendedItemsTable_HybridSpecialist": "8a1025f250303749cb62b6459aa1b5556cecef33dcc3a94a72fd8988bfbd5b09",
+  "/Item_Shared/Role/Specialist/Manaless/DA_Role_MagicSpecialist_Manaless": "e4cd135b1d2a2988a0b8c5bb65d3802c6f66a998466c1fcb0529718fdb00ead2",
+  "/Item_Shared/Role/Specialist/Rage/DA_Role_AttackSpecialist_Rage": "2e63ad33c3306590b7031f04f9a492880f043e8242251c7ab76aae23c2eacd76",
+  "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_AttackTank": "375e8bf13b7d23c2ea484369551bea9aee916a28819d338b110ca34921347d07",
+  "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_HybridTank": "1465510ca510ecd1cd14980cfc7179d7096acdfa63d2f2b980006b92b7492f5a",
+  "/Item_Shared/Role/Tank/DA_RecommendedItemsTable_MagicTank": "abb8b1d51d3b40e7bb8d4f5a6e72da82d4c8ab9fcf87ea72dd13445b3141053e",
+  "/Item_Shared/Role/Tank/DA_Role_AttackTank": "ab91ec20b750ec7836a31c3da5fa71554b37b68c8221b3c19923e910b8893597",
+  "/Item_Shared/Role/Tank/DA_Role_MagicTank": "d4da33a0be9b7c6f6db6cb5d2e17d1e5e739e27adaad0b89ebe2b3a906219a3e",
+  "/Set_18/Champions/Ahri/DA_18_Ahri": "763d232d64927990873cc4c175524b033c8db4aea37c40c6895c661f37e343ed",
+  "/Set_18/Champions/Akali/DA_18_Akali_AD": "a258ca1178e86b538c402a7180b69adb4ade85272cfccf90f73d8b44c91e92a7",
+  "/Set_18/Champions/Alistar/DA_18_Alistar": "fa7d0380c8fc852d5c43524e6260c194cb10e28da8ef3a194d79ddc323bd9dcd",
+  "/Set_18/Champions/Alune/DA_18_Alune": "d4beae21bc68e3bd7583ee57ee6a508e8fe2035fd0e2c14e01db0681e8317450",
+  "/Set_18/Champions/Amumu/DA_Amumu18": "d640134ff60ae2d4f0c0c6ba5c3074555c4475906d5f80d907c5ed69821c9185",
+  "/Set_18/Champions/Aphelios/DA_18_Aphelios": "58483fcb292becaba3b1c9917b92823effc5d627ea6d2332809cebf8aed97f57",
+  "/Set_18/Champions/Ashe/DA_18_Ashe": "44ad34b91a9491120eb4db6be2dd79a01793443c5d06c9ae1fc4927255c37a50",
+  "/Set_18/Champions/Azir/DA_18_Azir": "0ff9926ec5a0d091c15859d7e323d7d0b2e327188c40f01c8f5771bbc05acc98",
+  "/Set_18/Champions/Brambleback/DA_Brambleback18": "5af60d3615b31a67df437cfe6884b0b9f61ed39c063fd06e794f2424e2516a51",
+  "/Set_18/Champions/Caitlyn/DA_18_Caitlyn": "4479268f646de621d6d1b4d6e98257648fd3a2ff30e34e96f1bb2396f67ef583",
+  "/Set_18/Champions/Camille/DA_18_Camille": "13eb21bad3b5c3665992c31703f378d2975cc6ecbcdbd55e2f4ab1cb2680dbfc",
+  "/Set_18/Champions/Cassiopeia/DA_18_Cassiopeia": "2fe1fe68406fb5995d2bbd259496524956faea5c7ee43f750c3d95fbc98ba4b5",
+  "/Set_18/Champions/Cinderling/DA_Cinderling18": "ae5b8fcd09a30dbc2084888ea35bfd89903c1c037e392878a1194bd75764da0a",
+  "/Set_18/Champions/CrimsonRaptor/DA_CrimsonRaptor18": "02a5bbd74f38b257ff407cfeb82c9b41d91f8a07f5d257580761fdc6a45c30af",
+  "/Set_18/Champions/Diana/DA_18_Diana": "fdf27ed5e7f669e541d61ba079e91a37d6daee0a65e32e7a6495cfdcecf9bd92",
+  "/Set_18/Champions/Draven/DA_Draven18": "4bd0d611db648d6c7f3d389d9561f8477217598eaac9cd556570e330b4a3f3f0",
+  "/Set_18/Champions/ElderDragon/DA_18_ElderDragon": "0ce94af275223a54d5df9e20c3903b52b19bd5c29c157b573a7d3045b29e0cd0",
+  "/Set_18/Champions/Elise/Base/DA_18_Elise": "7e809da5c8c89355ab58f3903f0a89286418df65b0c1a32a31712a7cb3eceb15",
+  "/Set_18/Champions/Ezreal/DA_18_Ezreal": "5cd20d5d8d741411259e4c952106f058af32fd3b8b71341ebd2f32d98af282b9",
+  "/Set_18/Champions/Fiddlesticks/DA_Fiddlesticks18": "27ed4c14b866d0e8e6bab2412989467424f2009dc743e0f55fb681d0e30e9d2f",
+  "/Set_18/Champions/Gnar/Small/DA_18_GnarSmall": "222e6613eb0c80c971a2dfbb37465afd5e4fa8e6e72e0e9dadfc98e66364ce7a",
+  "/Set_18/Champions/Gromp/DA_Gromp18_AP": "ff316503820cd557e267942aaac157e2fa9e3366aa87a8810173019b4366a935",
+  "/Set_18/Champions/Hecarim/DA_18_Hecarim": "d648fc6ba55d8374aa0288c18b1c1b407a6464276dab849e9c01a031553bfbb6",
+  "/Set_18/Champions/Ivern/DA_18_Ivern": "a15c79957487d89e3b9e9179c59c646bf59f085c4524767026c1afddd807a3f6",
+  "/Set_18/Champions/Karma/DA_Karma18": "b521c4ef017b7b4961ad140f866b6d108f12bd854b7d42cddfbff8bd6608c07c",
+  "/Set_18/Champions/Kayle/DA_18_Kayle": "a70329c17f7b185127aa17fe226dabbdd75d8074387b31385626ecc969290005",
+  "/Set_18/Champions/Kayle/DA_RecommendedItemsTable_Kayle": "49c8c33189137309ade65146994704d64d88d67afd39a56d12f85c0665c6cb60",
+  "/Set_18/Champions/Kennen/DA_18_Kennen": "83b4e857ceb1ee824021ddba2366992e3288f190e9b67f6b2af3debf3f26e2d8",
+  "/Set_18/Champions/KhaZix/DA_18_KhaZix": "3f7b9267dd00a35cc30722fb7e98317d820bfda38bbd00f0339f6de1f3a174fc",
+  "/Set_18/Champions/Kobuko/DA_18_Kobuko": "205a865b2cff5f5696c1bcf83e53e45100ce205818e243c203327fa5fd8578cd",
+  "/Set_18/Champions/KogMaw/DA_KogMaw18_AD": "271bd53ae5bbd26fd4c9bf4b364ec0d13e4e145c8cef7b8b93ec2ae9db5be724",
+  "/Set_18/Champions/Krug/DA_Krug18": "82f361926534e9d97c752d8737a51818417a320f2bf723ff76323db966efe9a0",
+  "/Set_18/Champions/Leblanc/DA_18_LeBlanc": "5605949d8bc3313ca68a5989d008a9052613187c0f375e845ad39bcaa6ebd52a",
+  "/Set_18/Champions/Leona/DA_18_Leona": "90b869525b7c251728d237f6fd2a71ad4cea5821bdc3fa6ca1c68183af059d0c",
+  "/Set_18/Champions/Lillia/DA_18_Lillia": "8bc1bcfd0bc7027170e75fef968a510c18062957c183717a06aaa1a14bfa1233",
+  "/Set_18/Champions/Lux/Luxes/Base/DA_Lux18_Base": "577a420a0d5e246be4274212b70a538e51d211925dea8937f488a5266e57b5c6",
+  "/Set_18/Champions/Lux/Luxes/Blackthorn/DA_Lux18_Blackthorn": "a1a654a4f0ce9fd84d84ef526cadb27447bf56563ae733107d4cf5d5eb795522",
+  "/Set_18/Champions/Lux/Luxes/Blossom/DA_Lux18_Blossom": "122265f195608d40b5e9635a65bc999bd8b125d6033d0f479db128319a05fdb8",
+  "/Set_18/Champions/Lux/Luxes/Coven/DA_18_Lux_Coven": "8e831146e8cb4ca0c370c1d49cbfc97eadb212a7bf9f942b91e3563ee70a2846",
+  "/Set_18/Champions/Lux/Luxes/Elderwood/DA_18_Lux_Elderwood": "5c34544432d49808958aa28fa89b2928bab3db30b7158e7eb63f57b118cd09db",
+  "/Set_18/Champions/Lux/Luxes/Fae/DA_18_Lux_Fae": "f06d712dfb3af38faaae8802174fecb8643d1d5b3b8cf9056f4daf59045e7432",
+  "/Set_18/Champions/Lux/Luxes/Inferno/DA_18_Lux_Inferno": "158ffeb7cdce2f786dc4dfbd8d76c5bddfb7f257a95b9c5c81eaf72805fef947",
+  "/Set_18/Champions/Lux/Luxes/Moonbeam/DA_18_Lux_Moonbeam": "c5452dd9896ecbe5d03a624d3a5b64035b905b5951644730659fadc83ab1f42f",
+  "/Set_18/Champions/Lux/Luxes/Primal/DA_18_Lux_Primal": "d6411e7dd7acdb70236eca30ff81197c61e9d17044f5ffedcdf920f510ec24d0",
+  "/Set_18/Champions/Lux/Luxes/Sunbeam/DA_18_Lux_Sunbeam": "7966d376c3cf1f7f6fdf2d3ee14a9049edd28dac14c6f0ba6aedcf514dbaa8bb",
+  "/Set_18/Champions/Malphite/DA_18_Malphite": "3607c68cf77abf6dd6a307e247627503edba90440589db50e12aa95e67791ac6",
+  "/Set_18/Champions/Maokai/DA_18_Maokai": "63d8b5e8452ecaa1e079190faa8617be8320fed1240a157ba7f0ab0e29ec14f7",
+  "/Set_18/Champions/MasterYi/DA_18_MasterYi_AD": "1347d8c028ed0e5c94bbefa44e92c65774d59e56197c9b6f01686674be822f4f",
+  "/Set_18/Champions/Morgana/DA_18_Morgana": "ce24811e012da132a6bd26d83c1dc6f1cd3830be432bf7a7522e4b10f477317d",
+  "/Set_18/Champions/Murkwolf/DA_Murkwolf18": "af74cc2d700098140190c5d5a202ca5f59e044921747baa761d82b11e59ef915",
+  "/Set_18/Champions/Nidalee/BaseHumanForm/DA_Nidalee18_AP": "829568bedd92bd2de990c527c41a9f930c3fbad077b922cb67d6bbd0bc016217",
+  "/Set_18/Champions/Ornn/DA_18_Ornn": "59d0ed6a27cbc793cbf448a35410c77d81609e61633942c6e7ce03f7e504cc09",
+  "/Set_18/Champions/Rakan/DA_18_Rakan": "4aed44e4d83a43ac7271b9cd10f37897066c13cc092706fad813ea484d53c9d1",
+  "/Set_18/Champions/Rammus/DA_18_Rammus": "2d77b3dbd0d938b7b6e9db1ded38b0a4ebef66c1e7afe5e931febcd34c42ad9f",
+  "/Set_18/Champions/RekSai/DA_18_RekSai": "7103709f69cb0ff38c87c32566d668851415b585a76fc5f6bd41069e1b954a3d",
+  "/Set_18/Champions/Rengar/DA_18_Rengar": "bef56e826dcade00a5de5f838b21660b557c50e3da20ba04b793e231a84611e1",
+  "/Set_18/Champions/Scuttlecrab/DA_Scuttlecrab18": "8c14a79898d0417d7bb66e245e1bbde10673b5cf2aef28d53d29d31e393e1e59",
+  "/Set_18/Champions/Sejuani/DA_18_Sejuani": "adcd30476fcdce722a4624931741b91ca322a6887e9edff41b31bae573852b83",
+  "/Set_18/Champions/Sentinel/DA_Sentinel18": "6dd26e613dade511821b3a7674ec83b8796d7004c69123db9d28da5af1f2ab66",
+  "/Set_18/Champions/Sentry/DA_18_Sentry": "3d9ca894bc70edbc2b2e098ca6db416b1cf457e951a381055e1ec02dbbc0e720",
+  "/Set_18/Champions/Sett/DA_18_Sett": "6a8a8226646c06316f7f5a93af139d35c6cc67daceab28e4073e2dc8002dec6c",
+  "/Set_18/Champions/Shen/DA_18_Shen": "e5bc12796ef037ef54143ec93dbd74bdbd57e0b7bd0ec40520b7e9ff4a300e1e",
+  "/Set_18/Champions/Sivir/DA_18_Sivir": "a3ab0f655947fcf551c8e3a7593070595057e2bc5a6bf71751bde6c145277eec",
+  "/Set_18/Champions/Soraka/DA_18_Soraka": "4c9f83f8de41480dbaabee8a1d8f9e7b1ba544f09c9316856abd07ffcb78047f",
+  "/Set_18/Champions/Taric/DA_Taric18": "93a9d25d578b05e79edea0a8a2bb61470d14e7b28cfad1553e48893ce8ea14bc",
+  "/Set_18/Champions/Teemo/DA_18_Teemo": "4d3fb2f77036eebbb97a20517cf00ce46530df558c9249a87efa89d01e4fe61b",
+  "/Set_18/Champions/Tristana/DA_18_Tristana": "daa25eb62de563212a6fb8c2ed57cd14ca76362dbf311f2eba3edab8e5e6be47",
+  "/Set_18/Champions/Varus/DA_18_Varus": "c1e8d5a158207cd085912a6fb229bff02d158d220f44acb28bd7029f2c2892cb",
+  "/Set_18/Champions/Veigar/DA_18_Veigar": "17cdd62c530109de32b27866fe4ead3ffe96add6fd5c69fe0434583ce1bf1fd9",
+  "/Set_18/Champions/Vi/DA_Vi18": "daf9c537d4259c4d8ff7542907f8637898e7eb4e5f3f6159f6b3b28142b4433f",
+  "/Set_18/Champions/Warwick/DA_18_Warwick": "8c2301b44ecba36906ecf6b9bb80d09750a4e8e36c4ad8bc7748c78c7808ae84",
+  "/Set_18/Champions/Xayah/DA_18_Xayah": "f362e60c9b662ea7490d8bf73c3c675f468320bdff15aee932af8ba8f065c365",
+  "/Set_18/Champions/Yorick/DA_18_Yorick": "5faa28e9ed88c656c43d89f73a7ee8575ac6dee97869d3a13aa268b7e33f8936",
+  "/Set_18/Champions/Yunara/DA_18_Yunara": "35918dbb8f2b9a1679c95242daf7afdb5b0bc62574a3d9e8f918b94df8d06968",
+  "/Set_18/Champions/Zyra/DA_18_Zyra": "ba07f4e79286b1c196ede8da34f2b079861067623444367899c7ec3263e973db",
+  "/Set_18/Items/Potion_BlastPotion/GA_BlastPotion18": "4adc75ed15dbc85f1fbcd495a117009653c6d562275a94c8fb54d44db40ceadf",
+  "/Set_18/Items/Potion_BlastPotion/GE_BlastPotion18_Knockup": "b3222772528131031aa9c9608aeb42f8dc2187d56c7e65abcc8889d992d533c1",
+  "/Set_18/Items/Potion_BlastPotion/Normal/CT_BlastPotion18": "26bad2d6d026ff7d458485f7b3b06fab71558251f6f325e6ee560a0cb22f827c",
+  "/Set_18/Items/Potion_BlastPotion/Normal/DA_BlastPotion18": "1923df82b89958bd8947687acfb162d0d433a861be48ed1fed161ba78d86880a",
+  "/Set_18/Items/Potion_BlastPotion/Normal/GE_BlastPotion18_Timer": "5326ce5785cf15c91dfc24a8a7e1c8247ebdadc99f6097067bd9309bcf9eb46d",
+  "/Set_18/Items/Potion_BlastPotion/Radiant/CT_BlastPotion18_Radiant": "77e42128a5bfae5411c7338d79ccdc222ed89e61fb1669f326c850aef152f729",
+  "/Set_18/Items/Potion_BlastPotion/Radiant/DA_BlastPotion18_Radiant": "ffdac7bbad719733502563668023c8fd2cac1f16dc8e98f8a7d68d3e91331478",
+  "/Set_18/Items/Potion_HealthPotion/GA_HealthPotion18": "2182bc335011d66e1fe4861a7160271ce93581d6aba7c7d6336843725d5e5c37",
+  "/Set_18/Items/Potion_HealthPotion/GA_HealthPotionRadiant18": "8d6dcabeaec93a7664d98228aa8a4d8544c956bfcf42661a450f5c38561bf5a5",
+  "/Set_18/Items/Potion_HealthPotion/Normal/CT_HealthPotion18": "f5042006fb66dccf457e1e58115c644610e2a0762cd150d723aed7b180c0a675",
+  "/Set_18/Items/Potion_HealthPotion/Normal/DA_HealthPotion18": "9c2eb337a48ccb423deb8e3fadd37ecff0dabaa53eb4350f0e7c13fb1e8c5ffd",
+  "/Set_18/Items/Potion_HealthPotion/Normal/GE_HealthPotion18": "cbafb848e4562cee4037df8e2c7f0bac4a9cd2e217cf38fa5a287295a1aef086",
+  "/Set_18/Items/Potion_HealthPotion/Radiant/CT_HealthPotion18_Radiant": "3bccf2b968f87e65cc7821d27f4d713923ce9622bea7f47bcba9a8e39dc9fc70",
+  "/Set_18/Items/Potion_HealthPotion/Radiant/DA_HealthPotion18_Radiant": "440eaa0b9c8e5f8848711b0e81256f2ffcb446ae265eac5410337442016ea57e",
+  "/Set_18/Items/Potion_HealthPotion/Radiant/GE_HealthPotion18_Radiant": "3cf4f60b533e0d47dea6a48e3cf3363c8d393242b963332c63562f02a2c8bd17",
+  "/Set_18/Items/Potion_HealthPotion/Radiant/GE_HealthPotion18_Radiant_AllyHeal": "cd01ea60f87bc119a99ee90beb70ab1a19367ad068d9322c92ca3e92871e3cff",
+  "/Set_18/Items/Potion_ManaPotion/GA_ManaPotion18": "0cec6d6b01bedacd3f9abf942175f4c923783e89abefc4608bed1611495d6b34",
+  "/Set_18/Items/Potion_ManaPotion/Normal/CT_ManaPotion18": "5bcf8da65bb336a85543081cb4a38d195f749ca1a779ce00442467b0c4171a8f",
+  "/Set_18/Items/Potion_ManaPotion/Normal/DA_ManaPotion18": "f3a1efdcd25a3be8c5aaf7b3d28a20c98aba496e4527122bc5548d5fdaa09ced",
+  "/Set_18/Items/Potion_ManaPotion/Normal/GE_ManaPotion18_ManaRestore": "31f4d76c480ecfc1c864a184b0ec12367b4f7f2bf303a5358766787cbf3bf8e8",
+  "/Set_18/Items/Potion_ManaPotion/Normal/GE_ManaPotion_Stats": "f2414670f82fc0869cd4cf475c32bc6589409dda4337cb34686dd73ec5da27ef",
+  "/Set_18/Traits/Coven/Emblem/CT_18_EmblemCoven": "f4eabbaf944007ad5c057c90105e8d309253c34b0a935804967a36437335791b",
+  "/Set_18/Traits/Coven/Emblem/DA_18_EmblemCoven": "95820f3fcbcdac3fc6aa1c3dd248542fc789754f30585e74a976383a7b3671cd",
+  "/Set_18/Traits/Coven/Emblem/GE_18_EmblemCoven_Stats": "060f5dd4f671cabe6dd3907e93aebaa30d8a12f0c122dd55e77fcfa3513fc288",
+  "/Set_18/Traits/Defender/Emblem/CT_18_EmblemDefender": "b3c29ebfab1ccae9fc42e0a5d0f1d26ffe6f220edce265aca1269b3469312851",
+  "/Set_18/Traits/Defender/Emblem/DA_18_EmblemDefender": "ec01bdfc910fa4d218ad0a1b84c6cc45b4a2e227ed3aa4bb2433a98a937a533e",
+  "/Set_18/Traits/Defender/Emblem/GA_18_EmblemDefender_FrontRowAS": "810ed559323fc13aeb6a4282b412c007501595111db503f889e0244be341250a",
+  "/Set_18/Traits/Defender/Emblem/GE_18_EmblemDefender_Stats": "c14fe2e7a2ee4943390e24f0bc02d0bc4089954b307a81dc24acbafb711dbb1d",
+  "/Set_18/Traits/FloraFatalis/Augment/CT_18_EmblemFloraFatalisAugment": "906a3e5e9c8ca98ce42bfd735ca7702803eb1afe928f674dad463731ed657b2d",
+  "/Set_18/Traits/FloraFatalis/Augment/DA_18_EmblemFloraFatalisAugment": "9c918391e501cc5752f1e938da8d2134c3460a7a3f4fc25ba01944eb368ce588",
+  "/Set_18/Traits/FloraFatalis/Augment/GE_18_EmblemFloraFatalisAugment_Stats": "e5a50c1317e0684ae018e974457915d3fca64f8cabfd123dfa0e3557ecb2f644",
+  "/Set_18/Traits/FloraFatalis/Emblem/CT_18_EmblemFloraFatalis": "8f35ae80c138515977c5e118ac8da571c65323be0b676ef692c1ef2035621c1c",
+  "/Set_18/Traits/FloraFatalis/Emblem/DA_18_EmblemFloraFatalis": "802e024bf3567a5e0849d8a9ed310dbc60e0de9cedd74fe9f2eb5ff71c8f3e3f",
+  "/Set_18/Traits/FloraFatalis/Emblem/GE_18_EmblemFloraFatalis_Stats": "8deef0a21f86f8add3f3c5d7bcb63ee59d1b6c6d501c5ef2f5e2f8b0ffbb2ebc",
+  "/Set_18/Traits/Juggernaut/Emblem/CT_18_EmblemJuggernaut": "b7758471043b53ffaa1855fe37a5871dd5854e9ad7012024a178ba0f16ff66bb",
+  "/Set_18/Traits/Juggernaut/Emblem/DA_18_EmblemJuggernaut": "6eb77caf6a07556745acd51e814c60bf166a2f4aa4680189c27963d74cbcc40b",
+  "/Set_18/Traits/Juggernaut/Emblem/GA_18_EmblemJuggernaut": "f9dd5ee93a24944990135d507a995947a8c83c2356ac9ec35f962454e4b9a0e5",
+  "/Set_18/Traits/Juggernaut/Emblem/GE_18_EmblemJuggernaut_Stats": "8674fd6af0624ea1200578644dcb472b927724af30dfecad972c84997d08ce06"
+ },
+ "version": 1
+}

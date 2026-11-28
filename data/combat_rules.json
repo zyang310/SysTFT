@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "source_epoch": "Native18.3B-Sep28-85BF576176126CA2",
+  "unit_role_profiles": {
+    "DA_18_Ahri": "DA_Role_MagicCaster",
+    "DA_18_Akali_AD": "DA_Role_AttackFighter",
+    "DA_18_Alistar": "DA_Role_MagicTank",
+    "DA_18_Alune": "DA_Role_MagicCaster",
+    "DA_18_Aphelios": "DA_Role_AttackMarksman",
+    "DA_18_Ashe": "DA_Role_AttackCaster",
+    "DA_18_Azir": "DA_Role_MagicMarksman",
+    "DA_18_Caitlyn": "DA_Role_AttackSpecialist_Ammo",
+    "DA_18_Camille": "DA_Role_AttackFighter",
+    "DA_18_Cassiopeia": "DA_Role_MagicCaster",
+    "DA_18_Diana": "DA_Role_MagicFighter",
+    "DA_18_ElderDragon": "DA_Role_AttackFighter",
+    "DA_18_Elise": "DA_Role_MagicTank",
+    "DA_18_Ezreal": "DA_Role_AttackCaster",
+    "DA_18_GnarSmall": "DA_Role_AttackSpecialist_Rage",
+    "DA_18_Hecarim": "DA_Role_MagicTank",
+    "DA_18_Ivern": "DA_Role_MagicCaster",
+    "DA_18_Kayle": "DA_Role_MagicSpecialist_Manaless",
+    "DA_18_Kennen": "DA_Role_MagicAssassin",
+    "DA_18_KhaZix": "DA_Role_MagicAssassin",
+    "DA_18_Kobuko": "DA_Role_MagicTank",
+    "DA_18_LeBlanc": "DA_Role_MagicCaster",
+    "DA_18_Leona": "DA_Role_MagicTank",
+    "DA_18_Lillia": "DA_Role_MagicTank",
+    "DA_18_Malphite": "DA_Role_MagicTank",
+    "DA_18_Maokai": "DA_Role_MagicTank",
+    "DA_18_MasterYi_AD": "DA_Role_AttackSpecialist_Ammo",
+    "DA_18_Morgana": "DA_Role_MagicFighter",
+    "DA_18_Ornn": "DA_Role_MagicTank",
+    "DA_18_Rakan": "DA_Role_MagicTank",
+    "DA_18_Rammus": "DA_Role_AttackTank",
+    "DA_18_RekSai": "DA_Role_MagicTank",
+    "DA_18_Rengar": "DA_Role_AttackFighter",
+    "DA_18_Sejuani": "DA_Role_MagicTank",
+    "DA_18_Sentry": "DA_Role_MagicCaster",
+    "DA_18_Sett": "DA_Role_AttackTank",
+    "DA_18_Shen": "DA_Role_MagicTank",
+    "DA_18_Sivir": "DA_Role_AttackCaster",
+    "DA_18_Soraka": "DA_Role_MagicCaster",
+    "DA_18_Teemo": "DA_Role_MagicCaster",
+    "DA_18_Tristana": "DA_Role_AttackMarksman",
+    "DA_18_Varus": "DA_Role_AttackCaster",
+    "DA_18_Veigar": "DA_Role_MagicCaster",
+    "DA_18_Warwick": "DA_Role_AttackFighter",
+    "DA_18_Xayah": "DA_Role_AttackMarksman",
+    "DA_18_Yorick": "DA_Role_AttackTank",
+    "DA_18_Yunara": "DA_Role_AttackCaster",
+    "DA_18_Zyra": "DA_Role_MagicCaster",
+    "DA_Amumu18": "DA_Role_MagicTank",
+    "DA_Brambleback18": "DA_Role_AttackFighter",
+    "DA_Cinderling18": "DA_Role_AttackCaster",
+    "DA_CrimsonRaptor18": "DA_Role_AttackMarksman",
+    "DA_Draven18": "DA_Role_AttackMarksman",
+    "DA_Fiddlesticks18": "DA_Role_MagicTank",
+    "DA_Gromp18_AP": "DA_Role_MagicCaster",
+    "DA_Karma18": "DA_Role_MagicCaster",
+    "DA_KogMaw18_AD": "DA_Role_AttackCaster",
+    "DA_Krug18": "DA_Role_AttackTank",
+    "DA_Lux18_Base": "DA_Role_MagicCaster",
+    "DA_MinionChogath18": "DA_Role_MagicTank",
+    "DA_MinionNautilus18": "DA_Role_AttackTank_Manaless",
+    "DA_MinionRenekton18": "DA_Role_AttackTank_Manaless",
+    "DA_MinionXerath18": "DA_Role_MagicTank",
+    "DA_Murkwolf18": "DA_Role_AttackAssassin",
+    "DA_Nidalee18_AP": "DA_Role_MagicMarksman",
+    "DA_Scuttlecrab18": "DA_Role_AttackTank",
+    "DA_Sentinel18": "DA_Role_MagicTank",
+    "DA_Taric18": "DA_Role_MagicTank",
+    "DA_Vi18": "DA_Role_AttackTank"
+  },
+  "role_profiles": {
+    "DA_Role_AttackAssassin": {
+      "tags": [
+        "Role.Attack",
+        "Role.Assassin"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_AttackCaster": {
+      "tags": [
+        "Role.Attack",
+        "Role.Caster"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_AttackFighter": {
+      "tags": [
+        "Role.Attack",
+        "Role.Fighter"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_AttackMarksman": {
+      "tags": [
+        "Role.Attack",
+        "Role.Marksman"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_AttackSpecialist_Ammo": {
+      "tags": [
+        "Role.Attack",
+        "Role.Specialist"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_AttackSpecialist_Rage": {
+      "tags": [
+        "Role.Attack",
+        "Role.Specialist"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_AttackTank": {
+      "tags": [
+        "Role.Attack",
+        "Role.Tank"
+      ],
+      "grants_damage_mana": true
+    },
+    "DA_Role_AttackTank_Manaless": {
+      "tags": [
+        "Role.Attack",
+        "Role.Manaless",
+        "Role.Tank"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_MagicAssassin": {
+      "tags": [
+        "Role.Magic",
+        "Role.Assassin"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_MagicCaster": {
+      "tags": [
+        "Role.Magic",
+        "Role.Caster"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_MagicFighter": {
+      "tags": [
+        "Role.Magic",
+        "Role.Fighter"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_MagicMarksman": {
+      "tags": [
+        "Role.Magic",
+        "Role.Marksman"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_MagicSpecialist_Manaless": {
+      "tags": [
+        "Role.Magic",
+        "Role.Specialist",
+        "Role.Manaless"
+      ],
+      "grants_damage_mana": false
+    },
+    "DA_Role_MagicTank": {
+      "tags": [
+        "Role.Magic",
+        "Role.Tank"
+      ],
+      "grants_damage_mana": true
+    }
+  },
+  "required_source_tags": [
+    "Damage.Source.Unit"
+  ],
+  "shared_burn": {
+    "source_tag": "Damage.Source.Item",
+    "allow_omnivamp": false,
+    "reset_tick_on_refresh": false
+  },
+  "damage_mana_streams": [
+    {
+      "basis": "pre_mitigation",
+      "coefficient": 0.01,
+      "cap": 50.0,
+      "rounding": "half_up_nonnegative"
+    },
+    {
+      "basis": "post_mitigation_pre_shield",
+      "coefficient": 0.03,
+      "cap": 50.0,
+      "rounding": "half_up_nonnegative"
+    }
+  ]
+}

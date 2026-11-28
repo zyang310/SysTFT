@@ -50,7 +50,7 @@ The simulator owns the game rules, the round timer, which actions are legal, the
 
 ### How a round runs
 
-1. Planning starts. On a trigger round (an augment or carousel round, a stage start, or after Jev raises the replan flag), the harness calls Sol, which works in the background.
+1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and any round after Jev raises the replan flag. The augment and carousel rounds come from the engine's config.
 2. Jev takes a step using the newest state, including the time left.
 3. Jev repeats until it ends planning or time runs out. If Sol writes a new plan in the meantime, the next step uses it.
 4. The fight plays. Jev adds a line for the round to the ledger and raises the replan flag if the plan calls for it.
@@ -70,7 +70,50 @@ Everything runs in the simulator. Nothing sends input to a live TFT client, whic
 
 ## Status
 
-Design draft. The simulator rewrite, which adds time to the game state, is in progress.
+Design draft. The simulator is copied in and has a round timer (see below); the harness isn't built yet.
+
+## Round timer
+
+The game is turn based unless `TFTEnv` gets a clock. A clock gives the agent's planning phase a time limit, set in `data/config.json` under `planning_timer`. The default is 30 seconds and is flagged unverified, because no Set 18 source gives the real figure.
+
+| Clock | Time passes when | Reproducible | Use for |
+|---|---|---|---|
+| `WallClock()` | real seconds go by, so model latency counts | no | timed runs |
+| `SimulatedClock(action_costs, default_cost)` | an action is taken, or the caller calls `advance(seconds)` | yes | untimed runs and tests |
+
+```python
+from engine.clock import SimulatedClock, WallClock
+from rl.env import TFTEnv
+
+env = TFTEnv(clock=WallClock())
+obs, info = env.reset(seed=0)
+info["seconds_left"]          # also env.seconds_left; None without a clock
+```
+
+`WallClock` also has `pause()` and `resume()`, so a run can stop the clock during model calls and count only the rest. That gives the untimed control arm on real time.
+
+When time runs out, the round ends. An action sent after the deadline is dropped and reported as `info["late_action"] = True`. The one exception is a required native artifact choice, which still has to be made, just as when the action budget runs out. Only the agent's seat is timed; scripted seats act instantly.
+
+## Action interface
+
+These are the env calls the tool server's `legal_actions` and `act` tools use.
+
+- `env.legal_actions()` returns every legal action as `(index, label)`, for example `(3, "Buy Lux (2g) from shop slot 3")`. Labels name the units and items in the current state, so rebuild the list after every action. A few Set 18 mechanics (Alpha, Emerald, anvils, Sprykin, artifacts, chests, Elderwood) still use the engine's operand form, such as `SET_ALPHA(0, 4)`.
+- `env.step_batch(actions)` applies an ordered batch and never lets it spill into the next round. It stops when planning ends (by `END_PLANNING`, the action budget or the timer), when the game ends, or after an illegal action. Pass `stop_on_illegal=False` to continue past illegal actions instead. `info["applied"]` and `info["dropped"]` report what ran.
+
+## Simulator
+
+`engine/`, `rl/` and `data/` are copied from tft_rl at commit `bf0ddd3`. `data/` is tft_rl's `data/set18/`, with `config.json` copied in as a real file (in tft_rl it's a symlink to the shared config). These were left out: Set 17 data, the reference match archives, the live-game `bridge/`, research `scripts/`, training `runs/`, and the 545 MB of test fixtures.
+
+`rl/policy.py` and `rl/scout_policy.py` are tft_rl's learned policies. They're the only modules that need torch, which installs with the `learned` extra.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -e '.[dev]'
+.venv/bin/python -m pytest -m 'not slow'   # quick checks
+.venv/bin/python -m pytest                 # adds a full 8-seat game, about 1 minute
+.venv/bin/ruff check .
+```
 
 ## Docs
 
