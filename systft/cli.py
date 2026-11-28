@@ -138,7 +138,7 @@ def list_games(args) -> int:
             )
         )
     if not rows:
-        print("no games yet: try `{prog()} play s 149905`")
+        print(f"no games yet: try `{prog()} play s 149905`")
         return 0
     print(
         f"{'arm':6}{'seed':>8}  {'status':7}{'place':>6}{'rounds':>8}{'cost':>8}  ended (UTC)"
