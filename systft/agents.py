@@ -112,6 +112,10 @@ class AgentSettings:
     max_units: int = 8
     max_items: int = 4
     max_batch: int = 5
+    # Seconds a planning phase stays open at least (D-51). When Jev ends
+    # planning sooner, the round is held until then; a plan that arrives in
+    # the meantime gets a fresh decision. 0 turns it off.
+    min_round_s: float = 0.0
 
     @classmethod
     def from_config(cls, config: dict) -> "AgentSettings":
@@ -632,6 +636,7 @@ class DecisionExecutor(_Agent):
     rules: dict | None = None
     ledger: Ledger | None = None
     settings: AgentSettings = field(default_factory=AgentSettings)
+    _round_started: dict = field(default_factory=dict, init=False, repr=False)
 
     def payload(self, state: GameState) -> dict:
         plan = current_plan(self.ledger)
@@ -644,6 +649,30 @@ class DecisionExecutor(_Agent):
     def step(
         self, state: GameState, legal: list[LegalAction], ledger_text: str
     ) -> StepDecision:
+        decision = self._step(state, legal)
+        if decision.actions == [end_planning(legal)] and self.settings.min_round_s > 0:
+            return self._hold(state, decision)
+        return decision
+
+    def _hold(self, state: GameState, decision: StepDecision) -> StepDecision:
+        """Keep the round open until min_round_s has passed (D-51).
+
+        Returns an empty decision when a new plan arrives, so the runner asks
+        again with fresh state; otherwise END_PLANNING once the time is up.
+        """
+        started = self._round_started[state["round"]]
+        until = started + self.settings.min_round_s
+        if state.get("seconds_left") is not None:
+            until = min(until, time.monotonic() + state["seconds_left"] - 1.0)
+        versions = len(self.ledger.plans) if self.ledger is not None else 0
+        while time.monotonic() < until:
+            if self.ledger is not None and len(self.ledger.plans) != versions:
+                return StepDecision([], decision.replan)
+            time.sleep(0.1)
+        return decision
+
+    def _step(self, state: GameState, legal: list[LegalAction]) -> StepDecision:
+        self._round_started.setdefault(state["round"], time.monotonic())
         plan = current_plan(self.ledger)
         conditions = list(plan.replan_if) if plan else []
         options = legal
