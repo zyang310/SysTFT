@@ -14,7 +14,7 @@ Solid arrows are the order of Dev 2's phases. Dashed arrows are work Dev 2 waits
 
 ```mermaid
 flowchart TD
-    S0["Step 0: harness/contracts"]
+    S0["Step 0: harness/contracts<br/>merged (90b5c5d)"]
 
     S0 --> P1["1. Tracing and seeds<br/>eval/tracing"]
     S0 --> P2["2. Model client<br/>agents/model-client"]
