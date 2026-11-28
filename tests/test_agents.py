@@ -725,3 +725,49 @@ def test_no_hold_by_default_or_for_other_actions():
     buy.settings = AgentSettings(min_round_s=5.0)
     assert buy.step(STATE, LEGAL, "ledger") == StepDecision([3], None)
     assert time.monotonic() - began < 0.5
+
+
+# --- board snapshots (D-52) ------------------------------------------------
+
+FULL_STATE = {
+    **STATE,
+    "streak": -3,
+    "xp_to_next_level": 4,
+    "board": [{"name": "Ashe", "star_level": 2, "items": ["Red Buff"], "hex": [0, 0]}],
+    "bench": [None, {"name": "Vi", "star_level": 1, "items": [], "hex": None}],
+    "shop": [{"name": "Ashe", "cost": 1, "traits": []}, None],
+    "item_bag": ["B.F. Sword"],
+    "active_traits": [{"name": "Juggernaut", "count": 2, "breakpoint": 2}],
+    "opponents": [{"seat": 1, "hp": 80, "level": 6, "top_traits": []}],
+}
+
+
+def test_the_executor_records_the_board_at_the_start_and_end_of_a_round():
+    tracer = Recorder()
+    executor, _ = _executor(
+        lambda q: {**_end_now(q), "action": choice("3")}, tracer=tracer
+    )
+    executor.step(FULL_STATE, LEGAL, "ledger")
+    executor.step(FULL_STATE, LEGAL, "ledger")
+    executor.round_line(FULL_STATE)
+    boards = [e.payload for e in tracer.events if e.kind == "board"]
+    assert [b["phase"] for b in boards] == ["start", "end"]
+    start = boards[0]
+    assert start["board"] == [{"name": "Ashe", "star": 2, "items": ["Red Buff"]}]
+    assert start["bench"] == [{"name": "Vi", "star": 1, "items": []}]
+    assert start["shop"] == ["Ashe (1)", None]
+    assert start["traits"] == ["Juggernaut 2/2"] and start["streak"] == -3
+    assert start["opponents"] == [{"seat": 1, "hp": 80, "level": 6}]
+    (decision, _) = [e for e in tracer.events if e.kind == "decision"]
+    assert decision.payload["label"] == "Buy Ashe (1g) from shop slot 0"
+
+
+def test_board_events_are_valid_trace_events(tmp_path):
+    with Tracer(tmp_path, "g") as tracer:
+        executor, _ = _executor(_end_now, tracer=tracer)
+        executor.step(FULL_STATE, LEGAL, "ledger")
+        executor.round_line(FULL_STATE)
+        tracer.write_result({"status": "ok", "placement": 1, "rounds_played": 1})
+    kinds = [json.loads(line)["kind"] for line in (tmp_path / "trace.jsonl").open()]
+    assert kinds.count("board") == 2
+    assert "error" not in summarize(tmp_path / "trace.jsonl")

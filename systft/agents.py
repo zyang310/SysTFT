@@ -343,6 +343,44 @@ def current_plan(ledger: Ledger | None) -> Plan | None:
     return plans[-1] if plans else None
 
 
+def board_snapshot(state: GameState, phase: str) -> dict:
+    """A trace "board" payload (D-52): what the seat had, saw and fought with.
+
+    phase is "start" (planning begins: the shop Jev chose from) or "end"
+    (after combat: the board that fought, HP after the fight).
+    """
+
+    def unit(u: dict) -> dict:
+        return {
+            "name": u.get("name"),
+            "star": u.get("star_level"),
+            "items": list(u.get("items") or []),
+        }
+
+    return {
+        "phase": phase,
+        "hp": state.get("hp"),
+        "gold": state.get("gold"),
+        "level": state.get("level"),
+        "xp_to_next_level": state.get("xp_to_next_level"),
+        "streak": state.get("streak"),
+        "board": [unit(u) for u in state.get("board") or []],
+        "bench": [unit(u) for u in state.get("bench") or [] if u],
+        "shop": [
+            s and f"{s.get('name')} ({s.get('cost')})" for s in state.get("shop") or []
+        ],
+        "item_bag": list(state.get("item_bag") or []),
+        "traits": [
+            f"{t['name']} {t['count']}/{t['breakpoint']}"
+            for t in state.get("active_traits") or []
+        ],
+        "opponents": [
+            {"seat": o.get("seat"), "hp": o.get("hp"), "level": o.get("level")}
+            for o in state.get("opponents") or []
+        ],
+    }
+
+
 def round_line(state: GameState) -> str:
     """The template round summary every executor uses (D-22)."""
     streak = state.get("streak") or 0
@@ -622,6 +660,7 @@ class LlmExecutor(_Agent):
         return StepDecision([end_planning(legal)])
 
     def round_line(self, state: GameState) -> str:
+        self.emit(state, "board", board_snapshot(state, "end"))
         return round_line(state)
 
 
@@ -672,7 +711,9 @@ class DecisionExecutor(_Agent):
         return decision
 
     def _step(self, state: GameState, legal: list[LegalAction]) -> StepDecision:
-        self._round_started.setdefault(state["round"], time.monotonic())
+        if state["round"] not in self._round_started:
+            self._round_started[state["round"]] = time.monotonic()
+            self.emit(state, "board", board_snapshot(state, "start"))
         plan = current_plan(self.ledger)
         conditions = list(plan.replan_if) if plan else []
         options = legal
@@ -736,6 +777,7 @@ class DecisionExecutor(_Agent):
             "decision",
             {
                 "action": int(answer.value),
+                "label": dict(options)[int(answer.value)],
                 "confidence": answer.confidence,
                 "top3": dict(top),
                 "replan_probabilities": probabilities,
@@ -756,6 +798,7 @@ class DecisionExecutor(_Agent):
             return None
 
     def round_line(self, state: GameState) -> str:
+        self.emit(state, "board", board_snapshot(state, "end"))
         return round_line(state)
 
 
