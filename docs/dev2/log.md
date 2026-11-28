@@ -4,6 +4,42 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Phase 6, tuning rounds 1 and 2 (arm A only, D-47)
+
+**Branch:** `eval/runner-baseline`. Arm A, `wall` clock, dev seeds 1000 to 1004, 5 workers. Runs are in `runs/tune1/` and `runs/tune2/`.
+
+**Scope:** the user dropped arms B and C for now because of cost (D-47).
+
+**Changes:**
+- Round 1 (D-48): each action option carries a note from the plan and state, and `prompts/executor.md` lists the economy rules in priority order.
+- Round 2: END_PLANNING's note lists what's still worth doing ("still to do: 2 affordable buy(s) of target or owned units, 3 open board slot(s)"). The XP note says plainly when XP is "not needed".
+
+| | Phase 5 (seed 1000) | Round 1 | Round 2 |
+|---|---|---|---|
+| Placements | 8 | 8, 8, 8, 8, 7 | 8, 8, 8, 8, 8 |
+| Jev's mean confidence | 0.25 | 0.40 | 0.39 |
+| Steps per round | 2.8 | 2.1 to 3.1 | 2.9 to 4.9 |
+| Jev's picks in 5 games: END / XP / buy / AUTO_PLACE / sell or move / reroll | – | 101 / 74 / 21 / 42 / 17 / 0 | 102 / 72 / 78 / 58 / 33 / 12 |
+| Fallbacks, failed games, timer cutoffs | 0 | 0 | 0 |
+| Cost per game | $0.09 | about $0.10 | about $0.10 |
+
+Rounds survived per seed (1000 to 1004):
+- arm S: 20, 23, 21, 21, 24
+- round 1: 19, 18, 20, 19, 25
+- round 2: 20, 20, 20, 20, 23
+
+**Findings:**
+- The notes changed what Jev does: buys rose from 21 to 78 and confidence from 0.25 to 0.40. They didn't change the outcome: arm A survives about as long as the scripted seat and is knocked out around stage 4.
+- On dev seeds the opponents dominate any seat: arm S places 8th in 19 of 20 games. Placement on 5 dev seeds therefore can't tell one prompt version from another. Rounds survived, or HP at a fixed round, would be a finer measure.
+- The Phase 6 stopping rule about bugs is met: no fallbacks, no failed game, no denied action, no cutoff.
+- Jev still ends rounds itself after about 3 actions, so the 30-second timer still doesn't bind.
+
+**Spent so far on live calls:** about $1.20 (Phase 5 about $0.20; rounds 1 and 2 about $0.95; probes a few cents).
+
+**Open question for the user:** keep tuning (and against which measure), or freeze and run arm A on the 50 held-out seeds (about $5).
+
+---
+
 ## 2026-11-28: Phase 3 (arm S on dev and held-out seeds)
 
 **Branch:** `eval/runner-baseline` (local commit `047d409`).

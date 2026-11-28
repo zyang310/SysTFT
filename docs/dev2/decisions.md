@@ -531,3 +531,20 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Options:** give arm B's executor a lower effort and a shorter timeout, so it fits the 30-second round.
 - **Why:** D-08. Tuning Sol to be fast would answer a different question. If arm B times out a lot, that's the result.
 - **Cost:** arm C's plan is one call of about 110 questions under a 3-second timeout. That held in the mock test, and Phase 5 checks it live.
+
+### D-47 Arm A only, for now
+**Status:** decided by the user, 2026-11-28
+
+- **Choice:** Phase 6 tunes arm A only, and arms B and C are skipped. Their code and configs stay, tested against the mock API, so they can come back later.
+- **Why:** cost. Arm B was most of the estimated $40 to $70 for the held-out runs (D-19), and arm A costs about $0.10 per game.
+- **Cost:** the A - B and A - C contrasts (D-20) aren't run. The writeup can claim only A against the scripted baseline (A - S), and must say that it can't separate "the split helps" from "Sol helps" or "Jev helps".
+
+
+### D-48 Each action option carries a short note from the plan and state
+**Status:** decided (Phase 6, tuning round 1)
+
+- **Problem:** in Phase 5, Jev picked with about 0.25 confidence from bare labels. It rerolled at 2 gold, bought XP repeatedly, moved units by hand, rarely bought units, and then ended planning. A label like "Buy Ornn (1g) from shop slot 0" doesn't say whether Ornn is in the plan or makes an upgrade, and Jev can't look that up across the `state` JSON reliably.
+- **Choice:** `agents.annotations()` adds a note in parentheses to each option's criterion. For example: "target unit", "you own 2: a third makes a 2-star", "breaks the plan's 30g roll floor", "plan says save gold: no rolling yet", "behind plan: level 6 wanted by now", "drops below 30g, losing 1 interest", "manual move; AUTO_PLACE is usually better". `LlmExecutor`'s legal list gets the same notes, so both backends see the same facts (D-30). `prompts/executor.md` now lists the economy rules in priority order.
+- **Options:** (a) drop actions that break the plan (a reroll below the floor, XP when ahead). That makes the seat partly scripted and hides legal moves (D-29's argument). (b) Add a "nothing useful left?" `noul` gate before accepting END_PLANNING. Kept in reserve if notes alone don't help.
+- **Why:** notes give Jev the facts it judges by and leave every decision to it. The notes are plain arithmetic on the state and plan, so they can be checked by tests.
+- **Cost:** the notes are part of the executor's input, so they freeze with the prompts (D-21). A wrong note would mislead every step, so each kind has a test.

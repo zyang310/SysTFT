@@ -137,8 +137,150 @@ def render_state(state: GameState) -> str:
     return "\n".join(lines)
 
 
-def render_legal(legal: list[LegalAction]) -> str:
-    return "\n".join(f"{index}: {label}" for index, label in legal)
+def render_legal(
+    legal: list[LegalAction], state: GameState | None = None, plan: Plan | None = None
+) -> str:
+    notes = annotations(legal, state, plan) if state is not None else {}
+    return "\n".join(
+        f"{index}: {label}" + (f" ({notes[index]})" if notes.get(index) else "")
+        for index, label in legal
+    )
+
+
+def _round_key(round_id: str) -> tuple[int, int]:
+    stage, _, number = str(round_id).partition("-")
+    try:
+        return int(stage), int(number)
+    except ValueError:
+        return (0, 0)
+
+
+def _owned(state: GameState) -> dict[str, int]:
+    counts: dict[str, int] = {}
+    for unit in [*state.get("bench", []), *state.get("board", [])]:
+        if unit:
+            counts[unit["name"]] = counts.get(unit["name"], 0) + 1
+    return counts
+
+
+def _interest_note(gold: int, spend: int) -> str | None:
+    after = gold - spend
+    if after < 0:
+        return None
+    if min(gold, 50) // 10 > min(after, 50) // 10:
+        return f"drops below {min(gold, 50) // 10 * 10}g, losing 1 interest"
+    return None
+
+
+_BUY = re.compile(r"^Buy (.+?) \((\d+)g\) from shop slot")
+_SELL = re.compile(r"^Sell (.+?) from ")
+_EQUIP = re.compile(r"^Equip (.+?) on (.+?) at ")
+
+
+def annotations(
+    legal: list[LegalAction], state: GameState, plan: Plan | None
+) -> dict[int, str]:
+    """A short note per action from the state and plan (Phase 6, D-48).
+
+    Notes only inform: every legal action stays offered, and nothing here
+    picks for the model.
+    """
+    gold, level = state.get("gold", 0), state.get("level", 0)
+    now = _round_key(state.get("round", "0-0"))
+    owned = _owned(state)
+    board = len(state.get("board", []))
+    targets = set(plan.target_units) if plan else set()
+    carry = plan.carry if plan else None
+
+    level_note = None
+    floor = None
+    if plan:
+        due = [
+            (r, lvl) for r, lvl in plan.level_targets.items() if _round_key(r) <= now
+        ]
+        ahead = sorted(
+            (r, lvl)
+            for r, lvl in plan.level_targets.items()
+            if _round_key(r) > now and lvl > level
+        )
+        wanted = max((lvl for _, lvl in due), default=None)
+        if wanted is not None and level < wanted:
+            level_note = f"needed: behind plan, level {wanted} wanted by now"
+        elif ahead:
+            r, lvl = min(ahead, key=lambda pair: _round_key(pair[0]))
+            level_note = f"not needed yet: plan wants level {lvl} by {r}"
+        else:
+            level_note = "not needed: level target met"
+        started = [
+            (_round_key(r), g)
+            for r, g in plan.roll_floors.items()
+            if _round_key(r) <= now
+        ]
+        floor = max(started)[1] if started else None
+
+    notes: dict[int, str] = {}
+    for index, label in legal:
+        parts: list[str] = []
+        text = label.casefold()
+        if (match := _BUY.match(label)) is not None:
+            name, cost = match.group(1), int(match.group(2))
+            if name in targets:
+                parts.append("target unit")
+            count = owned.get(name, 0)
+            if count == 2:
+                parts.append("you own 2: a third makes a 2-star")
+            elif count:
+                parts.append(f"you own {count}")
+            parts.append(_interest_note(gold, cost))
+        elif text.startswith("buy") and "xp" in text:
+            parts += [level_note, _interest_note(gold, 4)]
+        elif text.startswith("reroll"):
+            if plan and floor is None:
+                parts.append("plan says save gold: no rolling yet")
+            elif floor is not None and gold - 2 < floor:
+                parts.append(f"breaks the plan's {floor}g roll floor")
+            parts.append(_interest_note(gold, 2))
+        elif (match := _SELL.match(label)) is not None:
+            name = match.group(1).rstrip("*")
+            if name in targets or name == carry:
+                parts.append("target unit: keep it")
+            elif plan:
+                parts.append("not in the plan")
+        elif text.startswith("select") and "to move it" in text:
+            parts.append("manual move; AUTO_PLACE is usually better")
+        elif text == "auto_place":
+            parts.append(
+                f"board has {board} units at level {level}"
+                + (": open slots" if board < level else "")
+            )
+        elif (match := _EQUIP.match(label)) is not None and carry:
+            if match.group(2).rstrip("*") == carry:
+                parts.append("on the carry")
+        elif text == END_PLANNING_LABEL:
+            todo = []
+            useful_buys = sum(
+                1
+                for _, other in legal
+                if (m := _BUY.match(other)) is not None
+                and int(m.group(2)) <= gold
+                and (m.group(1) in targets or owned.get(m.group(1), 0))
+            )
+            if useful_buys:
+                todo.append(f"{useful_buys} affordable buy(s) of target or owned units")
+            bench = sum(1 for unit in state.get("bench", []) if unit)
+            if board < level and bench:
+                todo.append(f"{level - board} open board slot(s)")
+            if level_note and level_note.startswith("needed"):
+                todo.append("behind the level plan")
+            parts.append(
+                "still to do: " + ", ".join(todo)
+                if todo
+                else f"nothing left in the plan; {gold}g saved"
+            )
+        note = "; ".join(p for p in parts if p)
+        if note:
+            notes[index] = note
+    return notes
 
 
 def category(label: str) -> str:
@@ -375,6 +517,7 @@ class LlmExecutor(_Agent):
     task: str = ""
     cheat_sheet: str = ""
     settings: AgentSettings = field(default_factory=AgentSettings)
+    ledger: Ledger | None = None
 
     @property
     def instructions(self) -> str:
@@ -407,7 +550,8 @@ class LlmExecutor(_Agent):
                     {"type": "text", "text": "# Game state\n\n" + render_state(state)},
                     {
                         "type": "text",
-                        "text": "# Legal actions\n\n" + render_legal(legal),
+                        "text": "# Legal actions\n\n"
+                        + render_legal(legal, state, current_plan(self.ledger)),
                     },
                 ],
             }
@@ -505,10 +649,16 @@ class DecisionExecutor(_Agent):
             chosen = str(reply.answers["category"].value)
             options = [(i, label) for i, label in legal if category(label) == chosen]
             options = options[:MAX_CHOICES] or legal[:MAX_CHOICES]
+        notes = annotations(options, state, plan)
         questions["action"] = {
             "type": "choice",
-            "instructions": self.instructions + "\n\nChoose the next action.",
-            "criteria": {str(index): label for index, label in options},
+            "instructions": self.instructions
+            + "\n\nChoose the next action. Notes in parentheses come from the plan "
+            "and the state.",
+            "criteria": {
+                str(index): label + (f" ({notes[index]})" if notes.get(index) else "")
+                for index, label in options
+            },
         }
         for i, condition in enumerate(conditions):
             questions[f"replan_{i}"] = {
@@ -724,7 +874,13 @@ def build_agents(
         )
     if isinstance(executor_client, models.LlmClient):
         executor = LlmExecutor(
-            executor_client, "executor", tracer, executor_task, sol_sheet, settings
+            executor_client,
+            "executor",
+            tracer,
+            executor_task,
+            sol_sheet,
+            settings,
+            ledger,
         )
     else:
         executor = DecisionExecutor(
