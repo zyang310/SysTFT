@@ -1,0 +1,1502 @@
+{
+ "champions": [
+  {
+   "cost": 1,
+   "name": "Akali",
+   "role": "Fighter",
+   "traits": [
+    "Inferno",
+    "Adaptor",
+    "Ravager"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Camille",
+   "role": "Fighter",
+   "traits": [
+    "Coven",
+    "Ravager"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Cinderling",
+   "role": "Caster",
+   "traits": [
+    "Riftbeast",
+    "Hunter"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Karma",
+   "role": "Caster",
+   "traits": [
+    "Blossom",
+    "Spellweaver"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Kobuko",
+   "role": "Tank",
+   "traits": [
+    "Sprykin",
+    "Brawler"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Leona",
+   "role": "Tank",
+   "traits": [
+    "Solar",
+    "Defender"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Ornn",
+   "role": "Tank",
+   "traits": [
+    "Elderwood",
+    "Defender"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Pebbles",
+   "role": "Caster",
+   "traits": [
+    "Riftbeast",
+    "Invoker"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Rakan",
+   "role": "Tank",
+   "traits": [
+    "Fae",
+    "Juggernaut",
+    "Vanguard"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Rek'Sai",
+   "role": "Tank",
+   "traits": [
+    "Blackthorn",
+    "Brawler"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Varus",
+   "role": "Caster",
+   "traits": [
+    "Inferno",
+    "Rapidfire"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Veigar",
+   "role": "Caster",
+   "traits": [
+    "Blackthorn",
+    "Sprykin",
+    "Spellweaver"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Xayah",
+   "role": "Marksman",
+   "traits": [
+    "Elderwood",
+    "Fae",
+    "Rapidfire"
+   ]
+  },
+  {
+   "cost": 1,
+   "name": "Yorick",
+   "role": "Tank",
+   "traits": [
+    "Blossom",
+    "Juggernaut",
+    "Summoner"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Alistar",
+   "role": "Tank",
+   "traits": [
+    "Elderwood",
+    "Brawler"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Caitlyn",
+   "role": "Specialist",
+   "traits": [
+    "Coven",
+    "Hunter"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Elise",
+   "role": "Tank",
+   "traits": [
+    "Coven",
+    "Vanguard"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Gromp",
+   "role": "Caster",
+   "traits": [
+    "Riftbeast",
+    "Adaptor"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Kayle",
+   "role": "Specialist",
+   "traits": [
+    "Solar",
+    "Rapidfire"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "LeBlanc",
+   "role": "Caster",
+   "traits": [
+    "Elderwood",
+    "Spellweaver"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Murkwolf",
+   "role": "Assassin",
+   "traits": [
+    "Riftbeast",
+    "Ravager"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Scuttlecrab",
+   "role": "Tank",
+   "traits": [
+    "Riftbeast",
+    "Juggernaut"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Sejuani",
+   "role": "Tank",
+   "traits": [
+    "Solar",
+    "Juggernaut"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Shen",
+   "role": "Tank",
+   "traits": [
+    "Inferno",
+    "Defender"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Teemo",
+   "role": "Caster",
+   "traits": [
+    "Sprykin",
+    "Invoker"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Warwick",
+   "role": "Fighter",
+   "traits": [
+    "Blackthorn",
+    "Ravager"
+   ]
+  },
+  {
+   "cost": 2,
+   "name": "Yunara",
+   "role": "Caster",
+   "traits": [
+    "Blossom",
+    "Executioner"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Azir",
+   "role": "Marksman",
+   "traits": [
+    "Blackthorn",
+    "Executioner",
+    "Summoner"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Cassiopeia",
+   "role": "Caster",
+   "traits": [
+    "Coven",
+    "Spellweaver"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Diana",
+   "role": "Fighter",
+   "traits": [
+    "Lunar",
+    "Ravager",
+    "Vanguard"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Fiddlesticks",
+   "role": "Tank",
+   "traits": [
+    "Flora Fatalis",
+    "Defender",
+    "Spellweaver"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Hecarim",
+   "role": "Tank",
+   "traits": [
+    "Elderwood",
+    "Vanguard"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Kha'Zix",
+   "role": "Assassin",
+   "traits": [
+    "Rival"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Kog'Maw",
+   "role": "Caster",
+   "traits": [
+    "Caustic",
+    "Adaptor",
+    "Invoker"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Krug",
+   "role": "Tank",
+   "traits": [
+    "Riftbeast",
+    "Brawler"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Mama Beak",
+   "role": "Marksman",
+   "traits": [
+    "Riftbeast",
+    "Summoner",
+    "Rapidfire"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Master Yi",
+   "role": "Specialist",
+   "traits": [
+    "Blossom",
+    "Adaptor"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Rammus",
+   "role": "Tank",
+   "traits": [
+    "Sprykin",
+    "Defender"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Rengar",
+   "role": "Fighter",
+   "traits": [
+    "Rival"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Tristana",
+   "role": "Marksman",
+   "traits": [
+    "Fae",
+    "Sprykin",
+    "Hunter"
+   ]
+  },
+  {
+   "cost": 3,
+   "name": "Vi",
+   "role": "Tank",
+   "traits": [
+    "Primal",
+    "Juggernaut"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Ahri",
+   "role": "Caster",
+   "traits": [
+    "Blossom",
+    "Spellweaver"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Amumu",
+   "role": "Tank",
+   "traits": [
+    "Inferno",
+    "Juggernaut"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Aphelios",
+   "role": "Marksman",
+   "traits": [
+    "Lunar",
+    "Rapidfire"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Brambleback",
+   "role": "Fighter",
+   "traits": [
+    "Riftbeast",
+    "Ravager"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Ezreal",
+   "role": "Caster",
+   "traits": [
+    "Elderwood",
+    "Executioner"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Lillia",
+   "role": "Tank",
+   "traits": [
+    "Fae",
+    "Defender"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Malphite",
+   "role": "Tank",
+   "traits": [
+    "Blackthorn",
+    "Monolith"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Morgana",
+   "role": "Fighter",
+   "traits": [
+    "Coven",
+    "Invoker"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Nidalee",
+   "role": "Marksman",
+   "traits": [
+    "Primal",
+    "Adaptor"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Sentinel",
+   "role": "Tank",
+   "traits": [
+    "Riftbeast",
+    "Vanguard",
+    "Invoker"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Sett",
+   "role": "Tank",
+   "traits": [
+    "Blossom",
+    "Brawler"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Sivir",
+   "role": "Caster",
+   "traits": [
+    "Primal",
+    "Hunter"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Soraka",
+   "role": "Caster",
+   "traits": [
+    "Flora Fatalis",
+    "Executioner"
+   ]
+  },
+  {
+   "cost": 4,
+   "name": "Zyra",
+   "role": "Caster",
+   "traits": [
+    "Thornmaiden",
+    "Summoner"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Alune",
+   "role": "Caster",
+   "traits": [
+    "Attuned",
+    "Lunar",
+    "Spellweaver"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Ashe",
+   "role": "Caster",
+   "traits": [
+    "Blossom",
+    "Hunter"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Draven",
+   "role": "Marksman",
+   "traits": [
+    "Bounty Seeker"
+   ]
+  },
+  {
+   "cost": 5,
+   "coverage": "Partial in the earlier migration audit cited by the split plan. Its base ability passes the pinned revision's check. Native client fidelity remains outside that check.",
+   "name": "Elder Dragon",
+   "role": "Fighter",
+   "traits": [
+    "Apex Predator",
+    "Riftbeast"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Gnar",
+   "role": "Specialist",
+   "traits": [
+    "Elderwood",
+    "Sprykin",
+    "Brawler"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Ivern",
+   "role": "Caster",
+   "traits": [
+    "Greenfather"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Kennen",
+   "role": "Assassin",
+   "traits": [
+    "Inferno",
+    "Executioner"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Lux",
+   "role": "Caster",
+   "traits": [
+    "Avatar"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Maokai",
+   "role": "Tank",
+   "traits": [
+    "Old Growth",
+    "Juggernaut"
+   ]
+  },
+  {
+   "cost": 5,
+   "name": "Taric",
+   "role": "Tank",
+   "traits": [
+    "Emerald Aspect",
+    "Vanguard"
+   ]
+  }
+ ],
+ "coverage_source": "tft_rl bf0ddd3 Set 18 migration coverage check",
+ "economy": {
+  "interest": "1 gold per 10 gold held, up to 5",
+  "max_level": 10,
+  "reroll_cost": 2,
+  "xp_purchase": "4 gold buys 4 XP"
+ },
+ "items": [
+  {
+   "category": "advanced",
+   "name": "Adaptive Helm",
+   "recipe": [
+    "Tear Of The Goddess",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Archangel's Staff",
+   "recipe": [
+    "Needlessly Large Rod",
+    "Tear Of The Goddess"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Bloodthirster",
+   "recipe": [
+    "B.F. Sword",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Blue Buff",
+   "recipe": [
+    "Tear Of The Goddess",
+    "Tear Of The Goddess"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Bramble Vest",
+   "recipe": [
+    "Chain Vest",
+    "Chain Vest"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Crownguard",
+   "recipe": [
+    "Needlessly Large Rod",
+    "Chain Vest"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Deathblade",
+   "recipe": [
+    "B.F. Sword",
+    "B.F. Sword"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Dragon's Claw",
+   "recipe": [
+    "Negatron Cloak",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Edge of Night",
+   "recipe": [
+    "B.F. Sword",
+    "Chain Vest"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Evenshroud",
+   "recipe": [
+    "Negatron Cloak",
+    "Giant's Belt"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Gargoyle Stoneplate",
+   "recipe": [
+    "Chain Vest",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Giant Slayer",
+   "recipe": [
+    "Recurve Bow",
+    "B.F. Sword"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Guinsoo's Rageblade",
+   "recipe": [
+    "Recurve Bow",
+    "Needlessly Large Rod"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Hand Of Justice",
+   "recipe": [
+    "Tear Of The Goddess",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Hextech Gunblade",
+   "recipe": [
+    "B.F. Sword",
+    "Needlessly Large Rod"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Infinity Edge",
+   "recipe": [
+    "B.F. Sword",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Ionic Spark",
+   "recipe": [
+    "Needlessly Large Rod",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Jeweled Gauntlet",
+   "recipe": [
+    "Sparring Gloves",
+    "Needlessly Large Rod"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Kraken's Fury",
+   "recipe": [
+    "Recurve Bow",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Last Whisper",
+   "recipe": [
+    "Recurve Bow",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Morellonomicon",
+   "recipe": [
+    "Giant's Belt",
+    "Needlessly Large Rod"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Nashor's Tooth",
+   "recipe": [
+    "Recurve Bow",
+    "Giant's Belt"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Protector's Vow",
+   "recipe": [
+    "Chain Vest",
+    "Tear Of The Goddess"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Quicksilver",
+   "recipe": [
+    "Negatron Cloak",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Rabadon's Deathcap",
+   "recipe": [
+    "Needlessly Large Rod",
+    "Needlessly Large Rod"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Red Buff",
+   "recipe": [
+    "Recurve Bow",
+    "Recurve Bow"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Spear of Shojin",
+   "recipe": [
+    "Tear Of The Goddess",
+    "B.F. Sword"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Spirit Visage",
+   "recipe": [
+    "Giant's Belt",
+    "Tear Of The Goddess"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Steadfast Heart",
+   "recipe": [
+    "Chain Vest",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Sterak's Gage",
+   "recipe": [
+    "B.F. Sword",
+    "Giant's Belt"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Striker's Flail",
+   "recipe": [
+    "Giant's Belt",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Sunfire Cape",
+   "recipe": [
+    "Chain Vest",
+    "Giant's Belt"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Tactician's Cape",
+   "recipe": [
+    "Spatula",
+    "Frying Pan"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Tacticians Crown",
+   "recipe": [
+    "Spatula",
+    "Spatula"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Tacticians Shield",
+   "recipe": [
+    "Frying Pan",
+    "Frying Pan"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Thief's Gloves",
+   "recipe": [
+    "Sparring Gloves",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Titan's Resolve",
+   "recipe": [
+    "Recurve Bow",
+    "Chain Vest"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Void Staff",
+   "recipe": [
+    "Recurve Bow",
+    "Tear Of The Goddess"
+   ]
+  },
+  {
+   "category": "advanced",
+   "name": "Warmogs Armor",
+   "recipe": [
+    "Giant's Belt",
+    "Giant's Belt"
+   ]
+  },
+  {
+   "category": "component",
+   "name": "B.F. Sword",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Chain Vest",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Frying Pan",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Giant's Belt",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Needlessly Large Rod",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Negatron Cloak",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Recurve Bow",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Sparring Gloves",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Spatula",
+   "recipe": []
+  },
+  {
+   "category": "component",
+   "name": "Tear Of The Goddess",
+   "recipe": []
+  },
+  {
+   "category": "emblem",
+   "name": "Blackthorn Emblem",
+   "recipe": [
+    "Spatula",
+    "Giant's Belt"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Blossom Emblem",
+   "recipe": [
+    "Spatula",
+    "Needlessly Large Rod"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Brawler Emblem",
+   "recipe": [
+    "Frying Pan",
+    "Giant's Belt"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Elderwood Emblem",
+   "recipe": [
+    "Spatula",
+    "Chain Vest"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Executioner Emblem",
+   "recipe": [
+    "Frying Pan",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Fae Emblem",
+   "recipe": [
+    "Spatula",
+    "B.F. Sword"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Hunter Emblem",
+   "recipe": [
+    "Frying Pan",
+    "B.F. Sword"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Inferno Emblem",
+   "recipe": [
+    "Spatula",
+    "Recurve Bow"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Invoker Emblem",
+   "recipe": [
+    "Frying Pan",
+    "Tear Of The Goddess"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Lunar Emblem",
+   "recipe": [
+    "Spatula",
+    "Tear Of The Goddess"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Primal Emblem",
+   "recipe": [
+    "Spatula",
+    "Sparring Gloves"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Rapidfire Emblem",
+   "recipe": [
+    "Frying Pan",
+    "Recurve Bow"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Ravager Emblem",
+   "recipe": [
+    "Frying Pan",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Spellweaver Emblem",
+   "recipe": [
+    "Frying Pan",
+    "Needlessly Large Rod"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Sprykin Emblem",
+   "recipe": [
+    "Spatula",
+    "Negatron Cloak"
+   ]
+  },
+  {
+   "category": "emblem",
+   "name": "Vanguard Emblem",
+   "recipe": [
+    "Frying Pan",
+    "Chain Vest"
+   ]
+  }
+ ],
+ "mechanics": [
+  "Lucky Item Chest: when a chest is offered, actions labelled 'Take <item> from the Lucky Item Chest' pick its reward. The choice is required before planning can end.",
+  "Elderwood: Elderwood plants sit on the board; actions labelled 'Move Elderwood <plant> from (q,r) to (q,r)' reposition them.",
+  "AUTO_PLACE fills the board from the bench with the strongest units, using the engine's placement rules. Prefer it to hand placement.",
+  "Placing a unit by hand is two actions: 'Select' the unit, then 'Place' it.",
+  "Level 11. The simulator configuration caps natural leveling at 10.",
+  "Summons and native PvE. Simulator coverage remains incomplete."
+ ],
+ "shop_odds": {
+  "1": {
+   "1": 1.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0
+  },
+  "10": {
+   "1": 0.05,
+   "2": 0.1,
+   "3": 0.2,
+   "4": 0.4,
+   "5": 0.25
+  },
+  "2": {
+   "1": 1.0,
+   "2": 0.0,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0
+  },
+  "3": {
+   "1": 0.75,
+   "2": 0.25,
+   "3": 0.0,
+   "4": 0.0,
+   "5": 0.0
+  },
+  "4": {
+   "1": 0.55,
+   "2": 0.3,
+   "3": 0.15,
+   "4": 0.0,
+   "5": 0.0
+  },
+  "5": {
+   "1": 0.45,
+   "2": 0.33,
+   "3": 0.2,
+   "4": 0.02,
+   "5": 0.0
+  },
+  "6": {
+   "1": 0.3,
+   "2": 0.4,
+   "3": 0.25,
+   "4": 0.05,
+   "5": 0.0
+  },
+  "7": {
+   "1": 0.16,
+   "2": 0.3,
+   "3": 0.43,
+   "4": 0.1,
+   "5": 0.01
+  },
+  "8": {
+   "1": 0.15,
+   "2": 0.2,
+   "3": 0.32,
+   "4": 0.3,
+   "5": 0.03
+  },
+  "9": {
+   "1": 0.1,
+   "2": 0.17,
+   "3": 0.25,
+   "4": 0.33,
+   "5": 0.15
+  }
+ },
+ "traits": [
+  {
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "modelled": true,
+   "name": "Adaptor"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Apex Predator"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Attuned"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Avatar"
+  },
+  {
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "modelled": true,
+   "name": "Blackthorn"
+  },
+  {
+   "breakpoints": [
+    3,
+    5,
+    7,
+    9,
+    11
+   ],
+   "coverage": "After-combat upgrade eligibility, natural shop generation, some upgraded variants, and 11-unit overflow remain incomplete.",
+   "modelled": true,
+   "name": "Blossom"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "coverage": "Armory and owned orbs work. Some combat trackers, gold pickup timing, and orb placement remain qualified.",
+   "modelled": true,
+   "name": "Bounty Seeker"
+  },
+  {
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "modelled": true,
+   "name": "Brawler"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Caustic"
+  },
+  {
+   "breakpoints": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "coverage": "Cashouts and Lucky Item Chests work. Some summon deaths and client chest timing remain qualified.",
+   "modelled": true,
+   "name": "Coven"
+  },
+  {
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "modelled": true,
+   "name": "Defender"
+  },
+  {
+   "breakpoints": [
+    3,
+    5,
+    7,
+    9,
+    11
+   ],
+   "coverage": "Plant placement and Protector spawning work. Client drag collision and jump movement remain qualified.",
+   "modelled": true,
+   "name": "Elderwood"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Emerald Aspect"
+  },
+  {
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "modelled": true,
+   "name": "Executioner"
+  },
+  {
+   "breakpoints": [
+    2,
+    4
+   ],
+   "modelled": true,
+   "name": "Fae"
+  },
+  {
+   "breakpoints": [
+    1,
+    2
+   ],
+   "modelled": true,
+   "name": "Flora Fatalis"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "coverage": "Clone placement is implemented. Clone state inheritance, slot ordering, and intermediate planning refresh remain qualified.",
+   "modelled": true,
+   "name": "Greenfather"
+  },
+  {
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "modelled": true,
+   "name": "Hunter"
+  },
+  {
+   "breakpoints": [
+    2,
+    3,
+    5,
+    7
+   ],
+   "modelled": true,
+   "name": "Inferno"
+  },
+  {
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "modelled": true,
+   "name": "Invoker"
+  },
+  {
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "modelled": true,
+   "name": "Juggernaut"
+  },
+  {
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "modelled": true,
+   "name": "Lunar"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Monolith"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Old Growth"
+  },
+  {
+   "breakpoints": [
+    2,
+    4
+   ],
+   "coverage": "Blessing slots and Phoenix component orb work. Armory sequencing, orb placement, and Turtle first-tick behavior remain qualified.",
+   "modelled": true,
+   "name": "Primal"
+  },
+  {
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "modelled": true,
+   "name": "Rapidfire"
+  },
+  {
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "modelled": true,
+   "name": "Ravager"
+  },
+  {
+   "breakpoints": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "modelled": true,
+   "name": "Riftbeast"
+  },
+  {
+   "breakpoints": [
+    1,
+    2
+   ],
+   "coverage": "Both champion effects and the dual-provider tier work. Native offer generation remains open.",
+   "modelled": true,
+   "name": "Rival"
+  },
+  {
+   "breakpoints": [
+    3
+   ],
+   "modelled": true,
+   "name": "Solar"
+  },
+  {
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "modelled": true,
+   "name": "Spellweaver"
+  },
+  {
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "modelled": true,
+   "name": "Sprykin"
+  },
+  {
+   "breakpoints": [
+    2,
+    3
+   ],
+   "modelled": true,
+   "name": "Summoner"
+  },
+  {
+   "breakpoints": [
+    1
+   ],
+   "modelled": true,
+   "name": "Thornmaiden"
+  },
+  {
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "modelled": true,
+   "name": "Vanguard"
+  }
+ ],
+ "version": {
+  "fetched_at": "2026-10-24T20:11:11Z",
+  "patch": "latest",
+  "set": 18
+ },
+ "xp_to_next_level": {
+  "1": 2,
+  "2": 2,
+  "3": 6,
+  "4": 10,
+  "5": 20,
+  "6": 36,
+  "7": 56,
+  "8": 68,
+  "9": 68
+ }
+}

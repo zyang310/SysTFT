@@ -1,0 +1,541 @@
+"""The four model-backed agents, the cheat sheets and the arm configs (Phase 4).
+
+Unit tests use fixed response cases. The end-to-end games replay offline
+provider-shaped recordings through the actual model clients.
+"""
+
+import dataclasses
+import importlib.util
+import json
+import re
+import tomllib
+from concurrent.futures import Future
+from pathlib import Path
+
+import pytest
+
+from systft import agents, models
+from systft.agents import (
+    DecisionExecutor,
+    DecisionPlanner,
+    LlmExecutor,
+    LlmPlanner,
+    StepDecision,
+    build_agents,
+)
+from systft.env.base import Offer, OfferChoice
+from systft.env.mock import MockEnvironment
+from systft.ledger import Ledger, Plan
+from systft.runner import run_game
+from systft.tracing import Tracer, summarize
+
+ROOT = Path(__file__).resolve().parents[1]
+PROMPTS = ROOT / "prompts"
+STATE = {"round": "3-2", "seconds_left": 20.0, "hp": 70, "gold": 30, "level": 5}
+LEGAL = [(0, "End planning"), (3, "Buy Ashe (1g) from shop slot 0"), (7, "AUTO_PLACE")]
+PLAN = Plan(
+    version=1,
+    based_on_round="2-1",
+    level_targets={"3-2": 6},
+    roll_floors={"4-1": 30},
+    target_units=["Ashe"],
+    carry="Ashe",
+    item_priorities=[],
+    replan_if=["HP is below 40", "We have lost 3 or more fights in a row"],
+)
+
+
+def _config(arm: str) -> dict:
+    return tomllib.loads((ROOT / "configs" / f"arm_{arm}.toml").read_text())
+
+
+def _settings(model: str) -> models.RoleSettings:
+    return models.role_settings({"model": model})
+
+
+class Recorder:
+    """A trace sink that keeps events in memory."""
+
+    game_id = "test"
+
+    def __init__(self):
+        self.events = []
+
+    def emit(self, event):
+        self.events.append(event)
+
+    def fallbacks(self):
+        return [
+            e
+            for e in self.events
+            if e.kind == "model_call" and e.payload["outcome"] == "fallback"
+        ]
+
+
+class FakeDecision:
+    """Answers each decide() call with ``answer(questions)``."""
+
+    def __init__(self, answer):
+        self.settings = _settings("jev-1.14.0")
+        self.answer = answer
+        self.calls = []
+
+    def decide(self, state, questions, context=None):
+        self.calls.append((state, questions))
+        answers = self.answer(questions)
+        if isinstance(answers, Exception):
+            raise answers
+        return models.DecisionReply(answers, models.Usage(10, 0), 0.1, "jev-1.14.0")
+
+
+class FakeLlm:
+    """Gives each reply in ``replies`` in turn, as parsed JSON data."""
+
+    def __init__(self, replies):
+        self.settings = _settings("gpt-6.1-sol")
+        self.replies = list(replies)
+        self.calls = []
+
+    def call(self, instructions, input, schema=None, schema_name="reply", context=None):
+        self.calls.append((instructions, json.loads(json.dumps(input)), schema_name))
+        data = self.replies.pop(0)
+        if isinstance(data, Exception):
+            raise data
+        message = {"role": "assistant", "content": json.dumps(data)}
+        return models.LlmReply(
+            json.dumps(data), data, message, models.Usage(1, 1), 0.1, "stop", "gpt"
+        )
+
+
+def choice(key, probabilities=None):
+    return models.Answer("choice", key, 0.9, probabilities)
+
+
+def noul(p):
+    return models.Answer("noul", p)
+
+
+def _ledger_with(plan: Plan) -> Ledger:
+    ledger = Ledger()
+    ledger.write_plan(plan, plan.based_on_round)
+    return ledger
+
+
+# --- DecisionExecutor ------------------------------------------------------
+
+
+def _executor(answer, plan=PLAN, tracer=None):
+    client = FakeDecision(answer)
+    rules = {"champions": []}
+    executor = DecisionExecutor(
+        client, "executor", tracer, "Play well.", rules, _ledger_with(plan)
+    )
+    return executor, client
+
+
+def test_decision_executor_turns_the_choice_into_one_action():
+    tracer = Recorder()
+    executor, client = _executor(
+        lambda q: {
+            "action": choice("3", {"3": 0.7, "0": 0.2, "7": 0.1}),
+            "replan_0": noul(0.1),
+            "replan_1": noul(0.2),
+        },
+        tracer=tracer,
+    )
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([3], None)
+    state, questions = client.calls[0]
+    assert questions["action"]["criteria"] == {str(i): label for i, label in LEGAL}
+    assert state["plan"]["replan_if"] == PLAN.replan_if and state["state"] == STATE
+    assert questions["replan_1"]["type"] == "noul"
+    (decision,) = [e for e in tracer.events if e.kind == "decision"]
+    assert decision.payload["top3"] == {"3": 0.7, "0": 0.2, "7": 0.1}
+
+
+@pytest.mark.parametrize(("p", "flagged"), [(0.85, True), (0.5, False)])
+def test_decision_executor_flags_a_replan_at_the_threshold(p, flagged):
+    executor, _ = _executor(
+        lambda q: {"action": choice("0"), "replan_0": noul(p), "replan_1": noul(0.0)}
+    )
+    decision = executor.step(STATE, LEGAL, "ledger")
+    assert decision.replan == ("HP is below 40" if flagged else None)
+
+
+def test_decision_executor_takes_two_stages_over_255_actions():
+    legal = [(0, "End planning")] + [
+        (i, f"Equip Sword on Ashe at board ({i},0)") for i in range(1, 300)
+    ]
+    legal.append((300, "Reroll shop (2g)"))
+
+    def answer(questions):
+        if "category" in questions:
+            assert set(questions["category"]["criteria"]) == {
+                "end",
+                "items",
+                "items_2",
+                "reroll",
+            }
+            return {"category": choice("reroll")}
+        assert list(questions["action"]["criteria"]) == ["300"]
+        return {"action": choice("300"), "replan_0": noul(0), "replan_1": noul(0)}
+
+    executor, client = _executor(answer)
+    assert executor.step(STATE, legal, "ledger").actions == [300]
+    assert len(client.calls) == 2
+
+
+def test_decision_executor_falls_back_to_end_planning_on_an_api_error():
+    tracer = Recorder()
+    executor, _ = _executor(lambda q: models.ModelTimeout("slow"), tracer=tracer)
+    assert executor.step(STATE, LEGAL, "ledger").actions == [0]
+    assert len(tracer.fallbacks()) == 1
+
+
+def test_decision_executor_never_returns_a_key_outside_the_legal_list():
+    tracer = Recorder()
+    executor, client = _executor(
+        lambda q: {"action": choice("99"), "replan_0": noul(0), "replan_1": noul(0)},
+        tracer=tracer,
+    )
+    assert executor.step(STATE, LEGAL, "ledger").actions == [0]
+    assert len(tracer.fallbacks()) == 1
+    assert len(client.calls) == 2 and "99" in client.calls[1][0]["validation_error"]
+
+
+# --- LlmExecutor -----------------------------------------------------------
+
+
+def test_llm_executor_batches_and_reads_replan():
+    client = FakeLlm([{"actions": [3, 7, 0, 3, 3, 3, 3], "replan": "HP is below 40"}])
+    executor = LlmExecutor(client, "executor", None, "Play well.", "sheet")
+    decision = executor.step(STATE, LEGAL, "ledger")
+    assert decision == StepDecision([3, 7, 0, 3, 3], "HP is below 40")
+    instructions, messages, name = client.calls[0]
+    assert name == "step" and "0: End planning" in json.dumps(messages)
+
+
+def test_llm_executor_retries_a_bad_index_once_then_falls_back():
+    tracer = Recorder()
+    client = FakeLlm(
+        [{"actions": [42], "replan": None}, {"actions": [43], "replan": None}]
+    )
+    executor = LlmExecutor(client, "executor", tracer, "Play well.", "sheet")
+    assert executor.step(STATE, LEGAL, "ledger").actions == [0]
+    assert len(client.calls) == 2
+    retry = client.calls[1][1]
+    assert retry[-1]["role"] == "user" and "42" in retry[-1]["content"]
+    assert len(tracer.fallbacks()) == 1
+
+
+def test_llm_executor_recovers_on_the_retry():
+    client = FakeLlm([{"actions": [], "replan": None}, {"actions": [7], "replan": ""}])
+    executor = LlmExecutor(client, "executor", None, "Play well.", "sheet")
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([7], None)
+
+
+# --- planners --------------------------------------------------------------
+
+
+def _menus():
+    return tomllib.loads((PROMPTS / "plan_menus.toml").read_text())
+
+
+def _rules():
+    return json.loads((PROMPTS / "cheat_sheet_jev.json").read_text())
+
+
+def test_decision_planner_builds_a_valid_plan_from_its_answers():
+    menus = _menus()
+
+    def answer(questions):
+        answers = {}
+        for key in questions:
+            if key == "econ":
+                answers[key] = choice("fast8")
+            elif key == "carry":
+                answers[key] = choice("xayah")
+            elif key.startswith("unit_"):
+                answers[key] = noul(0.9 if key in ("unit_xayah", "unit_rakan") else 0.1)
+            elif key.startswith("item_"):
+                answers[key] = noul(0.6)
+            else:
+                answers[key] = noul(0.95 if key == "replan_0" else 0.2)
+        return answers
+
+    client = FakeDecision(answer)
+    planner = DecisionPlanner(client, "planner", None, "Plan.", _rules(), menus)
+    plan = planner.plan(STATE, "ledger")
+    assert plan.level_targets == menus["econ"]["fast8"]["level_targets"]
+    assert plan.roll_floors == menus["econ"]["fast8"]["roll_floors"]
+    assert sorted(plan.target_units) == ["Rakan", "Xayah"] and plan.carry == "Xayah"
+    assert len(plan.item_priorities) == 4
+    assert plan.replan_if == [menus["replan_conditions"][0]]
+    agents._PLAN_ADAPTER.validate_json(
+        json.dumps(dataclasses.asdict(plan)), strict=True
+    )
+    (_, questions) = client.calls[0]
+    assert len(questions) <= 255 and all(
+        re.fullmatch(r"[a-z0-9_]+", k) for k in questions
+    )
+
+
+def test_decision_planner_pick_falls_back_to_the_first_choice():
+    offer = Offer("augment", [OfferChoice(1, "A", "a"), OfferChoice(2, "B", "b")])
+    good = DecisionPlanner(FakeDecision(lambda q: {"pick": choice("2")}), "planner")
+    assert good.pick(offer, STATE, "ledger") == 2
+    tracer = Recorder()
+    bad = DecisionPlanner(
+        FakeDecision(lambda q: models.ModelError("down")), "planner", tracer
+    )
+    assert bad.pick(offer, STATE, "ledger") == 1 and len(tracer.fallbacks()) == 1
+
+
+def _sol_plan(**changes):
+    plan = {
+        "level_targets": [{"round": "3-2", "value": 6}],
+        "roll_floors": [{"round": "4-1", "value": 30}],
+        "target_units": ["Xayah"],
+        "carry": "Xayah",
+        "item_priorities": ["Guinsoo's Rageblade"],
+        "replan_if": ["HP is below 40"],
+        "notes": "Roll at 4-1.",
+    }
+    return plan | changes
+
+
+def test_llm_planner_writes_a_plan_and_puts_the_sheet_in_the_instructions():
+    client = FakeLlm([_sol_plan()])
+    planner = LlmPlanner(client, "planner", None, "Plan the game.", "SHEET TEXT")
+    plan = planner.plan(STATE, Ledger().render())
+    assert plan.level_targets == {"3-2": 6} and plan.based_on_round == "3-2"
+    instructions, messages, name = client.calls[0]
+    assert instructions.startswith("Plan the game.") and "SHEET TEXT" in instructions
+    assert name == "plan"
+
+
+def test_llm_planner_retries_an_invalid_plan_once_then_gives_up():
+    bad = _sol_plan(level_targets=[{"round": "3-2", "value": "six"}])
+    client = FakeLlm([bad, _sol_plan()])
+    planner = LlmPlanner(client, "planner", None, "Plan.", "sheet")
+    assert planner.plan(STATE, "ledger").carry == "Xayah"
+    assert len(client.calls) == 2
+
+    planner = LlmPlanner(FakeLlm([bad, bad]), "planner", None, "Plan.", "sheet")
+    with pytest.raises(ValueError):
+        planner.plan(STATE, "ledger")
+
+
+def test_an_invalid_plan_keeps_the_previous_plan_in_the_game():
+    class Planner(LlmPlanner):
+        def pick(self, offer, state, ledger_text):
+            return offer.choices[0].index
+
+    bad = _sol_plan(carry=7)
+    client = FakeLlm([_sol_plan(), bad, bad] + [bad] * 20)
+    tracer = Recorder()
+    planner = Planner(client, "planner", tracer, "Plan.", "sheet")
+    ledger = Ledger()
+    executor = agents.ScriptedExecutor(StepDecision([0]), "line")
+    run_game(MockEnvironment(), planner, executor, ledger, tracer, seed=0)
+    assert len(ledger.plans) == 1 and ledger.plans[0].carry == "Xayah"
+    errors = [
+        e for e in tracer.events if e.kind == "plan" and e.payload["status"] == "error"
+    ]
+    assert errors and len(tracer.fallbacks()) == len(errors)
+
+
+def test_llm_planner_pick_falls_back_on_an_invalid_index():
+    offer = Offer("augment", [OfferChoice(1, "A", "a"), OfferChoice(2, "B", "b")])
+    tracer = Recorder()
+    planner = LlmPlanner(
+        FakeLlm([{"index": 9}, {"index": True}]), "planner", tracer, "Plan.", ""
+    )
+    assert planner.pick(offer, STATE, "ledger") == 1 and len(tracer.fallbacks()) == 1
+    planner = LlmPlanner(FakeLlm([{"index": 2}]), "planner", None, "Plan.", "")
+    assert planner.pick(offer, STATE, "ledger") == 2
+
+
+def test_round_line_is_a_template():
+    state = {**STATE, "streak": -3, "active_traits": [{"name": "Fae", "count": 3}]}
+    assert (
+        agents.round_line(state) == "HP 70 · Gold 30 · Level 5 · loss streak 3 · Fae 3"
+    )
+
+
+@pytest.mark.parametrize(
+    ("label", "kind"),
+    [
+        ("Buy 4 XP (4g)", "xp"),
+        ("Buy Ashe (1g) from shop slot 0", "buy"),
+        ("Select Ashe on bench 0 to move it", "place"),
+        ("Equip Sword on Ashe at bench 0", "items"),
+        ("Take Sword from the Lucky Item Chest", "items"),
+        ("AUTO_PLACE", "auto_place"),
+        ("End planning", "end"),
+        ("Pick augment Extra Gold", "other"),
+    ],
+)
+def test_action_categories(label, kind):
+    assert agents.category(label) == kind
+
+
+# --- reference files and configs -------------------------------------------
+
+
+def _build_script():
+    path = ROOT / "scripts" / "build_cheat_sheet.py"
+    spec = importlib.util.spec_from_file_location("build_cheat_sheet", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_plan_menu_presets_equal_tft_rl_strategies():
+    from rl.opponents import STRATEGIES
+
+    econ = _menus()["econ"]
+    assert set(econ) == set(STRATEGIES)
+    for name, strategy in STRATEGIES.items():
+        assert econ[name]["level_targets"] == strategy.level_targets
+        assert econ[name]["roll_floors"] == strategy.roll_floors
+
+
+def test_cheat_sheets_are_current_and_name_every_champion_and_trait():
+    build = _build_script()
+    assert build.main(["--check"]) == 0  # building again gives the same bytes
+    sol = (PROMPTS / "cheat_sheet.md").read_text()
+    jev = _rules()
+    champions = json.loads((ROOT / "data" / "champions.json").read_text())
+    traits = json.loads((ROOT / "data" / "traits.json").read_text())
+    for champion in champions:
+        assert f"- {champion['display_name']} · " in sol
+    for trait in traits:
+        assert f"- {trait['display_name']}: " in sol
+    assert {c["name"] for c in jev["champions"]} == {
+        c["display_name"] for c in champions
+    }
+    assert {t["name"] for t in jev["traits"]} == {t["display_name"] for t in traits}
+    assert "Augments" not in json.dumps(jev) and "## Augments by tier" in sol
+
+
+def test_migration_coverage_annotations_match_data_and_the_generated_sheet():
+    build = _build_script()
+    coverage = tomllib.loads((PROMPTS / "engine_status.toml").read_text())
+    sheet = (PROMPTS / "cheat_sheet.md").read_text()
+    traits = {row["id"]: row["display_name"] for row in build.load("traits")}
+    assert len(coverage["traits"]) == 7
+    for key in coverage["traits"]:
+        assert f"- {traits[key]}: " in sheet
+        line = next(
+            line for line in sheet.splitlines() if line.startswith(f"- {traits[key]}: ")
+        )
+        assert "[migration check incomplete]" in line
+    assert (
+        "Elder Dragon" in sheet and coverage["champions"]["DA_18_ElderDragon"] in sheet
+    )
+    assert build.build() == build.build()
+
+
+def test_unmodelled_traits_come_from_the_engine():
+    from engine.loader import load_all
+    from engine.trait_capabilities import trait_capability
+    from systft.env.tft import TftEnvironment
+
+    TftEnvironment(clock_mode="sim").reset(0)  # registers the lazy traits
+    data = load_all(ROOT / "data")
+    unmodelled = {
+        t.display_name
+        for tid, t in data.traits.items()
+        if trait_capability(data, tid).mode == "unimplemented"
+    }
+    flagged = {t["name"] for t in _rules()["traits"] if not t["modelled"]}
+    assert flagged == unmodelled
+
+
+def test_arms_differ_only_in_the_blocks_of_model_settings():
+    a, b, c = (_config(arm) for arm in "abc")
+    for arm in (a, b, c):
+        assert arm["planner"]["prompt"] == "prompts/sol.md"
+        assert arm["executor"]["prompt"] == "prompts/jev.md"
+
+    def rest(config):
+        return {
+            k: v for k, v in config.items() if k not in ("arm", "planner", "executor")
+        }
+
+    assert rest(a) == rest(b) == rest(c)
+    assert (a["planner"], a["executor"]) == (b["planner"], c["executor"])
+    assert b["executor"] == a["planner"] | {"prompt": "prompts/jev.md"}
+    assert c["planner"] == a["executor"] | {"prompt": "prompts/sol.md"}
+
+
+@pytest.mark.parametrize(
+    ("arm", "kinds"),
+    [
+        ("a", (LlmPlanner, DecisionExecutor)),
+        ("b", (LlmPlanner, LlmExecutor)),
+        ("c", (DecisionPlanner, DecisionExecutor)),
+    ],
+)
+def test_build_agents_picks_the_class_from_the_provider(arm, kinds, monkeypatch):
+    monkeypatch.setenv("SYSTFT_MODEL_MODE", "replay")
+    planner, executor = build_agents(_config(arm), ledger=Ledger())
+    assert (type(planner), type(executor)) == kinds
+
+
+# --- end to end ------------------------------------------------------------
+
+
+class InlinePool:
+    """Use one deterministic planner/executor ordering for exact replay keys."""
+
+    def __init__(self, **kwargs):
+        pass
+
+    def submit(self, fn):
+        future = Future()
+        try:
+            future.set_result(fn())
+        except Exception as error:
+            future.set_exception(error)
+        return future
+
+    def shutdown(self, **kwargs):
+        pass
+
+
+AGENT_REPLAYS = ROOT / "tests" / "fixtures" / "agent_replays"
+
+
+@pytest.mark.parametrize("arm", ["a", "b", "c"])
+def test_each_arm_plays_the_mock_game_through_run_game(arm, tmp_path, monkeypatch):
+    monkeypatch.setattr("systft.runner.ThreadPoolExecutor", InlinePool)
+    ledger = Ledger()
+    with Tracer(tmp_path, f"{arm}-0") as tracer:
+        planner, executor = build_agents(
+            _config(arm),
+            ledger=ledger,
+            tracer=tracer,
+            mode="replay",
+            fixtures_dir=AGENT_REPLAYS,
+        )
+        result = run_game(MockEnvironment(), planner, executor, ledger, tracer, seed=0)
+        tracer.write_result({"status": "ok", "placement": result.placement})
+    assert 1 <= result.placement <= 8
+    summary = summarize(tmp_path / "trace.jsonl")
+    assert "error" not in summary, summary
+    assert summary["fallbacks"] == 0 and summary["plan_versions"] >= 1
+    assert summary["model_calls"]["executor"] >= 1
+    assert summary["cost_usd"]["planner"] > 0
+
+
+def test_a_recorded_step_replays_without_the_network():
+    client = models.make_client(
+        _config("a")["executor"], mode="replay", fixtures_dir=AGENT_REPLAYS
+    )
+    executor = DecisionExecutor(
+        client, "executor", None, "Play.", {}, _ledger_with(PLAN)
+    )
+    assert executor.step(STATE, LEGAL, "x") == StepDecision([0])
+    with pytest.raises(models.ReplayMiss):
+        executor.step({**STATE, "gold": 31}, LEGAL, "x")

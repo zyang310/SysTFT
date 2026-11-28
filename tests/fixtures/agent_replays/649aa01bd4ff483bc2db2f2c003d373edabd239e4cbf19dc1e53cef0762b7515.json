@@ -1,0 +1,27 @@
+{
+  "provider": "typesafe",
+  "response": {
+    "answers": {
+      "action": {
+        "type": "choice",
+        "choice": "0",
+        "confidence": 0.9
+      },
+      "replan_0": {
+        "type": "noul",
+        "noul": 0.2
+      },
+      "replan_1": {
+        "type": "noul",
+        "noul": 0.2
+      }
+    },
+    "usage": {
+      "input_tokens": 100,
+      "output_tokens": 0
+    },
+    "model": "jev-1.14.0"
+  },
+  "latency_s": 0.1,
+  "source": "Scripted offline response captured through HTTPX MockTransport"
+}

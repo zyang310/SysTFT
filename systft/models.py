@@ -131,6 +131,10 @@ class ModelError(Exception):
     """A request that failed for good."""
 
 
+class ModelAuthError(RuntimeError):
+    """The provider rejected the credentials for this arm."""
+
+
 class ModelTimeout(ModelError):
     pass
 
@@ -202,6 +206,10 @@ class _Client:
                     continue
                 limited = status == 429
                 self._trace(context, "rate_limited" if limited else "error", latency)
+                if status in (401, 403):
+                    raise ModelAuthError(
+                        f"{self.settings.model}: HTTP {status}"
+                    ) from error
                 kind = ModelRateLimited if limited else ModelError
                 raise kind(
                     f"{self.settings.model}: HTTP {status}: {error.response.text[:500]}"

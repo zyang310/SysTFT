@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, replace
 from time import time
 from typing import Protocol
 
-from systft.agents import Executor, Planner, StepDecision
+from systft.agents import Executor, Planner, PlanUnavailable, StepDecision
 from systft.env.base import ActResult, Environment, GameState, Offer
 from systft.ledger import Ledger, Plan
 from systft.tracing import TraceEvent
@@ -93,10 +93,13 @@ class _Game:
         self.collect_plan(state)
         if self.plan_call is not None:
             round_id, future = self.plan_call
-            future.result()
-            self.emit(
-                state, "plan", "planner", {"status": "abandoned"}, round_id=round_id
-            )
+            try:
+                future.result()
+            except PlanUnavailable as error:
+                payload = {"status": "error", "error": str(error)}
+            else:
+                payload = {"status": "abandoned"}
+            self.emit(state, "plan", "planner", payload, round_id=round_id)
         if placement is None:
             raise RuntimeError("the environment ended without a placement")
         return GameResult(self.game_id, seed, placement, rounds)
@@ -311,7 +314,8 @@ class _Game:
                 {"status": "error", "error": str(error)},
                 round_id=based_on,
             )
-            raise
+            if not isinstance(error, PlanUnavailable):
+                raise
         else:
             self.emit(
                 state,
