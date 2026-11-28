@@ -548,3 +548,10 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Options:** (a) drop actions that break the plan (a reroll below the floor, XP when ahead). That makes the seat partly scripted and hides legal moves (D-29's argument). (b) Add a "nothing useful left?" `noul` gate before accepting END_PLANNING. Kept in reserve if notes alone don't help.
 - **Why:** notes give Jev the facts it judges by and leave every decision to it. The notes are plain arithmetic on the state and plan, so they can be checked by tests.
 - **Cost:** the notes are part of the executor's input, so they freeze with the prompts (D-21). A wrong note would mislead every step, so each kind has a test.
+
+### D-49 Gold above the interest cap is called out
+**Status:** decided (Phase 6, tuning round 3)
+
+- **Problem:** on seed 188266, Jev held 92 to 148 gold from stage 3 on. The notes said XP was "not needed" and that ending planning "saves gold", which contradicted the executor prompt's rule to spend above 50.
+- **Choice:** when gold is above 50 (`INTEREST_CAP_GOLD`, checked against `data/config.json` by a test), the XP, reroll and END_PLANNING notes say "92g held: 42g above the 50g interest cap earns nothing". A "not needed" XP note becomes "not required".
+- **Result (6 seeds, round 3 against round 2):** on all 5 dev seeds the seat survived longer: 20 to 23 rounds became 23 to 36. Placements went from 8, 8, 8, 8, 8 to 8, 8, 7, 7, 1. Peak gold fell from about 140 to about 75. Seed 188266 went from 3rd to 4th.
