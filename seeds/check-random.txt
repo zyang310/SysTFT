@@ -1,0 +1,11 @@
+# 10 random seeds outside dev.txt and heldout.txt, drawn 2026-11-28 for an arm A check
+33905
+149905
+299660
+332572
+351359
+359756
+379296
+589813
+823366
+826979
