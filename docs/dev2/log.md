@@ -4,6 +4,36 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Re-check of arm A on the resynced engine (Dev 1)
+
+**Branch:** `eval/check-resync`, off `main` at `7267ff1` (Set 18 engine resynced from tft_rl `df605d0`). Same settings as the Phase 6 check run: `configs/arm_a.toml` and `configs/arm_s.toml`, `wall` for arm A, 6 workers, the 20 seeds in `seeds/check-dev.txt` and `seeds/check-random.txt`. Runs are in `runs/check-resync/`, and `scripts/analyze.py` gave the tables. Prompts and configs are unchanged.
+
+| | Before (`bf0ddd3` engine) | After (`df605d0` engine) |
+|---|---|---|
+| Arm A mean placement | 4.90 | **4.60** (95% CI 3.45 to 5.70), SD 2.66 |
+| Arm S mean placement | 7.80 | 7.85 (7.70 to 8.00), SD 0.37 |
+| A - S, paired | -2.90 (95% CI -4.15 to -1.65) | **-3.25 (95% CI -4.40 to -2.10)**, Holm p < 0.001 |
+| Top 4, A / S | 9 / 0 | 9 / 0 |
+| Wins, A / S | 5 / 0 | 5 / 0 |
+| 8th places, A / S | 7 / at least 10 | 4 / 17 |
+| Seeds where A is better / same / worse | 13 / 7 / 0 | 15 / 5 / 0 |
+| Cost per game (arm A) | about $0.21 | $0.25 ($5.07 for 20 games) |
+| Failed games, fallbacks | 0, 0 | 0, 0 |
+
+Per seed (after):
+- Dev 1010 to 1019: arm A 6, 4, 2, 5, 5, 8, 6, 5, 1, 8 (mean 5.0); arm S 8, 8, 8, 7, 7, 8, 8, 8, 8, 8 (mean 7.8).
+- Random seeds (file order): arm A 8, 7, 1, 1, 7, 4, 1, 8, 4, 1 (mean 4.2); arm S 8, 7, 8, 8, 8, 8, 8, 8, 8, 8 (mean 7.9).
+- Rounds survived: arm A 28.8, arm S 22.1.
+
+- **The arm A advantage survived the resync.** The CI for A - S overlaps the earlier one and still excludes 0. Arm A was never worse than arm S on any seed, and every tie was at 8th.
+- Arm A's 8th places fell from 7 to 4, and arm S is still 8th in 17 of 20.
+- Games are longer (28.8 rounds), which is why cost rose from about $0.21 to $0.25 per game.
+- **New: rounds closed by the timer.** There were 36 timer cutoffs (1.8 per game) and 16 executor timeouts (Jev's 3-second limit). Phase 5 had none. The earlier check didn't report them, so this may not be new. Dev 1 ran `sim` games on the same machine for about half the run's 34 minutes, but 21 of the 52 timeout events fell in those windows, which is no more than their share of the time. There were no fallbacks or failed picks; one plan failed and was kept as the previous plan, and 5 plans were abandoned at game end.
+- The "before" arm S count of 8th places is only known for the dev seeds (10 of 10); the earlier entry gives only the mean (7.6) for the random seeds.
+- These are dev-time seeds, not the held-out set.
+
+---
+
 ## 2026-11-28: Phase 6, browser replay of a game (D-53)
 
 **Branch:** `feature/agents-and-evals`
