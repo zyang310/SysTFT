@@ -4,6 +4,19 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-27: Phase 3 setup (Dev 1's core merged locally; summarize reads its events)
+
+**Branch:** `eval/runner-baseline`, from `feature/agents-and-evals` at `6ce4de1`, with `origin/harness/core` (`0882475`) merged in locally. Nothing is pushed.
+
+**Done:**
+- Merged Dev 1's adapter, ledger, tools, triggers and round loop. There were no conflicts, and the full suite (with slow tests) passed: 112.
+- `summarize` now reads the payloads `runner.py` writes (D-40).
+- Started [dev1-differences.md](dev1-differences.md), the list to give Dev 1 before merging.
+
+**Tests:** 1 new (the real loop on the mock game into a `Tracer`). Quick suite: 110 passed, `ruff check` clean.
+
+---
+
 ## 2026-11-27: dependencies moved from `anthropic` to `openai`
 
 **Branch:** `agents/model-client`
