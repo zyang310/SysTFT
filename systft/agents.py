@@ -163,6 +163,18 @@ def _owned(state: GameState) -> dict[str, int]:
     return counts
 
 
+# Interest stops growing here: 1 per 10 gold, up to 5 (data/config.json).
+INTEREST_CAP_GOLD = 50
+
+
+def _excess_note(gold: int, spend: int) -> str | None:
+    """Gold above the interest cap earns nothing (Phase 6, round 3)."""
+    excess = gold - INTEREST_CAP_GOLD
+    if excess >= spend:
+        return f"{gold}g held: {excess}g above the {INTEREST_CAP_GOLD}g interest cap earns nothing"
+    return None
+
+
 def _interest_note(gold: int, spend: int) -> str | None:
     after = gold - spend
     if after < 0:
@@ -233,13 +245,16 @@ def annotations(
                 parts.append(f"you own {count}")
             parts.append(_interest_note(gold, cost))
         elif text.startswith("buy") and "xp" in text:
-            parts += [level_note, _interest_note(gold, 4)]
+            excess = _excess_note(gold, 4)
+            if excess and level_note and level_note.startswith("not needed"):
+                level_note = level_note.replace("not needed", "not required", 1)
+            parts += [level_note, excess, _interest_note(gold, 4)]
         elif text.startswith("reroll"):
             if plan and floor is None:
                 parts.append("plan says save gold: no rolling yet")
             elif floor is not None and gold - 2 < floor:
                 parts.append(f"breaks the plan's {floor}g roll floor")
-            parts.append(_interest_note(gold, 2))
+            parts += [_excess_note(gold, 2), _interest_note(gold, 2)]
         elif (match := _SELL.match(label)) is not None:
             name = match.group(1).rstrip("*")
             if name in targets or name == carry:
@@ -272,6 +287,11 @@ def annotations(
                 todo.append(f"{level - board} open board slot(s)")
             if level_note and level_note.startswith("needed"):
                 todo.append("behind the level plan")
+            if gold - INTEREST_CAP_GOLD >= 2:
+                todo.append(
+                    f"{gold - INTEREST_CAP_GOLD}g above the {INTEREST_CAP_GOLD}g "
+                    "interest cap earns nothing"
+                )
             parts.append(
                 "still to do: " + ", ".join(todo)
                 if todo

@@ -616,3 +616,26 @@ def test_jev_sees_the_notes_in_its_criteria():
     criteria = client.calls[0][1]["action"]["criteria"]
     assert criteria["0"].startswith("Buy Ashe (1g) from shop slot 0 (target unit")
     assert criteria["5"].endswith("(manual move; AUTO_PLACE is usually better)")
+
+
+def test_gold_above_the_interest_cap_is_called_out():
+    rich = {**NOTE_STATE, "gold": 92, "bench": [], "board": [{"name": "Rakan"}] * 5}
+    plan = dataclasses.replace(PLAN, roll_floors={"4-1": 30}, level_targets={"4-1": 7})
+    notes = agents.annotations(NOTE_LEGAL, rich, plan)
+    assert notes[2] == (
+        "not required yet: plan wants level 7 by 4-1; "
+        "92g held: 42g above the 50g interest cap earns nothing"
+    )
+    assert notes[3].endswith("42g above the 50g interest cap earns nothing")
+    assert notes[7] == (
+        "still to do: 1 affordable buy(s) of target or owned units, "
+        "42g above the 50g interest cap earns nothing"
+    )
+    poor = agents.annotations([(2, "Buy 4 XP (4g)")], {**rich, "gold": 52}, plan)
+    assert "interest cap" not in poor[2]
+
+
+def test_the_interest_cap_matches_the_game_data():
+    config = json.loads((ROOT / "data" / "config.json").read_text())
+    cap = config["interest_per_gold"] * config["interest_cap"]
+    assert cap == agents.INTEREST_CAP_GOLD
