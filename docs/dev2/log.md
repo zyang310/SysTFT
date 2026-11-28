@@ -4,6 +4,34 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Phase 6, tuning rounds 3 and 4 (gold fix; meta snapshot)
+
+**Branch:** `eval/runner-baseline`. Arm A, `wall` clock. Seeds: dev 1000 to 1004, plus 188266 (a random seed outside both lists). Runs are in `runs/test-random/`, `runs/tune3/` and `runs/tune4/`.
+
+**Test run on random seed 188266 (before round 3):** arm A placed 3rd and arm S 8th. Jev hoarded 92 to 148 gold from stage 3 on.
+
+**Round 3 (D-49):** the notes call out gold above the 50g interest cap.
+**Round 4 (D-50):** Sol's sheet has a frozen snapshot of 12 live meta comps (patch 18.7).
+
+| Seed | Round 2 | Round 3 | Round 4 |
+|---|---|---|---|
+| 1000 | 8 (20 rounds) | 8 (23) | 8 (25) |
+| 1001 | 8 (20) | 8 (23) | 5 (30) |
+| 1002 | 8 (20) | 7 (23) | 5 (29) |
+| 1003 | 8 (20) | 7 (26) | 4 (32) |
+| 1004 | 8 (23) | 1 (36) | 4 (30) |
+| Dev mean placement | 8.0 | 6.2 | 5.2 |
+| 188266 | 3 (32) | 4 (27) | 6 (27) |
+
+- Peak gold fell from about 140 to about 75 after round 3.
+- In round 4 every plan's carry was a meta-comp carry: Mama Beak, Rengar, Aphelios or Morgana.
+- No fallbacks and no failed games. Cost was $0.13 to $0.31 per game, rising as games get longer.
+- Arm S places 8th in 19 of 20 dev games, so arm A is now clearly above the scripted seat on these seeds. With 5 games per round, though, the exact ordering between rounds is noise-sized.
+
+**Spent on live calls so far:** about $3.90.
+
+---
+
 ## 2026-11-28: Phase 6, tuning rounds 1 and 2 (arm A only, D-47)
 
 **Branch:** `eval/runner-baseline`. Arm A, `wall` clock, dev seeds 1000 to 1004, 5 workers. Runs are in `runs/tune1/` and `runs/tune2/`.

@@ -639,3 +639,39 @@ def test_the_interest_cap_matches_the_game_data():
     config = json.loads((ROOT / "data" / "config.json").read_text())
     cap = config["interest_per_gold"] * config["interest_cap"]
     assert cap == agents.INTEREST_CAP_GOLD
+
+
+# --- meta snapshot (D-50) ----------------------------------------------------
+
+
+def test_meta_snapshot_uses_only_simulator_names_and_reaches_sols_sheet():
+    meta = tomllib.loads((PROMPTS / "meta_comps.toml").read_text())
+    champions = {
+        c["display_name"]
+        for c in json.loads((ROOT / "data" / "champions.json").read_text())
+    }
+    items = {
+        i["display_name"]
+        for i in json.loads((ROOT / "data" / "items.json").read_text())
+    }
+    for comp in meta["comp"]:
+        assert comp["carry"] in comp["units"] and set(comp["units"]) <= champions
+        for unit, built in comp.get("items", {}).items():
+            assert unit in champions and set(built) <= items
+    sol = (PROMPTS / "cheat_sheet_sol.md").read_text()
+    assert f"snapshot {meta['snapshot_date']}" in sol
+    assert all(f"- {comp['name']} (" in sol for comp in meta["comp"])
+    assert "Meta comps" not in (PROMPTS / "cheat_sheet_jev.json").read_text()
+
+
+def test_meta_snapshot_rejects_names_the_simulator_lacks(tmp_path, monkeypatch):
+    build = _build_script()
+    bad = (
+        (PROMPTS / "meta_comps.toml")
+        .read_text()
+        .replace('carry = "Rengar"', 'carry = "Rengar Prime"', 1)
+    )
+    (tmp_path / "meta_comps.toml").write_text(bad)
+    monkeypatch.setattr(build, "PROMPTS", tmp_path)
+    with pytest.raises(ValueError, match="Rengar Prime"):
+        build.meta_section()

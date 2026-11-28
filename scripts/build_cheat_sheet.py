@@ -4,7 +4,8 @@
     python scripts/build_cheat_sheet.py --check  # fail if prompts/ is stale
 
 Writes, deterministically:
-- prompts/cheat_sheet_sol.md   the planner's sheet, with augments by tier
+- prompts/cheat_sheet_sol.md   the planner's sheet, with augments by tier and
+                               the live-game meta snapshot (meta_comps.toml)
 - prompts/cheat_sheet_jev.json the same facts minus augments, as JSON for Jev
 - prompts/plan_menus.toml      the menus DecisionPlanner chooses from
 
@@ -16,6 +17,7 @@ import argparse
 import json
 import logging
 import sys
+import tomllib
 from collections import defaultdict
 from pathlib import Path
 
@@ -126,6 +128,46 @@ def facts() -> dict:
     }
 
 
+def meta_section() -> list[str]:
+    """Render prompts/meta_comps.toml, refusing names the simulator lacks (D-50)."""
+    path = PROMPTS / "meta_comps.toml"
+    if not path.is_file():
+        return []
+    meta = tomllib.loads(path.read_text(encoding="utf-8"))
+    champions = {c["display_name"] for c in load("champions")}
+    items = {i["display_name"] for i in load("items")}
+    unknown = []
+    for comp in meta["comp"]:
+        unknown += [u for u in [comp["carry"], *comp["units"]] if u not in champions]
+        for unit, built in comp.get("items", {}).items():
+            unknown += [unit] if unit not in champions else []
+            unknown += [i for i in built if i not in items]
+    if unknown:
+        raise ValueError(
+            f"meta_comps.toml names that aren't in data/: {sorted(set(unknown))}"
+        )
+    lines = [
+        "",
+        f"## Meta comps from the live game (patch {meta['live_patch']}, "
+        f"snapshot {meta['snapshot_date']})",
+        "",
+        "These come from ranked games in the live game, not this simulator. The "
+        "simulator models an earlier Set 18 patch and its opponents are scripted "
+        "bots, so treat them as proven starting points, not rules. Adapt to the "
+        "shop, items and augments you actually get.",
+        "",
+    ]
+    for comp in sorted(meta["comp"], key=lambda c: c["avg_place"]):
+        lines.append(
+            f"- {comp['name']} ({comp['style']}; avg place {comp['avg_place']:.2f}, "
+            f"top 4 {comp['top4']:.0%}, {comp['games']:,} games, {comp['source']}). "
+            f"Carry {comp['carry']}. Board: {', '.join(comp['units'])}."
+        )
+        for unit, built in comp.get("items", {}).items():
+            lines.append(f"  - {unit}: {', '.join(built)}")
+    return lines
+
+
 def augments_by_tier() -> dict[str, list[str]]:
     tiers = defaultdict(set)
     for augment in load("augments"):
@@ -187,6 +229,7 @@ def sol_sheet(f: dict) -> str:
     lines.extend(f"- {k.replace('_', ' ')}: {v}" for k, v in f["economy"].items())
     lines += ["", "## Mechanics the agent can act on", ""]
     lines.extend(f"- {m}" for m in f["mechanics"])
+    lines += meta_section()
     lines += ["", "## Augments by tier", ""]
     for tier, names in augments_by_tier().items():
         lines.append(f"- {tier.title()} ({len(names)}): {', '.join(names)}")
