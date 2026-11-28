@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "systft"
 version = "0.1.0"
@@ -11,6 +15,10 @@ dependencies = [
     "numpy>=1.26",
     "openai==3.50.0",
 ]
+
+[project.scripts]
+# `uv run systft play a 149905` (systft/cli.py)
+systft = "systft.cli:main"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-xdist>=3.6,<4", "ruff>=0.6"]

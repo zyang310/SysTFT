@@ -74,18 +74,18 @@ The simulator and round timer are in place. The harness has shared interfaces, a
 
 ## Playing a game
 
-One command plays games and reads them back. Set up `.venv` first (see [Simulator](#simulator)). After that, any `python3` works: the command restarts itself with `.venv`'s Python, so you don't need to activate it. It's only on `eval/runner-baseline` until that branch is merged.
+One command plays games and reads them back. Run `uv sync --extra dev` once first (see [Setup](#setup)); `uv run` then uses the project's environment, so there's nothing to activate.
 
 ```bash
-python3 -m systft play s 149905           # scripted baseline: free, about 1.5 minutes
-python3 -m systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
-python3 -m systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
-python3 -m systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
+uv run systft play s 149905           # scripted baseline: free, about 1.5 minutes
+uv run systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
+uv run systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
+uv run systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
 
-python3 -m systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
-python3 -m systft show a 149905 --rounds 3-1 3-2
-python3 -m systft inspect a 149905        # timing, cost, model latency, how rounds ended
-python3 -m systft list                    # every game played, with placement and cost
+uv run systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
+uv run systft show a 149905 --rounds 3-1 3-2
+uv run systft inspect a 149905        # timing, cost, model latency, how rounds ended
+uv run systft list                    # every game played, with placement and cost
 ```
 
 | Arm | Config | What plays the seat |
@@ -102,7 +102,7 @@ python3 -m systft list                    # every game played, with placement an
 - **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`. Arm S needs none.
 - **Arm S games:** `show` has little to display for them, because the scripted seat records no decisions or board snapshots.
 
-The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
+Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
 
 ## Round timer
 
@@ -145,12 +145,23 @@ These are the env calls the tool server's `legal_actions` and `act` tools use.
 
 `rl/policy.py` and `rl/scout_policy.py` are tft_rl's learned policies. They're the only modules that need torch, which installs with the `learned` extra.
 
+## Setup
+
+The project uses [uv](https://docs.astral.sh/uv/). `uv.lock` pins every package version, and `.python-version` pins Python 3.12, which uv installs if it's missing.
+
+```bash
+uv sync --extra dev                 # create .venv with the dev tools (add --extra learned for torch)
+uv run pytest -m 'not slow'         # quick checks
+uv run pytest                       # adds full-game checks, a few minutes
+uv run ruff check .
+```
+
+After changing dependencies in `pyproject.toml`, run `uv lock` and commit `uv.lock`. Without uv, the old way still works:
+
 ```bash
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -e '.[dev]'
-.venv/bin/python -m pytest -m 'not slow'   # quick checks
-.venv/bin/python -m pytest                 # adds a full 8-seat game, about 1 minute
-.venv/bin/ruff check .
+.venv/bin/python -m pytest -m 'not slow'
 ```
 
 ## Project structure
@@ -161,6 +172,8 @@ This layout includes the simulator, the shared harness interfaces and the planne
 SysTFT/
 ├── README.md
 ├── pyproject.toml          # Python 3.12; torch only with the "learned" extra
+├── uv.lock                 # pinned versions: uv sync
+├── .python-version         # 3.12, for uv
 ├── engine/                 # simulator, copied from tft_rl at bf0ddd3, plus clock.py
 ├── rl/                     # TFTEnv, actions, labels and scripted strategies
 ├── data/                   # tft_rl's Set 18 data; planning_timer is in config.json
@@ -171,7 +184,7 @@ SysTFT/
 │   ├── tools.py            # MCP tool server and each agent's tool list
 │   ├── tracing.py          # logs every model call and action
 │   ├── runner.py           # runs one arm over a list of seeds
-│   ├── cli.py              # python3 -m systft: play, show, inspect, list
+│   ├── cli.py              # uv run systft: play, show, inspect, list
 │   └── env/
 │       ├── base.py         # the interface every environment implements
 │       ├── tft.py          # adapter around TFTEnv and its clock
