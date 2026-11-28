@@ -17,7 +17,7 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 - Arm A was never worse than arm S on any seed. Every tie was at 8th.
 - No game failed, and there were no fallbacks. Cost was $4.15, about $0.21 per game.
 - The CI is a paired bootstrap over 20 seeds. These seeds aren't the held-out set, so this is a dev-time check, not the result.
-- Arm A's placements are bimodal: 8th in 8 of 20 games, and top 4 in 9 of 20.
+- Arm A's placements are bimodal: 8th in 7 of 20 games (1010, 1011, 1013, 1019, 33905, 149905, 351359), and top 4 in 9 of 20.
 
 ---
 
