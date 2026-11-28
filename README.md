@@ -70,7 +70,7 @@ Everything runs in the simulator. Nothing sends input to a live TFT client, whic
 
 ## Status
 
-Design draft. The simulator is copied in and has a round timer (see below); the harness isn't built yet.
+The simulator and round timer are in place. The harness has shared interfaces, a three-round mock game, scripted agents and an example arm config.
 
 ## Round timer
 
@@ -123,7 +123,7 @@ python3.12 -m venv .venv
 
 ## Project structure
 
-The simulator is already in the repo. The rest is the planned layout for the harness.
+This layout includes the simulator, the shared harness interfaces and the planned production modules.
 
 ```
 SysTFT/
@@ -132,7 +132,7 @@ SysTFT/
 ├── engine/                 # simulator, copied from tft_rl at bf0ddd3, plus clock.py
 ├── rl/                     # TFTEnv, actions, labels and scripted strategies
 ├── data/                   # tft_rl's Set 18 data; planning_timer is in config.json
-├── systft/                 # the harness (planned)
+├── systft/                 # the harness
 │   ├── agents.py           # one agent loop, configured for Sol or Jev
 │   ├── ledger.py           # plan, decision journal, round log, replan flag
 │   ├── triggers.py         # the rule for when Sol runs

@@ -1,0 +1,22 @@
+arm = "a"
+agent_seats = [0]
+
+# Prompt paths are relative to the repository root.
+[planner]
+model = "claude-opus-5-5"
+prompt = "prompts/sol.md"
+
+[executor]
+model = "claude-haiku-5-5"
+prompt = "prompts/jev.md"
+
+[clock]
+mode = "wall"  # wall, wall-paused, or sim
+
+# Seconds charged per action when mode is sim. The 50-action cap binds
+# before the default 30-second round expires.
+[clock.sim]
+default_cost = 0.5
+
+[clock.sim.action_costs]
+END_PLANNING = 0.0

@@ -3,7 +3,12 @@ name = "systft"
 version = "0.1.0"
 description = "Multi-agent harness that plays TFT in the tft_rl Set 18 simulator"
 requires-python = ">=3.12"
-dependencies = ["gymnasium>=1.0", "numpy>=1.26"]
+dependencies = [
+    "anthropic==2.14.0",
+    "gymnasium>=1.0",
+    "mcp==2.3.0",
+    "numpy>=1.26",
+]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-xdist>=3.6,<4", "ruff>=0.6"]
@@ -18,7 +23,7 @@ markers = ["slow: whole-game simulation checks"]
 filterwarnings = ["error::DeprecationWarning"]
 
 [tool.setuptools.packages.find]
-include = ["engine*", "rl*"]
+include = ["engine*", "rl*", "systft*"]
 
 [tool.ruff]
 target-version = "py312"

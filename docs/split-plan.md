@@ -4,7 +4,7 @@ This plan splits the harness build between two developers, **Dev 1** and **Dev 2
 
 **Already done:** the Set 18 simulator, the round timer (`engine/clock.py`), `TFTEnv.legal_actions()` and `TFTEnv.step_batch()`.
 
-**Not built yet:** everything under `systft/`, `prompts/`, `configs/`, `seeds/` and `scripts/`.
+**Harness foundation:** the shared contracts, mock environment, scripted agents and arm A config. The production harness, prompts, seeds and scripts are still planned.
 
 ## Ownership at a glance
 
@@ -45,7 +45,7 @@ This branch writes down every interface the two developers share, as stub files,
       phase_ended: bool; game_over: bool; placement: int | None
   ```
 
-  `GameState` is a plain `dict` (JSON-ready). Its fields are listed under `env/adapter` below.
+  `GameState` is a plain JSON-ready `dict`. Its fields are listed under `env/adapter` below. An `Offer` has a `kind` of `augment` or `carousel` and a list of `choices`. Each choice carries the action `index` accepted by `act()`, a `name` and a `description`. State includes the same offer as a nested dict under `pending_offer`.
 - `systft/ledger.py`: the `Plan` type.
 
   ```python
@@ -88,11 +88,11 @@ This branch writes down every interface the two developers share, as stub files,
 - `systft/env/mock.py`: a stub mock environment, three rounds long, with one augment round. It returns fixed states and accepts any legal index. Dev 1 finishes it in `env/adapter`, but the stub is enough for Dev 2 to start.
 - An arm config format, with `configs/arm_a.toml` as the example: each role's model and prompt, which seats are agents, the clock mode, and the `SimulatedClock` costs.
 
-**Decisions to make in Step 0**
+**Step 0 decisions**
 
-1. **Positioning.** The default is that code places units: the adapter adds an `AUTO_PLACE` label that runs tft_rl's `_fill_board` and `_preferred_hex` logic, and Jev still sees the raw `PLACE` actions. The draft notes that tft_rl's positioning search was worth about 0.23 placement on Set 17, and that models handle hex coordinates poorly.
-2. **Arm S strategy.** The default is tft_rl's `STANDARD` `EconStrategy` in the agent seat.
-3. **`SimulatedClock` costs.** At the default of 1 second per action, a 30-second round allows only about 30 actions. Pick per-action costs in the arm config so the budget is a choice, not an accident.
+1. **Positioning.** The adapter will offer `AUTO_PLACE` using tft_rl's `_fill_board` and `_preferred_hex` logic. Jev will also see the raw `PLACE` actions. The draft notes that tft_rl's positioning search was worth about 0.23 placement on Set 17, and that models handle hex coordinates poorly.
+2. **Arm S strategy.** Use tft_rl's `STANDARD` `EconStrategy` in the agent seat.
+3. **`SimulatedClock` costs.** The arm config charges 0.5 seconds per action by default and 0 seconds for `END_PLANNING`. This gives the engine room to reach its 50-action cap within a 30-second round.
 
 Already settled in the README: on augment and carousel rounds, Sol picks first and replans after, because a pick still pending when time runs out takes the first option.
 
@@ -106,13 +106,13 @@ Already settled in the README: on augment and carousel rounds, Sol picks first a
 
 - **`state()`** returns a compact JSON-ready dict with these fields:
   - Round and timing: `round`, `seconds_left`, `actions_left`
-  - Player: `hp`, `gold`, `level`, `xp` and XP needed for the next level, `streak`
+  - Player: `hp`, `gold`, `level`, `xp`, `xp_to_next_level`, `streak`
   - Units: `shop` (name, cost, traits), `bench` and `board` (name, star level, items, hex), `item_bag`, `active_traits` (count and breakpoint)
   - Opponents: a summary of each (hp, level, top traits)
   - `pending_offer`
 
   It reads `PlayerState` directly, not the RL observation vector.
-- **`legal_actions()`** passes through `TFTEnv.legal_actions()`, plus the `AUTO_PLACE` label if Step 0 keeps it. Give readable labels to the actions that still use the engine's operand form (Alpha, Emerald, anvils, Sprykin, artifacts, chests, Elderwood), at least for chests and Elderwood, which the draft names.
+- **`legal_actions()`** passes through `TFTEnv.legal_actions()` and adds `AUTO_PLACE`. Give readable labels to the actions that still use the engine's operand form (Alpha, Emerald, anvils, Sprykin, artifacts, chests, Elderwood), at least for chests and Elderwood, which the draft names.
 - **`act()`** maps `step_batch` info onto `ActResult`.
 - **`close_round()`**: the timer is checked only when an action arrives. After the deadline, this sends one `END_PLANNING`, which is dropped as late and ends the round.
 - **`offers()`** detects a planning phase where `PICK_AUGMENT` or `PICK_OFFERING` is legal, and returns the choices with names and descriptions.
