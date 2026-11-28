@@ -21,7 +21,7 @@ from engine.unit import UnitInstance
 from rl.action import SPRYKIN_RIDER_MODES, Action, ActionKind
 from rl.env import DEFAULT_MAX_ACTIONS_PER_ROUND, TFTEnv
 from rl.evaluate import scripted_policy
-from rl.opponents import STANDARD, _field_choice, _strength
+from rl.opponents import STRATEGIES, _field_choice, _strength
 from systft.env.base import ActResult, GameState, LegalAction, Offer, OfferChoice
 
 ClockMode = Literal["wall", "wall-paused", "sim"]
@@ -52,14 +52,20 @@ class TftEnvironment:
                 clock = WallClock()
         if clock_mode == "wall-paused" and not isinstance(clock, WallClock):
             raise ValueError("wall-paused requires a WallClock")
-        if agent_strategy not in (None, "STANDARD"):
-            raise ValueError(f"unknown scripted seat strategy {agent_strategy!r}")
+        econ = None
+        if agent_strategy is not None:
+            econ = STRATEGIES.get(agent_strategy.lower())
+            if econ is None:
+                raise ValueError(
+                    f"unknown scripted seat strategy {agent_strategy!r}; "
+                    f"expected one of {sorted(STRATEGIES)}"
+                )
         self.clock = clock
         self.clock_mode = clock_mode
         self._env = TFTEnv(data, agent_seat=agent_seat, clock=clock)
         self._scripted_policy = None
-        if agent_strategy == "STANDARD":
-            self._scripted_policy = scripted_policy(self._env, econ=STANDARD)
+        if econ is not None:
+            self._scripted_policy = scripted_policy(self._env, econ=econ)
             self._env.register_external_policy(self._scripted_policy)
         self._auto_place_index = self._env.action_space_helper.n
         self._clock_lock = RLock()
@@ -76,14 +82,33 @@ class TftEnvironment:
             raise ValueError("the TFT adapter supports exactly one agent seat")
         clock = config.get("clock", {})
         sim = clock.get("sim", {})
+        # Arm S configs name the strategy under [seat] (configs/arm_s.toml).
+        strategy = config.get("agent_strategy") or config.get("seat", {}).get(
+            "strategy"
+        )
         return cls(
             agent_seat=seats[0],
-            agent_strategy=config.get("agent_strategy"),
+            agent_strategy=strategy,
             clock_mode=clock.get("mode", "wall"),
             default_cost=sim.get("default_cost", 0.5),
             action_costs=sim.get("action_costs"),
             data=data,
         )
+
+    @property
+    def scripted(self) -> bool:
+        """True when a scripted strategy, not an agent, plays the seat."""
+        return self._scripted_policy is not None
+
+    @property
+    def rounds_played(self) -> int:
+        """Rounds the match has played, including ones without a planning phase."""
+        match = self._env.match
+        return 0 if match is None else match.rounds_played
+
+    @property
+    def n_players(self) -> int:
+        return self._env.n_players
 
     def scripted_action(self) -> int:
         """Choose an action for the configured scripted seat."""

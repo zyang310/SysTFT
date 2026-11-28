@@ -14,6 +14,7 @@ from systft.tracing import TraceEvent
 from systft.triggers import TriggerSchedule
 
 MAX_EXECUTOR_STEPS = 50
+MAX_SCRIPTED_ACTIONS = 5000
 _POLL_SECONDS = 0.02
 
 
@@ -54,6 +55,65 @@ def run_game(
         return game.play(seed)
     finally:
         game.pool.shutdown(wait=True, cancel_futures=True)
+
+
+class ScriptedEnvironment(Environment, Protocol):
+    def scripted_action(self) -> int: ...
+
+
+def run_scripted(
+    env: ScriptedEnvironment,
+    tracer: TraceSink,
+    seed: int,
+    *,
+    game_id: str | None = None,
+    max_actions: int = MAX_SCRIPTED_ACTIONS,
+) -> GameResult:
+    """Play a game whose seat is scripted by the environment (D-17).
+
+    Each scripted action goes through ``env.act`` and gets its own ``action``
+    event, in the same payload shape as ``run_game``, so steps per round count
+    real actions.
+    """
+    game_id = game_id or str(seed)
+    state = env.reset(seed)
+    phases = 0
+    result = None
+    for _ in range(max_actions):
+        if env.done:
+            break
+        index = env.scripted_action()
+        result = env.act([index])
+        tracer.emit(
+            TraceEvent(
+                game_id,
+                state["round"],
+                "action",
+                "executor",
+                time(),
+                state["seconds_left"],
+                {
+                    "indices": [index],
+                    "status": "late"
+                    if result.late
+                    else "denied"
+                    if result.illegal
+                    else "applied",
+                    **asdict(result),
+                },
+            )
+        )
+        phases += result.phase_ended
+        state = env.state()
+    else:
+        if not env.done:
+            raise RuntimeError(
+                f"seed {seed}: scripted game exceeded {max_actions} actions"
+            )
+    if result is None or result.placement is None:
+        raise RuntimeError("the environment ended without a placement")
+    rounds = getattr(env, "rounds_played", phases)
+    return GameResult(game_id, seed, result.placement, rounds)
 
 
 class _Game:
