@@ -73,10 +73,10 @@ def test_offer_pick_precedes_plan_and_game_returns_placement():
     assert ledger.rounds == {r: f"Finished {r}." for r in ("1-1", "2-1", "2-2")}
     events = [e for e in trace.events if e.round == "2-1"]
     assert [e.kind for e in events][:2] == ["pick", "trigger"]
-    assert events[0].payload["index"] == 2 and not events[0].payload["defaulted"]
+    assert events[0].payload["choice"] == 2 and not events[0].payload["defaulted"]
     assert planning_states[0]["pending_offer"] is None
     assert planning_states[0]["xp"] == 4
-    trigger = next(e for e in trace.events if e.kind == "trigger" and e.round == "2-2")
+    trigger = next(e for e in events if e.kind == "trigger" and e.payload["replan"])
     assert trigger.payload["reasons"] == ["replan"]
     assert trigger.payload["replan"] == "Lost the carry."
 
@@ -209,8 +209,8 @@ def test_expired_pick_defaults_to_first_offer():
     )
     pick = next(e for e in trace.events if e.kind == "pick")
     assert pick.payload == {
-        "kind": "augment",
-        "index": 1,
+        "offer_kind": "augment",
+        "choice": 1,
         "defaulted": True,
         "reason": "timeout",
     }
@@ -233,3 +233,70 @@ def test_executor_calls_are_capped_even_without_action_charges():
         if event.kind == "action" and event.round == "1-1"
     ]
     assert len(calls) == MAX_EXECUTOR_STEPS
+
+
+def test_midround_replan_starts_before_next_executor_step():
+    started = Event()
+    trace = _Trace()
+
+    class Planner(ScriptedPlanner):
+        def plan(self, state, ledger_text):
+            if state["round"] == "2-2":
+                assert "Lost the carry." in ledger_text
+                started.set()
+            return _plan(state["round"])
+
+    class Executor(ScriptedExecutor):
+        requested = False
+
+        def step(self, state, legal, ledger_text):
+            if state["round"] == "2-2":
+                if not self.requested:
+                    self.requested = True
+                    return StepDecision([], "Lost the carry.")
+                assert started.wait(1)
+            return StepDecision([0])
+
+    run_game(
+        MockEnvironment(),
+        Planner(_plan(), 1),
+        Executor(StepDecision([0]), ""),
+        Ledger(),
+        trace,
+        5,
+    )
+    triggers = [e for e in trace.events if e.kind == "trigger" and e.round == "2-2"]
+    assert [e.payload["replan"] for e in triggers] == ["Lost the carry."]
+    assert not triggers[0].payload["skipped"]
+
+
+def test_midround_replan_records_skip_if_planner_is_busy():
+    started, release = Event(), Event()
+    trace = _Trace()
+
+    class Planner(ScriptedPlanner):
+        def plan(self, state, ledger_text):
+            assert state["round"] == "1-1"
+            started.set()
+            assert release.wait(2)
+            return _plan()
+
+    class Executor(ScriptedExecutor):
+        def step(self, state, legal, ledger_text):
+            if state["round"] == "1-1":
+                assert started.wait(1)
+                return StepDecision([0], "Lost the carry.")
+            if state["round"] == "2-2":
+                release.set()
+            return StepDecision([0])
+
+    run_game(
+        MockEnvironment(),
+        Planner(_plan(), 1),
+        Executor(StepDecision([0]), ""),
+        Ledger(),
+        trace,
+        5,
+    )
+    events = [e for e in trace.events if e.kind == "trigger" and e.payload["replan"]]
+    assert [(e.round, e.payload["reason"]) for e in events] == [("1-1", "planner_busy")]

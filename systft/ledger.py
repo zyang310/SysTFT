@@ -95,7 +95,7 @@ class Ledger:
             self._replan = reason.strip() or None
 
     def take_replan(self) -> str | None:
-        """Return and clear the pending reason at the next round boundary."""
+        """Return and clear the pending replan reason."""
         with self._lock:
             reason, self._replan = self._replan, None
             return reason
