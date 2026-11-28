@@ -182,3 +182,52 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
   - Its length is fixed, which keeps the ledger inside Dev 1's 4,000-token test.
 - **Cost:** the log loses Jev's own commentary. The replan reason keeps the part that matters.
 - **Needs Dev 1:** Jev sees a fight's result on the first step of the next round. If it raises the flag then, the "round after the flag" trigger rule makes Sol wait one more round. Ask Dev 1 for `run_game` to start the planner straight away when the flag is raised mid-round and the planner is idle.
+
+### D-23 Tracer: reruns keep old files; a result can't stay `ok` after a crash
+**Status:** decided (Phase 1, step 2)
+
+- **Choice:**
+  - Opening a `Tracer` on a folder that already has `trace.jsonl` or `result.json` renames them with the next free number, such as `trace.1.jsonl` and `result.1.json`. The new run starts empty.
+  - `Tracer` takes an optional `meta` dict of fields known before the game starts. It goes into every result, so a crashed game's result still says which arm and seed it was.
+  - If an exception leaves the context, `result.json` ends up `failed` with the error, even if an `ok` result was already written. Leaving without any result also writes `failed`. The exception is re-raised.
+  - `result.json` is written to a temporary file and renamed into place.
+  - `emit` after the tracer is closed raises.
+- **Options:** append to the old trace, or overwrite it.
+- **Why:** appending would count two games as one. Overwriting would break the root README's "every run is kept", and Phase 7 reruns infrastructure failures. A half-written or wrongly `ok` result would make `run.py` skip a game that needs rerunning.
+- **Cost:** run folders can collect numbered files; readers use only the unnumbered ones. A planner thread still running when the game ends would get an error from `emit`, so `run_game` should wait for it before the tracer closes.
+
+### D-24 What the payload fields mean when counted
+**Status:** decided (Phase 1, step 3); **needs Dev 1** to follow it in `runner.py`
+
+- **Choice:**
+  - `agent` is the role, `planner` or `executor`, on events an agent causes, and `None` otherwise. `model_call.role` repeats it.
+  - `model_call` is one event per API attempt. `retry` is a failed attempt that will be tried again; `timeout`, `rate_limited` and `error` are failed attempts that gave up. A `retry` adds `reason`: `rate_limited`, `overloaded` or `server`.
+  - `fallback` is a `model_call` event that marks a reply given up on after parsing. It isn't an API attempt, so it carries no tokens and isn't counted as a model call.
+  - `tokens_in` excludes cache reads and writes, as the Anthropic API reports it.
+  - `action` is one event per executor step, meaning one `env.act` batch. A pick is a `pick` event, not an `action`.
+  - A timer cutoff is a round with a `timeout` event or a `late` action.
+  - `pick.choice` is the action index of the choice.
+- **Why:** Phase 2's test wants a 429 then a 200 to give one `retry` and one `ok`, so without `reason` the retried 429s that D-19 tracks would be lost. The rest stops a count from including the same thing twice.
+- **Cost:** `reason` is one field more than the plan listed. Most `action`, `plan`, `pick`, `trigger` and `timeout` events come from Dev 1's loop, so it has to use these meanings.
+
+### D-25 How the result's provenance fields are filled
+**Status:** decided (Phase 1, step 4)
+
+- **Choice:**
+  - `result_meta(config_path, seed)` builds the fields known before a game, and goes to `Tracer` as `meta`.
+  - `git_sha` is `HEAD`, plus `-dirty` if `git status` shows any change or untracked file.
+  - `prompts_sha` hashes the paths and contents of every file under `prompts/`, skipping hidden files. It's `null` if there are none.
+  - `config_sha` hashes the arm file's bytes.
+  - The model IDs are `planner_model` and `executor_model`, `null` for a role the arm file doesn't have. `clock` is `[clock].mode`.
+  - Every result has every field, `null` where unknown. `status` must be `ok` or `failed`. The tracer sets `started_at` and `ended_at` in UTC.
+- **Options for `prompts_sha`:** hash only the prompt files the arm file names.
+- **Why:** the cheat sheets and `engine_status.toml` change what a model reads, but the arm file doesn't name them. Hashing the folder catches them, and gives every arm the same value, so the freeze check compares one number. Hidden files such as `.DS_Store` would change it for no reason.
+- **Cost:** any file added to `prompts/` changes the hash, notes included. All hashes are SHA-256.
+
+### D-26 `summarize` is strict, but never blocks a result
+**Status:** decided (Phase 1, step 5)
+
+- **Choice:** `summarize` raises on an unknown `kind` or a missing payload field. `write_result` catches that and stores `{"error": ...}` as the summary. Tokens and model calls are keyed by role. Cost is left out until `configs/pricing.toml` exists (Phase 2).
+- **Options:** skip events it can't read.
+- **Why:** skipping would give counts that look right and aren't. Raising out of `write_result` would be worse: the crash handler calls it too, so a bad event would leave no result at all.
+- **Cost:** one bad event blanks that game's summary. The trace is untouched, so `summarize` can be run again after a fix.

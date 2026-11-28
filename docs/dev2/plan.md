@@ -45,19 +45,22 @@ Phases 2 and 3 can swap: if `env/adapter` hasn't merged when Phase 1 is done, do
    - `seeds/heldout.txt`: 50 seeds, 100000 to 100049.
    - `seeds/dev.txt`: 20 seeds, 1000 to 1019.
    - One seed per line, with a `#` header comment saying how they were chosen and that held-out is for final runs only.
-2. **`Tracer(run_dir, game_id)`**:
+2. **`Tracer(run_dir, game_id, meta=None)`** (D-23):
    - `emit(event)` appends one JSON line to `trace.jsonl` under a lock and flushes (D-05).
    - `write_result(result)` writes `result.json`. It's called for failed games too, from a `finally` (D-04).
    - It's a context manager, so a crash still closes the file and writes a `failed` result.
+   - `meta` goes into every result. A rerun in the same folder renames the old files instead of overwriting them.
 3. **Event payload conventions** (D-03). Keep Step 0's `kind` values and add detail in `payload`:
-   - `model_call`: `model`, `role`, `tokens_in`, `tokens_out`, `tokens_cache_read`, `tokens_cache_write`, `latency_s`, and `outcome`, one of `ok`, `retry`, `fallback`, `timeout`, `rate_limited` or `error`
+   - `model_call`: `model`, `role`, `tokens_in`, `tokens_out`, `tokens_cache_read`, `tokens_cache_write`, `latency_s`, and `outcome`, one of `ok`, `retry`, `fallback`, `timeout`, `rate_limited` or `error`. A `retry` also has `reason` (D-24)
    - `action`: `indices`, `applied`, `dropped`, and `status`, one of `applied`, `denied` or `late`
    - `plan`: `version`, `based_on_round`, `late`
    - `pick`: `offer_kind`, `choice`, `defaulted`
    - `trigger`: `reason`, `skipped`
    - `timeout`: `closed_by_harness`
-4. **`result.json` schema** (D-04): `game_id`, `arm`, `seed`, `status` (`ok` or `failed`), `error`, `placement`, `rounds_played`, `git_sha`, `prompts_sha`, `config_sha`, the model ID for each role, `clock`, `started_at`, `ended_at`, and `summary`.
-5. **`summarize(trace_path) -> dict`**, with the counts the split plan lists: tokens by agent and kind (cost comes later, from a price table, per D-06), model calls, steps per round, timer cutoffs, picks defaulted at the deadline, denied actions, plan versions, late plans, planner calls skipped, and the retry and fallback counts.
+
+   D-24 says what each one means when counted.
+4. **`result.json` schema** (D-04): `game_id`, `arm`, `seed`, `status` (`ok` or `failed`), `error`, `placement`, `rounds_played`, `git_sha`, `prompts_sha`, `config_sha`, the model ID for each role (`planner_model`, `executor_model`), `clock`, `started_at`, `ended_at`, and `summary`. `result_meta(config_path, seed)` builds the fields known before the game (D-25).
+5. **`summarize(trace_path) -> dict`**, with the counts the split plan lists: tokens by agent and kind (cost comes later, from a price table, per D-06), model calls, steps per round, timer cutoffs, picks defaulted at the deadline, denied actions, plan versions, late plans, planner calls skipped, and the retry and fallback counts. Its result is the `summary` in `result.json`; a bad event gives an error there instead of losing the result (D-26).
 
 **Tests:**
 - A hand-written trace gives the expected summary counts.
@@ -86,7 +89,7 @@ Phases 2 and 3 can swap: if `env/adapter` hasn't merged when Phase 1 is done, do
    - The key is the SHA-256 of the canonical request JSON: model, system, messages, tools, tool_choice, thinking and max_tokens.
    - A miss in replay mode raises; it never falls through to the API.
    - `scripts/record_fixtures.py` records the fixtures again after a prompt change.
-6. **`configs/pricing.toml`**: price per million tokens for each model ID, for input, output, cache read and cache write. Only `analyze.py` and `summarize` read it (D-06).
+6. **`configs/pricing.toml`**: price per million tokens for each model ID, for input, output, cache read and cache write. Only `analyze.py` and `summarize` read it (D-06). `summarize` has no cost yet, so add it here (D-26).
 
 **Tests** (replay only):
 - A stored reply comes back the same.
