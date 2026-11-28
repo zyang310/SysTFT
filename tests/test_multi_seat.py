@@ -194,7 +194,11 @@ def test_one_seat_lobby_plays_the_same_game_as_the_single_seat_adapter(data):
     results = run_lobby(lobby, seats, 11)
     assert results[2].placement == single_result.placement
     assert results[2].rounds == single_result.rounds
-    assert lobby.match.placements == single._env.match.placements
+    # Same game: every seat ends on the same HP in the same round. (The lobby
+    # also finalises the scripted survivors' placements; TFTEnv stops early.)
+    single_match = single._env.match
+    assert [p.hp for p in lobby.match.players] == [p.hp for p in single_match.players]
+    assert lobby.match.round_id == single_match.round_id
     lobby_trace = seats[2].tracer
     assert [e.round for e in lobby_trace.events if e.kind == "action"] == [
         e.round for e in single_trace.events if e.kind == "action"
