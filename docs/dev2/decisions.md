@@ -555,3 +555,19 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Problem:** on seed 188266, Jev held 92 to 148 gold from stage 3 on. The notes said XP was "not needed" and that ending planning "saves gold", which contradicted the executor prompt's rule to spend above 50.
 - **Choice:** when gold is above 50 (`INTEREST_CAP_GOLD`, checked against `data/config.json` by a test), the XP, reroll and END_PLANNING notes say "92g held: 42g above the 50g interest cap earns nothing". A "not needed" XP note becomes "not required".
 - **Result (6 seeds, round 3 against round 2):** on all 5 dev seeds the seat survived longer: 20 to 23 rounds became 23 to 36. Placements went from 8, 8, 8, 8, 8 to 8, 8, 7, 7, 1. Peak gold fell from about 140 to about 75. Seed 188266 went from 3rd to 4th.
+
+### D-50 Sol gets a frozen snapshot of the live meta, not a search tool
+**Status:** decided by the user, 2026-11-28 (Phase 6, tuning round 4)
+
+- **Request:** an internet search tool for Sol, so it can look up the latest meta comps.
+- **Constraints found:**
+  - OpenAI's hosted web search needs the Responses API or a search-only model. The UNC gateway serves only Chat Completions for `gpt-6.1-sol`, and no Responses path was found there.
+  - A custom search function would need function calling, which Sol supports on Chat Completions only at effort `none` (D-36).
+  - There is no search-API key in `.env`.
+- **Options offered:** (a) a frozen snapshot; (b) a live search through a third-party API at each plan; (c) a live search cached once per game.
+- **Choice (user, a):** `prompts/meta_comps.toml` holds 12 comps from op.gg and mid.gg for live patch 18.7, gathered on 2026-11-28, with sources, stats, boards and (op.gg only) items. `scripts/build_cheat_sheet.py` checks every champion and item against `data/` and renders a "Meta comps" section into Sol's sheet only. `prompts/planner.md` tells Sol to steer toward a fitting comp early.
+- **Why:** it needs no key and no extra latency, and the snapshot freezes with the prompts (D-21), so held-out games stay reproducible. Live results would change from day to day.
+- **Cost:**
+  - The snapshot is from the live game at patch 18.7. The simulator's data is from 2026-10-24 (an earlier 18.x), and its opponents are scripted bots, so a live meta comp isn't necessarily strong here. The sheet says so.
+  - The file is kept by hand. Refresh it before the freeze if the patch changes.
+- **Result (round 4 against round 3, dev seeds 1000 to 1004):** placements 8, 8, 7, 7, 1 became 8, 5, 5, 4, 4 (mean 6.2 to 5.2). Mean rounds survived rose from 26.2 to 29.2. Every plan's carry came from the snapshot. Seed 188266 went from 4th to 6th. Five games are noisy.
