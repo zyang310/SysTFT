@@ -4,6 +4,21 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Phase 6, first game with board snapshots (D-52)
+
+**Run:** `configs/arm_a_min10.toml` on random seed 149905, in `runs/board/arm_a/149905/`. 8th place, 22 rounds, 4.6 min. Read it with `scripts/show_game.py`.
+
+The snapshots explain the 8th place:
+- **The carry never showed up.** All 8 plans kept Aphelios (4-cost) as the carry. Aphelios didn't appear in any shop Jev saw, and Sol never switched.
+- **The board had almost no traits.** It ran Yorick, Rek'Sai and Murkwolf from stage 1 into stage 4. From 2-4 to 2-7 the only active trait was Rival 1, and it lost 8 fights in a row from 2-1 to 3-4.
+- **Components sat unused.** A B.F. Sword from 1-4 was still in the bag at death, and Chain Vest and Recurve Bow stayed there until 3-3. Only Kayle got finished items. Nine Equip actions came in the last round, after the fight that killed it. Seven Item Removers clutter the bag.
+- **It held 48 to 66 gold from 3-2 on while losing,** and started rolling only at 4-1 with 38 HP.
+- **Levels lagged.** It was level 5 until 3-2 and level 7 at 3-5.
+
+`scripts/run.py` now also accepts seed numbers in place of a seed file (`149905` or `149905,1013`). Held-out seeds in that list are still refused without `--final`.
+
+---
+
 ## 2026-11-28: Phase 6, 10-second minimum round test (D-51 experiment)
 
 **Change:** `min_round_s = 10` (`configs/arm_a_min10.toml`). Jev's END_PLANNING is held until the planning phase has been open 10 s, and Jev decides again if Sol's plan lands meanwhile. **Seeds:** 1013 (dev) and 149905 (random), both 8th in the check run. Runs are in `runs/check10/`. A 20-seed run was started and stopped before any game finished.
