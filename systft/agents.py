@@ -347,7 +347,8 @@ def board_snapshot(state: GameState, phase: str) -> dict:
     """A trace "board" payload (D-52): what the seat had, saw and fought with.
 
     phase is "start" (planning begins: the shop Jev chose from) or "end"
-    (after combat: the board that fought, HP after the fight).
+    (after combat: the board that fought, HP after the fight). Board units
+    also carry their hex as axial [q, r] (D-53), for scripts/view_game.py.
     """
 
     def unit(u: dict) -> dict:
@@ -357,6 +358,9 @@ def board_snapshot(state: GameState, phase: str) -> dict:
             "items": list(u.get("items") or []),
         }
 
+    def placed(u: dict) -> dict:
+        return {**unit(u), "hex": u.get("hex")}
+
     return {
         "phase": phase,
         "hp": state.get("hp"),
@@ -364,7 +368,7 @@ def board_snapshot(state: GameState, phase: str) -> dict:
         "level": state.get("level"),
         "xp_to_next_level": state.get("xp_to_next_level"),
         "streak": state.get("streak"),
-        "board": [unit(u) for u in state.get("board") or []],
+        "board": [placed(u) for u in state.get("board") or []],
         "bench": [unit(u) for u in state.get("bench") or [] if u],
         "shop": [
             s and f"{s.get('name')} ({s.get('cost')})" for s in state.get("shop") or []

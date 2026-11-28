@@ -581,3 +581,12 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Reading it:** `scripts/show_game.py <game folder>` prints each round's start state, Jev's actions, plans and the board that fought.
 - **Cost:** no model calls; about 1 KB of trace per round.
 - **Dev 1 difference:** none in `runner.py`; the events come from the agents.
+
+### D-53 Board units keep their hex, and a browser replay draws them
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Why:** a basic picture of the game, to read positioning and the board quickly. D-52's snapshots had everything except where units stood.
+- **What:** `board_snapshot()` keeps each board unit's `hex` (axial `[q, r]` from `env.state()`; bench units have none). `scripts/view_game.py` (`systft view ARM SEED [--open]`) turns `trace.jsonl` and `result.json` into one self-contained `view.html` in the game's folder: the 7×4 board (combat rows 4 to 7, front row on top), bench, shop, HP, gold, level, traits, item bag, lobby HP and the round's actions and plans. Unit colours come from costs in `data/champions.json`. A plan is listed under its `recorded_round`, the round Jev first had it.
+- **Not drawn:** games from before D-53 list board units instead of placing them; arm S and games from before D-52 have no snapshots, so the command refuses them.
+- **Live view later:** the trace is flushed per event (D-05), so a `--live` mode could serve the folder and re-read `trace.jsonl` every few seconds. The page's `render()` already redraws from the round list.
+- **Cost:** no model calls; about 10 bytes of trace per board unit.

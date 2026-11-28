@@ -753,7 +753,9 @@ def test_the_executor_records_the_board_at_the_start_and_end_of_a_round():
     boards = [e.payload for e in tracer.events if e.kind == "board"]
     assert [b["phase"] for b in boards] == ["start", "end"]
     start = boards[0]
-    assert start["board"] == [{"name": "Ashe", "star": 2, "items": ["Red Buff"]}]
+    assert start["board"] == [
+        {"name": "Ashe", "star": 2, "items": ["Red Buff"], "hex": [0, 0]}
+    ]
     assert start["bench"] == [{"name": "Vi", "star": 1, "items": []}]
     assert start["shop"] == ["Ashe (1)", None]
     assert start["traits"] == ["Juggernaut 2/2"] and start["streak"] == -3
