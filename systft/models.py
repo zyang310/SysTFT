@@ -281,6 +281,8 @@ class _Client:
             payload["reason"] = reason
         if getattr(reply, "usd_reported", None) is not None:
             payload["usd_reported"] = reply.usd_reported
+        if getattr(reply, "model_resolved", None):
+            payload["model_resolved"] = reply.model_resolved
         self.tracer.emit(
             TraceEvent(
                 self.tracer.game_id,

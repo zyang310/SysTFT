@@ -1,0 +1,17 @@
+arm = "s"
+agent_seats = [0]
+
+# The scripted baseline: tft_rl's STANDARD EconStrategy plays the agent seat,
+# with no model calls (Step 0, D-17).
+[seat]
+strategy = "STANDARD"
+
+# Scripted seats act instantly, so every clock gives the same game (D-18).
+[clock]
+mode = "sim"
+
+[clock.sim]
+default_cost = 0.5
+
+[clock.sim.action_costs]
+END_PLANNING = 0.0
