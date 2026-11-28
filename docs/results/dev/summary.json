@@ -1,0 +1,71 @@
+{
+  "arms": {
+    "s": {
+      "games": 20,
+      "ok": 20,
+      "failed": 0,
+      "failed_seeds": [],
+      "mean_placement": 7.95,
+      "placement_ci95": [
+        7.85,
+        8.0
+      ],
+      "placement_sd": 0.22360679774997896,
+      "placement_counts": {
+        "7": 1,
+        "8": 19
+      },
+      "top4_rate": 0.0,
+      "top4_ci95": [
+        0.0,
+        0.16112516018512965
+      ],
+      "win_rate": 0.0,
+      "win_ci95": [
+        0.0,
+        0.16112516018512965
+      ],
+      "mean_lp": -31.6,
+      "cost_per_game_usd": 0,
+      "games_without_price": 0,
+      "tokens_per_game": {},
+      "steps_per_round": 1.0,
+      "timer_cutoffs_per_game": 0,
+      "denied_actions_per_game": 0,
+      "fallbacks_per_game": 0,
+      "plan_versions_per_game": 0,
+      "latency_s": {},
+      "models": [
+        "None/None"
+      ],
+      "resolved_models": {},
+      "prompts_shas": [
+        "None"
+      ],
+      "seeds_not_frozen": [],
+      "placements_by_seed": {
+        "1000": 8,
+        "1001": 8,
+        "1002": 8,
+        "1003": 8,
+        "1004": 8,
+        "1005": 8,
+        "1006": 8,
+        "1007": 7,
+        "1008": 8,
+        "1009": 8,
+        "1010": 8,
+        "1011": 8,
+        "1012": 8,
+        "1013": 8,
+        "1014": 8,
+        "1015": 8,
+        "1016": 8,
+        "1017": 8,
+        "1018": 8,
+        "1019": 8
+      }
+    }
+  },
+  "contrasts": []
+}
