@@ -4,6 +4,62 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-27: Phase 1, step 5 (summarize)
+
+**Branch:** `eval/tracing`
+
+**Done:** added `summarize` to `systft/tracing.py`; `write_result` now fills `summary`. This completes Phase 1's code.
+
+**Decisions:** D-26 (strict counting that never blocks a result; no cost yet). Plan step 5 and Phase 2 step 6 updated.
+
+**Tests:** 3 new, including the hand-written trace the plan asks for. Full suite: 51 passed, `ruff check` clean.
+
+**Exit check:** tests and `ruff` are met. The seed files are committed but not yet merged to main, so merge them before any prompt file exists.
+
+**Left for later:** cost in `summarize` (Phase 2, with `pricing.toml`).
+
+---
+
+## 2026-11-27: Phase 1, step 4 (result.json schema)
+
+**Branch:** `eval/tracing`
+
+**Done:** every result now has every field in `RESULT_FIELDS`. Added `result_meta`, `git_sha` and `prompts_sha` to `systft/tracing.py`. `summary` is `null` until step 5.
+
+**Decisions:** D-25 (how the hashes and model fields are filled). Plan step 4 updated.
+
+**Tests:** 4 new tracing tests, and two older ones now check the full set of fields. Full suite: 48 passed.
+
+---
+
+## 2026-11-27: Phase 1, step 3 (payload conventions)
+
+**Branch:** `eval/tracing`
+
+**Done:** wrote the payload fields into the `systft/tracing.py` docstring, as D-03 asks. No code change.
+
+**Decisions:** D-24 (what each field means when counted; adds `model_call.reason` on retries). Plan step 3 updated.
+
+**Tests:** no new tests; the full suite still passes (44).
+
+**Needs Dev 1:** D-24, since `runner.py` emits most of these events.
+
+---
+
+## 2026-11-27: Phase 1, step 2 (Tracer)
+
+**Branch:** `eval/tracing`
+
+**Done:** added `Tracer` to `systft/tracing.py` and started `tests/test_tracing.py`. `TraceEvent` is unchanged.
+
+**Decisions:** D-23 (reruns keep old files; `meta` argument; a crash always leaves a `failed` result). Plan step 2 updated to match.
+
+**Tests:** 6 new tests pass, including the two-thread and exception tests the plan asks for.
+
+**Needs Dev 1:** `run_game` should wait for the planner thread before the tracer closes, because `emit` raises afterwards (D-23).
+
+---
+
 ## 2026-11-27: Phase 1, step 1 (seed lists)
 
 **Branch:** `eval/tracing`, created from `feature/agents-and-evals` at `1a6b887`.
