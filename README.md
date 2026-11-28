@@ -8,7 +8,7 @@ SysTFT is a multi-agent harness in which two models share one seat of Teamfight 
 - **Jev**, a fast model, is the **executor**. It plays every step of every round: buying, selling, rerolling, leveling and placing units.
 - **Sol**, a reasoning model, is the **planner**. It runs only at key moments and sets the game plan, such as fast 8 or slow roll at level 6, and which composition to play.
 
-The two coordinate through one shared **ledger**. The game runs in the [tft_rl](https://github.com/calebyhan/tft_rl) simulator, which plugs into the harness through an adapter. The harness doesn't depend on TFT, so another environment can use the same interface.
+The two coordinate through one shared **ledger**. The game runs in a copy of the [tft_rl](https://github.com/calebyhan/tft_rl) simulator with its Set 18 data, which plugs into the harness through an adapter. The harness doesn't depend on TFT, so another environment can use the same interface.
 
 **Research question:** under a round timer, does a fast executor paired with a reasoning planner place better, using fewer tokens, than either model filling both roles?
 
@@ -16,7 +16,7 @@ The idea comes from the fast and slow planning split in Wei et al. (2026), *A Su
 
 ```mermaid
 flowchart LR
-    Sim["tft_rl simulator<br/>state with time left, every second"]
+    Sim["Simulator (TFTEnv)<br/>state and seconds_left"]
     Jev["Jev (executor)<br/>every step"]
     Sol["Sol (planner)<br/>at triggers"]
     Ledger[("Ledger<br/>plan, round log, replan flag")]
@@ -50,7 +50,7 @@ The simulator owns the game rules, the round timer, which actions are legal, the
 
 ### How a round runs
 
-1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and any round after Jev raises the replan flag. The augment and carousel rounds come from the engine's config.
+1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and any round after Jev raises the replan flag. The augment and carousel rounds come from the engine's config. On an augment round, Sol makes the pick before it replans.
 2. Jev takes a step using the newest state, including the time left.
 3. Jev repeats until it ends planning or time runs out. If Sol writes a new plan in the meantime, the next step uses it.
 4. The fight plays. Jev adds a line for the round to the ledger and raises the replan flag if the plan calls for it.
@@ -64,7 +64,7 @@ The simulator owns the game rules, the round timer, which actions are legal, the
 | B | Sol | Sol | Does the fast executor help? |
 | C | Jev | Jev | Does the reasoning planner help? |
 
-Every arm plays the same held-out seeds, about 50 games each, and we record placement, top-4 rate, tokens and time. Testing starts with one agent seat against seven scripted ones; the goal is up to eight agent seats in one game.
+Every arm plays the same held-out seeds, about 50 games each, and we record placement, top-4 rate, tokens and time. Testing starts with one agent seat against seven scripted ones; the goal is up to eight agent seats in one game. That needs engine work first: the env times one agent seat, and the match plans the other seats one after another.
 
 Everything runs in the simulator. Nothing sends input to a live TFT client, which would break Riot's terms of service.
 
@@ -94,6 +94,12 @@ info["seconds_left"]          # also env.seconds_left; None without a clock
 
 When time runs out, the round ends. An action sent after the deadline is dropped and reported as `info["late_action"] = True`. The one exception is a required native artifact choice, which still has to be made, just as when the action budget runs out. Only the agent's seat is timed; scripted seats act instantly.
 
+The harness has to handle three things:
+
+- **The timer is checked only when an action arrives.** If both agents are still thinking at the deadline, nothing happens until the next action, which is dropped as late and closes the round. So after the deadline the harness sends one action to end the round.
+- **A pick still pending when time runs out takes the first option.** That applies to augments and carousel offerings, so on augment rounds Sol picks first and replans after.
+- **`SimulatedClock` costs set the action budget.** At the default of 1 second per action and a 30-second round, a round allows about 30 actions, below the engine's cap of 50. Set per-action costs on purpose.
+
 ## Action interface
 
 These are the env calls the tool server's `legal_actions` and `act` tools use.
@@ -114,6 +120,57 @@ python3.12 -m venv .venv
 .venv/bin/python -m pytest                 # adds a full 8-seat game, about 1 minute
 .venv/bin/ruff check .
 ```
+
+## Project structure
+
+The simulator is already in the repo. The rest is the planned layout for the harness.
+
+```
+SysTFT/
+├── README.md
+├── pyproject.toml          # Python 3.12; torch only with the "learned" extra
+├── engine/                 # simulator, copied from tft_rl at bf0ddd3, plus clock.py
+├── rl/                     # TFTEnv, actions, labels and scripted strategies
+├── data/                   # tft_rl's Set 18 data; planning_timer is in config.json
+├── systft/                 # the harness (planned)
+│   ├── agents.py           # one agent loop, configured for Sol or Jev
+│   ├── ledger.py           # plan, decision journal, round log, replan flag
+│   ├── triggers.py         # the rule for when Sol runs
+│   ├── tools.py            # MCP tool server and each agent's tool list
+│   ├── tracing.py          # logs every model call and action
+│   ├── runner.py           # runs one arm over a list of seeds
+│   └── env/
+│       ├── base.py         # the interface every environment implements
+│       ├── tft.py          # adapter around TFTEnv and its clock
+│       └── mock.py         # fake environment for tests
+├── prompts/
+│   ├── sol.md
+│   ├── jev.md
+│   └── cheat_sheet.md      # generated from data/
+├── configs/                # one file per experiment arm
+│   ├── arm_s.toml          # scripted baseline
+│   ├── arm_a.toml          # Sol plans, Jev acts
+│   ├── arm_b.toml          # Sol in both roles
+│   └── arm_c.toml          # Jev in both roles
+├── seeds/
+│   ├── dev.txt             # for prompt work
+│   └── heldout.txt         # final runs only
+├── scripts/
+│   ├── run.py              # run an arm: config file plus seed list
+│   ├── build_cheat_sheet.py
+│   └── analyze.py          # placement, tokens, time and effect size per arm
+├── tests/                  # simulator tests now; harness tests use the mock
+├── runs/                   # one folder per game: trace, ledger, result (gitignored)
+└── docs/                   # design notes; also the GitHub Pages site
+    ├── original-approach.md
+    ├── index.md            # the final writeup
+    └── slides/             # the talk
+```
+
+- **The simulator and the harness stay apart.** `engine/`, `rl/` and `data/` are the simulator, and only `systft/env/tft.py` imports them. To pick up tft_rl fixes, copy those folders again and update the commit noted above.
+- **Arms are config, not code.** An arm file sets each role's model and prompt, which seats are agents, and the clock. A new arm is a new file.
+- **Every run is kept.** Each game writes `runs/<arm>/<seed>/` with `trace.jsonl`, `ledger.md` and `result.json`, failed games included. `runs/` is gitignored because traces get large, so `scripts/analyze.py` writes its summary tables into `docs/`, which is committed.
+- **Held-out seeds are fixed first.** `seeds/heldout.txt` is written before any prompt tuning and used only for final runs.
 
 ## Docs
 
