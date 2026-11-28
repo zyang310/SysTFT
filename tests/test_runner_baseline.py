@@ -180,3 +180,35 @@ def test_report_counts_failures_pairs_by_seed_and_flags_unfrozen_prompts(tmp_pat
     assert contrast["mean_difference"] == pytest.approx(-4.75)
     assert contrast["p_holm"] == contrast["p"] == pytest.approx(2 / 16)
     assert "Prompts differ" in (out / "arm_a.md").read_text()
+
+
+# --- python -m systft ------------------------------------------------------
+
+
+def test_cli_resolves_arms_and_games_and_sets_old_games_aside(tmp_path, monkeypatch):
+    from systft import cli
+
+    assert cli.config_for("a10") == REPO_ROOT / "configs" / "arm_a_min10.toml"
+    with pytest.raises(SystemExit, match="unknown arm"):
+        cli.config_for("z")
+    monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
+    game = tmp_path / "a10" / "arm_a" / "7"
+    game.mkdir(parents=True)
+    (game / "trace.jsonl").write_text("")
+    assert cli.game_dir("a10", "7") == game
+    assert cli.game_dir(str(game), None) == game
+    with pytest.raises(SystemExit, match="no game"):
+        cli.game_dir("a", "7")
+    assert cli.set_aside(game).name == "7.1" and not game.exists()
+
+
+@pytest.mark.slow
+def test_cli_plays_a_scripted_game_end_to_end(tmp_path, monkeypatch, capsys):
+    from systft import cli
+
+    monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
+    assert cli.main(["play", "s", "7"]) == 0
+    assert cli.main(["play", "s", "7", "--again"]) == 0
+    assert cli.main(["list"]) == 0
+    out = capsys.readouterr().out
+    assert "placement" in out and "7.1" in out

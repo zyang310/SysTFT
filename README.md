@@ -72,6 +72,40 @@ Everything runs in the simulator. Nothing sends input to a live TFT client, whic
 
 The simulator and round timer are in place. The harness has shared interfaces, a three-round mock game, scripted agents and an example arm config.
 
+## Playing a game
+
+One command plays games and reads them back. Set up the environment first (see [Simulator](#simulator)), then run from the repository root:
+
+```bash
+source .venv/bin/activate        # once per terminal; or write .venv/bin/python instead of python
+
+python -m systft play s 149905           # scripted baseline: free, about 1.5 minutes
+python -m systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
+python -m systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
+python -m systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
+
+python -m systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
+python -m systft show a 149905 --rounds 3-1 3-2
+python -m systft inspect a 149905        # timing, cost, model latency, how rounds ended
+python -m systft list                    # every game played, with placement and cost
+```
+
+| Arm | Config | What plays the seat |
+|---|---|---|
+| `s` | `configs/arm_s.toml` | the scripted STANDARD strategy, no model calls |
+| `a` | `configs/arm_a.toml` | Sol plans, Jev acts |
+| `a10` | `configs/arm_a_min10.toml` | arm A, with each planning phase held open at least 10 seconds |
+| `b`, `c` | `configs/arm_b.toml`, `configs/arm_c.toml` | Sol in both roles; Jev in both roles |
+
+- **Seeds:** any number works, and the same seed gives the same shops and opponents. Pass several separated by commas, or a seed file such as `seeds/dev.txt`. Held-out seeds are refused for agent arms without `--final`.
+- **Output:** each game is saved in `runs/play/<arm>/arm_<x>/<seed>/` with `trace.jsonl` (every event), `ledger.md` (Sol's plans and a line per round) and `result.json` (placement and cost).
+- **Replaying a seed:** a seed that already has a game is skipped. Add `--again` to play it anyway; the earlier game is kept as `<seed>.1`, `<seed>.2`, and so on.
+- **Repeatability:** agent games vary from run to run even on one seed, because the models' answers vary. Arm S games don't.
+- **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`. Arm S needs none.
+- **Arm S games:** `show` has little to display for them, because the scripted seat records no decisions or board snapshots.
+
+The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
+
 ## Round timer
 
 The game is turn based unless `TFTEnv` gets a clock. A clock gives the agent's planning phase a time limit, set in `data/config.json` under `planning_timer`. The default is 30 seconds and is flagged unverified, because no Set 18 source gives the real figure.
@@ -139,6 +173,7 @@ SysTFT/
 │   ├── tools.py            # MCP tool server and each agent's tool list
 │   ├── tracing.py          # logs every model call and action
 │   ├── runner.py           # runs one arm over a list of seeds
+│   ├── cli.py              # python -m systft: play, show, inspect, list
 │   └── env/
 │       ├── base.py         # the interface every environment implements
 │       ├── tft.py          # adapter around TFTEnv and its clock
@@ -157,6 +192,8 @@ SysTFT/
 │   └── heldout.txt         # final runs only
 ├── scripts/
 │   ├── run.py              # run an arm: config file plus seed list
+│   ├── show_game.py        # one game round by round
+│   ├── inspect_game.py     # one game's timing, cost and round endings
 │   ├── build_cheat_sheet.py
 │   └── analyze.py          # placement, tokens, time and effect size per arm
 ├── tests/                  # simulator tests now; harness tests use the mock
