@@ -20,7 +20,8 @@ from engine.traits import trait_counts
 from engine.unit import UnitInstance
 from rl.action import SPRYKIN_RIDER_MODES, Action, ActionKind
 from rl.env import DEFAULT_MAX_ACTIONS_PER_ROUND, TFTEnv
-from rl.opponents import _field_choice, _strength
+from rl.evaluate import scripted_policy
+from rl.opponents import STANDARD, _field_choice, _strength
 from systft.env.base import ActResult, GameState, LegalAction, Offer, OfferChoice
 
 ClockMode = Literal["wall", "wall-paused", "sim"]
@@ -39,6 +40,7 @@ class TftEnvironment:
         action_costs: Mapping[str, float] | None = None,
         data: GameData | None = None,
         agent_seat: int = 0,
+        agent_strategy: str | None = None,
     ) -> None:
         if clock_mode not in ("wall", "wall-paused", "sim"):
             raise ValueError(f"unknown clock mode {clock_mode!r}")
@@ -50,9 +52,15 @@ class TftEnvironment:
                 clock = WallClock()
         if clock_mode == "wall-paused" and not isinstance(clock, WallClock):
             raise ValueError("wall-paused requires a WallClock")
+        if agent_strategy not in (None, "STANDARD"):
+            raise ValueError(f"unknown scripted seat strategy {agent_strategy!r}")
         self.clock = clock
         self.clock_mode = clock_mode
         self._env = TFTEnv(data, agent_seat=agent_seat, clock=clock)
+        self._scripted_policy = None
+        if agent_strategy == "STANDARD":
+            self._scripted_policy = scripted_policy(self._env, econ=STANDARD)
+            self._env.register_external_policy(self._scripted_policy)
         self._auto_place_index = self._env.action_space_helper.n
         self._clock_lock = RLock()
         self._clock_epoch = 0
@@ -70,11 +78,19 @@ class TftEnvironment:
         sim = clock.get("sim", {})
         return cls(
             agent_seat=seats[0],
+            agent_strategy=config.get("agent_strategy"),
             clock_mode=clock.get("mode", "wall"),
             default_cost=sim.get("default_cost", 0.5),
             action_costs=sim.get("action_costs"),
             data=data,
         )
+
+    def scripted_action(self) -> int:
+        """Choose an action for the configured scripted seat."""
+        if self._scripted_policy is None:
+            raise RuntimeError("no scripted seat strategy configured")
+        # scripted_policy reads the player directly and only uses the mask.
+        return int(self._scripted_policy(None, self._env.action_mask()))
 
     @contextmanager
     def pause_for_model(self) -> Iterator[None]:

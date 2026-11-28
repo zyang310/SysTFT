@@ -14,10 +14,10 @@ model_call  one per API attempt
         "rate_limited" or "error" (failed, gave up), or "fallback"
         (a marker that a reply was given up on; not an API attempt)
     reason, on "retry" only: "rate_limited", "overloaded" or "server"
-action      one per executor step (one env.act batch); picks are "pick"
+action      one per executor step; picks are "pick"
     indices, applied, dropped
-    status: "applied", "denied" or "late"
-plan        version, based_on_round, late
+    status: "applied", "denied", "late", "timeout", "empty" or "error"
+plan        version, based_on_round, late for written plans; otherwise status
 pick        offer_kind, choice (the action index), defaulted
 trigger     reason, skipped
 timeout     closed_by_harness
@@ -217,6 +217,8 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
             elif kind == "pick":
                 counts["picks_defaulted"] += bool(payload["defaulted"])
             elif kind == "plan":
+                if payload.get("status") in ("abandoned", "error", "unchanged"):
+                    continue
                 plan_versions.add(payload["version"])
                 counts["late_plans"] += bool(payload["late"])
             elif kind == "trigger":

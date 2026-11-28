@@ -170,3 +170,32 @@ def test_mock_replays_seed_and_spends_gold():
     after = env.state()
     assert after["gold"] == before["gold"] - before["shop"][0]["cost"]
     assert after["bench"][0]["name"] == before["shop"][0]["name"]
+
+
+def test_scripted_seat_uses_standard_policy(monkeypatch):
+    from rl.opponents import STANDARD
+
+    chosen = []
+
+    def policy(env, *, econ):
+        assert econ is STANDARD
+
+        def choose(obs, mask):
+            assert mask[env.action_space_helper.end_index]
+            chosen.append(env.agent_seat)
+            return env.action_space_helper.end_index
+
+        return choose
+
+    monkeypatch.setattr("systft.env.tft.scripted_policy", policy, raising=False)
+    env = TftEnvironment.from_arm_config(
+        {
+            "agent_seats": [2],
+            "agent_strategy": "STANDARD",
+            "clock": {"mode": "sim"},
+        }
+    )
+    env.reset(5)
+    index = env.scripted_action()
+    assert chosen == [2]
+    assert env.act([index]).phase_ended

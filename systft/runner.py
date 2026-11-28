@@ -53,7 +53,7 @@ def run_game(
     try:
         return game.play(seed)
     finally:
-        game.pool.shutdown(wait=False, cancel_futures=True)
+        game.pool.shutdown(wait=True, cancel_futures=True)
 
 
 class _Game:
@@ -83,16 +83,17 @@ class _Game:
         rounds = 0
         placement = None
         while not self.env.done:
-            result, replan = self.play_round(state)
+            result = self.play_round(state)
             rounds += 1
             placement = result.placement
             state = self.env.state()
             self.collect_plan(state)
-            self.complete_round(state, finished_round=self.round_id, replan=replan)
+            self.complete_round(state, finished_round=self.round_id)
             state = self.env.state()
         self.collect_plan(state)
         if self.plan_call is not None:
-            round_id, _ = self.plan_call
+            round_id, future = self.plan_call
+            future.result()
             self.emit(
                 state, "plan", "planner", {"status": "abandoned"}, round_id=round_id
             )
@@ -100,7 +101,7 @@ class _Game:
             raise RuntimeError("the environment ended without a placement")
         return GameResult(self.game_id, seed, placement, rounds)
 
-    def play_round(self, state: GameState) -> tuple[ActResult, str | None]:
+    def play_round(self, state: GameState) -> ActResult:
         self.round_id = state["round"]
         self.collect_plan(state)
         result = (
@@ -110,10 +111,9 @@ class _Game:
         )
         if result is not None and result.phase_ended:
             self.trigger(state, phase_ended=True)
-            return result, None
+            return result
 
         self.trigger(self.env.state())
-        replan = None
         for _ in range(min(MAX_EXECUTOR_STEPS, state["actions_left"])):
             state = self.env.state()
             self.collect_plan(state)
@@ -139,7 +139,7 @@ class _Game:
                     self.env.state(),
                     "action",
                     "executor",
-                    {"status": "timeout", "actions": []},
+                    {"status": "timeout", "indices": [], "applied": 0, "dropped": []},
                 )
                 break
             step, self.step_call = self.step_call, None
@@ -150,16 +150,24 @@ class _Game:
                     state,
                     "action",
                     "executor",
-                    {"status": "error", "error": str(error)},
+                    {
+                        "status": "error",
+                        "error": str(error),
+                        "indices": [],
+                        "applied": 0,
+                        "dropped": [],
+                    },
                 )
                 raise
-            replan = decision.replan or replan
+            if decision.replan:
+                self.ledger.flag_replan(decision.replan)
+                self.trigger(self.env.state(), mid_round=True)
             if not decision.actions:
                 self.emit(
                     self.env.state(),
                     "action",
                     "executor",
-                    {"status": "empty", "actions": []},
+                    {"status": "empty", "indices": [], "applied": 0, "dropped": []},
                 )
                 continue
 
@@ -168,14 +176,27 @@ class _Game:
                 state,
                 "action",
                 "executor",
-                {"actions": decision.actions, **asdict(result)},
+                {
+                    "indices": decision.actions,
+                    "status": "late"
+                    if result.late
+                    else "denied"
+                    if result.illegal
+                    else "applied",
+                    **asdict(result),
+                },
             )
             if result.late:
-                self.emit(state, "timeout", None, {"source": "action"})
+                self.emit(
+                    state,
+                    "timeout",
+                    None,
+                    {"source": "action", "closed_by_harness": False},
+                )
             if result.phase_ended or result.game_over:
-                return result, replan
+                return result
 
-        return self.finish_round(), replan
+        return self.finish_round()
 
     def pick(self, state: GameState, offer: Offer) -> ActResult:
         legal = {choice.index for choice in offer.choices}
@@ -190,8 +211,8 @@ class _Game:
                 "pick",
                 "planner",
                 {
-                    "kind": offer.kind,
-                    "index": first,
+                    "offer_kind": offer.kind,
+                    "choice": first,
                     "defaulted": True,
                     "reason": "timeout",
                 },
@@ -205,15 +226,21 @@ class _Game:
                 state,
                 "pick",
                 "planner",
-                {"kind": offer.kind, "status": "error", "error": str(error)},
+                {
+                    "offer_kind": offer.kind,
+                    "choice": None,
+                    "defaulted": False,
+                    "status": "error",
+                    "error": str(error),
+                },
             )
             raise
         valid = index in legal
         result = self.env.act([index if valid else first])
         defaulted = not valid or result.late
         payload = {
-            "kind": offer.kind,
-            "index": first if defaulted else index,
+            "offer_kind": offer.kind,
+            "choice": first if defaulted else index,
             "defaulted": defaulted,
             **asdict(result),
         }
@@ -221,12 +248,20 @@ class _Game:
             payload["reason"] = "timeout" if result.late else "invalid_index"
         self.emit(state, "pick", "planner", payload)
         if result.late:
-            self.emit(state, "timeout", None, {"source": "pick"})
+            self.emit(
+                state, "timeout", None, {"source": "pick", "closed_by_harness": False}
+            )
         return result
 
-    def trigger(self, state: GameState, *, phase_ended: bool = False) -> None:
+    def trigger(
+        self, state: GameState, *, phase_ended: bool = False, mid_round: bool = False
+    ) -> None:
         replan = self.ledger.replan
-        reasons = self.triggers.reasons(state["round"], replan)
+        reasons = (
+            (["replan"] if replan else [])
+            if mid_round
+            else self.triggers.reasons(state["round"], replan)
+        )
         if not reasons:
             return
         self.collect_plan(self.env.state())
@@ -276,6 +311,7 @@ class _Game:
                 {"status": "error", "error": str(error)},
                 round_id=based_on,
             )
+            raise
         else:
             self.emit(
                 state,
@@ -293,7 +329,12 @@ class _Game:
         state = self.env.state()
         timed_out = self.expired(state)
         if timed_out:
-            self.emit(state, "timeout", None, {"source": "deadline"})
+            self.emit(
+                state,
+                "timeout",
+                None,
+                {"source": "deadline", "closed_by_harness": True},
+            )
         # A required native artifact choice can still be pending at timeout.
         # Resolve that choice and keep closing the same phase until it ends.
         for _ in range(MAX_EXECUTOR_STEPS):
@@ -311,7 +352,12 @@ class _Game:
             result = self.env.close_round() if end is None else self.env.act([end])
             if result.phase_ended or result.game_over:
                 if result.late and not timed_out:
-                    self.emit(state, "timeout", None, {"source": "deadline"})
+                    self.emit(
+                        state,
+                        "timeout",
+                        None,
+                        {"source": "deadline", "closed_by_harness": True},
+                    )
                 return result
             if result.illegal:
                 raise RuntimeError(f"could not close planning in round {self.round_id}")
@@ -319,9 +365,7 @@ class _Game:
             f"could not resolve mandatory choices in round {self.round_id}"
         )
 
-    def complete_round(
-        self, state: GameState, finished_round: str, replan: str | None
-    ) -> None:
+    def complete_round(self, state: GameState, finished_round: str) -> None:
         line_state = {**state, "round": finished_round}
         call = self.submit(self.executor.round_line, line_state)
         if self.env.done or self.ready(call):
@@ -330,8 +374,6 @@ class _Game:
             call.cancel()
             line = f"HP {state['hp']} · Gold {state['gold']} · Level {state['level']}"
         self.ledger.append_round(finished_round, line)
-        if replan:
-            self.ledger.flag_replan(replan)
 
     def ready(self, future: Future) -> bool:
         while True:
