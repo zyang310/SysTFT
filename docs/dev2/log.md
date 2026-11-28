@@ -4,6 +4,23 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Phase 6 check run (arm A on 10 dev and 10 random seeds)
+
+**Branch:** `eval/runner-baseline`, at `13ed492` (gold fix and meta snapshot). Arm A under `wall`, 6 workers. Arm S on the same seeds for comparison: the dev seeds come from the Phase 3 runs, and the random seeds were run here. Seed files: `seeds/check-dev.txt` (1010 to 1019, not used in tuning) and `seeds/check-random.txt` (10 random seeds outside both lists). Runs are in `runs/check/`.
+
+| | Arm A | Arm S | A - S | Top 4, A / S | Wins, A / S | Seeds where A is better / same / worse | Rounds survived, A / S |
+|---|---|---|---|---|---|---|---|
+| Dev 1010 to 1019 | 8, 8, 2, 8, 1, 2, 7, 6, 1, 8 (mean 5.1) | all 8th (mean 8.0) | -2.9 | 4 / 0 | 2 / 0 | 6 / 4 / 0 | 28.0 / 22.6 |
+| Random | 8, 8, 1, 4, 8, 7, 1, 4, 5, 1 (mean 4.7) | mean 7.6 | -2.9 | 5 / 0 | 3 / 0 | 7 / 3 / 0 | 28.1 / 23.8 |
+| All 20 | mean 4.90 | mean 7.80 | **-2.90 (95% CI -4.15 to -1.65)** | 9 / 0 | 5 / 0 | 13 / 7 / 0 | |
+
+- Arm A was never worse than arm S on any seed. Every tie was at 8th.
+- No game failed, and there were no fallbacks. Cost was $4.15, about $0.21 per game.
+- The CI is a paired bootstrap over 20 seeds. These seeds aren't the held-out set, so this is a dev-time check, not the result.
+- Arm A's placements are bimodal: 8th in 8 of 20 games, and top 4 in 9 of 20.
+
+---
+
 ## 2026-11-28: Phase 6, tuning rounds 3 and 4 (gold fix; meta snapshot)
 
 **Branch:** `eval/runner-baseline`. Arm A, `wall` clock. Seeds: dev 1000 to 1004, plus 188266 (a random seed outside both lists). Runs are in `runs/test-random/`, `runs/tune3/` and `runs/tune4/`.
