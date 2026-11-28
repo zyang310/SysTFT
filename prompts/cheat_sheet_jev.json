@@ -534,6 +534,7 @@
   },
   {
    "cost": 5,
+   "coverage": "Partial in the earlier migration audit cited by the split plan. Its base ability passes the pinned revision's check. Native client fidelity remains outside that check.",
    "name": "Elder Dragon",
    "role": "Fighter",
    "traits": [
@@ -595,6 +596,7 @@
    ]
   }
  ],
+ "coverage_source": "tft_rl bf0ddd3 Set 18 migration coverage check",
  "economy": {
   "interest": "1 gold per 10 gold held, up to 5",
   "max_level": 10,
@@ -1097,7 +1099,9 @@
   "Lucky Item Chest: when a chest is offered, actions labelled 'Take <item> from the Lucky Item Chest' pick its reward. The choice is required before planning can end.",
   "Elderwood: Elderwood plants sit on the board; actions labelled 'Move Elderwood <plant> from (q,r) to (q,r)' reposition them.",
   "AUTO_PLACE fills the board from the bench with the strongest units, using the engine's placement rules. Prefer it to hand placement.",
-  "Placing a unit by hand is two actions: 'Select' the unit, then 'Place' it."
+  "Placing a unit by hand is two actions: 'Select' the unit, then 'Place' it.",
+  "Level 11. The simulator configuration caps natural leveling at 10.",
+  "Summons and native PvE. Simulator coverage remains incomplete."
  ],
  "shop_odds": {
   "1": {
@@ -1219,6 +1223,7 @@
     9,
     11
    ],
+   "coverage": "After-combat upgrade eligibility, natural shop generation, some upgraded variants, and 11-unit overflow remain incomplete.",
    "modelled": true,
    "name": "Blossom"
   },
@@ -1226,6 +1231,7 @@
    "breakpoints": [
     1
    ],
+   "coverage": "Armory and owned orbs work. Some combat trackers, gold pickup timing, and orb placement remain qualified.",
    "modelled": true,
    "name": "Bounty Seeker"
   },
@@ -1252,6 +1258,7 @@
     5,
     7
    ],
+   "coverage": "Cashouts and Lucky Item Chests work. Some summon deaths and client chest timing remain qualified.",
    "modelled": true,
    "name": "Coven"
   },
@@ -1272,6 +1279,7 @@
     9,
     11
    ],
+   "coverage": "Plant placement and Protector spawning work. Client drag collision and jump movement remain qualified.",
    "modelled": true,
    "name": "Elderwood"
   },
@@ -1311,6 +1319,7 @@
    "breakpoints": [
     1
    ],
+   "coverage": "Clone placement is implemented. Clone state inheritance, slot ordering, and intermediate planning refresh remain qualified.",
    "modelled": true,
    "name": "Greenfather"
   },
@@ -1382,6 +1391,7 @@
     2,
     4
    ],
+   "coverage": "Blessing slots and Phoenix component orb work. Armory sequencing, orb placement, and Turtle first-tick behavior remain qualified.",
    "modelled": true,
    "name": "Primal"
   },
@@ -1419,6 +1429,7 @@
     1,
     2
    ],
+   "coverage": "Both champion effects and the dual-provider tier work. Native offer generation remains open.",
    "modelled": true,
    "name": "Rival"
   },

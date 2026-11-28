@@ -25,22 +25,18 @@ ROUNDS = ("2-1", "3-2", "4-2", "5-1")
 
 def sample(seed: int) -> dict[str, dict]:
     logging.getLogger("engine.loader").setLevel(logging.ERROR)
-    from rl.evaluate import scripted_policy  # TEMPORARY, as in run.py (D-17)
-    from rl.opponents import STRATEGIES
     from systft.env.tft import TftEnvironment
 
-    env = TftEnvironment(clock_mode="sim")
-    raw = env._env
-    obs, _ = raw.reset(seed=seed)
-    policy = scripted_policy(raw, econ=STRATEGIES["standard"])
+    env = TftEnvironment(clock_mode="sim", agent_strategy="STANDARD")
+    state = env.reset(seed)
     samples: dict[str, dict] = {}
-    terminated = False
-    while not terminated and len(samples) < len(ROUNDS):
-        round_id = str(raw.match.round_id)
+    while not env.done and len(samples) < len(ROUNDS):
+        round_id = state["round"]
         if round_id in ROUNDS and round_id not in samples and not env.offers():
             state, legal = env.state(), env.legal_actions()
             samples[round_id] = {"state": state, "legal": legal}
-        obs, _, terminated, _, _ = raw.step(policy(obs, raw.action_mask()))
+        env.act([env.scripted_action()])
+        state = env.state()
     return samples
 
 

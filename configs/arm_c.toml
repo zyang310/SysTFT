@@ -5,14 +5,14 @@ agent_seats = [0]
 # Arms differ only in each role's block of model settings (D-08).
 # Prompt paths are relative to the repository root.
 [planner]
-prompt = "prompts/planner.md"
+prompt = "prompts/sol.md"
 provider = "typesafe"
 model = "jev-1.14.0"
 timeout_s = 3
 max_retries = 1
 
 [executor]
-prompt = "prompts/executor.md"
+prompt = "prompts/jev.md"
 provider = "typesafe"
 model = "jev-1.14.0"
 timeout_s = 3

@@ -14,6 +14,7 @@ model_call  one per API attempt
         "rate_limited" or "error" (failed, gave up), or "fallback"
         (a marker that a reply was given up on; not an API attempt)
     reason, on "retry" only: "rate_limited", "overloaded" or "server"
+    "validation_retry" records a reply rejected locally before a second call.
 action      one per executor step (one env.act batch); picks are "pick"
     D-24 form: indices, applied, dropped, status "applied", "denied" or "late".
     runner.py form (D-40): actions plus the ActResult fields (applied,
@@ -204,6 +205,9 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
             if kind == "model_call":
                 if payload["outcome"] == "fallback":
                     counts["fallbacks"] += 1
+                    continue
+                if payload["outcome"] == "validation_retry":
+                    counts["retries"] += 1
                     continue
                 role = payload["role"]
                 model_calls[role] += 1
