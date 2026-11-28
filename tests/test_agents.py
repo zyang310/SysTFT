@@ -145,7 +145,9 @@ def test_decision_executor_turns_the_choice_into_one_action():
     )
     assert executor.step(STATE, LEGAL, "ledger") == StepDecision([3], None)
     state, questions = client.calls[0]
-    assert questions["action"]["criteria"] == {str(i): label for i, label in LEGAL}
+    criteria = questions["action"]["criteria"]
+    assert list(criteria) == [str(i) for i, _ in LEGAL]
+    assert all(criteria[str(i)].startswith(label) for i, label in LEGAL)
     assert state["plan"]["replan_if"] == PLAN.replan_if and state["state"] == STATE
     assert questions["replan_1"]["type"] == "noul"
     (decision,) = [e for e in tracer.events if e.kind == "decision"]
@@ -546,3 +548,71 @@ def test_a_recorded_step_replays_without_the_network(tmp_path, fake_keys):
     assert executor("replay").step(STATE, LEGAL, "x") == recorded
     with pytest.raises(models.ReplayMiss):
         executor("replay").step({**STATE, "gold": 31}, LEGAL, "x")
+
+
+# --- option notes (Phase 6, D-48) -------------------------------------------
+
+NOTE_STATE = {
+    "round": "3-2",
+    "gold": 31,
+    "level": 5,
+    "bench": [{"name": "Ashe"}, {"name": "Ashe"}, None],
+    "board": [{"name": "Rakan"}],
+}
+NOTE_LEGAL = [
+    (0, "Buy Ashe (1g) from shop slot 0"),
+    (1, "Buy Ornn (2g) from shop slot 1"),
+    (2, "Buy 4 XP (4g)"),
+    (3, "Reroll shop (2g)"),
+    (4, "Sell Ashe* from bench 0"),
+    (5, "Select Rakan on board (1,1) to move it"),
+    (6, "AUTO_PLACE"),
+    (7, "End planning"),
+    (8, "Equip Sword on Ashe at bench 1"),
+]
+
+
+def test_option_notes_come_from_the_plan_and_state():
+    plan = dataclasses.replace(
+        PLAN, level_targets={"3-2": 6, "4-1": 7}, roll_floors={"3-2": 30}
+    )
+    notes = agents.annotations(NOTE_LEGAL, NOTE_STATE, plan)
+    assert notes[0] == "target unit; you own 2: a third makes a 2-star"
+    assert notes[1] == "drops below 30g, losing 1 interest"
+    assert notes[2].startswith("needed: behind plan, level 6 wanted by now")
+    assert (
+        notes[3].startswith("within") is False
+        and "breaks the plan's 30g roll floor" in notes[3]
+    )
+    assert notes[4] == "target unit: keep it"
+    assert notes[5].startswith("manual move")
+    assert notes[6] == "board has 1 units at level 5: open slots"
+    assert notes[7] == (
+        "still to do: 1 affordable buy(s) of target or owned units, "
+        "4 open board slot(s), behind the level plan"
+    )
+    assert notes[8] == "on the carry"
+
+
+def test_option_notes_before_rolling_starts_and_without_a_plan():
+    plan = dataclasses.replace(PLAN, roll_floors={"4-1": 30}, level_targets={"4-1": 7})
+    notes = agents.annotations(NOTE_LEGAL, NOTE_STATE, plan)
+    assert notes[3].startswith("plan says save gold")
+    assert notes[2].startswith("not needed yet: plan wants level 7 by 4-1")
+    nothing = agents.annotations(
+        [(7, "End planning")], {**NOTE_STATE, "bench": []}, plan
+    )
+    assert nothing[7] == "nothing left in the plan; 31g saved"
+    bare = agents.annotations(NOTE_LEGAL, NOTE_STATE, None)
+    assert bare[0] == "you own 2: a third makes a 2-star"
+    assert 4 not in bare
+
+
+def test_jev_sees_the_notes_in_its_criteria():
+    executor, client = _executor(
+        lambda q: {"action": choice("7"), "replan_0": noul(0), "replan_1": noul(0)}
+    )
+    executor.step(NOTE_STATE, NOTE_LEGAL, "ledger")
+    criteria = client.calls[0][1]["action"]["criteria"]
+    assert criteria["0"].startswith("Buy Ashe (1g) from shop slot 0 (target unit")
+    assert criteria["5"].endswith("(manual move; AUTO_PLACE is usually better)")
