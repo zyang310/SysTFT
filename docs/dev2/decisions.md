@@ -463,3 +463,18 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Options:** raise on an unpriced model (D-26's rule for bad events).
 - **Why:** a missing price is a gap in our table, not a bad trace, and shouldn't blank the counts. The prices are in the traces' terms, so `analyze.py` can price them again (D-06).
 - **Cost:** these are the vendors' list prices ([GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol.md), [Jev](https://docs.typesafe.ai/models)). What UNC's gateway bills isn't known, so say in the writeup that cost is at list price.
+
+### D-40 `summarize` reads `runner.py`'s own payloads
+**Status:** decided (Phase 3, setup)
+
+- **Problem:** Dev 1's `runner.py` writes different payload fields from D-24's. For example, an applied batch has no `status`, a pick has `index` rather than `choice`, and some plans and picks have no `version` or `defaulted`. `summarize` is strict (D-26), so every real game's summary would have been an error.
+- **Choice:** `summarize` reads both shapes:
+  - An `action` with no `status` but with `applied` is an applied batch.
+  - `late` in the payload marks a timer cutoff.
+  - `timeout`, `error` and `empty` statuses are counted, as executor timeouts and errors.
+  - A pick with `status: error` is a pick error.
+  - Plans marked `abandoned` or `error` are counted apart from written ones.
+  - An unknown status still raises.
+- **Options:** ask Dev 1 to emit D-24's fields.
+- **Why:** `runner.py` is the code that actually runs. Adapting the reader is a few lines in a Dev 2 file and keeps strictness for what it doesn't know. Asking Dev 1 would block Phase 3.
+- **Cost:** `summarize` has two shapes to keep working. A test runs the real loop on the mock environment, so a change on Dev 1's side shows up as a failing test. See `dev1-differences.md` item 1.

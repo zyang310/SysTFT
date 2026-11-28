@@ -229,6 +229,11 @@ EXPECTED_SUMMARY = {
     "plan_versions": 2,
     "late_plans": 1,
     "planner_calls_skipped": 1,
+    "executor_timeouts": 0,
+    "executor_errors": 0,
+    "pick_errors": 0,
+    "plans_abandoned": 0,
+    "plans_error": 0,
 }
 
 
@@ -308,3 +313,30 @@ def test_summary_prices_each_role(tmp_path):
     summary = _result(tmp_path)["summary"]
     assert summary["cost_usd"] == {"planner": 0.003, "executor": 0.000084}
     assert summary["tokens"]["planner"]["tokens_reasoning"] == 40
+
+
+def test_summary_reads_the_round_loops_own_events(tmp_path):
+    # Dev 1's runner.py writes its own payload shapes (D-40); summarize must
+    # count a real game's trace, not give an error.
+    from systft.agents import ScriptedExecutor, ScriptedPlanner, StepDecision
+    from systft.env.mock import MockEnvironment
+    from systft.ledger import Ledger, Plan
+    from systft.runner import run_game
+
+    plan = Plan(1, "1-1", {}, {}, [], None, [], [], "")
+    with Tracer(tmp_path, "mock") as tracer:
+        result = run_game(
+            MockEnvironment(),
+            ScriptedPlanner(plan, pick_index=1),
+            ScriptedExecutor(StepDecision([0]), "line"),
+            Ledger(),
+            tracer,
+            seed=0,
+        )
+        tracer.write_result({"status": "ok", "placement": result.placement})
+
+    summary = _result(tmp_path)["summary"]
+    assert "error" not in summary
+    assert sum(summary["steps_per_round"].values()) >= 2
+    assert summary["plan_versions"] >= 1
+    assert summary["picks_defaulted"] == 0
