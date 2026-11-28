@@ -4,6 +4,21 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Phase 6, 10-second minimum round test (D-51 experiment)
+
+**Change:** `min_round_s = 10` (`configs/arm_a_min10.toml`). Jev's END_PLANNING is held until the planning phase has been open 10 s, and Jev decides again if Sol's plan lands meanwhile. **Seeds:** 1013 (dev) and 149905 (random), both 8th in the check run. Runs are in `runs/check10/`. A 20-seed run was started and stopped before any game finished.
+
+| Seed | Placement (before → 10 s) | Rounds | HP at 4-1 | Plans written | Plan lag in rounds | Stage 2 wall time | Cost |
+|---|---|---|---|---|---|---|---|
+| 1013 | 8 → 8 | 22 → 25 | 25 → 38 | 6 → 10 | first plan 6 → 1; then 0 to 1 | 0.2 → 1.4 min | $0.15 → $0.22 |
+| 149905 | 8 → 8 | 20 → 22 | 17 → 30 | 4 → 7 | 3, 3, 4, 1 → all 1 | 0.5 → 1.4 min | $0.11 → $0.19 |
+
+- Plans now arrive one round after they are asked for, instead of 3 to 6 rounds later, and Sol is skipped less often.
+- Both seeds still placed 8th but lasted 2 to 3 rounds longer, with 13 more HP at 4-1. Two games can't show whether placement improves.
+- Games take about 5 minutes instead of 2 to 4, and cost about 60% more ($0.19 to $0.22), because there are more plans and more Jev decisions.
+
+---
+
 ## 2026-11-28: Phase 6 check run (arm A on 10 dev and 10 random seeds)
 
 **Branch:** `eval/runner-baseline`, at `13ed492` (gold fix and meta snapshot). Arm A under `wall`, 6 workers. Arm S on the same seeds for comparison: the dev seeds come from the Phase 3 runs, and the random seeds were run here. Seed files: `seeds/check-dev.txt` (1010 to 1019, not used in tuning) and `seeds/check-random.txt` (10 random seeds outside both lists). Runs are in `runs/check/`.
