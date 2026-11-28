@@ -62,6 +62,7 @@ DAMAGE_MANA_BASES: frozenset[str] = frozenset({"hp_lost", "after_resists"})
 ITEM_STAT_KEYS: frozenset[str] = frozenset(
     {
         "health",
+        "health_multiplier",
         "armor",
         "magic_resist",
         "attack_damage",
@@ -638,8 +639,8 @@ class GameConfig:
     round_structure: RoundStructure
     augments: AugmentSchedule = field(default_factory=AugmentSchedule)
     realm: RealmSchedule = field(default_factory=RealmSchedule)
-    planning_timer: PlanningTimer = field(default_factory=PlanningTimer)
     unverified: tuple[str, ...] = ()
+    planning_timer: PlanningTimer = field(default_factory=PlanningTimer)
 
     def board_size_for_level(self, level: int) -> int:
         """Units fieldable at ``level`` -- in TFT this equals the level."""

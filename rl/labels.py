@@ -35,6 +35,13 @@ def describe_action(env: "TFTEnv", index: int) -> str:
     player = env.player
     config = env.config
     match action.kind:
+        case ActionKind.BUY_WISP:
+            offer = player.wisp_state.offer
+            if offer is None:
+                return "Buy Wisp"
+            wisp = env.data.wisps[offer.definition_id]
+            variant = "" if offer.variant == "base" else f"{offer.variant.title()} "
+            return f"Buy {variant}{wisp.display_name} Wisp ({wisp.price_gold}g)"
         case ActionKind.BUY:
             champion_id = player.shop.slots[action.a]
             if champion_id is None:
@@ -73,7 +80,8 @@ def describe_action(env: "TFTEnv", index: int) -> str:
         case ActionKind.REROLL:
             return f"Reroll shop ({config.reroll_cost}g)"
         case ActionKind.BUY_XP:
-            return f"Buy {config.xp_purchase_amount} XP ({config.xp_purchase_gold}g)"
+            gold, xp = player.xp_purchase()
+            return f"Buy {xp} XP ({gold}g)"
         case ActionKind.END_PLANNING:
             return "End planning"
     # Set 18 mechanics (Alpha, Emerald, anvils, Sprykin, artifacts, chests,

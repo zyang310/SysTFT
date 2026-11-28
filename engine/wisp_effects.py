@@ -6,7 +6,13 @@ import math
 from dataclasses import dataclass, fields, replace
 from types import MappingProxyType
 
-from engine.wisp_commerce import paid_history_supported
+from engine.wisp_commerce import (
+    PRISMATIC_PARENTS,
+    PRISMATIC_STANDALONE,
+    UPGRADED_PARENTS,
+    native_shop_rules,
+    paid_history_supported,
+)
 from engine.wisp_rewards import PendingWispEffect, WispCohortMember
 from engine.wisps import _require, _round
 
@@ -31,6 +37,18 @@ _RULES = {
     "cutpurse": ("Timer", "PercentChance", "GoldDrop"),
     "combust": ("maxHealthExplosionDamage",),
     "treetop_archers": ("VolleyFrequencyInSeconds", "PhysicalDamagePerVolley"),
+    "blaze": ("Duration", "BurnPerSecond"),
+    "clone_companion": (),
+    "counterspell": ("ManaIncrease",),
+    "giants_aura": ("DamageAmp", "Health"),
+    "hireling": ("ItemCount", "NumUnits", "StarLevel", "UnitTier"),
+    "hugify": ("Health", "NumUnits"),
+    "hummingbird": ("AttackSpeed", "NumUnits"),
+    "late_bloomer": ("NumUnits", "StarLevel", "UnitTier"),
+    "phantom_armor": ("NumUnits", "Removers"),
+    "tattered_armor": ("Duration", "Reduction"),
+    "truce": ("OpponentGold", "OwnerGold"),
+    "ultra_ascension": ("DamageAmp", "Delay"),
 }
 
 
@@ -83,7 +101,10 @@ def compile_wisp_effect_capabilities(data):
             continue
         kind = d.effect_id.removeprefix("wisp_combat_")
         _require(
-            kind in _RULES and ident == d.id and d.variant == "base",
+            kind in _RULES and ident == d.id and
+            (d.variant == "base" or (d.variant == "prismatic" and (ident in PRISMATIC_PARENTS
+                                          or PRISMATIC_STANDALONE.get(ident) == d.effect_id))
+             or (d.variant == "upgraded" and ident in UPGRADED_PARENTS)),
             "unsupported combat Wisp definition",
         )
         _require(
@@ -92,7 +113,10 @@ def compile_wisp_effect_capabilities(data):
         params = {}
         for key in _RULES[kind]:
             value = _number(
-                d.params[key], key, integral=key in ("NumUnits", "GoldDrop")
+                d.params[key], key, integral=key in (
+                    "NumUnits", "GoldDrop", "ItemCount", "StarLevel", "UnitTier",
+                    "Removers", "OwnerGold", "OpponentGold",
+                ),
             )
             if key in ("DodgeChance", "ChillAmount", "ExecuteThreshold"):
                 _require(value <= 100, "invalid Wisp percent")
@@ -108,11 +132,12 @@ def compile_wisp_effect_capabilities(data):
             type(d.price_gold) is int and d.price_gold >= 0, "invalid combat Wisp price"
         )
         signature = tuple(sorted(params.items()))
+        alias = (d.effect_id, d.variant)
         _require(
-            d.effect_id not in aliases or aliases[d.effect_id] == signature,
+            alias not in aliases or aliases[alias] == signature,
             "combat Wisp aliases imply different transitions",
         )
-        aliases[d.effect_id] = signature
+        aliases[alias] = signature
         result[ident] = WispEffectCapability(
             ident, d.effect_id, MappingProxyType(params), d.price_gold
         )
@@ -132,6 +157,11 @@ class WispEffectState:
     history_known: bool
     pending: PendingWispEffect | None
     next_player_combat: PendingWispEffect | None = None
+    bonus_pending: PendingWispEffect | None = None
+
+    @property
+    def round_purchases(self):
+        return tuple(p for p in (self.pending, self.bonus_pending) if p is not None)
 
 
 def fresh_wisp_effect_state(data):
@@ -148,13 +178,13 @@ def validate_wisp_effect_state(data, state, *, round_id=None):
         "invalid combat Wisp state",
     )
     _require(
-        state.history_known or (state.pending is None and state.next_player_combat is None),
+        state.history_known or not (state.round_purchases or state.next_player_combat),
         "unknown combat Wisp pending history",
     )
     from engine.set18_rival_native import TROPHY_EFFECT
 
-    caps = compile_wisp_effect_capabilities(data) if state.pending or state.next_player_combat else {}
-    for p, player_only in ((state.pending, False), (state.next_player_combat, True)):
+    caps = compile_wisp_effect_capabilities(data) if state.round_purchases or state.next_player_combat else {}
+    for p, player_only in ((state.pending, False), (state.bonus_pending, False), (state.next_player_combat, True)):
         if p is None:
             continue
         _require(
@@ -177,6 +207,16 @@ def validate_wisp_effect_state(data, state, *, round_id=None):
                 p.purchase_round <= current if player_only else p.purchase_round == current,
                 "combat Wisp pending is not current round",
             )
+    if state.bonus_pending is not None:
+        first, second = state.pending, state.bonus_pending
+        _require(
+            native_shop_rules(data) is not None
+            and first is not None
+            and first.purchase_round == second.purchase_round
+            and first.purchase_revision < second.purchase_revision
+            and first.offer_token != second.offer_token,
+            "invalid second combat Wisp identity",
+        )
     return state
 
 
@@ -195,6 +235,8 @@ def wisp_effect_state_to_primitive(data, state):
     result = {"history_known": state.history_known, "pending": dump(state.pending)}
     if any(definition.effect_id == TROPHY_EFFECT for definition in data.wisps.values()):
         result["next_player_combat"] = dump(state.next_player_combat)
+    if state.bonus_pending is not None:
+        result["bonus_pending"] = dump(state.bonus_pending)
     return result
 
 
@@ -202,8 +244,8 @@ def wisp_effect_state_from_primitive(data, raw):
     if raw is None:
         return unknown_wisp_effect_state(data)
     _require(
-        type(raw) is dict and set(raw) in ({"history_known", "pending"},
-                                          {"history_known", "pending", "next_player_combat"}),
+        type(raw) is dict and {"history_known", "pending"} <= raw.keys()
+        and raw.keys() <= {"history_known", "pending", "next_player_combat", "bonus_pending"},
         "invalid combat Wisp fields",
     )
     def load(p):
@@ -215,8 +257,10 @@ def wisp_effect_state_from_primitive(data, raw):
         )
         return PendingWispEffect(**p)
 
-    return validate_wisp_effect_state(data, WispEffectState(raw["history_known"], load(raw["pending"]),
-                                                          load(raw.get("next_player_combat"))))
+    return validate_wisp_effect_state(data, WispEffectState(
+        raw["history_known"], load(raw["pending"]), load(raw.get("next_player_combat")),
+        load(raw.get("bonus_pending")),
+    ))
 
 
 def validate_owned_wisp_effect_facts(player):
@@ -238,6 +282,14 @@ def validate_owned_wisp_effect_facts(player):
         player.shop.revision > p.purchase_revision, "combat Wisp revision not consumed"
     )
     w = player.wisp_state
+    if (second := state.bonus_pending) is not None:
+        _require(
+            player.shop.revision > second.purchase_revision
+            and w.context_known and w.history_known and w.blossom_context_known
+            and w.round_id == p.purchase_round and w.purchases_used == 2
+            and w.purchase_definitions == (p.definition_id, second.definition_id),
+            "second combat Wisp contradicts known Blossom purchases",
+        )
     if w.context_known and w.history_known and w.round_id == p.purchase_round:
         _require(paid_history_supported(player.data, w), "combat Wisp contradicts unused purchase")
     for other in (
@@ -274,7 +326,7 @@ def expire_wisp_effect_state(player, round_id, reason):
         return
     state = validate_wisp_effect_state(player.data, player.wisp_effect_state)
     if state.pending is not None and state.pending.purchase_round <= _round(round_id):
-        state = replace(state, pending=None)
+        state = replace(state, pending=None, bonus_pending=None)
     if state.next_player_combat is not None and (reason == "endgame" or not player.alive):
         state = replace(state, next_player_combat=None)
     player.wisp_effect_state = state
@@ -294,6 +346,11 @@ class WispEffectContext:
     source_role: str
     cohort: tuple
     signature: tuple
+    bonus_pending: PendingWispEffect | None = None
+
+    @property
+    def key(self):
+        return self.side, self.pending
 
 
 def attach_wisp_effect_context(player, units, *, source_role="owner", side=None):
@@ -319,7 +376,7 @@ def attach_wisp_effect_context(player, units, *, source_role="owner", side=None)
         if not u.is_summon
     )
     context = WispEffectContext(
-        player.player_id, side, pending, source_role, cohort, _signature(units)
+        player.player_id, side, pending, source_role, cohort, _signature(units), player.wisp_effect_state.bonus_pending
     )
     return RivalDeployment(
         units,
@@ -386,6 +443,11 @@ class WispEffectIntent:
     kind: str
     pending: PendingWispEffect | None
     cohort: tuple
+    bonus_pending: PendingWispEffect | None = None
+
+    @property
+    def round_purchases(self):
+        return tuple(p for p in (self.pending, self.bonus_pending) if p is not None)
 
 
 @dataclass(frozen=True)
@@ -469,11 +531,12 @@ class WispEffectTracker:
                     "incomplete combat Wisp deployment cohort",
                 )
                 validate_wisp_effect_state(
-                    simulator.data, WispEffectState(True, context.pending)
+                    simulator.data, WispEffectState(True, context.pending, bonus_pending=context.bonus_pending)
                 )
-            self.contexts.append(
-                context if context is not None and context.pending is not None else None
-            )
+                if context.pending is not None:
+                    self.contexts.append(context)
+                    if context.bonus_pending is not None:
+                        self.contexts.append(replace(context, pending=context.bonus_pending, bonus_pending=None))
             if self.caps:
                 self.diagnostics.append(
                     WispEffectDiagnostic(
@@ -486,11 +549,12 @@ class WispEffectTracker:
                         else "owned_effect_context_unavailable",
                     )
                 )
-            self.events[side] = []
-            self.censuses[side] = []
-            self.last[side] = 0
-            self.revenge[side] = 0
-            self.regret[side] = set()
+        for context in self.contexts:
+            self.events[context.key] = []
+            self.censuses[context.key] = []
+            self.last[context.key] = 0
+            self.revenge[context.key] = 0
+            self.regret[context.key] = set()
         self.native = {
             side: {u.uid for u in units if not u.is_summon}
             for side, units in enumerate(incoming)
@@ -530,14 +594,14 @@ class WispEffectTracker:
         event = WispEffectEvent(
             kind,
             self.sim.t,
-            len(self.events[c.side]) + 1,
+            len(self.events[c.key]) + 1,
             source_uid,
             tuple(u.uid for u in targets),
             float(requested),
             float(delivered),
             reason,
         )
-        self.events[c.side].append(event)
+        self.events[c.key].append(event)
         return event
 
     def status(self, c, unit, **kwargs):
@@ -547,6 +611,99 @@ class WispEffectTracker:
         self.sim.apply_status(unit, effect)
         return effect
 
+    def prismatic_start(self, c, kind, params, allies):
+        from engine.resources import ordinary_mana
+        from engine.stats import StatBonuses
+
+        enemies = self.sim.living(1 - c.side)
+        if kind == "counterspell":
+            targets = [unit for unit in enemies if ordinary_mana(unit)]
+            for unit in targets:
+                unit._pending_mana_reave_flat += params["ManaIncrease"]
+            self.event(c, kind, targets, params["ManaIncrease"], params["ManaIncrease"] if targets else 0)
+        elif kind in ("hugify", "hummingbird", "giants_aura", "phantom_armor"):
+            attribute = "attack_speed" if kind == "hummingbird" else "max_health"
+            ranked = sorted(allies, key=lambda unit: (-getattr(unit.derived_stats(), attribute), unit.uid))
+            for unit in ranked[: params.get("NumUnits", 1)]:
+                if kind == "hummingbird":
+                    amount = params["AttackSpeed"]
+                    self.status(c, unit, bonuses=StatBonuses({"attack_speed_pct": amount}))
+                else:
+                    health = unit.derived_stats().max_health
+                    if kind == "phantom_armor":
+                        item = self.sim.data.items["DA_WarmogsArmorRadiant"]
+                        amount = (health + item.stats["health"]) * item.params["NativeItemStats"]["HealthMultiplier"] - health
+                    else:
+                        amount = params["Health"] * health if kind == "giants_aura" else params["Health"]
+                    self.status(c, unit, bonuses=StatBonuses({"health": amount, "damage_amp": params.get("DamageAmp", 0)}))
+                    unit.current_hp += amount
+                self.event(c, kind, (unit,), amount, amount)
+        elif kind == "tattered_armor":
+            for unit in enemies:
+                self.status(c, unit, remaining=params["Duration"], shred_pct=params["Reduction"], sunder_pct=params["Reduction"])
+            self.event(c, kind, enemies, params["Reduction"], params["Reduction"] if enemies else 0)
+        elif kind == "ultra_ascension":
+            def ascend():
+                targets = self.sim.living(c.side)
+                for unit in targets:
+                    self.status(c, unit, bonuses=StatBonuses({"damage_amp": params["DamageAmp"]}))
+                self.event(c, kind, targets, params["DamageAmp"], params["DamageAmp"] if targets else 0)
+            self.sim.schedule_effect(params["Delay"], ascend)
+        elif kind == "blaze":
+            for unit in enemies:
+                self.sim.apply_burn(None, unit, params["BurnPerSecond"], params["Duration"], source_label=self.source(c))
+            self.event(c, kind, enemies, params["BurnPerSecond"], params["BurnPerSecond"] if enemies else 0)
+        elif kind == "truce" and c.source_role == "owner":
+            self.sim.combat_augments.gold[c.side] += params["OwnerGold"]
+            self.sim.combat_augments.gold[1 - c.side] += params["OpponentGold"]
+            self.event(c, kind, requested=params["OwnerGold"], delivered=params["OwnerGold"])
+        elif kind == "clone_companion" and allies:
+            def projected_dps(unit):
+                stats = unit.derived_stats()
+                return stats.attack_speed * stats.attack_damage
+
+            unit = min(allies, key=lambda unit: (-projected_dps(unit), unit.uid))
+            clone = self.sim.summon(unit.champion, c.side, unit.position, star_level=unit.star_level,
+                                    clone_level_source=unit, source_label=self.source(c))
+            self.event(c, kind, (clone,) if clone else (), 1, int(clone is not None), source_uid=unit.uid)
+        elif kind in ("hireling", "late_bloomer"):
+            self.prismatic_summons(c, kind, params)
+
+    def prismatic_summons(self, c, kind, params):
+        from engine.hexgrid import offset_to_axial
+        from engine.set18_lucky_chests import choices_for
+
+        catalog = sorted((self.sim.data.champions[ident] for ident in self.sim.data.pool_champion_ids
+                          if self.sim.data.champions[ident].cost == params["UnitTier"]), key=lambda champ: champ.id)
+        if not catalog:
+            return
+        row = self.sim.board.half_rows - int(c.side == 1)
+        near = offset_to_axial(row, self.sim.board.cols // 2)
+        selected = self.sim.rng.sample(catalog, min(params["NumUnits"], len(catalog)))
+        summoned = []
+        for champion in selected:
+            items = ()
+            if params.get("ItemCount") and self.sim.data.native_lucky_chests:
+                try:
+                    options = choices_for(self.sim.data, "DA_LuckyItemChest", champion.id)
+                except ValueError:
+                    options = ()
+                items = tuple(self.sim.data.items[key] for key in self.sim.rng.sample(
+                    options, min(params["ItemCount"], len(options))
+                ))
+            fourth = params["StarLevel"] == 4
+            unit = self.sim.summon(
+                champion, c.side, near, star_level=min(3, params["StarLevel"]), items=items,
+                source_label=self.source(c),
+                before_admit=(lambda body: setattr(body, "owned_fourth_star", True)) if fourth else None,
+            )
+            if unit is not None:
+                if fourth:
+                    unit.current_hp = unit.derived_stats().max_health
+                    unit._item_health_base = unit.current_hp
+                summoned.append(unit)
+        self.event(c, kind, summoned, params["NumUnits"], len(summoned))
+
     def setup(self):
         self.started = True
         from engine.hexgrid import axial_to_offset, distance
@@ -554,15 +711,15 @@ class WispEffectTracker:
 
         snapshots = {u.uid: u.derived_stats().max_health for u in self.sim.units}
         for c in self.contexts:
-            if c is None:
-                continue
             cap = self.cap(c)
             kind = cap.kind
             p = cap.params
             native = [u for u in self.members(c) if u.alive]
             for u in tuple(self.sim.units):
                 self._register(c, u)
-            if kind == "backrow_star":
+            if c.pending.definition_id in PRISMATIC_STANDALONE:
+                self.prismatic_start(c, kind, p, native)
+            elif kind == "backrow_star":
                 back = self.sim.board.rows - 1 if c.side == 0 else 0
                 eligible = sorted(
                     (u for u in native if axial_to_offset(u.position)[0] == back),
@@ -587,13 +744,13 @@ class WispEffectTracker:
                     self.event(c, kind, reason="no_eligible")
             elif kind == "ironwood":
                 if native:
-                    self.protected[c.side] = min(
+                    self.protected[c.key] = min(
                         native, key=lambda u: (-snapshots[u.uid], u.uid)
                     ).uid
                 self.event(
                     c,
                     kind,
-                    tuple(u for u in native if u.uid == self.protected.get(c.side)),
+                    tuple(u for u in native if u.uid == self.protected.get(c.key)),
                     p["DamageReduction"],
                     p["DamageReduction"] if native else 0,
                     "delivered" if native else "no_eligible",
@@ -655,7 +812,7 @@ class WispEffectTracker:
         # Both sides capture all startup packets after all non-damage effects.
         openings = []
         for c in self.contexts:
-            if c is not None and self.cap(c).kind == "lightning_strike":
+            if self.cap(c).kind == "lightning_strike":
                 openings.append(
                     (
                         c,
@@ -681,7 +838,7 @@ class WispEffectTracker:
     def _register(self, c, unit):
         from engine.stats import StatBonuses
 
-        key = (c.side, unit.uid)
+        key = (c.key, unit.uid)
         if key in self.seen:
             return
         self.seen.add(key)
@@ -761,8 +918,7 @@ class WispEffectTracker:
         if not self.started:
             return
         for c in self.contexts:
-            if c is not None:
-                self._register(c, unit)
+            self._register(c, unit)
         self._sync_revenge()
 
     def _damage(self, c, target, amount, damage_type, kind, source=None):
@@ -796,8 +952,6 @@ class WispEffectTracker:
         if current <= previous:
             return
         for c in self.contexts:
-            if c is None:
-                continue
             cap = self.cap(c)
             p = cap.params
             kind = cap.kind
@@ -808,9 +962,9 @@ class WispEffectTracker:
             if period is None:
                 continue
             bucket = int(current // period)
-            if bucket <= self.last[c.side]:
+            if bucket <= self.last[c.key]:
                 continue
-            self.last[c.side] = bucket
+            self.last[c.key] = bucket
             enemies = sorted(self.sim.targetable(1 - c.side), key=lambda u: u.uid)
             if kind == "tremors":
                 from engine.unit import StatusEffect
@@ -872,7 +1026,7 @@ class WispEffectTracker:
                     for u in sorted(self.members(c), key=lambda u: u.uid)
                     if u.alive
                 )
-                self.censuses[c.side].append(
+                self.censuses[c.key].append(
                     WispEffectCensus(bucket, current, eligible)
                 )
                 self.event(
@@ -888,9 +1042,9 @@ class WispEffectTracker:
         from engine.stats import StatBonuses
 
         for c in self.contexts:
-            if c is None or self.cap(c).kind != "revenge" or self.revenge[c.side] == 0:
+            if self.cap(c).kind != "revenge" or self.revenge[c.key] == 0:
                 continue
-            amount = self.revenge[c.side] * self.cap(c).params["DamageAmp"]
+            amount = self.revenge[c.key] * self.cap(c).params["DamageAmp"]
             for unit in self.members(c):
                 if not unit.alive:
                     continue
@@ -908,14 +1062,12 @@ class WispEffectTracker:
             return
         self.death_ordinal += 1
         for c in self.contexts:
-            if c is None:
-                continue
             cap = self.cap(c)
             p = cap.params
             kind = cap.kind
             members = {m.uid for m in c.cohort}
             if kind == "revenge" and victim.team == c.side:
-                self.revenge[c.side] += 1
+                self.revenge[c.key] += 1
                 self._sync_revenge()
                 targets = tuple(u for u in self.members(c) if u.alive)
                 self.event(
@@ -929,10 +1081,10 @@ class WispEffectTracker:
             elif (
                 kind == "killers_regret"
                 and victim.uid in members
-                and victim.uid not in self.regret[c.side]
-                and len(self.regret[c.side]) < p["NumUnits"]
+                and victim.uid not in self.regret[c.key]
+                and len(self.regret[c.key]) < p["NumUnits"]
             ):
-                self.regret[c.side].add(victim.uid)
+                self.regret[c.key].add(victim.uid)
                 eligible = (
                     killer is not None
                     and killer.alive
@@ -1006,42 +1158,28 @@ class WispEffectTracker:
             or source_label.startswith("wisp_external:")
         ):
             return
-        c = self.contexts[source.team]
-        if c is None or self.cap(c).kind != "killing_frenzy":
+        if source.champion.role != "Fighter":
             return
-        if (
-            source.uid not in {m.uid for m in c.cohort}
-            or source.champion.role != "Fighter"
-        ):
-            return
-        if (
-            target.current_hp / target.derived_stats().max_health
-            < self.cap(c).params["ExecuteThreshold"] / 100
-        ):
-            self.event(
-                c,
-                "execute",
-                (target,),
-                target.current_hp,
-                target.current_hp,
-                source_uid=source.uid,
-            )
-            self.sim._kill(target, source)
+        for c in self.contexts:
+            cap = self.cap(c)
+            if c.side != source.team or cap.kind != "killing_frenzy" or source not in self.members(c):
+                continue
+            if target.current_hp / target.derived_stats().max_health < cap.params["ExecuteThreshold"] / 100:
+                self.event(c, "execute", (target,), target.current_hp, target.current_hp, source_uid=source.uid)
+                self.sim._kill(target, source)
+                return
 
     def outgoing_multiplier(self, source):
         if source is None:
             return 1.0
-        c = self.contexts[1 - source.team]
-        if c is None or self.cap(c).kind != "ironwood":
-            return 1.0
-        protected = self.sim.by_uid.get(self.protected.get(c.side))
-        return (
-            1 - self.cap(c).params["DamageReduction"]
-            if protected is not None
-            and protected.alive
-            and source.target_uid == protected.uid
-            else 1.0
-        )
+        multiplier = 1.0
+        for c in self.contexts:
+            if c.side == source.team or self.cap(c).kind != "ironwood":
+                continue
+            protected = self.sim.by_uid.get(self.protected.get(c.key))
+            if protected is not None and protected.alive and source.target_uid == protected.uid:
+                multiplier *= 1 - self.cap(c).params["DamageReduction"]
+        return multiplier
 
     def dodge(self, target, is_attack):
         if not is_attack:
@@ -1057,11 +1195,10 @@ class WispEffectTracker:
                 c.pending,
                 c.source_role,
                 c.cohort,
-                tuple(self.events[c.side]),
-                tuple(self.censuses[c.side]),
+                tuple(self.events[c.key]),
+                tuple(self.censuses[c.key]),
             )
             for c in self.contexts
-            if c is not None
         )
 
 
@@ -1076,7 +1213,9 @@ def capture_wisp_effect_intent(player, round_id, kind):
         for _, u in sorted(player.board.items())
         if not u.is_summon
     )
-    return WispEffectIntent(player.player_id, _round(round_id), kind, pending, cohort)
+    return WispEffectIntent(
+        player.player_id, _round(round_id), kind, pending, cohort, player.wisp_effect_state.bonus_pending
+    )
 
 
 def _identity(value, minimum=0):
@@ -1163,8 +1302,14 @@ def _validate_effect_result(data, result):
             and f.source_role in ("owner", "ghost_source"),
             "invalid effect fact identity",
         )
-        _require(f.side not in facts, "duplicate effect side")
         validate_wisp_effect_state(data, WispEffectState(True, f.pending))
+        siblings = facts.setdefault(f.side, [])
+        _require(len(siblings) < 2, "too many combat Wisp facts on one side")
+        if siblings:
+            first = siblings[0]
+            validate_wisp_effect_state(data, WispEffectState(True, first.pending, bonus_pending=f.pending))
+            _require(first.owner_id == f.owner_id and first.source_role == f.source_role,
+                     "combat Wisp facts disagree about their owner")
         _require(type(f.cohort) is tuple, "invalid effect cohort")
         cohort = {}
         for m in f.cohort:
@@ -1256,7 +1401,7 @@ def _validate_effect_result(data, result):
                 "invalid actual Cutpurse census",
             )
             last = census.ordinal
-        facts[f.side] = f
+        siblings.append(f)
     return facts
 
 
@@ -1275,30 +1420,44 @@ def deliver_wisp_effect(player, intent, result, side, rng):
     validate_wisp_effect_state(player.data, player.wisp_effect_state)
     _require(
         player.wisp_effect_state.history_known
-        and player.wisp_effect_state.pending == intent.pending,
+        and player.wisp_effect_state.round_purchases == intent.round_purchases,
         "stale effect owned fact",
     )
     if intent.pending is None:
         return None
-    f = facts.get(side)
+    owner_facts = facts.get(side, [])
     _require(
-        f is not None
-        and f.owner_id == player.player_id
-        and f.pending == intent.pending
-        and f.pending.purchase_round == intent.round_id
-        and f.source_role == "owner"
-        and f.cohort == intent.cohort,
+        tuple(f.pending for f in owner_facts) == intent.round_purchases
+        and all(f.owner_id == player.player_id
+                and f.pending.purchase_round == intent.round_id
+                and f.source_role == "owner" and f.cohort == intent.cohort
+                for f in owner_facts),
         "effect result differs from captured actual intent",
     )
-    cap = compile_wisp_effect_capabilities(player.data)[intent.pending.definition_id]
-    player.wisp_effect_state = replace(player.wisp_effect_state, pending=None)
+    player.wisp_effect_state = replace(player.wisp_effect_state, pending=None, bonus_pending=None)
+    caps = compile_wisp_effect_capabilities(player.data)
+    receipts = []
+    failure = None
+    for fact in owner_facts:
+        try:
+            receipt = _deliver_purchase(player, intent, side, fact, caps[fact.pending.definition_id], rng)
+        except Exception as error:
+            failure = failure or error
+        else:
+            receipts.append(receipt)
+    if failure is not None:
+        raise failure
+    return receipts[0] if len(receipts) == 1 else tuple(receipts)
+
+
+def _deliver_purchase(player, intent, side, f, cap, rng):
     before = player.gold
     trials = success = requested = completed = 0
     key = (
-        intent.pending.definition_id,
-        intent.pending.purchase_round,
-        intent.pending.offer_token,
-        intent.pending.purchase_revision,
+        f.pending.definition_id,
+        f.pending.purchase_round,
+        f.pending.offer_token,
+        f.pending.purchase_revision,
     )
     eligible = sum(len(c.eligible_uids) for c in f.censuses)
 

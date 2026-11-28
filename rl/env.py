@@ -180,6 +180,7 @@ class TFTEnv(gym.Env):
         from engine.native_armory_planning import policy_dimensions
         from engine.set18_elderwood import planning_slot_count
         native_dimensions=policy_dimensions(self.data)
+        blossom = self.data.traits.get("DA_18_Blossom")
         self.action_space_helper = ActionSpace(
             self.config,
             item_bag_slots=native_dimensions.bag_slots,
@@ -190,6 +191,8 @@ class TFTEnv(gym.Env):
             alpha_slots=alpha_max_capacity(self.data),
             pairing="DA_Emerald18" in self.data.traits,
             sprykin_riders=sprykin_native_enabled(self.data),
+            natural_wisps=bool(blossom and blossom.breakpoints and
+                               "BlossomShopNative" in blossom.breakpoints[0].params),
         )
         self.action_space_helper.bind_board(self._board_hexes)
         self.executor = ActionExecutor(self.action_space_helper)
@@ -252,6 +255,7 @@ class TFTEnv(gym.Env):
             for i in range(self.n_players)
         ]
         self.match = Match(self.data, policies, seed=match_seed, registry=self.registry)
+        self.executor.wisp_match = self.match if self.action_space_helper.natural_wisps else None
         self.executor.reset()
         self.actions_left = self.max_actions_per_round
         self._episode_reward = 0.0
@@ -346,6 +350,8 @@ class TFTEnv(gym.Env):
             reward += self._advance_round()
             if not self.match.finished and self.player.alive:
                 self._begin_planning()
+        elif not self._pending_realm and self.executor.wisp_match is not None:
+            self.match.offer_natural_wisp(self.player)
 
         terminated = self.match.finished or not self.player.alive
         if terminated:
@@ -459,6 +465,8 @@ class TFTEnv(gym.Env):
                 )
                 match._planning_phase(is_pve, pause_after_player_id=self.agent_seat)
                 self._pending_pve = is_pve
+                if self.executor.wisp_match is not None:
+                    match.offer_natural_wisp(self.player)
             self.executor.reset()
             self.actions_left = self.max_actions_per_round
             self._planning_phases += 1

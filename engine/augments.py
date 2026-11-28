@@ -138,7 +138,7 @@ def _resolve(effect_id: str | None, when: str, *, augment=None, data=None) -> Ca
 # --- application ---------------------------------------------------------
 
 
-def board_bonuses(augments: Sequence[AugmentDef]) -> StatBonuses:
+def board_bonuses(augments: Sequence[AugmentDef], *, player=None) -> StatBonuses:
     """Stat bonuses every unit on the player's board receives.
 
     Only ``params`` keys that name a modelled stat contribute; everything else
@@ -149,7 +149,93 @@ def board_bonuses(augments: Sequence[AugmentDef]) -> StatBonuses:
     for augment in augments:
         if "CovenAugmentNative" not in augment.params:
             bonuses = bonuses.merged_with(bonuses_from_params(augment.params))
+        if player is not None:
+            bonuses = bonuses.merged_with(_growth_bonuses(player, augment))
+    if player is not None and any("OwnedAugment" in a.params for a in augments):
+        from engine.augment_lifecycle import bonus_stats
+
+        bonuses = bonuses.merged_with(bonus_stats(player))
     return bonuses
+
+
+def _growth_bonuses(player, augment):
+    result = StatBonuses()
+    if "OwnedStatScaling" in augment.params:
+        scaling = augment.params["OwnedStatScaling"]
+        if "per_level" in scaling:
+            for stat, amount in scaling["per_level"].items():
+                result.add(stat, amount * player.level)
+        if "per_missing_health" in scaling and player.native_max_hp is not None:
+            for stat, amount in scaling["per_missing_health"].items():
+                result.add(stat, amount * (player.native_max_hp - player.hp))
+        if "per_equipped_item" in scaling:
+            equipped = sum(len(unit.owned_items) for unit in player.all_units)
+            for stat, amount in scaling["per_equipped_item"].items():
+                result.add(stat, amount * equipped)
+    record = player.augment_progress.get(augment.id)
+    if record is not None and record.known and "GrantProgram" in augment.params:
+        steps = augment.params.get("GrantProgram", ())
+        for step, uses in zip(steps, record.step_uses, strict=True):
+            count = max(0, uses - step.get("delay", 0))
+            for stat, amount in step["grants"].get("growth", {}).items():
+                result.add(stat, amount * count)
+    return result
+
+
+def unit_bonuses(augments, unit, *, player=None) -> StatBonuses:
+    """Combat-start bonuses whose eligibility depends on the holder."""
+    equipped = bool(unit.owned_items)
+    emblem = any(item.category == "emblem" for item in unit.owned_items)
+    selectors = ["equipped" if equipped else "unequipped", f"cost_{unit.champion.cost}"]
+    if emblem or unit.champion.cost == 3:
+        selectors.append("cost_3_or_emblem")
+    result = StatBonuses()
+    for augment in augments:
+        bonuses = augment.params.get("AugmentUnitBonuses", {})
+        for selector in selectors:
+            result = result.merged_with(bonuses_from_params(bonuses.get(selector, {})))
+        if player is not None and augment.params.get("DoubleGrowthAtCost") == unit.champion.cost:
+            result = result.merged_with(bonuses_from_params(augment.params), _growth_bonuses(player, augment))
+    return result
+
+
+def next_offer_tier(tier, held):
+    if not held:
+        return tier
+    tiers = ("silver", "gold", "prismatic")
+    delta = int(held[-1].params.get("next_augment_tier_delta", 0))
+    return tiers[min(len(tiers) - 1, max(0, tiers.index(tier) + delta))]
+
+
+@register("augment_unit_bonuses")
+@register("augment_offer_tier")
+@register("augment_combat_rules")
+@register("augment_owned_economy")
+def _read_during_play(player, augment):
+    """Combat projection and owned planning operations read these definitions."""
+
+
+def after_reroll(player, rng):
+    for augment in player.augments:
+        chance = augment.params.get("RerollRefundChance", 0)
+        if chance and rng.random() < chance:
+            player.free_rerolls += 1
+
+
+def on_craft(player, incoming, completed):
+    if incoming is not None and incoming.is_component and not completed.is_component and incoming.id in completed.recipe:
+        player.free_rerolls += sum(int(augment.params.get("CraftedRerolls", 0))
+                                   for augment in player.augments)
+
+
+def pvp_loss_damage(player, damage):
+    limits = []
+    for augment in player.augments:
+        if augment.params.get("PvpLossDamageMultiplier"):
+            damage *= int(augment.params["PvpLossDamageMultiplier"])
+        if "PvpLossDamageLimit" in augment.params:
+            limits.append(int(augment.params["PvpLossDamageLimit"]))
+    return min(damage, *limits) if limits else damage
 
 
 def validate_on_pick(augment: AugmentDef, pool: "SharedPool | None", *, data=None, player=None, committed=False) -> None:
@@ -157,7 +243,11 @@ def validate_on_pick(augment: AugmentDef, pool: "SharedPool | None", *, data=Non
     from engine import augment_programs
 
     if augment.effect_id == augment_programs.EFFECT_ID:
-        augment_programs.compile_program(augment, data)
+        steps = augment_programs.compile_program(augment, data)
+        if pool is None and any(step.grants.champions for step in steps):
+            from engine.player import IllegalAction
+
+            raise IllegalAction("this augment pick requires the shared pool")
     native = augment.effect_id in NATIVE_TRAIT_GRANT_EFFECTS
     if native:
         from engine.native_trait_grants import _requests, validate_pick
@@ -174,6 +264,17 @@ def validate_on_pick(augment: AugmentDef, pool: "SharedPool | None", *, data=Non
         from engine.player import IllegalAction
 
         raise IllegalAction("this augment pick requires the shared pool")
+    if augment.effect_id == "augment_lifecycle" and player is not None and not committed:
+        from engine.augment_lifecycle import prepare_pick
+
+        prepare_pick(player, augment, pool)
+
+
+@register("augment_lifecycle", requires_pool=True)
+def _owned_lifecycle(player, augment, pool):
+    from engine.augment_lifecycle import on_pick
+
+    on_pick(player, augment, pool)
 
 
 def apply_on_pick(
@@ -185,6 +286,8 @@ def apply_on_pick(
     if fn is not None:
         if augment.effect_id in POOL_REQUIRED_EFFECTS:
             return fn(player, augment, pool)
+        if augment.effect_id == "augment_grant_program":
+            return fn(player, augment, pool)
         return fn(player, augment)
     return None
 
@@ -195,6 +298,14 @@ def apply_on_round_end(player: "PlayerState") -> None:
         fn = _resolve(augment.effect_id, ON_ROUND_END, augment=augment, data=getattr(player, "data", None))
         if fn is not None:
             fn(player, augment)
+
+
+def level_cap(config, definitions) -> int:
+    """Highest level a current or potential augment set can authorize."""
+    cap = max((int(augment.params.get("PlayerLevelCap", 0)) for augment in definitions),
+              default=config.max_level)
+    available = max(config.shop_odds, default=config.max_level)
+    return max(config.max_level, min(cap, available))
 
 
 def extra_board_slots(augments: Sequence[AugmentDef]) -> int:
@@ -312,10 +423,10 @@ def _extra_board_slot(player: "PlayerState", augment: AugmentDef) -> None:
 
 
 @register("augment_grant_program")
-def _grant_program(player: "PlayerState", augment: AugmentDef):
+def _grant_program(player: "PlayerState", augment: AugmentDef, pool=None):
     from engine import augment_programs
 
-    return augment_programs.apply_on_pick(player, augment)
+    return augment_programs.apply_on_pick(player, augment, pool)
 
 
 def _native_trait_bench_grants(player, augment, pool):

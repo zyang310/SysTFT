@@ -1578,6 +1578,7 @@ def blast_potion(ctx) -> None:
     def detonate():
         if not holder.alive or holder._combat_generation != generation or holder.position is None:
             return
+        _item_once(ctx, "single_use_item")
         for target in ctx.sim.units_within(holder.position, radius, team=1 - holder.team):
             ctx.sim.apply_stun(target, duration, source_label="blast_potion", source=holder, accepted_knockup=True)
 
@@ -1603,6 +1604,8 @@ def health_potion(ctx) -> None:
     if not 0 < holder.health_fraction < ctx.number("HealthThreshold") or not _item_once(ctx, "health_potion"):
         return
 
+    _item_once(ctx, "single_use_item")
+
     def apply(unit, amount):
         ctx.sim.heal(unit, amount, source_label="health_potion")
 
@@ -1627,6 +1630,7 @@ def mana_potion(ctx) -> None:
             or any(status.mana_lock for status in holder.status_effects)):
         return
     del holder._item_last_proc[key]
+    _item_once(ctx, "single_use_item")
     _potion_stream(ctx, holder, ctx.number("Amount"),
                    lambda unit, amount: ctx.sim.grant_mana(unit, amount, reason="mana_potion"))
 

@@ -1,0 +1,400 @@
+[
+  {
+    "id": "DA_FlashFire18_Upgrade",
+    "display_name": "Flash Fire",
+    "variant": "upgraded",
+    "effect_id": "wisp_inferno_shop",
+    "price_gold": 1,
+    "params": {
+      "FireSlots": 3
+    }
+  },
+  {
+    "id": "DA_Barrier18_Prismatic",
+    "display_name": "Barrier",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_barrier",
+    "price_gold": 3,
+    "params": {
+      "Duration": 30.0,
+      "Shield": 7500.0
+    }
+  },
+  {
+    "id": "DA_18_Tremors_Prismatic",
+    "display_name": "Tremors",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_tremors",
+    "price_gold": 3,
+    "params": {
+      "StunDuration": 1.5,
+      "StunInterval": 3.0
+    }
+  },
+  {
+    "id": "DA_18_LightningStorm_Prismatic",
+    "display_name": "Lightning Storm",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_lightning_storm",
+    "price_gold": 3,
+    "params": {
+      "Frequency": 0.15000000596046448,
+      "HPPercentDamage": 0.05000000074505806
+    }
+  },
+  {
+    "id": "DA_StandAlone18_Prismatic",
+    "display_name": "Stand Alone",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_stand_alone",
+    "price_gold": 2,
+    "params": {
+      "DamageAmp": 1.5,
+      "Health": 1.0
+    }
+  },
+  {
+    "id": "DA_Downpour18_Prismatic",
+    "display_name": "Downpour",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_downpour",
+    "price_gold": 2,
+    "params": {
+      "ManaRegen": 15.0
+    }
+  },
+  {
+    "id": "DA_Combust18_Prismatic",
+    "display_name": "Combust",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_combust",
+    "price_gold": 3,
+    "params": {
+      "maxHealthExplosionDamage": 1.0
+    }
+  },
+  {
+    "id": "DA_18_YordleSpirit_Upgrade",
+    "display_name": "Yordle Spirit",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_yordle_spirit",
+    "price_gold": 2,
+    "params": {
+      "DodgeChance": 99.0,
+      "Duration": 5.0
+    }
+  },
+  {
+    "id": "DA_18_BackrowStar_Upgrade",
+    "display_name": "Backrow Star",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_backrow_star",
+    "price_gold": 1,
+    "params": {
+      "ASDuration": 8.0,
+      "ASMultiplier": 1.1500000953674316
+    }
+  },
+  {
+    "id": "DA_Barrier18_Upgrade",
+    "display_name": "Barrier",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_barrier",
+    "price_gold": 3,
+    "params": {
+      "Duration": 9.0,
+      "Shield": 1250.0
+    }
+  },
+  {
+    "id": "DA_18_LightningStrike_Upgrade",
+    "display_name": "Lightning Strike",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_lightning_strike",
+    "price_gold": 1,
+    "params": {
+      "HPPercentDamage": 0.18000000715255737
+    }
+  },
+  {
+    "id": "DA_18_Tremors_Upgrade",
+    "display_name": "Tremors",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_tremors",
+    "price_gold": 3,
+    "params": {
+      "StunDuration": 1.5,
+      "StunInterval": 8.0
+    }
+  },
+  {
+    "id": "DA_ManaRichSoil18_Upgrade",
+    "display_name": "Mana-Rich Soil",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_mana_rich_soil",
+    "price_gold": 2,
+    "params": {
+      "MaxManaMultiplier": 0.25
+    }
+  },
+  {
+    "id": "DA_18_LightningStorm_Upgrade",
+    "display_name": "Lightning Storm",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_lightning_storm",
+    "price_gold": 3,
+    "params": {
+      "Frequency": 1.0,
+      "HPPercentDamage": 0.07000000029802322
+    }
+  },
+  {
+    "id": "DA_Ironwood18_Upgrade",
+    "display_name": "Ironwood",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_ironwood",
+    "price_gold": 2,
+    "params": {
+      "DamageReduction": 0.20000000298023224
+    }
+  },
+  {
+    "id": "DA_StandAlone18_Upgrade",
+    "display_name": "Stand Alone",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_stand_alone",
+    "price_gold": 2,
+    "params": {
+      "DamageAmp": 0.2199999988079071,
+      "Health": 0.2200000286102295
+    }
+  },
+  {
+    "id": "DA_PetrifyShields18_Upgrade",
+    "display_name": "Petrify Shields",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_petrify_shields",
+    "price_gold": 1,
+    "params": {
+      "Duration": 10.0,
+      "ShieldMultiplier": 0.30000001192092896,
+      "ChillAmount": 10.0
+    }
+  },
+  {
+    "id": "DA_IronCore18_Upgrade",
+    "display_name": "Iron Core",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_iron_core",
+    "price_gold": 1,
+    "params": {
+      "MaxHealthPerFrontRowUnit": 0.08000004291534424
+    }
+  },
+  {
+    "id": "DA_Downpour18_Upgrade",
+    "display_name": "Downpour",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_downpour",
+    "price_gold": 2,
+    "params": {
+      "ManaRegen": 3.0
+    }
+  },
+  {
+    "id": "DA_18_KillingFrenzy_Upgrade",
+    "display_name": "Killing Frenzy",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_killing_frenzy",
+    "price_gold": 2,
+    "params": {
+      "ExecuteThreshold": 15.0,
+      "OnKillAtkSpdAmount": 0.3999999761581421
+    }
+  },
+  {
+    "id": "DA_Cutpurse18_Upgrade",
+    "display_name": "Cutpurse",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_cutpurse",
+    "price_gold": 2,
+    "params": {
+      "Timer": 4.0,
+      "PercentChance": 0.15000000596046448,
+      "GoldDrop": 1.0
+    }
+  },
+  {
+    "id": "DA_Combust18_Upgrade",
+    "display_name": "Combust",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_combust",
+    "price_gold": 3,
+    "params": {
+      "maxHealthExplosionDamage": 0.2199999988079071
+    }
+  },
+  {
+    "id": "DA_TreetopArchers_Upgrade",
+    "display_name": "Treetop Archers",
+    "variant": "upgraded",
+    "effect_id": "wisp_combat_treetop_archers",
+    "price_gold": 3,
+    "params": {
+      "VolleyFrequencyInSeconds": 3.0,
+      "PhysicalDamagePerVolley": 900.0
+    }
+  },
+  {
+    "id": "DA_18_Counterspell_Prismatic",
+    "display_name": "Counterspell",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_counterspell",
+    "price_gold": 2,
+    "params": {
+      "ManaIncrease": 150
+    }
+  },
+  {
+    "id": "DA_18_Hummingbird_Prismatic",
+    "display_name": "Hummingbird",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_hummingbird",
+    "price_gold": 3,
+    "params": {
+      "NumUnits": 10,
+      "AttackSpeed": 1
+    }
+  },
+  {
+    "id": "DA_18_TatteredArmor_Prismatic",
+    "display_name": "Tattered Armor",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_tattered_armor",
+    "price_gold": 3,
+    "params": {
+      "Duration": 45,
+      "Reduction": 0.9
+    }
+  },
+  {
+    "id": "DA_18_UltraAscension_Prismatic",
+    "display_name": "Ultra Ascension",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_ultra_ascension",
+    "price_gold": 3,
+    "params": {
+      "Delay": 12,
+      "DamageAmp": 3
+    }
+  },
+  {
+    "id": "DA_Blaze18_Prismatic",
+    "display_name": "Blaze",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_blaze",
+    "price_gold": 3,
+    "params": {
+      "Duration": 15,
+      "BurnPerSecond": 0.04
+    }
+  },
+  {
+    "id": "DA_CloneCompanion18_Prismatic",
+    "display_name": "Clone Companion",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_clone_companion",
+    "price_gold": 3,
+    "params": {}
+  },
+  {
+    "id": "DA_GiantsAura18_Prismatic",
+    "display_name": "Giant's Aura",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_giants_aura",
+    "price_gold": 3,
+    "params": {
+      "Health": 1.0,
+      "DamageAmp": 0.5
+    }
+  },
+  {
+    "id": "DA_Hireling18_Prismatic",
+    "display_name": "Hireling",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_hireling",
+    "price_gold": 5,
+    "params": {
+      "UnitTier": 5,
+      "StarLevel": 2,
+      "NumUnits": 3,
+      "ItemCount": 2
+    }
+  },
+  {
+    "id": "DA_Hugify18_Prismatic",
+    "display_name": "Hugify",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_hugify",
+    "price_gold": 3,
+    "params": {
+      "NumUnits": 10,
+      "Health": 2500
+    }
+  },
+  {
+    "id": "DA_LateBloomer18_Prismatic",
+    "display_name": "Late Bloomer",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_late_bloomer",
+    "price_gold": 5,
+    "params": {
+      "UnitTier": 1,
+      "StarLevel": 4,
+      "NumUnits": 5
+    }
+  },
+  {
+    "id": "DA_PhantomArmor18_Prismatic",
+    "display_name": "Phantom Armor",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_phantom_armor",
+    "price_gold": 3,
+    "params": {
+      "NumUnits": 6,
+      "Removers": 5
+    }
+  },
+  {
+    "id": "DA_TreetopArchers_Prismatic",
+    "display_name": "Treetop Archers",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_treetop_archers",
+    "price_gold": 3,
+    "params": {
+      "VolleyFrequencyInSeconds": 1.5,
+      "PhysicalDamagePerVolley": 1200
+    }
+  },
+  {
+    "id": "DA_Truce18_Prismatic",
+    "display_name": "Truce",
+    "variant": "prismatic",
+    "effect_id": "wisp_combat_truce",
+    "price_gold": 2,
+    "params": {
+      "OwnerGold": 12,
+      "OpponentGold": 6
+    }
+  },
+  {
+    "id": "DA_Lucky718_Prismatic",
+    "display_name": "Lucky 7",
+    "variant": "prismatic",
+    "effect_id": "wisp_instant_rerolls",
+    "price_gold": 7,
+    "params": {
+      "Rerolls": 777
+    }
+  }
+]

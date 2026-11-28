@@ -341,15 +341,15 @@ class NativeLootCoordinator:
         coven.write_state(player,updated)
         return cashout
 
-    def queue_primal_components(self,player,round_id,phoenix,count,*,authority):
+    def queue_primal_components(self,player,round_id,phoenix,count,*,authority,origin=None):
         """Reserve the actual owner's Phoenix component orbs for planning pickup."""
         drop={'Orb':phoenix['ComponentOrb'],
               'Table':'/Set_18/Shared/DataTables/DA_18_ItemsTable.DA_18_ItemsTable',
               'Filters':[{'kind':'item_tags','required':phoenix['ComponentRequiredTags'],
                           'excluded':phoenix['ComponentExcludedTags']}], 'Strategy':'Normal'}
-        return self.queue_combat_drop(player,round_id,drop,count,authority=authority)
+        return self.queue_combat_drop(player,round_id,drop,count,authority=authority,origin=origin)
 
-    def queue_combat_drop(self,player,round_id,drop,count,*,authority):
+    def queue_combat_drop(self,player,round_id,drop,count,*,authority,origin=None):
         """Resolve a source-authored reward and queue one carrier per picked result."""
         state=self._known(player,authority,round_id)
         _require(state is not None and player.alive and type(count) is int and count>0,
@@ -360,7 +360,7 @@ class NativeLootCoordinator:
                      and orb in self.policy.orbs and drop.get('Orb',orb)==orb,
                      'combat coin carrier or collection timing differs')
             for _ in range(count):
-                state=loot._enqueue(state,orb,tracked=False)
+                state=loot._enqueue(state,orb,tracked=False,origin=origin)
             player.native_loot_state=replace(state,revision=state.revision+1)
             return count
         orb=drop['Orb']
@@ -377,7 +377,7 @@ class NativeLootCoordinator:
         _require(all(type(ref) is loot.DataRef and ref.kind in ('item','champion') for ref in refs),
                  'combat reward table is unresolved')
         for ref in refs:
-            state=loot._enqueue(state,orb,attached=(ref,),tracked=False)
+            state=loot._enqueue(state,orb,attached=(ref,),tracked=False,origin=origin)
         player.native_loot_state=replace(state,rng_state=rng.getstate(),revision=state.revision+1)
         return len(refs)
 
@@ -450,17 +450,21 @@ class NativeLootCoordinator:
                 xp+=amount
         return loot.GrantOutcome(True,'success'),xp
 
-    def collect_planning(self,player,round_id,*,authority,context=None):
+    def collect_planning(self,player,round_id,*,authority,context=None,pve_end=False):
         if self.policy is None:
             return None
         key=_round(round_id)
         state=self._owner(player,authority,key)
-        receipt=f'planning:{key[0]}:{key[1]}'
+        phase = 'pve-collection' if pve_end else 'planning'
+        receipt=f'{phase}:{key[0]}:{key[1]}'
+        if pve_end and (state is None or f'round:{key[0]}:{key[1]}' not in state.receipts
+                        or self.data.wave_for(*key) is None):
+            return None
         if state is None or not state.known or not player.alive or receipt in state.receipts:
             reason='unknown_history' if state is None or not state.known else 'owner_dead' if not player.alive else 'duplicate'
             return PlanningSettlement(player.player_id,key,state,state,0,0,player.level,player.level,False,reason)
         _require(all(type(v) is int and v>=0 for v in (player.gold,player.xp,player.free_rerolls))
-                 and type(player.level) is int and 1<=player.level<=player.config.max_level,
+                 and type(player.level) is int and 1<=player.level<=player.max_level,
                  'invalid economic state')
         _require(type(player.item_bag) is list and type(player.augment_progress) is dict,
                  'invalid economic containers')
@@ -493,12 +497,14 @@ class NativeLootCoordinator:
         xp_requested=0
         self._inflight.add(player.player_id)
         try:
-            outcomes={v.request_id:self._spawn(v) for v in loot.plan_spawns(state)}
+            outcomes={v.request_id:self._spawn(v) for v in loot.plan_spawns(state)
+                      if not pve_end or v.tracked}
             current=loot.apply_spawn_results(self.policy,state,outcomes,owner_id=player.player_id,authority=True)
             player.native_loot_state=current
             processed=set()
             while True:
-                orb=next((v for v in current.active_orbs if v.serial not in processed and v.phase=='active'),None)
+                orb=next((v for v in current.active_orbs if v.serial not in processed and v.phase=='active'
+                          and (not pve_end or v.tracked)),None)
                 if orb is None:
                     break
                 processed.add(orb.serial)
@@ -534,6 +540,10 @@ class NativeLootCoordinator:
         finally:
             self._inflight.discard(player.player_id)
         board_transitions.drain_owned_transition_outbox(outbox)
+        from engine.augment_lifecycle import on_orbs_collected
+
+        on_orbs_collected(player, len(processed - {orb.serial for orb in current.active_orbs}))
+        current = player.native_loot_state
         return PlanningSettlement(player.player_id,key,state,current,player.gold-before[0],xp_requested,
                                   before[1],player.level,True,'settled')
 

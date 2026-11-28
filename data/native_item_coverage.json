@@ -2573,7 +2573,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "81bac0f844937ecd602dfa364c7fe90cc04d2d901efac260e3537726fcbcbe5e",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "passive_stats_immunity.base_passive": {
             "test_nodes": [
@@ -2832,7 +2832,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "4f8ecf78546d91ad4285aa79c8bcaec476d321281683bf3d4cb93e4a309f8f45",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "kill_range.base_passive": {
             "test_nodes": [
@@ -3133,7 +3133,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "4b796991743b8198a9e81ebfbc1dce8ebe3da7dcba5c399ed7aaa9bd66e79767",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "passive_stats.base_passive": {
             "test_nodes": [
@@ -3559,7 +3559,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "8148fc3b38f1949a468d0c4dc1422258c7abb4323df0bf381470ac9dd7c9430f",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "take_damage_stacks_periodic_gold.base_passive": {
             "test_nodes": [
@@ -3821,7 +3821,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "70f8c6a37b8521ccd0448c4d9151b7fa2bbb3b7507e40e0e06f26523da68bc97",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "attack_execute_gold.base_passive": {
             "test_nodes": [
@@ -4113,7 +4113,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "7a6b03430432f6a538a76437ea9ff6b8451e2638e992474ba669168d2ecca806",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "launch_attack_bounded_cashout.base_passive": {
             "test_nodes": [
@@ -4381,7 +4381,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "395f25a09141b3ce7b1ebf44d6d497a4e047d34e6c19a936b7e7584d3e47460b",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "applied_stun_damage.base_passive": {
             "test_nodes": [
@@ -4729,7 +4729,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "9876a41b34ce858a6c1c114062d908200f267afc9c16926a7919759077cf48b3",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "cast_armed_attack_stage_proc.base_passive": {
             "test_nodes": [
@@ -5044,7 +5044,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "2b86b794a0eda27779c4afaa60bb8dc423175406b7264d2e363011c6f9195b35",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "target_pull.base_passive": {
             "test_nodes": [
@@ -5306,7 +5306,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "6750cb9621d7797fe8c9efe33f202bf237ba2c423071cd3529c57bb4a767dd54",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "cast_max_mana_reduction.base_passive": {
             "test_nodes": [
@@ -5571,7 +5571,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "aa5a73a56a5055e1d3332f189ab15d6184a490182e4a5f35dc82cd814ea54320",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "launch_attack_stat_stacks.base_passive": {
             "test_nodes": [
@@ -5862,7 +5862,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "68ce9ff2f2b7f748c41be04d2701d1a88ae5784a82f3c859906ec98c426d24ce",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "periodic_and_death_ally_shield.base_passive": {
             "test_nodes": [
@@ -6194,7 +6194,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "c77afad271169826d6e81288a6076b9d44d3532d7bc5060ddcd444d62f5ddc74",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "kill_overkill_projectiles.base_passive": {
             "test_nodes": [
@@ -6499,7 +6499,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "544ed6a0758c35fb7c556f17f4fd893e94df002646f91b7ef0f59a764ca9c942",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "random_attack_target.base_passive": {
             "test_nodes": [
@@ -6871,7 +6871,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "c5658fcfc848e297123b9d96af8f8e9c465f50f5ec1936bf4639ffc28ff277d6",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "takedown_stats.base_passive": {
             "test_nodes": [
@@ -7158,7 +7158,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "43022d1da23b65755e023640c7acbfcdeb814530ba92efb7858f84899fd52dae",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "launch_attack_chain_magic.base_passive": {
             "test_nodes": [
@@ -7432,7 +7432,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "b529f67c1a3fe1b8f2da4b3fd4363b085d6871b2602603b7f35c3841771e216e",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "attack_stage_proc_magic_vamp.base_passive": {
             "test_nodes": [
@@ -7675,7 +7675,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "ec2a893425360d8ed151a978a4ed662d4d0e4769ecb504fd22fab3ce39fedaf1",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "once_health_threshold_stasis.base_passive": {
             "test_nodes": [
@@ -7951,7 +7951,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "258836bed6886bcc7814cf286126f961b1101c3802d5bef228523d8e404f6f23",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "attack_stun_attack_speed_lock.base_passive": {
             "test_nodes": [
@@ -8236,7 +8236,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "f327ef0b3e6d5c4c1089fcec1f8228ff67689a3fd940061322249c79b8c63135",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "attack_adjacent_physical.base_passive": {
             "test_nodes": [
@@ -8489,7 +8489,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "30bee27ee6cbb2b951fe1a54f6684660da8ddcb727be05a11f6e699200807946",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "delayed_combat_stats.base_passive": {
             "test_nodes": [
@@ -8798,7 +8798,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "195728a2ad2faeefad4e446cf4b3242d26df7bcefd0e39f550384e0f55f70935",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "magic_damage_mr_shred_or_mana.base_passive": {
             "test_nodes": [
@@ -9074,7 +9074,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "a12363646f83d1d30393e23c8f79008837fecc3c34e10b18a72a42455d92a88c",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "stored_hp_death_aoe.base_passive": {
             "test_nodes": [
@@ -9412,7 +9412,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "b57487525959cfa231cdf27cb01e96f19399e74dda0d156da1c2185f7a605b22",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "periodic_armor_steal_heal.base_passive": {
             "test_nodes": [
@@ -9784,7 +9784,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "72d53c264baf678ee3e0f0deff0ed1f7fb23829cc8b58b3358a24c2880d0c4de",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "periodic_mr_steal_damage.base_passive": {
             "test_nodes": [
@@ -10084,7 +10084,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "eee03eaf1c4dee1d05add17e2f3e2365eac6c98d1602daaf807b362a33cd8264",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "ally_pact_cast_mana_shield_death_buff.base_passive": {
             "test_nodes": [
@@ -10403,7 +10403,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "0aabfaf69d40b48523a6adaae8daaa64af65e7e39673a4a59f4a03a9ee6bd97d",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "first_cast_mana_over_time.base_passive": {
             "test_nodes": [
@@ -10746,7 +10746,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "bddcfa9172eba3ca37a96bc84aa354f15ba273fce8784e61e376f50fd61a143e",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "incoming_shield_conversion.base_passive": {
             "test_nodes": [
@@ -11076,7 +11076,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "e689f219ce512280ebb9b11b8191ec19d312517832f16f84ec5a468bf2ca7819",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "attack_hp_physical_missing_hp_as.base_passive": {
             "test_nodes": [
@@ -11448,7 +11448,7 @@
       "native_source_contract_fingerprint": "c9bae653fef74d1d600af92b8f071f646d44871aa9deaa7e6f5439167c0d8a99",
       "native_profile_sha256": "af9c85be45d055b8fc7250ed2f0175afa71629e03a2842acae2813915433c628",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_native_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_native_item_certificate.json",
         "required_clauses": {
           "adjacency_conditional_stats.base_passive": {
             "test_nodes": [

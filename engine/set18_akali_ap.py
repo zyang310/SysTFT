@@ -29,7 +29,7 @@ def refresh_owned_form(player, unit, owner_bonuses=None):
     if program is None or program["AP"] not in player.data.champions:
         return
     bonuses = item_bonuses(unit.items).merged_with(
-        player.augment_bonuses() if owner_bonuses is None else owner_bonuses, unit.permanent_bonuses
+        player.augment_bonuses(unit) if owner_bonuses is None else owner_bonuses, unit.permanent_bonuses
     )
     attack = base.stats.attack_damage_at(unit.star_level)
     attack_scale = (1 + bonuses.get("attack_damage") / attack) * (1 + bonuses.get("attack_damage_pct"))

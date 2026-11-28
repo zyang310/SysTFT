@@ -224,7 +224,7 @@ def derive_stats(
     starting_mana = min(base.starting_mana + b.get("mana"), max_mana)
 
     return DerivedStats(
-        max_health=max(base_health + b.get("health"), 1.0),
+        max_health=max((base_health + b.get("health")) * (1.0 + b.get("health_multiplier")), 1.0),
         armor=max(base.armor + b.get("armor"), 0.0),
         magic_resist=max(base.magic_resist + b.get("magic_resist"), 0.0),
         attack_damage=max(attack_damage, 0.0),

@@ -56,6 +56,7 @@ import numpy as np
 from gymnasium import spaces
 
 from engine import alpha
+from engine.augments import level_cap
 from engine.economy import RoundId
 from engine.items import validate_generated_item_projection
 from engine.player import PlayerState
@@ -505,7 +506,7 @@ class ObservationEncoder:
             if "GrantProgram" in data.augments[aid].params
         }
         self._finite_program_steps = tuple(
-            (aid, ordinal, step.limit)
+            (aid, ordinal, step.limit + step.delay)
             for aid, steps in programs.items()
             for ordinal, step in enumerate(steps)
             if step.limit is not None
@@ -588,14 +589,14 @@ class ObservationEncoder:
         # Normalisers keep every feature roughly in [0, 1].
         cfg = data.config
         self._max_hp = float(cfg.starting_hp)
-        self._max_level = float(cfg.max_level)
+        self._max_level = float(level_cap(cfg, data.augments.values()))
         self._max_team_slots = max((c.team_slots for c in data.champions.values()), default=1)
         self._max_cost = float(max(cfg.pool_sizes)) if cfg.pool_sizes else 5.0
         # Synergy counts owned units sharing a trait with a shop unit, summed
         # over the champion's traits. Normalised by max_level -- the board cap
         # at max level -- so it usually lands in [0, 1]; a multi-trait champion
         # on a full board can exceed that, hence the clamp at the write site.
-        self._synergy_scale = float(cfg.max_level) or 1.0
+        self._synergy_scale = float(level_cap(cfg, data.augments.values())) or 1.0
         self._max_stage = float(cfg.round_structure.max_stages)
         self._max_rounds = float(cfg.round_structure.rounds_per_stage)
         self._max_items = float(cfg.max_items_per_unit)
@@ -855,6 +856,8 @@ class ObservationEncoder:
             champion_id = (
                 player.shop.slots[slot] if slot < len(player.shop.slots) else None
             )
+            if slot == len(player.shop.slots) - 1 and player.wisp_state.offer is not None:
+                champion_id = None
             if champion_id is not None:
                 champion = self.data.champions[champion_id]
                 offer = player.shop.offer_at(slot)
@@ -991,7 +994,7 @@ class ObservationEncoder:
         if self.spec.wisp_combat_effects_width:
             state = player.wisp_effect_state
             kinds = {self._wisp_effect_capabilities[pending.definition_id].semantic_type
-                     for pending in (state.pending, state.next_player_combat) if pending is not None}
+                     for pending in (*state.round_purchases, state.next_player_combat) if pending is not None}
             width = self.spec.wisp_combat_effects_width
             out[cursor : cursor + width] = [
                 state.history_known,
@@ -1443,7 +1446,7 @@ class ScoutedObservationEncoder:
         self.max_opponent_augments = len(data.config.augments.rounds)
         self._opponent_offset = self.spec.offset_of("opponents")
         self._max_hp = float(data.config.starting_hp) or 1.0
-        self._max_level = float(data.config.max_level) or 1.0
+        self._max_level = float(level_cap(data.config, data.augments.values())) or 1.0
         self._max_items = data.config.max_items_per_unit
 
         # The board geometry has a stable finite coordinate range.  Encode the

@@ -128,9 +128,11 @@ def xp_cost_to_buy(config: GameConfig, amount: int) -> int:
     return purchases * gold_per
 
 
-def xp_to_next_level(config: GameConfig, level: int, *, cost_delta: int = 0) -> int | None:
+def xp_to_next_level(
+    config: GameConfig, level: int, *, cost_delta: int = 0, max_level: int | None = None
+) -> int | None:
     """XP needed to advance from ``level``, or ``None`` at max level."""
-    if level >= config.max_level:
+    if level >= (config.max_level if max_level is None else max_level):
         return None
     try:
         return max(0, config.xp_to_next_level[level] + cost_delta)
@@ -141,7 +143,10 @@ def xp_to_next_level(config: GameConfig, level: int, *, cost_delta: int = 0) -> 
         ) from None
 
 
-def apply_xp(config: GameConfig, level: int, xp: int, gained: int, *, cost_delta: int = 0) -> tuple[int, int]:
+def apply_xp(
+    config: GameConfig, level: int, xp: int, gained: int, *,
+    cost_delta: int = 0, max_level: int | None = None,
+) -> tuple[int, int]:
     """Add XP and resolve any level-ups. Returns ``(level, leftover xp)``.
 
     XP is spent as each threshold is crossed, so a single large grant can pass
@@ -149,8 +154,9 @@ def apply_xp(config: GameConfig, level: int, xp: int, gained: int, *, cost_delta
     """
     if gained < 0:
         raise ValueError(f"cannot gain negative xp: {gained}")
-    level, xp = level, xp + gained
-    while level < config.max_level:
+    cap = config.max_level if max_level is None else max_level
+    xp += gained
+    while level < cap:
         needed = config.xp_to_next_level.get(level)
         if needed is None:
             break
@@ -159,7 +165,7 @@ def apply_xp(config: GameConfig, level: int, xp: int, gained: int, *, cost_delta
             break
         xp -= needed
         level += 1
-    if level >= config.max_level:
+    if level >= cap:
         xp = 0
     return level, xp
 

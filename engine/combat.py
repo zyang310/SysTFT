@@ -205,6 +205,7 @@ class CombatResult:
     wisp_ownership_deaths: tuple = ()
     fae_facts: tuple = ()
     coven_death_counts: tuple[int, int] | None = None
+    augment_gold: tuple[int, int] = (0, 0)
 
     @property
     def survivor_summary(self) -> list[tuple[str, int, float]]:
@@ -587,6 +588,9 @@ class CombatSimulator:
                                          for c in carried)
         self._sprykin_contexts = sprykin_contexts
         self.sprykin = SprykinRuntime(self, sprykin_contexts)
+        from engine.combat_augments import CombatAugments
+
+        self.combat_augments = CombatAugments(self, (team0, team1))
         self._prepared_unit_generations = {}
         try:
             self._prepare()
@@ -696,6 +700,7 @@ class CombatSimulator:
         self.resistance_effects.refresh()
         self.wisp_effects.setup()
         self.sprykin.finalize_precombat()
+        self.combat_augments.setup()
 
     # -- queries ----------------------------------------------------------
 
@@ -889,6 +894,8 @@ class CombatSimulator:
         return self._uid_ordered
 
     def _act(self, unit: UnitInstance, dt: float) -> None:
+        if getattr(unit, "_augment_stationary", False):
+            return
         if self._attack_session_observers and not self._attack_sessions.eligible(unit):
             self.close_attack_session(unit)
         if self.channels.active(unit):
@@ -1514,6 +1521,7 @@ class CombatSimulator:
             is_attack=True,
             damage_source_tag=child.profile.damage_source_tag if child is not None else None,
         )
+        self.combat_augments.on_attack(unit, target, raw, damage_type, lost)
         if (
             payload is not None
             and payload.on_hit is not None
@@ -1732,6 +1740,7 @@ class CombatSimulator:
             mana_spent=spent,
             mana_debited=mana_debited,
         )
+        self.combat_augments.on_mana(unit, mana_debited)
         token = object()
         self._native_cast_receipts[token] = (unit, unit._combat_generation, event)
         ctx = EffectContext(
@@ -2478,11 +2487,15 @@ class CombatSimulator:
                 source_label=source_label, is_attack=is_attack,
                 trigger_effects=trigger_effects, can_crit=can_crit,
                 damage_source_tag=damage_source_tag)
+        if hp_lost > 0:
+            self.combat_augments.after_damage(target)
         if target.current_hp <= 0:
             self._kill(target, source if _companion_offense is None else None,
                 application_id=_native_frame.application_id if _native_frame is not None else None,
                 native_spec=_native_frame.spec if _native_frame is not None and _native_frame.native_semantics else None,
                 source_effects_allowed=_companion_offense is None)
+        elif trigger_effects and hp_lost > 0 and source is not None:
+            self.combat_augments.bonus_damage(source, target, hp_lost)
         return hp_lost
 
     def _absorb_with_shields(
@@ -2839,6 +2852,7 @@ class CombatSimulator:
         source_label: str = "summon",
         before_admit: Callable[[UnitInstance], None] | None = None,
         clone_level_source: UnitInstance | None = None,
+        candidate_cells: Sequence[Hex] | None = None,
     ) -> UnitInstance | None:
         """Create a unit mid-combat on a free hex near ``near``.
 
@@ -2858,7 +2872,12 @@ class CombatSimulator:
             raise ValueError("summon clone needs its original allied champion")
         if clone_level_source is not None and self.native_levels is not None and champion.native_level_profile is not None:
             self.native_levels._state(clone_level_source)
-        spot = self._free_hex_near(near)
+        if candidate_cells is None:
+            spot = self._free_hex_near(near)
+        else:
+            occupied = self.occupied
+            spot = min((cell for cell in candidate_cells if cell in self.board and cell not in occupied),
+                       key=lambda cell: distance(near, cell), default=None)
         if spot is None:
             return None
 
@@ -2909,7 +2928,9 @@ class CombatSimulator:
             ):
                 if hex_ in self.board and hex_ not in taken:
                     return hex_
-        return None
+        # Dense summon boards can still have vacancies beyond the local rings.
+        return min((cell for cell in self.board if cell not in taken),
+                   key=lambda cell: (distance(center, cell), cell.q, cell.r), default=None)
 
     def reposition(self, unit: UnitInstance, toward: Hex, max_hexes: int = 1) -> bool:
         """Move a unit up to ``max_hexes`` toward a hex, ignoring movement speed.
@@ -3337,6 +3358,7 @@ class CombatSimulator:
         )
         self.rival.died(unit, contributors)
         self.wisp_effects.died(unit, killer)
+        self.combat_augments.died(unit, killer)
         if self.damage_over_time:
             for identity, stream in list(self.damage_over_time.items()):
                 if stream.target_uid == unit.uid:
@@ -3496,6 +3518,7 @@ class CombatSimulator:
             key0 = (len(alive0), sum(u.current_hp for u in alive0))
             key1 = (len(alive1), sum(u.current_hp for u in alive1))
             winner = None if key0 == key1 else (0 if key0 > key1 else 1)
+        winner = self.combat_augments.winner(winner)
 
         survivors = tuple(alive0 + alive1)
         self.log.add(
@@ -3531,6 +3554,7 @@ class CombatSimulator:
             wisp_ownership_facts=self.wisp_ownership.finish(),
             wisp_ownership_deaths=tuple(self.wisp_ownership.deaths),
             fae_facts=self.fae.finish(),
+            augment_gold=tuple(self.combat_augments.gold),
             coven_death_counts=tuple(self._coven_death_counts) if self._coven_death_counts is not None else None,
         )
         from engine.native_ornn_match import capture_result

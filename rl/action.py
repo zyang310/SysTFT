@@ -57,6 +57,7 @@ class ActionKind(IntEnum):
     CHOOSE_NATIVE_ARTIFACT = 14
     CHOOSE_LUCKY_CHEST = 15
     MOVE_ELDERWOOD_PLANT = 16
+    BUY_WISP = 17
 
 
 SPRYKIN_RIDER_MODES = ('ordinary', 'augment')
@@ -103,6 +104,7 @@ class ActionSpace:
         native_artifact_choices: int = 0,
         lucky_chest_choices: int = 0,
         elderwood_slots: int = 0,
+        natural_wisps: bool = False,
     ) -> None:
         if type(sprykin_riders) is not bool:
             raise ValueError('Sprykin action capability flag must be boolean')
@@ -115,6 +117,7 @@ class ActionSpace:
         if type(elderwood_slots) is not int or elderwood_slots < 0:
             raise ValueError("Elderwood roster action count must be a nonnegative integer")
         self.elderwood_slots = elderwood_slots
+        self.natural_wisps = natural_wisps
         self.sprykin_riders = sprykin_riders
         self.alpha_slots = alpha_slots
         self.pairing = pairing
@@ -166,7 +169,8 @@ class ActionSpace:
                                        if self.sprykin_riders else 0)
         self.lucky_chest_offset = self.native_artifact_offset + self.native_artifact_choices
         self.elderwood_offset = self.lucky_chest_offset + self.lucky_chest_choices
-        self.n = self.elderwood_offset + self.elderwood_slots * self.board_slots
+        self.wisp_index = self.elderwood_offset + self.elderwood_slots * self.board_slots
+        self.n = self.wisp_index + int(self.natural_wisps)
 
     # -- slot <-> location -------------------------------------------------
 
@@ -193,6 +197,8 @@ class ActionSpace:
             raise ValueError('native action index must be a genuine integer')
         if not 0 <= index < self.n:
             raise ValueError(f"action {index} out of range 0..{self.n - 1}")
+        if self.natural_wisps and index == self.wisp_index:
+            return Action(ActionKind.BUY_WISP)
         if self.elderwood_slots and index >= self.elderwood_offset:
             plant, slot = divmod(index - self.elderwood_offset, self.board_slots)
             return Action(ActionKind.MOVE_ELDERWOOD_PLANT, plant, slot)
@@ -235,6 +241,10 @@ class ActionSpace:
 
     def encode(self, action: Action) -> int:
         match action.kind:
+            case ActionKind.BUY_WISP:
+                if not self.natural_wisps or action.a != 0 or action.b != 0:
+                    raise ValueError("Wisp action is unavailable")
+                return self.wisp_index
             case ActionKind.MOVE_ELDERWOOD_PLANT:
                 if (type(action.kind) is not ActionKind or type(action.a) is not int or type(action.b) is not int
                         or not 0 <= action.a < self.elderwood_slots or not 0 <= action.b < self.board_slots):
@@ -307,6 +317,17 @@ class ActionExecutor:
     def __init__(self, space: ActionSpace) -> None:
         self.space = space
         self.selected: int | None = None
+        self.wisp_match = None
+
+    def _wisp_context(self, player):
+        if self.wisp_match is None:
+            raise IllegalAction("no actual Wisp planning window")
+        from engine.wisps import WispError
+
+        try:
+            return self.wisp_match.natural_wisp_context(player)
+        except WispError as exc:
+            raise IllegalAction(str(exc)) from exc
 
     def reset(self) -> None:
         self.selected = None
@@ -427,6 +448,12 @@ class ActionExecutor:
                         mask[start:start + space.board_slots] = [cell not in occupied or cell == origin for cell in space._hexes]
         mask[space.reroll_index] = player.can_reroll()
         mask[space.buy_xp_index] = player.can_buy_xp()
+        if space.natural_wisps and self.wisp_match is not None and player.wisp_state.offer is not None:
+            try:
+                context = self._wisp_context(player)
+                mask[space.wisp_index] = player.can_purchase_wisp(pool, self.wisp_match.rng, context)
+            except IllegalAction:
+                pass
         # Real TFT does not let you leave an augment unpicked, so ending the
         # planning phase with an offer outstanding is not an option. Without
         # this the agent could skip every reveal and never learn the choice
@@ -480,6 +507,13 @@ class ActionExecutor:
         action = space.decode(index)
 
         match action.kind:
+            case ActionKind.BUY_WISP:
+                from engine.wisps import WispError
+
+                try:
+                    player.purchase_wisp(pool, rng, self._wisp_context(player))
+                except WispError as exc:
+                    raise IllegalAction(str(exc)) from exc
             case ActionKind.MOVE_ELDERWOOD_PLANT:
                 player.move_elderwood_plant(action.a, space.hex_for_slot(action.b))
             case ActionKind.CHOOSE_LUCKY_CHEST:

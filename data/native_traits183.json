@@ -717,6 +717,473 @@
       "RefundGold": 0,
       "ShopsPerWisp": 2,
       "UpgradeDepth": 1
+     },
+     "BlossomShopNative": {
+      "OfferCountOdds": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "ShopTags": {
+       "DA_18_AllFives": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_18_AllFives_Upgrade": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_18_AllFours": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.Late",
+        "Charm.Tier.1"
+       ],
+       "DA_18_AllFours_Upgrade": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.Late",
+        "Charm.Tier.1"
+       ],
+       "DA_18_BackrowStar": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_18_BackrowStar_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_18_Counterspell_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_18_Hummingbird_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_18_KillingFrenzy": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_18_KillingFrenzy_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_18_LightningStorm": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_18_LightningStorm_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_18_LightningStorm_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_18_LightningStrike": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.1"
+       ],
+       "DA_18_LightningStrike_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.1"
+       ],
+       "DA_18_Payday": [
+        "Charm.Category.Risky",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2.Rabbit"
+       ],
+       "DA_18_Supercritical": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_18_TatteredArmor_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_18_Tremors": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_18_Tremors_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_18_Tremors_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_18_UltraAscension_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_18_YordleSpirit": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_18_YordleSpirit_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Barrier18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Barrier18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_Barrier18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Blaze18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_BloodAndIron18": [
+        "Charm.Category.Item",
+        "Charm.Round.EarlyMid",
+        "Charm.Round.Mid",
+        "Charm.Tier.2.Rabbit"
+       ],
+       "DA_BloodAndIron18_Upgrade": [
+        "Charm.Category.Item",
+        "Charm.Round.Early",
+        "Charm.Tier.2.Rabbit"
+       ],
+       "DA_BorderVillage18": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.EarlyMid",
+        "Charm.Round.Mid",
+        "Charm.Tier.3"
+       ],
+       "DA_BorderVillage18_Upgrade": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.EarlyMid",
+        "Charm.Round.Mid",
+        "Charm.Tier.3"
+       ],
+       "DA_BunchOBelts18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.1"
+       ],
+       "DA_CloneCompanion18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_Combust18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_Combust18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_Combust18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_Cutpurse18": [
+        "Charm.Category.Risky",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Cutpurse18_Upgrade": [
+        "Charm.Category.Risky",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Downpour18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Downpour18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_Downpour18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_FlashFire18": [
+        "Charm.Category.Shop",
+        "Charm.Round.Late",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.1"
+       ],
+       "DA_FlashFire18_Upgrade": [
+        "Charm.Category.Shop",
+        "Charm.Round.Late",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.1"
+       ],
+       "DA_GiantsAura18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_Hireling18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_Hugify18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_IronCore18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_IronCore18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Ironwood18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Ironwood18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_KillersRegret18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_LateBloomer18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.3"
+       ],
+       "DA_LateBloomer18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_LateBloomer18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.MidLate",
+        "Charm.Tier.3"
+       ],
+       "DA_Lucky718_Prismatic": [
+        "Charm.Category.Shop",
+        "Charm.Tier.3"
+       ],
+       "DA_ManaRichSoil18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_ManaRichSoil18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_MiddlePath18": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_MiddlePath18_Upgrade": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_PhantomArmor18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_Revenge18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_RolyPolys18": [
+        "Charm.Category.Shop",
+        "Charm.Round.EarlyMid",
+        "Charm.Round.Mid",
+        "Charm.Tier.2"
+       ],
+       "DA_SearchParty18": [
+        "Charm.Category.Shop",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.1"
+       ],
+       "DA_SearchParty18_Upgrade": [
+        "Charm.Category.Shop",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.1"
+       ],
+       "DA_SlowStudy18": [
+        "Charm.Category.GoldXP",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Tier.2"
+       ],
+       "DA_Smurfing18": [
+        "Charm.Category.Champion",
+        "Charm.Round.Mid",
+        "Charm.Tier.3"
+       ],
+       "DA_Smurfing18_Upgrade": [
+        "Charm.Category.Champion",
+        "Charm.Round.Mid",
+        "Charm.Tier.3"
+       ],
+       "DA_SolitudesCloak18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_StandAlone18": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_StandAlone18_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_StandAlone18_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.Mid",
+        "Charm.Round.MidLate",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.2"
+       ],
+       "DA_StartingTown18": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.Early",
+        "Charm.Round.EarlyMid",
+        "Charm.Tier.3"
+       ],
+       "DA_StartingTown18_Upgrade": [
+        "Charm.Category.Shop",
+        "Charm.NoRollShopAfterPurchase",
+        "Charm.Round.Early",
+        "Charm.Round.EarlyMid",
+        "Charm.Tier.3"
+       ],
+       "DA_ThreeMe18": [
+        "Charm.Category.Champion",
+        "Charm.Round.EarlyMid",
+        "Charm.Round.Mid",
+        "Charm.Tier.2"
+       ],
+       "DA_ThreeMe18_Upgrade": [
+        "Charm.Category.Champion",
+        "Charm.Round.EarlyMid",
+        "Charm.Round.Mid",
+        "Charm.Tier.2"
+       ],
+       "DA_TreetopArchers": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_TreetopArchers_Prismatic": [
+        "Charm.Category.Combat",
+        "Charm.Tier.3"
+       ],
+       "DA_TreetopArchers_Upgrade": [
+        "Charm.Category.Combat",
+        "Charm.Round.Late",
+        "Charm.Round.VeryLate",
+        "Charm.Tier.3"
+       ],
+       "DA_Truce18_Prismatic": [
+        "Charm.Category.GoldXP",
+        "Charm.Tier.3"
+       ]
+      },
+      "StartRound": [
+       2,
+       1
+      ]
      }
     }
    },

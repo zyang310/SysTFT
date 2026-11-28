@@ -74,9 +74,17 @@ def _canonical(value):
     return json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
 
 
+def _placement(value):
+    if value is None:
+        return None
+    _require(isinstance(value, (list, tuple)) and len(value) == 2, 'invalid loot placement')
+    return tuple(_integer(axis, -(2**31)) for axis in value)
+
+
 def _dump(value):
     if is_dataclass(value):
-        return {f.name:_dump(getattr(value, f.name)) for f in fields(value)}
+        return {f.name:_dump(getattr(value, f.name)) for f in fields(value)
+                if f.name != 'origin' or getattr(value, f.name) is not None}
     if isinstance(value, Mapping):
         return {k:_dump(v) for k,v in value.items()}
     if isinstance(value, (list, tuple, set, frozenset)):
@@ -658,6 +666,7 @@ class SpawnRequest:
     attached: tuple[DataRef,...] = ()
     attach_global: bool = False
     tracked: bool = True
+    origin: tuple[int, int] | None = None
 
 
 @dataclass(frozen=True)
@@ -673,6 +682,7 @@ class OrbState:
     reservation: str | None = None
     skip_round_tracking: bool = False
     deferred: tuple[DeferredSelection,...] = ()
+    origin: tuple[int, int] | None = None
 
 
 @dataclass(frozen=True)
@@ -722,9 +732,9 @@ def _rng(state):
     return rng
 
 
-def _enqueue(state,key,*,attached=(),attach_global=False,tracked=True):
+def _enqueue(state,key,*,attached=(),attach_global=False,tracked=True,origin=None):
     request=SpawnRequest(f'{state.owner_id}:spawn:{state.next_serial}',key,state.round_index,
-                          tuple(attached),attach_global,tracked)
+                          tuple(attached),attach_global,tracked,_placement(origin))
     return replace(state,pending_spawns=(*state.pending_spawns,request),next_serial=state.next_serial+1)
 
 
@@ -864,7 +874,7 @@ def apply_spawn_results(policy,state,outcomes,*,owner_id,authority):
         serial=result.next_serial
         orb=policy.orbs[request.key]
         orbs.append(OrbState(serial,request.key,request.round_index,request.tracked,
-                             orb.convert_to_currency,pending=tuple(attached)))
+                             orb.convert_to_currency,pending=tuple(attached),origin=request.origin))
         result=replace(result,next_serial=serial+1)
     if tuple(pending)==state.pending_spawns:
         return state
@@ -1197,14 +1207,14 @@ def _parse_owned_loot_state(raw,policy,owner_id):
     _require(len({v[0] for v in bodies})==len(bodies),'duplicate original body')
     requests=[]
     for row in _list(value['pending_spawns']):
-        _keys(row,tuple(f.name for f in fields(SpawnRequest)))
+        _keys(row,tuple(f.name for f in fields(SpawnRequest) if f.name != 'origin' or 'origin' in row))
         requests.append(SpawnRequest(_identity(row['request_id']),_path(row['key']),
             _integer(row['round_index'],-1),tuple(_reference(v) for v in _list(row['attached'])),
-            _boolean(row['attach_global']),_boolean(row['tracked'])))
+            _boolean(row['attach_global']),_boolean(row['tracked']),_placement(row.get('origin'))))
     _require(len({v.request_id for v in requests})==len(requests),'duplicate spawn identity')
     orbs=[]
     for row in _list(value['active_orbs']):
-        _keys(row,tuple(f.name for f in fields(OrbState)))
+        _keys(row,tuple(f.name for f in fields(OrbState) if f.name != 'origin' or 'origin' in row))
         _require(row['key'] in policy.orbs,'unknown active orb')
         _require(row['phase'] in ('active','collecting'),'invalid orb phase')
         _require((row['reservation'] is None)==(row['phase']=='active'),'invalid reservation phase')
@@ -1228,7 +1238,7 @@ def _parse_owned_loot_state(raw,policy,owner_id):
         orbs.append(OrbState(_integer(row['serial'],1),row['key'],_integer(row['round_index'],-1),
             _boolean(row['tracked']),_boolean(row['convert_allowed']),_boolean(row['resolved']),
             tuple(_reference(v) for v in _list(row['pending'])),row['phase'],row['reservation'],
-            _boolean(row['skip_round_tracking']),tuple(deferred)))
+            _boolean(row['skip_round_tracking']),tuple(deferred),_placement(row.get('origin'))))
     _require(len({v.serial for v in orbs})==len(orbs),'duplicate orb serial')
     _require(not orbs or value['next_serial']>max(v.serial for v in orbs),'next orb serial collides')
     receipts=tuple(_identity(v) for v in _list(value['receipts']))

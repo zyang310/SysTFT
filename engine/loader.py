@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
@@ -1566,6 +1567,9 @@ def _load_wisps(data_dir: Path, c: _Collector) -> dict[str, WispDef]:
     if not path.exists():
         return {}
     rows = _expect_list(_read_json(path), path)
+    runtime_path = data_dir / "wisp_runtime.json"
+    if runtime_path.is_file():
+        rows = [*rows, *_expect_list(_read_json(runtime_path), runtime_path)]
     parsed = [_parse_wisp(row, i, c) for i, row in enumerate(rows)]
     return _index_by_id([row for row in parsed if row is not None], "wisps.json", c)
 
@@ -1599,6 +1603,20 @@ def load_all(data_dir: Path | str = DEFAULT_DATA_DIR) -> GameData:
             config = verify_native_schedule(config, native_schedule)
         except (ValueError, TypeError, KeyError) as exc:
             c.add("native_schedule183.json", str(exc))
+
+    overcap_path = data_dir / "level_overcap.json"
+    if overcap_path.is_file():
+        try:
+            overcap = _read_json(overcap_path)
+            limit, cost, odds = (overcap[key] for key in ("max_extra_level", "xp_from_natural_cap", "shop_odds"))
+            if (type(limit) is not int or limit != config.max_level + 1 or type(cost) is not int or cost <= 0
+                    or len(odds) != len(config.pool_sizes) or any(type(value) not in (float, int) or value < 0 for value in odds)
+                    or not math.isclose(sum(odds), 1.0)):
+                raise ValueError("invalid extra level, XP cost, or shop odds")
+            config = replace(config, shop_odds=MappingProxyType({**config.shop_odds, limit: tuple(odds)}),
+                             xp_to_next_level=MappingProxyType({**config.xp_to_next_level, config.max_level: cost}))
+        except (ValueError, TypeError, KeyError) as exc:
+            c.add("level_overcap.json", str(exc))
 
     raw_traits = _expect_list(_read_json(data_dir / "traits.json"), data_dir / "traits.json")
     native_traits_path = data_dir / "native_traits183.json"
@@ -1863,7 +1881,24 @@ def _load_augments(
         return {}
 
     raw_augments = _expect_list(_read_json(path), path)
-    parsed = [_parse_augment(raw, i, c) for i, raw in enumerate(raw_augments)]
+    runtime_path = data_dir / "augment_runtime.json"
+    if runtime_path.is_file():
+        replacements = _index_by_id(
+            [augment for i, row in enumerate(_expect_list(_read_json(runtime_path), runtime_path))
+             if (augment := _parse_augment(row, i, c)) is not None],
+            runtime_path.name, c,
+        )
+        base = {row["id"]: row for row in raw_augments
+                if isinstance(row, dict) and isinstance(row.get("id"), str)}
+        for identity, augment in replacements.items():
+            if identity not in base or (augment.tier, augment.display_name) != (
+                    base[identity].get("tier"), base[identity].get("display_name")):
+                c.add(runtime_path.name, f"runtime augment {identity!r} must preserve its source identity and tier")
+    else:
+        replacements = {}
+    parsed = [replacements[raw["id"]]
+              if isinstance(raw, dict) and isinstance(raw.get("id"), str) and raw["id"] in replacements
+              else _parse_augment(raw, i, c) for i, raw in enumerate(raw_augments)]
     augments = _index_by_id([a for a in parsed if a], "augments.json", c)
 
     # Every scheduled tier must actually have augments to offer, or that reveal

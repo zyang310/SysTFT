@@ -78,16 +78,18 @@ def used_team_slots(units: Iterable["UnitInstance"]) -> int:
 def trait_counts(units: Iterable["UnitInstance"]) -> dict[str, int]:
     """Sum each distinct champion's greatest declared contribution per trait.
 
-    Duplicate bodies still count once, while authored native contributions may
-    exceed one. An emblem supplies ordinary membership; it never adds a second
+    Alternate forms share the source champion's identity. Combat-only summons
+    never add an army member. Authored native contributions may exceed one. An emblem supplies ordinary membership; it never adds a second
     contribution to a trait already native to its holder (161.42).
     """
     champions_by_trait: dict[str, dict[str, int]] = {}
     for unit in units:
+        if getattr(unit, "is_summon", False):
+            continue
         for trait_id in unit_traits(unit):
             contribution = unit.champion.trait_contributions.get(trait_id, 1)
             champions = champions_by_trait.setdefault(trait_id, {})
-            identity = unit.champion.id
+            identity = getattr(unit.champion, "pool_id", unit.champion.id)
             champions[identity] = max(champions.get(identity, 0), contribution)
     return {trait_id: sum(champs.values()) for trait_id, champs in champions_by_trait.items()}
 

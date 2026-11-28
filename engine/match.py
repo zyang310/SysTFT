@@ -38,7 +38,7 @@ from engine import (
     wisp_rewards,
     wisps,
 )
-from engine.augments import AugmentOffer
+from engine.augments import AugmentOffer, next_offer_tier, pvp_loss_damage, unit_bonuses
 from engine.combat import CombatLog, CombatResult, CombatSimulator
 from engine.economy import RoundId
 from engine.hexgrid import Board, axial_to_offset
@@ -274,12 +274,23 @@ class Match:
                     greenfather_fights.append((board, units, fight_board))
             result = self._simulate(team0, team1)
             if isinstance(result, CombatResult):
+                from engine.wisp_commerce import record_blossom_combat
+
+                if is_pvp:
+                    for _, player in entry[1]:
+                        record_blossom_combat(player)
                 for board, _, fight_board in greenfather_fights:
                     board.seeds = fight_board.seeds
                 for side, player, intent in bounties:
-                    def queue_drop(drop, count, owner=player):
+                    provider = next((unit for unit in (team0, team1)[side]
+                                     if unit.uid == intent.draven_uid), None)
+                    cell = provider.position if provider is not None else None
+                    origin = (cell.q, cell.r) if cell is not None else None
+
+                    def queue_drop(drop, count, owner=player, origin=origin):
                         return self.native_loot.queue_combat_drop(
-                            owner, self.round_id, drop, count, authority=self._native_loot_authority)
+                            owner, self.round_id, drop, count,
+                            authority=self._native_loot_authority, origin=origin)
 
                     set18_draven_trait.settle(
                         player, result, side, intent, self.pool, self.rng,
@@ -351,6 +362,46 @@ class Match:
         if not any(p is player for p in self.players):
             raise wisps.WispError("Wisp planning owner is not in this match")
         self._wisp_authority.open(player, self.round_id)
+
+    def offer_natural_wisp(self, player):
+        """Install the current eligible shop's Wisp in the owner's planning window."""
+        from engine.wisp_commerce import natural_offer
+
+        current = self.round_id
+        if self._wisp_authority._windows.get(id(player), (None,))[0] != (current.stage, current.round):
+            return None
+        offer = natural_offer(
+            player, current,
+            is_pvp=not self.is_realm_round and not self.structure.is_pve(current.stage, current.round),
+        )
+        if offer is not None and player.wisp_state.offer is None:
+            upgraded = offer.variant != "base"
+            self.install_wisp_offer(player, offer, base_no_modifiers_known=not upgraded,
+                                    upgrade_eligible=upgraded, blossom_context_known=upgraded)
+            player._natural_wisp_offer = player.wisp_state.offer
+        return offer
+
+    def natural_wisp_context(self, player):
+        state = player.wisp_state
+        if state.offer is None or state.offer is not getattr(player, "_natural_wisp_offer", None):
+            raise wisps.WispError("no live natural Wisp offer")
+        try:
+            return self.wisp_planning_context(player)
+        except wisps.WispError:
+            return self.reattest_wisp_base_context(
+                player, base_no_modifiers_known=state.base_no_modifiers_known,
+                upgrade_eligible=state.upgrade_eligible, blossom_context_known=state.blossom_context_known,
+            )
+
+    def _resolve_natural_wisp(self, player):
+        chooser = getattr(self.policies[player.player_id], "choose_wisp", None)
+        if chooser is None:
+            return
+        offer = self.offer_natural_wisp(player)
+        if offer is not None and chooser(player, self.data.wisps[offer.definition_id]):
+            context = self.wisp_planning_context(player)
+            if player.can_purchase_wisp(self.pool, self.rng, context):
+                player.purchase_wisp(self.pool, self.rng, context)
 
     def _open_draven_bounty(self, player):
         chooser = getattr(self.policies[player.player_id], "choose_draven_bounty", None)
@@ -674,8 +725,13 @@ class Match:
                 refresh_owned_form(player, unit)
             set18_greenfather.prepare_board(player, self.rng)
             self._open_draven_bounty(player)
+            from engine import set18_primal
+
+            primal_chooser = getattr(self.policies[player.player_id], "choose_primal_blessing", None)
+            while set18_primal.resolve_offers(player, chooser=primal_chooser, rng=self.rng) is not None:
+                pass
             evolution_chooser = getattr(self.policies[player.player_id], "choose_rival_evolution", None)
-            set18_rival_native.resolve_offers(player, evolution_chooser)
+            set18_rival_native.resolve_offers(player, evolution_chooser, rng=self.rng)
             prior_entry = self._fae_planning_entry
             self._fae_planning_entry = (self.round_id, player)
             try:
@@ -721,18 +777,26 @@ class Match:
                 if is_pve
                 else "player_combat"
             )
-            augment_programs.apply_round_start(player, self.round_id, round_kind)
-            if tier is not None:
+            current_round = (self.round_id.stage, self.round_id.round, round_kind)
+            first_augment_entry = player.augment_round != current_round
+            from engine.augment_lifecycle import on_round_start, shop_locked
+
+            augment_programs.apply_round_start(player, self.round_id, round_kind, pool=self.pool)
+            if first_augment_entry:
+                on_round_start(player, self.pool, self.round_id, self.living_players)
+            if tier is not None and first_augment_entry:
                 player.offer_augments(
-                    self.augment_offer.offer(tier, self.rng, exclude=player.augments,
+                    self.augment_offer.offer(next_offer_tier(tier, player.augments), self.rng, exclude=player.augments,
                                              stage=self.round_id.stage, player=player)
                 )
-            if automatic_shop:
+            if automatic_shop and not shop_locked(player):
                 shop_traits.automatic_shop(player, self.pool, self.rng, self.round_id)
             player.reroll_thiefs_gloves(self.rng)
             self._open_wisp_planning(player)
             self.policies[player.player_id].plan(player, context)
             self._resolve_augment_pick(player)
+            self._resolve_natural_wisp(player)
+            set18_greenfather.prepare_board(player, self.rng)
             if not getattr(self.policies[player.player_id], "defers_lucky_chest_pick", False):
                 self._resolve_lucky_chest(player)
             if player.player_id == pause_after_player_id:
@@ -837,7 +901,15 @@ class Match:
             player = self.players[report.player_id]
             if not report.is_pve:
                 player.record_result(report.won)
+            elif self.data.native_loot_support is not None:
+                receipt = self.native_loot.collect_planning(
+                    player, self.round_id, authority=self._native_loot_authority, pve_end=True)
+                if receipt is not None and receipt.applied:
+                    report.gold_after, report.level_after = player.gold, player.level
             player.award_income(self.round_id, won_pvp=report.won and not report.is_pve)
+            from engine.augment_lifecycle import check_wealth
+
+            check_wealth(player, self.pool)
         self.reports.extend(reports)
         self._eliminate_dead()
 
@@ -962,7 +1034,7 @@ class Match:
             won = winner_side == side
             damage = 0
             if winner_side is not None and not won:
-                damage = self._damage_from(result, winner_side)
+                damage = pvp_loss_damage(me, self._damage_from(result, winner_side))
             elif winner_side is None:
                 damage = self.config.stage_base_damage.get(
                     min(self.round_id.stage, max(self.config.stage_base_damage)), 0
@@ -980,6 +1052,7 @@ class Match:
             self._settle_wisp_reward_combat(me, result, side)
             self._settle_wisp_effect_combat(me, result, side)
             self._settle_wisp_ownership_combat(me, result, side)
+            me.consume_combat_potions()
             reports.append(
                 RoundReport(
                     round_id=self.round_id,
@@ -1343,37 +1416,26 @@ class Match:
         self._wisp_effect_authorizations.pop(key)
         intent = auth[2]
         owner_key = (self.round_id, player.player_id)
-        pending = intent.pending
-        purchase_key = (
-            None
-            if pending is None
-            else (
-                player.player_id,
-                pending.purchase_round,
-                pending.offer_token,
-                pending.purchase_revision,
-            )
-        )
+        purchase_keys = {
+            (player.player_id, pending.purchase_round, pending.offer_token, pending.purchase_revision)
+            for pending in intent.round_purchases
+        }
         if (
             owner_key in self._settled_wisp_effect_rounds
             or key in self._settled_wisp_effect_results
-            or (
-                purchase_key is not None
-                and purchase_key in self._settled_wisp_effect_purchases
-            )
+            or self._settled_wisp_effect_purchases.intersection(purchase_keys)
         ):
             self._settled_wisp_effect_results.add(key)
             return None
         # Authentication fences are consumed even if pure validation or callbacks fail.
         self._settled_wisp_effect_rounds.add(owner_key)
         self._settled_wisp_effect_results.add(key)
-        if purchase_key is not None:
-            self._settled_wisp_effect_purchases.add(purchase_key)
+        self._settled_wisp_effect_purchases.update(purchase_keys)
         return wisp_effects.deliver_wisp_effect(player, intent, result, side, self.rng)
 
     def _settle_player_abilities(self, player, result, side):
         """Consume once per real owner/round and result/side (161.36)."""
-        from engine import player_ability_effects
+        from engine import augment_lifecycle, player_ability_effects
 
         if side not in (0, 1) or not any(p is player for p in self.players):
             return ()
@@ -1386,13 +1448,17 @@ class Match:
             return ()
         self._settled_ability_rounds.add(owner_key)
         self._settled_ability_results.add(result_key)
+        if player.alive:
+            player.gold += getattr(result, "augment_gold", (0, 0))[side]
         bench_empty = not player.bench_units
         receipts = player_ability_effects.settle(
             player, self.pool, self.rng, result, side
         )
         augment_programs.apply_player_combat_end(
-            player, self.round_id, won=result.winner == side, bench_empty=bench_empty
+            player, self.round_id, won=result.winner == side, lost=result.winner == 1 - side,
+            bench_empty=bench_empty, pool=self.pool
         )
+        augment_lifecycle.on_combat(player, self.pool, result, side, self.round_id)
         return receipts
 
     def _fight_ghost(self, player: PlayerState) -> RoundReport:
@@ -1467,7 +1533,7 @@ class Match:
         self._register_wisp_ownership_combat(player, result, 0, ownership_intent)
 
         won = result.winner == 0
-        damage = self._damage_from(result, 1) if result.winner == 1 else 0
+        damage = pvp_loss_damage(player, self._damage_from(result, 1)) if result.winner == 1 else 0
         taken = player.take_damage(damage)
         player.gain_hp(result.player_health_earned[0])
         self._settle_player_abilities(player, result, 0)
@@ -1481,6 +1547,7 @@ class Match:
         self._settle_wisp_reward_combat(player, result, 0)
         self._settle_wisp_effect_combat(player, result, 0)
         self._settle_wisp_ownership_combat(player, result, 0)
+        player.consume_combat_potions()
         return RoundReport(
             round_id=self.round_id,
             player_id=player.player_id,
@@ -1558,6 +1625,12 @@ class Match:
             damage = self.config.stage_base_damage.get(
                 min(self.round_id.stage, max(self.config.stage_base_damage)), 0
             )
+        if self.data.native_loot_support is not None and damage >= player.hp:
+            # Give this owner the same tracked pickup boundary as other PvE
+            # seats before elimination closes collection for good.
+            self.native_loot.collect_planning(
+                player, self.round_id, authority=self._native_loot_authority, pve_end=True
+            )
         taken = player.take_damage(damage)
         if won:
             self._award_loot(player, wave)
@@ -1568,6 +1641,7 @@ class Match:
         self._settle_fae_combat(player, result, 0)
         self._settle_wisp_effect_combat(player, result, 0)
         self._settle_wisp_ownership_combat(player, result, 0)
+        player.consume_combat_potions()
 
         return RoundReport(
             round_id=self.round_id,
@@ -1679,8 +1753,8 @@ class Match:
         self, team0: list[UnitInstance], team1: list[UnitInstance]
     ) -> CombatResult:
         if (not team0 and not team1
-                and not any(getattr(team, "fae_context", None) is not None
-                            for team in (team0, team1))):
+                and not any(getattr(team, context, None) is not None
+                            for team in (team0, team1) for context in ("fae_context", "owned_augment_state"))):
             return _empty_result()
         entry = self._native_loot_combat_entry
         teemo_entry = self._native_teemo_combat_entry
@@ -1729,9 +1803,12 @@ class Match:
                     from engine import set18_primal
 
                     for side, player in teemo_entry[1]:
-                        def queue_components(phoenix, count, owner=player):
+                        cell = self.board.to_combat(side, self.board.half_rows - 1, self.board.cols // 2)
+
+                        def queue_components(phoenix, count, owner=player, cell=cell):
                             self.native_loot.queue_primal_components(
-                                owner, self.round_id, phoenix, count, authority=self._native_loot_authority)
+                                owner, self.round_id, phoenix, count, authority=self._native_loot_authority,
+                                origin=(cell.q, cell.r))
 
                         set18_primal.settle(
                             sim, side, player, self.rng,
@@ -1781,6 +1858,9 @@ class Match:
         from engine.set18_coven import owner_bonuses as coven_owner_bonuses
 
         owned_augment_ids = owner_augment_ids(source)
+        from engine.augment_lifecycle import combat_state
+
+        augment_state = combat_state(source)
         from engine.set18_teemo import native_profile
 
         native_owned_domain = self.data.native_artifacts is not None or native_profile(self.data) is not None
@@ -1816,8 +1896,10 @@ class Match:
             # A ghost is a copy of the *player*, augments included -- omitting
             # them would make ghost fights systematically easier than the real
             # board they are standing in for.
-            clone.set_owner_bonuses(coven_owner_bonuses(source, clone, owner_bonuses))
+            bonuses = owner_bonuses.merged_with(unit_bonuses(source.augments, clone, player=source))
+            clone.set_owner_bonuses(coven_owner_bonuses(source, clone, bonuses))
             clone._combat_owner_augment_ids = owned_augment_ids
+            clone._combat_augment_state = augment_state
             clone.add_permanent_bonuses(original.permanent_bonuses)
             clone.emerald_choice = original.emerald_choice
             clone.granted_traits = original.granted_traits
@@ -1877,6 +1959,9 @@ class Match:
             placement = remaining - offset
             player.placement = placement
             self.placements[player.player_id] = placement
+            from engine.augment_lifecycle import on_elimination
+
+            on_elimination(self.players, player)
             player.release_all_to_pool(self.pool)
             log.debug(
                 "player %d eliminated in %s at placement %d",

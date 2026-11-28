@@ -15,7 +15,7 @@ them onto whichever side the player occupies in a given fight.
 from __future__ import annotations
 
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Iterable, Iterator, Sequence
 
 from engine import (
@@ -530,6 +530,10 @@ class PlayerState:
         return True
 
     def preview_buy(self, slot: int, pool: SharedPool | None = None):
+        from engine.augment_lifecycle import shop_locked
+
+        if shop_locked(self):
+            raise IllegalAction("this player's shop is temporarily disabled")
         return board_transitions.plan_owned_transition(
             self, "buy", slot=slot, pool=pool
         )
@@ -550,11 +554,11 @@ class PlayerState:
             return None
         return max(candidates, key=lambda u: u.star_level)
 
-    def grant_champion(self, champion_id: str, pool: SharedPool) -> UnitInstance | None:
-        """Deliver one pool-backed copy, retaining the established failure result."""
+    def grant_champion(self, champion_id: str, pool: SharedPool, *, star_level: int = 1) -> UnitInstance | None:
+        """Deliver a pool-backed champion or decline the entire grant."""
         try:
             plan = board_transitions.plan_owned_transition(
-                self, "grant", champion_id=champion_id, pool=pool
+                self, "grant", champion_id=champion_id, pool=pool, star_level=star_level
             )
         except IllegalAction:
             return None
@@ -725,9 +729,12 @@ class PlayerState:
     # -- items ------------------------------------------------------------
 
     def equip_from_bag(self, item_id: str, unit: UnitInstance, *, pool: SharedPool | None = None) -> ItemDef:
-        return board_transitions.commit_owned_transition(
+        incoming = self.data.items.get(item_id)
+        completed = board_transitions.commit_owned_transition(
             self, self.preview_equip_from_bag(item_id, unit, pool=pool), pool
         )
+        augment_hooks.on_craft(self, incoming, completed)
+        return completed
 
     def preview_equip_from_bag(self, item_id: str, unit: UnitInstance, *, pool: SharedPool | None = None):
         item = next((item for item in self.item_bag if item.id == item_id), None)
@@ -744,8 +751,11 @@ class PlayerState:
         return True
 
     def equip_occurrence_from_bag(self, bag_index: int, unit: UnitInstance, *, pool: SharedPool | None = None) -> ItemDef:
-        return board_transitions.commit_owned_transition(
-            self, self.preview_equip_occurrence_from_bag(bag_index, unit, pool=pool), pool)
+        plan = self.preview_equip_occurrence_from_bag(bag_index, unit, pool=pool)
+        incoming = self.item_bag[bag_index]
+        completed = board_transitions.commit_owned_transition(self, plan, pool)
+        augment_hooks.on_craft(self, incoming, completed)
+        return completed
 
     def preview_equip_occurrence_from_bag(self, bag_index: int, unit: UnitInstance, *, pool: SharedPool | None = None):
         item = self.item_bag[bag_index] if type(bag_index) is int and 0 <= bag_index < len(self.item_bag) else None
@@ -857,9 +867,25 @@ class PlayerState:
         augment_hooks.apply_on_pick(self, chosen, pool)
         return chosen
 
-    def augment_bonuses(self):
-        """Stat bonuses this player's augments grant to every fielded unit."""
-        return augment_hooks.board_bonuses(self.augments)
+    def augment_bonuses(self, unit=None):
+        """Held-augment stats, with optional combat-start holder conditions."""
+        bonuses = augment_hooks.board_bonuses(self.augments, player=self)
+        if unit is not None:
+            bonuses = bonuses.merged_with(augment_hooks.unit_bonuses(self.augments, unit, player=self))
+        return bonuses
+
+    def consume_combat_potions(self) -> None:
+        if any(
+            key.startswith("single_use_item:")
+            for unit in self.board_units
+            for key in getattr(unit, "_effect_once", ())
+        ):
+            plan = board_transitions.plan_owned_transition(self, "consume_combat_potions")
+            board_transitions.commit_owned_transition(self, plan)
+            for unit in self.board_units:
+                flags = getattr(unit, "_effect_once", None)
+                if flags is not None:
+                    flags.difference_update({key for key in flags if key.startswith("single_use_item:")})
 
     def can_choose_lucky_chest(self, index: int) -> bool:
         offer = self.lucky_chest_offer
@@ -943,9 +969,12 @@ class PlayerState:
 
     def roll_shop(self, pool: SharedPool, rng: random.Random) -> list[str | None]:
         """Refresh the shop for free (start of a planning phase)."""
+        from engine.augment_lifecycle import shop_locked
         from engine.shop_offers import validate_owned_shop_offer_facts
 
         validate_owned_shop_offer_facts(self)
+        if shop_locked(self):
+            return self.shop.slots
         return self.shop.roll(self.level, pool, rng, **self._avatar_refresh_options())
 
     def can_reroll(self) -> bool:
@@ -956,7 +985,9 @@ class PlayerState:
         directly, which silently disagreed with the engine the moment free
         rerolls became real (doc 99 entry 160.86).
         """
-        if getattr(self, "_native_reroll_inflight", None) is not None:
+        from engine.augment_lifecycle import shop_locked
+
+        if getattr(self, "_native_reroll_inflight", None) is not None or shop_locked(self):
             return False
         return self.available_free_rerolls > 0 or self.gold >= self.config.reroll_cost
 
@@ -973,6 +1004,17 @@ class PlayerState:
 
     def reroll(self, pool: SharedPool, rng: random.Random) -> list[str | None]:
         """Commit refresh and payment before publishing a guarantee attempt."""
+        from engine.augment_lifecycle import on_paid_reroll, shop_locked
+
+        if shop_locked(self):
+            raise IllegalAction("this player's shop is temporarily disabled")
+        before = self.gold
+        result = self._commit_reroll(pool, rng)
+        on_paid_reroll(self, max(0, before - self.gold))
+        augment_hooks.after_reroll(self, rng)
+        return result
+
+    def _commit_reroll(self, pool: SharedPool, rng: random.Random) -> list[str | None]:
         from engine.shop_offers import validate_owned_shop_offer_facts
 
         if getattr(self, "_native_reroll_inflight", None) is not None:
@@ -1034,14 +1076,28 @@ class PlayerState:
         finally:
             self._native_reroll_inflight = None
 
+    @property
+    def max_level(self) -> int:
+        return augment_hooks.level_cap(self.config, self.augments)
+
+    def xp_to_next_level(self, level: int) -> int | None:
+        return economy.xp_to_next_level(self.config, level, max_level=self.max_level,
+                                        cost_delta=self.encounter_xp_delta)
+
+    def xp_purchase(self) -> tuple[int, int]:
+        gold, xp = economy.xp_purchase(self.config)
+        discount = sum(int(a.params.get("xp_purchase_discount", 0)) for a in self.augments)
+        bonus = sum(int(a.params.get("xp_purchase_bonus", 0)) for a in self.augments)
+        return max(0, gold - discount), xp + bonus
+
     def can_buy_xp(self) -> bool:
-        gold_cost, _ = economy.xp_purchase(self.config)
-        return self.gold >= gold_cost and self.level < self.config.max_level
+        gold_cost, _ = self.xp_purchase()
+        return self.gold >= gold_cost and self.level < self.max_level
 
     def buy_xp(self) -> int:
         """Buy one XP increment (4 gold for 4 XP). Returns the new level."""
-        gold_cost, xp_gain = economy.xp_purchase(self.config)
-        if self.level >= self.config.max_level:
+        gold_cost, xp_gain = self.xp_purchase()
+        if self.level >= self.max_level:
             raise IllegalAction(f"{self.name} is already max level")
         if self.gold < gold_cost:
             raise IllegalAction(
@@ -1054,7 +1110,8 @@ class PlayerState:
     def grant_xp(self, amount: int) -> int:
         old_level = self.level
         self.level, self.xp = economy.apply_xp(
-            self.config, self.level, self.xp, amount, cost_delta=self.encounter_xp_delta
+            self.config, self.level, self.xp, amount, cost_delta=self.encounter_xp_delta,
+            max_level=self.max_level
         )
         augment_programs.apply_level_reached(self, old_level, self.level)
         return self.level
@@ -1073,7 +1130,21 @@ class PlayerState:
             self.streak_type,
             won_pvp,
         )
+        if any("interest_cap_override" in a.params or "interest_cap_bonus" in a.params
+               for a in self.augments):
+            cap = self.config.interest_cap
+            bonus = 0
+            overrides = []
+            for augment in self.augments:
+                if "interest_cap_override" in augment.params:
+                    overrides.append(int(augment.params["interest_cap_override"]))
+                bonus += int(augment.params.get("interest_cap_bonus", 0))
+            cap = min(overrides) if 0 in overrides else max(overrides, default=cap) + bonus
+            breakdown = replace(breakdown, interest=min(self.gold // self.config.interest_per_gold, cap))
         self.gold += breakdown.total
+        from engine.augment_lifecycle import on_income
+
+        on_income(self, breakdown.interest)
         self.grant_xp(economy.passive_xp_per_round(self.config))
         # Per-round augment payouts sit outside the income breakdown so the
         # economy tables stay a faithful record of doc 01 sec 4's rules.
@@ -1130,7 +1201,7 @@ class PlayerState:
         A player already at 0 stays eliminated: health earned in the fight
         that knocked them out does not revive them (doc 99 entry 161.14).
         """
-        if amount <= 0 or self.hp <= 0:
+        if amount <= 0 or self.hp <= 0 or any(a.params.get("PreventPlayerHealing") for a in self.augments):
             return
         cap = self.native_max_hp
         if cap is None:
@@ -1233,14 +1304,19 @@ class PlayerState:
         from engine.set18_coven import owner_bonuses as coven_owner_bonuses
 
         owned_augment_ids = owner_augment_ids(self)
+        from engine.augment_lifecycle import combat_state
+
+        augment_state = combat_state(self)
         deployed: list[UnitInstance] = []
         for own_hex in sorted(self.board):
             unit = self.board[own_hex]
             row, col = axial_to_offset(own_hex)
             unit.position = board.to_combat(team, row - board.half_rows, col)
             unit.team = team
-            unit.set_owner_bonuses(coven_owner_bonuses(self, unit, owner_bonuses))
+            bonuses = owner_bonuses.merged_with(augment_hooks.unit_bonuses(self.augments, unit, player=self))
+            unit.set_owner_bonuses(coven_owner_bonuses(self, unit, bonuses))
             unit._combat_owner_augment_ids = owned_augment_ids
+            unit._combat_augment_state = augment_state
             from engine.alpha import project
 
             project(unit, unit, self)
@@ -1258,7 +1334,7 @@ class PlayerState:
 
         from engine.wisp_ownership import attach_wisp_ownership_context
 
-        return sprykin_ownership.attach_context(
+        army = sprykin_ownership.attach_context(
             self,
             fae.attach_context(
                 self, attach_wisp_ownership_context(self, deployed, side=team), team
@@ -1266,6 +1342,11 @@ class PlayerState:
             team,
             stage,
         )
+        if augment_state:
+            if not hasattr(army, "__dict__"):
+                army = sprykin_ownership.SprykinDeployment(army, None)
+            army.owned_augment_state = augment_state
+        return army
 
     def __repr__(self) -> str:
         return (

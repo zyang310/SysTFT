@@ -209,6 +209,7 @@ def observe_deaths(sim):
     source = trait.breakpoints[0].params.get("CovenDeathNative")
     if source is None:
         return None
+    from engine.combat_children import identity_for
     from engine.native_damage import tag_matches
 
     riftbeasts = frozenset(source["FreshRiftbeasts"])
@@ -219,7 +220,8 @@ def observe_deaths(sim):
     def record(simulator, unit):
         direct = simulator.data.champions.get(unit.champion.id) is unit.champion
         fresh_riftbeast = unit.champion.id in riftbeasts and getattr(unit, "elder_created_by", None) is not None
-        ordinary = direct and (not unit.is_summon or fresh_riftbeast)
+        verified_child = identity_for(simulator, unit) is not None
+        ordinary = (direct and (not unit.is_summon or fresh_riftbeast)) or verified_child
         damage = getattr(unit, "native_tactician_damage", None)
         excluded = any(status.native_granted_tags and not status.expired
                        and tag_matches(status.native_granted_tags, exclusion) for status in unit.status_effects)

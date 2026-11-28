@@ -136,7 +136,7 @@
   "stage_base_damage": {
     "1": 0,
     "2": 2,
-    "3": 5,
+    "3": 6,
     "4": 7,
     "5": 10,
     "6": 12,
@@ -179,13 +179,18 @@
     "overtime_healing_reduction": 0.66
   },
   "provenance": {
+    "stage_3_base_damage": {
+      "source": "https://teamfighttactics.leagueoflegends.com/en-sg/news/game-updates/teamfight-tactics-patch-16-1/",
+      "section": "Systems / Player Damage",
+      "values": "Stage 3 base damage changed from 5 to 6. The Set 18 table in tftflow corroborates 6. Doc 99 entry 162.40."
+    },
     "set18_xp_mid_patch": {
       "source": "https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-18-2/",
       "section": "Mid-Patch Update / September 14 / Systems",
       "verified_on": "2026-10-02",
       "values": "7->8 remains 56; 8->9 and 9->10 reverted from 64 to 68. Supersedes the launch-patch XP cuts cited below; doc 99 entry 161.17."
     },
-    "_comment": "Where each group of constants comes from. scripts/fetch_cdragon.py regenerates champions/traits/items/VERSION only -- it never writes this file, because Riot publishes none of the tables below (see docs/99_judgement_calls.md 2.1). xp_to_next_level and stage_base_damage were corrected on 2026-08-03 against the LoL wiki (TFT:Experience, Teamfight Tactics (game)); the previous values were invented and both favoured levelling -- see doc 99 entry 36.4. Note the wiki and community trackers disagree on stage 4-6 base damage (wiki 7/9/11, some trackers 8/10/12); the wiki is used. Set 18 (2026-09-24, docs/99_judgement_calls.md 161.11): level 7 odds (tftflow 18.2, esportstales), XP 7-10 (official 18.2 notes), 2-streak gold (op.gg, tft-lab) and stage 5-6 damage (op.gg, tftflow) were changed; income, interest, PvP gold, pool sizes and the other odds rows were re-confirmed against Set 18 sources. Stage 3-4 and 8+ damage and the level cap stay as shipped and are flagged unverified.",
+    "_comment": "Where each group of constants comes from. scripts/fetch_cdragon.py regenerates champions/traits/items/VERSION only -- it never writes this file, because Riot publishes none of the tables below (see docs/99_judgement_calls.md 2.1). xp_to_next_level and stage_base_damage were corrected on 2026-08-03 against the LoL wiki (TFT:Experience, Teamfight Tactics (game)); the previous values were invented and both favoured levelling -- see doc 99 entry 36.4. Note the wiki and community trackers disagree on stage 4-6 base damage (wiki 7/9/11, some trackers 8/10/12); the wiki is used. Set 18 (2026-09-24, docs/99_judgement_calls.md 161.11): level 7 odds (tftflow 18.2, esportstales), XP 7-10 (official 18.2 notes), 2-streak gold (op.gg, tft-lab) and stage 5-6 damage (op.gg, tftflow) were changed; income, interest, PvP gold, pool sizes and the other odds rows were re-confirmed against Set 18 sources. Stage 4 and 8+ damage and the exceptional level cap are flagged unverified.",
     "riot_published": [],
     "community_documented": [
       "shop_odds",
@@ -316,7 +321,7 @@
     "realm.cost_tiers (doc 99 entry 98: the schedule now covers every x-4, which real match data confirms is a no-combat round at every stage. The tier *offered* at 5-4 and later is not sourced -- 'cost = stage, capped at 5' continues the documented 1/2/3/4 pattern and is an assumption)",
     "augments.rounds (doc 01 sec 9 explicitly flags the 2-1/3-2/4-2 reveal pattern as unconfirmed for the current patch)",
     "augments (doc 99 entry 161.9: augments.json is the fetched pool, but 169 of its augments have no modelled behaviour and warn once when picked)",
-    "stage_base_damage (doc 99 entry 161.11: stages 5-6 are sourced for Set 18; stage 3 (5 vs 6), stage 4 (7 vs 8) and stage 8+ (150) are disputed between op.gg and tftflow and kept as shipped)",
+    "stage_base_damage (doc 99 entry 161.11: stages 5-6 are sourced for Set 18; stage 4 (7 vs 8) and stage 8+ (150) are disputed between op.gg and tftflow and kept as shipped)",
     "max_level (doc 99 entry 161.11: tft-lab gives a natural cap of 10, tftraits a cap of 11, and both odds sources print a level-11 row; how level 11 is reached is not sourced, so the cap stays 10)",
     "realm (doc 99 entry 161.11: Set 18 replaces the Realm draft with a carousel at every x-4, and 1-1 is an opening encounter, not a draft; the schedule here is Set 17's until the carousel is modelled)",
     "combat.movement_hexes_per_second (doc 01 sec 9: not publicly documented, approximated)",

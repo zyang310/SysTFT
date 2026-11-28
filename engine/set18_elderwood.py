@@ -112,7 +112,7 @@ def planning_slot_count(data):
     return len(program["Summons"]) if program is not None else 0
 
 
-def project_placements(player, board=None):
+def project_placements(player, board=None, *, remembered=None):
     """Derive home-side occupants and preserve dormant entries' last cells."""
     from engine.traits import active_traits
 
@@ -122,9 +122,8 @@ def project_placements(player, board=None):
             raise ValueError("Elderwood placement source is absent")
         return None
     rows = native["Summons"]
-    remembered = player.elderwood_placements
     if remembered is None:
-        remembered = (None,) * len(rows)
+        remembered = player.elderwood_placements or (None,) * len(rows)
     if (type(remembered) is not tuple or len(remembered) != len(rows)
             or any(cell is not None and (type(cell) is not Hex or type(cell.q) is not int or type(cell.r) is not int
                                          or cell not in player._own_hexes) for cell in remembered)):
@@ -311,6 +310,16 @@ def _spawn_plant(sim, state, plant, near, *, extra_range=0, jump_lock=0):
     if plant == native["Blossom"]:
         record.blossom_next = sim.t + plant_row(native, plant, "StartDelay", level)
     unit._elderwood_plant = record
+    if jump_lock > 0 and native["PrismaticSpawner"].get("JumpActionLockOnly"):
+        def land():
+            if not unit.alive or unit.position is None:
+                return
+            enemies = [enemy for enemy in sim.living(1 - state.team) if enemy.position is not None]
+            target = min(enemies, key=lambda enemy: (distance(unit.position, enemy.position), enemy.uid), default=None)
+            if target is not None:
+                sim.reposition(unit, target.position, max_hexes=2)
+
+        sim.schedule_effect(jump_lock, land)
     state.plants.append(record)
     state.elderwood_uids.add(unit.uid)
     return record

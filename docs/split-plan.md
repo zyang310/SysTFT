@@ -366,7 +366,7 @@ The Phase 2 work below can't start until this branch is merged.
 
 ## Risks to watch
 
-- **Engine gaps:** Seven of the 35 Set 18 traits miss the pinned migration check. Elder Dragon was partial in the earlier audit, and its base ability passes the check at `bf0ddd3`. Level 11, summons and native PvE still have coverage gaps.
-- **Frozen simulator copy:** `engine/`, `rl/` and `data/` stay at tft_rl `bf0ddd3` until someone copies them again. Don't copy them again mid-experiment.
+- **Engine gaps:** Seven of the 35 Set 18 traits miss the pinned migration check. Elder Dragon was partial in the earlier audit, and its base ability passes the check at `df605d041a7af881839cbeabac1beedb4433c444`. Level 11, summons and native PvE still have coverage gaps.
+- **Frozen simulator copy:** `engine/`, `rl/` and `data/` stay at tft_rl `df605d041a7af881839cbeabac1beedb4433c444` until someone copies them again. Don't copy them again mid-experiment.
 - **Run time:** held-out runs are long. Start arm S early, and measure how long one arm A game takes before scheduling the rest.
 - **Same seed, different games:** two runs on the same seed diverge after their first different action. Plan around a sample size of about 50 games per arm.

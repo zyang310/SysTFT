@@ -268,11 +268,25 @@ def _start_willow_clones(sim, source, native, deployed_slot):
             return
         anchor = deployed_slot if spec.get("SpawnAnchor") == "DeployedArmySlot" else source.position
         level_source = source if spec.get("CopyChampionBaseLevel") is True else None
+        def inherit_base(unit):
+            if level_source is not None:
+                unit.add_permanent_bonuses(source.permanent_bonuses)
+                unit.set_owner_bonuses(source._owner_bonuses)
+
+        cells = None
+        if level_source is not None:
+            cells = tuple(
+                sim.board.to_combat(source.team, row, col)
+                for row in reversed(range(sim.board.half_rows))
+                for col in range(sim.board.cols)
+            )
         clone = sim.summon(
             source.champion, source.team, anchor,
             star_level=source.star_level if level_source is not None else spec.get("StarLevelProjection", 1),
             source_label="greenfather_godwillow_clone",
             clone_level_source=level_source,
+            before_admit=inherit_base,
+            candidate_cells=cells,
         )
         if clone is not None:
             clone.native_tactician_damage = spec["TacticianDamage"]

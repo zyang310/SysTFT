@@ -1539,8 +1539,11 @@ def flora_fatalis(ctx) -> None:
     """A member's takedown grants it mana; from 2, heals the lowest-health ally."""
     if not _is_member(ctx):
         return
-    ctx.sim.grant_mana(ctx.unit, ctx.number("Mana"), reason="flora_fatalis")
-    share = ctx.number("PercentHeal")
+    effectiveness = 1.0 + sum(
+        item.params.get("FloraFatalisExtraEffectiveness", 0.0) for item in ctx.unit.items
+    )
+    ctx.sim.grant_mana(ctx.unit, ctx.number("Mana") * effectiveness, reason="flora_fatalis")
+    share = ctx.number("PercentHeal") * effectiveness
     if share > 0 and ctx.allies:
         lowest = min(ctx.allies, key=lambda u: (u.health_fraction, u.uid))
         ctx.sim.heal(

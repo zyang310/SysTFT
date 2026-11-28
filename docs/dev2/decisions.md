@@ -117,7 +117,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 **Status:** decided
 
 - **Finding:** `data/` doesn't record which traits pass the engine's checks (the "25 of 35" figure comes from tft_rl's migration check). Augments in `data/augments.json` have an `effect_id` and `params`, but no description text.
-- **Choice:** `prompts/engine_status.toml` lists the incomplete traits and mechanics, sourced from tft_rl's check at `bf0ddd3`. The build script merges it in, and a test checks that every ID in it exists in `data/`.
+- **Choice:** `prompts/engine_status.toml` lists the incomplete traits and mechanics, sourced from tft_rl's check at `df605d041a7af881839cbeabac1beedb4433c444`. The build script merges it in, and a test checks that every ID in it exists in `data/`.
 - **Offers:** Step 0's `OfferChoice` has a `description` field, which Dev 1's adapter fills. With no description text in `data/`, the adapter will most likely build it from `effect_id` and `params`. The Sol prompt treats `description` as the only source and doesn't try to read it more closely. Check what the adapter produces once `env/adapter` merges.
 - **Options:** hard-code the list in the build script, or leave the gaps out.
 - **Why:** this is the only fact not in `data/`. Keeping it in one small file with its source noted is the least hand-written approach that's still honest. Leaving the gaps out would let the agents build around traits that don't work.

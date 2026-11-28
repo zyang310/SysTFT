@@ -640,6 +640,9 @@
    "effect_id": "emblem_DA_FloraFatalis18",
    "id": "DA_18_EmblemFloraFatalisAugment",
    "is_component": false,
+   "params": {
+    "FloraFatalisExtraEffectiveness": 0.5
+   },
    "stats": {
     "health": 250.0,
     "mana_regen": 2.0
@@ -705,7 +708,8 @@
    "params": {
     "Delay": 8.0,
     "Knockup": 1.75,
-    "Radius": 3.0
+    "Radius": 3.0,
+    "SingleUseAfterActivation": true
    },
    "stats": {}
   },
@@ -718,7 +722,8 @@
    "params": {
     "Delay": 8.0,
     "Knockup": 2.0,
-    "Radius": 4.0
+    "Radius": 4.0,
+    "SingleUseAfterActivation": true
    },
    "stats": {}
   },
@@ -1047,7 +1052,8 @@
     "Amount": 750.0,
     "Duration": 3.0,
     "HealthThreshold": 0.5,
-    "Period": 0.25
+    "Period": 0.25,
+    "SingleUseAfterActivation": true
    },
    "stats": {}
   },
@@ -1062,7 +1068,8 @@
     "Amount": 850.0,
     "Duration": 3.0,
     "HealthThreshold": 0.5,
-    "Period": 0.25
+    "Period": 0.25,
+    "SingleUseAfterActivation": true
    },
    "stats": {}
   },
@@ -1190,7 +1197,8 @@
    "params": {
     "Amount": 80.0,
     "Duration": 5.0,
-    "Period": 0.25
+    "Period": 0.25,
+    "SingleUseAfterActivation": true
    },
    "stats": {
     "mana": 20.0

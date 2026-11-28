@@ -3,8 +3,6 @@
 from collections import Counter
 from dataclasses import dataclass, replace
 
-from engine.economy import xp_to_next_level
-
 TRAIT = "DA_DravenUniqueTrait18"
 DRAVEN = "DA_Draven18"
 NAMESPACE = "DravenBountyNative"
@@ -99,7 +97,9 @@ def _progress(result, participants, uid, metric, window, *, enemy_side):
     damage = Counter()
     last_hit = {}
     for event in result.log.of_kind(EventKind.DAMAGE):
-        if event.target in participants or event.actor not in participants:
+        enemy = (result.log.team_of(event.target) == enemy_side if enemy_side is not None
+                 else event.target not in participants)
+        if not enemy or event.actor not in participants:
             continue
         admitted = event.detail.get("hp_lost", 0)
         if admitted > 0:
@@ -107,9 +107,14 @@ def _progress(result, participants, uid, metric, window, *, enemy_side):
             if event.actor == uid:
                 last_hit.setdefault(event.target, []).append(event.t)
     if metric == "takedowns":
-        return sum(event.actor not in participants and (event.target == uid or any(
-            0 <= event.t - time <= window for time in last_hit.get(event.actor, ())
-        )) for event in deaths)
+        return sum(
+            (result.log.team_of(event.actor) == enemy_side if enemy_side is not None
+             else event.actor not in participants)
+            and (event.target == uid or any(
+                0 <= event.t - time <= window for time in last_hit.get(event.actor, ())
+            ))
+            for event in deaths
+        )
     if metric == "most_damage":
         return int(uid == min(participants, key=lambda identity: (-damage[identity], identity)))
     if metric in ("damage", "single_combat"):
@@ -123,7 +128,7 @@ def _deliver(player, pool, rng, kind, amount):
     elif kind == "xp":
         old_level, old_xp = player.level, player.xp
         player.grant_xp(amount)
-        spent = sum(xp_to_next_level(player.config, level, cost_delta=player.encounter_xp_delta)
+        spent = sum(player.xp_to_next_level(level)
                     for level in range(old_level, player.level))
         return spent + player.xp - old_xp
     elif kind == "rerolls":

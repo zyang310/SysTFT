@@ -254,7 +254,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -419,7 +419,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -562,7 +562,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -707,7 +707,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -872,7 +872,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -1037,7 +1037,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -1202,7 +1202,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -1367,7 +1367,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -1532,7 +1532,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -1695,7 +1695,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -1865,7 +1865,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -2063,7 +2063,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -2265,7 +2265,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -2474,7 +2474,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -2680,7 +2680,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -2892,7 +2892,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -3094,7 +3094,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -3296,7 +3296,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -3494,7 +3494,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -3698,7 +3698,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -3894,7 +3894,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -4097,7 +4097,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -4326,7 +4326,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -4551,7 +4551,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -4779,7 +4779,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -5163,7 +5163,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -5436,7 +5436,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -5734,7 +5734,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -6027,7 +6027,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -6331,7 +6331,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -6624,7 +6624,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -6959,7 +6959,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -7242,7 +7242,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -7508,7 +7508,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -7818,7 +7818,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -8174,7 +8174,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -8463,7 +8463,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -8746,7 +8746,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -9020,7 +9020,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -9310,7 +9310,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -9614,7 +9614,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -9880,7 +9880,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -10212,7 +10212,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -10492,7 +10492,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -10806,7 +10806,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -11115,7 +11115,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -11424,7 +11424,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -11720,7 +11720,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -12004,7 +12004,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -12310,7 +12310,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -12583,7 +12583,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -12855,7 +12855,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -13137,7 +13137,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -13415,7 +13415,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -13700,7 +13700,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -13967,7 +13967,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -14277,7 +14277,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -14623,7 +14623,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -14903,7 +14903,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -15204,7 +15204,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -15503,7 +15503,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -15817,7 +15817,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -16287,7 +16287,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -16620,7 +16620,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [
@@ -16905,7 +16905,7 @@
       "certification_note": "semantic_status pass requests certificate verification only; the gate must read current executed collection/JUnit/production controls. Full live-client fidelity remains unverified. Direct item contracts do not certify underlying traits; source/timing conventions remain explicit.",
       "semantic_status": "pass",
       "behavior_evidence": {
-        "certificate_path": "runs/set18_batch_161_80/release_codex_willow_base_level/executed_item_certificate.json",
+        "certificate_path": "runs/gap_certified_set18/executed_item_certificate.json",
         "required_clauses": {
           "equipped_stats_manual_unequip_restore_and_reequip": {
             "test_nodes": [

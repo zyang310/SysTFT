@@ -342,6 +342,7 @@ class _Candidate:
         self.result = None
         self.protected = set()
         self.displacements = []
+        self.elderwood_placements = player.elderwood_placements
         self.old_capacity = capacity_for_board(player, player.board.values())
         self.old_weight = used_team_slots(player.board.values())
         self.expected_pool = (
@@ -640,7 +641,7 @@ class _Candidate:
             except ValueError as error:
                 raise _illegal(str(error)) from error
         try:
-            elderwood = project_placements(self.p, self.board)
+            elderwood = project_placements(self.p, self.board, remembered=self.elderwood_placements)
         except ValueError as error:
             raise _illegal(str(error)) from error
         return OwnedTransitionPlan(
@@ -693,22 +694,23 @@ def _plan_item_remover(player, candidate, owned, incoming):
     _detach_items(candidate, owned, {index: owned.items[index] for index in removed})
 
 
-def _detach_items(candidate, owned, replacements):
-    removed = replacements.keys()
+def _detach_items(candidate, owned, replacements, *, discarded=()):
+    removed = replacements.keys() | set(discarded)
     generated = {index for grant in owned.item_grants if grant.provider_index in removed
                  for index in grant.child_indices}
     kept = [index for index in range(len(owned.items)) if index not in removed and index not in generated]
     remap = {index: new for new, index in enumerate(kept)}
     first_slot = len(candidate.bag)
-    candidate.bag.extend(replacements[index] for index in sorted(removed))
+    stored = sorted(replacements)
+    candidate.bag.extend(replacements[index] for index in stored)
     refs = None
     if candidate.native_inventory:
-        for slot, index in enumerate(sorted(removed), start=first_slot):
+        for slot, index in enumerate(stored, start=first_slot):
             donor = owned.native_artifact_refs[index]
             if donor is not None and replacements[index] != owned.items[index]:
                 candidate.artifact_reforges.append((slot, donor))
         candidate.bag_refs.extend(owned.native_artifact_refs[index] if replacements[index] == owned.items[index] else None
-                                  for index in sorted(removed))
+                                  for index in stored)
         refs = tuple(owned.native_artifact_refs[index] for index in kept)
     candidate.update(owned, replace(
         owned, items=tuple(owned.items[index] for index in kept), native_artifact_refs=refs,
@@ -788,6 +790,7 @@ def plan_owned_transition(
     star_level=1,
     temporary_lease=None,
     purchase=None,
+    sale_credit=False,
 ):
     """Build the one authoritative complete final owned-state projection."""
     from engine.wisp_ownership import (
@@ -838,11 +841,36 @@ def plan_owned_transition(
         player._check_own_hex(destination)
         if hex_ != destination:
             incoming, occupant = c.board[hex_], c.board.get(destination)
+            from engine.set18_elderwood import placement_program, project_placements
+
+            plant_view = project_placements(player) if placement_program(player.data) else None
+            if plant_view is not None and destination in plant_view.active:
+                plants = list(plant_view.remembered)
+                plants[plant_view.active.index(destination)] = hex_
+                c.elderwood_placements = tuple(plants)
             c.board[destination] = incoming
             if occupant is not None:
                 c.board[hex_] = occupant
             else:
                 del c.board[hex_]
+    elif kind == "augment_clear":
+        if pool is None or pool.data is not player.data:
+            raise _illegal("clearing the army requires its shared pool")
+        for owned in tuple(c.units()):
+            source = owned.source
+            if owned.temporary_unit_lease is not None or owned.temporary_item_grants:
+                raise _illegal("temporary ownership holder cannot be removed")
+            c.bag.extend(owned.owned_items)
+            if c.native_inventory:
+                c.bag_refs.extend(owned.native_artifact_refs[i] for i in owned.owned_item_indices)
+            pool_id = source.champion.pool_id
+            count = c.final_pool[pool_id] + source.pool_copies
+            if count > player.config.pool_sizes[source.champion.cost]:
+                raise _illegal("clearing the army would exceed pool capacity")
+            c.final_pool[pool_id] = count
+            if sale_credit:
+                c.gold += source.sell_value()
+            c.remove(owned)
     elif kind == "sell":
         owned = c.find(unit)
         if owned is None:
@@ -862,6 +890,13 @@ def plan_owned_transition(
             if count > player.config.pool_sizes[unit.champion.cost]:
                 raise _illegal("sale would exceed pool capacity")
             c.final_pool[unit.champion.pool_id] = count
+    elif kind == "consume_combat_potions":
+        for owned in tuple(c.board.values()):
+            indices = tuple(index for index in owned.owned_item_indices
+                            if owned.items[index].params.get("SingleUseAfterActivation")
+                            and f"single_use_item:{index}" in getattr(owned.source, "_effect_once", ()))
+            if indices:
+                _detach_items(c, owned, {}, discarded=indices)
     elif kind == "return_rival_emblems":
         from engine.native_inventory import validate_item_holder
         from engine.set18_rival_native import KHAZIX, program_for
@@ -1155,11 +1190,16 @@ def plan_owned_transition(
         ):
             raise _illegal("native loot champion grant requires the pinned pickup handler and its pool")
         if kind in ("grant", "loot_champion_grant"):
+            from engine.player import COPIES_TO_UPGRADE, MAX_STAR_LEVEL
+
+            if type(star_level) is not int or not 1 <= star_level <= MAX_STAR_LEVEL:
+                raise _illegal("invalid champion grant star level")
             pool_id = player.data.champions[champion_id].pool_id
-            if not player.alive or pool is None or c.final_pool[pool_id] <= 0:
+            copies = COPIES_TO_UPGRADE ** (star_level - 1)
+            if not player.alive or pool is None or c.final_pool.get(pool_id, 0) < copies:
                 raise _illegal("grant unavailable")
-            c.final_pool[pool_id] -= 1
-        c.acquire(champion_id, offer.star_level if kind == "buy" else 1)
+            c.final_pool[pool_id] -= copies
+        c.acquire(champion_id, offer.star_level if kind == "buy" else star_level)
     elif kind in ("combine", "upgrades"):
         if kind == "combine":
             c.combine([c.find(u) for u in group])

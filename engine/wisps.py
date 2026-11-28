@@ -121,6 +121,10 @@ def compile_wisp_capabilities(data):
                 ident in compile_wisp_ownership_capabilities(data).definitions,
                 "unsupported ownership Wisp",
             )
+        elif definition.effect_id == "wisp_instant_rerolls":
+            _require(definition.id == "DA_Lucky718_Prismatic" and set(definition.params) == {"Rerolls"},
+                     "unsupported instant reroll Wisp")
+            _number(definition.params["Rerolls"], "Rerolls", integral=True)
         elif str(definition.effect_id).startswith("wisp_combat_"):
             from engine.wisp_effects import compile_wisp_effect_capabilities
 
@@ -310,12 +314,13 @@ def validate_wisp_policy_projection(player, round_id):
     validate_wisp_state(
         player.data, state, shop_revision=player.shop.revision, slots=player.shop.slots
     )
+    actual_natural = state.offer is not None and state.offer is getattr(player, "_natural_wisp_offer", None)
     _require(
         state.context_known
         and state.history_known
         and (state.base_no_modifiers_known or state.blossom_context_known)
-        and state.offer is None
-        and state.hidden_reservation == "none",
+        and ((state.offer is None and state.hidden_reservation == "none")
+             or (actual_natural and state.hidden_reservation == "known")),
         "active or unknown Wisp context is outside fixed-policy projection",
     )
     _require(
@@ -811,7 +816,7 @@ def prepare_wisp_purchase(player, pool, rng, context):
 
     _validate_live_context(player, context)
     state = player.wisp_state
-    from engine.wisp_commerce import validate_current_context
+    from engine.wisp_commerce import native_shop_rules, validate_current_context
 
     quote = validate_current_context(player, state)
     validate_wisp_state(
@@ -872,8 +877,9 @@ def prepare_wisp_purchase(player, pool, rng, context):
     effect = capability.definition_id in wisp_effects.compile_wisp_effect_capabilities(
         player.data
     )
+    instant = capability.effect_id == "wisp_instant_rerolls"
     delayed = (
-        ownership_cap is not None
+        instant or ownership_cap is not None
         or effect
         or capability.definition_id
         in wisp_rewards.compile_wisp_reward_capabilities(player.data)
@@ -953,9 +959,18 @@ def prepare_wisp_purchase(player, pool, rng, context):
             actual_slots = new_slots = tuple(o.champion_id if o is not None else None for o in actual_offers)
             new_pool, new_rng = tuple(sorted(detached.snapshot().items())), detached_rng.getstate()
             effect_state = replace(effect_state, next_player_combat=effect_state.next_player_combat or pending)
+        elif effect and effect_state.pending is not None:
+            _require(
+                native_shop_rules(player.data) is not None
+                and quote.limit == 2 and state.purchases_used == 1
+                and state.purchase_definitions == (effect_state.pending.definition_id,)
+                and effect_state.bonus_pending is None,
+                "second combat Wisp requires an earned Blossom purchase",
+            )
+            effect_state = replace(effect_state, bonus_pending=pending)
         elif effect:
             effect_state = replace(effect_state, pending=pending)
-        else:
+        elif not instant:
             reward_state = wisp_rewards.WispCombatState(True, pending)
     else:
         prepared = player.shop.prepare_refresh(
@@ -1211,6 +1226,16 @@ def commit_wisp_purchase(player, pool, rng, plan):
     player.wisp_ownership_state = plan.new_ownership_state
     if actual_receipt.blossom_refund_gold:
         grant_blossom_gold(player, actual_receipt.blossom_refund_gold)
+    definition = player.data.wisps[actual_receipt.definition_id]
+    if definition.effect_id == "wisp_instant_rerolls":
+        player.free_rerolls += int(definition.params["Rerolls"])
+    if definition.effect_id == "wisp_combat_phantom_armor":
+        for _ in range(int(definition.params["Removers"])):
+            if player.can_add_item("DA_Consumable_ItemRemover"):
+                player.add_item("DA_Consumable_ItemRemover")
+    from engine.augment_programs import apply_wisp_purchase
+
+    apply_wisp_purchase(player, actual_receipt, pool)
     if plan.sealed_payload._guarantee_receipt is not None:
         shop_offers.publish_search_party_receipt(plan.sealed_payload._guarantee_receipt)
     if ownership_plan is not None:

@@ -144,7 +144,7 @@ These are the env calls the tool server's `legal_actions` and `act` tools use.
 
 ## Simulator
 
-`engine/`, `rl/` and `data/` are copied from tft_rl at commit `bf0ddd3`. `data/` is tft_rl's `data/set18/`, with `config.json` copied in as a real file (in tft_rl it's a symlink to the shared config). These were left out: Set 17 data, the reference match archives, the live-game `bridge/`, research `scripts/`, training `runs/`, and the 545 MB of test fixtures.
+`engine/`, `rl/` and `data/` are copied from tft_rl at commit `df605d041a7af881839cbeabac1beedb4433c444`. `data/` is tft_rl's `data/set18/`, with `config.json` copied in as a real file (in tft_rl it's a symlink to the shared config). These were left out: Set 17 data, the reference match archives, the live-game `bridge/`, research `scripts/`, training `runs/`, and the 545 MB of test fixtures.
 
 `rl/policy.py` and `rl/scout_policy.py` are tft_rl's learned policies. They're the only modules that need torch, which installs with the `learned` extra.
 
@@ -177,7 +177,7 @@ SysTFT/
 ├── pyproject.toml          # Python 3.12; torch only with the "learned" extra
 ├── uv.lock                 # pinned versions: uv sync
 ├── .python-version         # 3.12, for uv
-├── engine/                 # simulator, copied from tft_rl at bf0ddd3, plus clock.py
+├── engine/                 # simulator, copied from tft_rl at df605d041a7af881839cbeabac1beedb4433c444, plus clock.py
 ├── rl/                     # TFTEnv, actions, labels and scripted strategies
 ├── data/                   # tft_rl's Set 18 data; planning_timer is in config.json
 ├── systft/                 # the harness

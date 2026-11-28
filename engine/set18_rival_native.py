@@ -121,7 +121,7 @@ def project_unit(player, unit):
         unit.granted_traits = frozenset(player.rival_evolution.choices)
 
 
-def resolve_offers(player, chooser=None):
+def resolve_offers(player, chooser=None, *, rng=None):
     state = player.rival_evolution
     if state is None:
         return
@@ -130,7 +130,12 @@ def resolve_offers(player, chooser=None):
     for threshold in program["Thresholds"][len(choices):]:
         if state.takedowns < threshold:
             break
-        available = tuple(identity for identity in program["Choices"] if identity not in choices)
+        candidates = [identity for identity in program["Choices"] if identity not in choices]
+        if not candidates:
+            break
+        if rng is not None:
+            rng.shuffle(candidates)
+        available = tuple(candidates)
         choice = available[0] if chooser is None else chooser(available)
         if choice not in available:
             raise ValueError("Rival evolution choice must be in the current armory")

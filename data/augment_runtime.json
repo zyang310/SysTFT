@@ -1,0 +1,7794 @@
+[
+  {
+    "id": "DA_18_BlossomTraitAugment",
+    "display_name": "Blossom's Call",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              "DA_18_Yunara",
+              "DA_18_Yorick",
+              "DA_Karma18"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true,
+      "WispChampionTrait": "DA_18_Blossom"
+    }
+  },
+  {
+    "id": "DA_18_BranchingOut",
+    "display_name": "Branching Out",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_BranchingOutPlus",
+    "display_name": "Branching Out+",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Reforger"
+            ],
+            "random_items": [
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_CaretakersAlly",
+    "display_name": "Caretaker's Ally",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              2
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_DuoQueue",
+    "display_name": "Duo Queue",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              5,
+              5
+            ],
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_FloraFatalisAugment",
+    "display_name": "Consuming Flora",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3,
+            "items": [
+              "DA_18_EmblemFloraFatalisAugment"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_GoodForSomethingI",
+    "display_name": "Good For Something I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "UnitemizedDeathGoldChance": 0.4
+      }
+    }
+  },
+  {
+    "id": "DA_18_InfernoTraitAugment",
+    "display_name": "Flame On",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              "DA_18_Varus",
+              "DA_18_Akali_AD"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_LuxAugmentII",
+    "display_name": "Master of All Origins",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              "DA_Lux18_Base"
+            ],
+            "items": [
+              "DA_SpearOfShojin"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_OnesTwosThree",
+    "display_name": "Ones Two Three",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              1,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_ResidualMagic",
+    "display_name": "Residual Magic",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "health": 60,
+      "GrantProgram": [
+        {
+          "event": "wisp_purchase",
+          "grants": {
+            "growth": {
+              "health": 10
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_ResidualMagicPlus",
+    "display_name": "Residual Magic +",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "health": 75,
+      "GrantProgram": [
+        {
+          "event": "wisp_purchase",
+          "grants": {
+            "growth": {
+              "health": 10
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_ResidualMagicPlusPlus",
+    "display_name": "Residual Magic ++",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "health": 90,
+      "GrantProgram": [
+        {
+          "event": "wisp_purchase",
+          "grants": {
+            "growth": {
+              "health": 10
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_SolarTraitAugment",
+    "display_name": "Chosen of the Sun",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              "DA_18_Leona",
+              "DA_18_Kayle",
+              "DA_18_Sejuani"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_18_WeightTheWorth",
+    "display_name": "Weight The Worth",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_LesserChampionDuplicator"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_AdvancedLoan",
+    "display_name": "Advanced Loan",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "next_augment_tier_delta": -1,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 20
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_AdvancedLoanPlus",
+    "display_name": "Advanced Loan+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "next_augment_tier_delta": -1,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 33
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ArcaneViktory",
+    "display_name": "Arcane Viktor-y",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "At": 8,
+            "Stun": 1.5
+          },
+          {
+            "At": 18,
+            "Stun": 1.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_AugmentedPower",
+    "display_name": "Augmented Power",
+    "tier": "silver",
+    "effect_id": "augment_offer_tier",
+    "params": {
+      "next_augment_tier_delta": 1
+    }
+  },
+  {
+    "id": "DA_BacklineBlueprint",
+    "display_name": "Backline Blueprint",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 3,
+                "star": 1,
+                "exclude_role": "Tank"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BackupBows",
+    "display_name": "Backup Bows",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_RecurveBow"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BandOfThievesII",
+    "display_name": "Band of Thieves II",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves",
+              "DA_ThiefsGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 4
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BandOfThievesIIPlus",
+    "display_name": "Band of Thieves II+",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves",
+              "DA_ThiefsGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 4
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BandOfThievesIIPlusPlus",
+    "display_name": "Band of Thieves II++",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves",
+              "DA_ThiefsGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BaronsLair",
+    "display_name": "Baron's Lair",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_WarmogsArmor"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true,
+      "CombatAugment": {
+        "Timers": [
+          {
+            "At": 9,
+            "Interval": 1,
+            "Stats": {
+              "attack_damage_pct": 0.04,
+              "ability_power": 4.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_BeltOverflow",
+    "display_name": "Belt Overflow",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_GiantsBelt",
+              "DA_Component_GiantsBelt",
+              "DA_Component_GiantsBelt",
+              "DA_Component_GiantsBelt"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BirthdayReunion",
+    "display_name": "Birthday Reunion",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 2
+              }
+            ]
+          }
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 6
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BlackthornTraitAugment",
+    "display_name": "Item Extraction",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              "DA_18_Azir",
+              "DA_18_Veigar",
+              "DA_18_RekSai"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BodyguardTraining",
+    "display_name": "Bodyguard Training",
+    "tier": "gold",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "armor": 15,
+      "magic_resist": 15,
+      "OwnedStatScaling": {
+        "per_level": {
+          "armor": 2,
+          "magic_resist": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_BonusGift",
+    "display_name": "Bonus Gifts",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "gray_orbs": 1,
+        "bonus_gray": 0.25
+      }
+    }
+  },
+  {
+    "id": "DA_BonusGiftPlus",
+    "display_name": "Bonus Gifts+",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "gray_orbs": 2,
+        "bonus_gray": 0.25
+      }
+    }
+  },
+  {
+    "id": "DA_BoosterPack",
+    "display_name": "Booster Pack",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              3,
+              3,
+              2,
+              2,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BoosterPackPlus",
+    "display_name": "Booster Pack+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              4,
+              4,
+              3,
+              3,
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BoosterPackPlusPlus",
+    "display_name": "Booster Pack++",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              5,
+              5,
+              4,
+              4,
+              3,
+              3,
+              2
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BoxingLessons",
+    "display_name": "Boxing Lessons",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "line_count",
+          "Stats": {
+            "health": 30
+          },
+          "FrontRows": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_BuildABud",
+    "display_name": "Build A Bud",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 1,
+                "star": 3
+              }
+            ],
+            "gold": 6
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_BuriedTreasuresIII",
+    "display_name": "Buried Treasures III",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 6
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CallToChaos",
+    "display_name": "Call To Chaos",
+    "tier": "prismatic",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "roll": [
+          {
+            "items": [
+              "DA_Component_ChainVest",
+              "DA_Component_GiantsBelt",
+              "DA_Component_NegatronCloak",
+              "DA_Component_RecurveBow",
+              "DA_Component_SparringGloves",
+              "DA_Component_TearOfTheGoddess"
+            ]
+          },
+          {
+            "items": [
+              "DA_RadiantLuckyItemChest",
+              "DA_Consumable_ItemRemover"
+            ],
+            "gold": 15
+          },
+          {
+            "random_items": [
+              "advanced",
+              "advanced"
+            ],
+            "gold": 20
+          },
+          {
+            "gold": 40
+          },
+          {
+            "champions": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "gold": 8
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_CapitalGainsI",
+    "display_name": "Capital Gains I",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 1
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CapitalGainsII",
+    "display_name": "Capital Gains II",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CaretakersFavor",
+    "display_name": "Caretaker's Favor",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 5
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 6
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 7
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 8
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CarveAPath",
+    "display_name": "Carve a Path",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_BFSword"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CelestialBlessingI",
+    "display_name": "Celestial Blessing I",
+    "tier": "silver",
+    "effect_id": null,
+    "params": {
+      "omnivamp": 0.12
+    }
+  },
+  {
+    "id": "DA_CelestialBlessingII",
+    "display_name": "Celestial Blessing II",
+    "tier": "gold",
+    "effect_id": null,
+    "params": {
+      "omnivamp": 0.18
+    }
+  },
+  {
+    "id": "DA_CelestialBlessingIII",
+    "display_name": "Celestial Blessing III",
+    "tier": "prismatic",
+    "effect_id": null,
+    "params": {
+      "omnivamp": 0.25
+    }
+  },
+  {
+    "id": "DA_ChampDelivery",
+    "display_name": "Champ Delivery",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "champions": [
+              2,
+              2,
+              2
+            ]
+          },
+          "limit": 1,
+          "delay": 5
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ChampDeliveryPlus",
+    "display_name": "Champ Delivery+",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              3,
+              3,
+              3
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "champions": [
+              3,
+              3,
+              3
+            ]
+          },
+          "limit": 1,
+          "delay": 5
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ChampDeliveryPlusPlus",
+    "display_name": "Champ Delivery++",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              4,
+              4,
+              4
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "champions": [
+              4,
+              4,
+              4
+            ]
+          },
+          "limit": 1,
+          "delay": 5
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ClutteredMind",
+    "display_name": "Cluttered Mind",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "xp": 3
+          },
+          "condition": "bench_full"
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CognitiveOverload",
+    "display_name": "Cognitive Overload",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 7,
+            "xp": 1,
+            "rerolls": 1,
+            "champions": [
+              1,
+              1,
+              1,
+              2,
+              3,
+              3
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ComebackStory",
+    "display_name": "Comeback Story",
+    "tier": "prismatic",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "OwnedStatScaling": {
+        "per_missing_health": {
+          "health": 4,
+          "attack_speed_pct": 0.003
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_ComponentBuffet",
+    "display_name": "Component Buffet",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ComponentQuest",
+    "display_name": "Component Quest",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 1,
+            "random_items": [
+              "component"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 7,
+          "condition": "won"
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "gold": 5
+          },
+          "limit": 1,
+          "delay": 6,
+          "condition": "won"
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CookingPot",
+    "display_name": "Cooking Pot",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_FryingPan"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Corrosion",
+    "display_name": "Corrosion",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 2,
+            "EnemyFrontStats": {
+              "armor": -4,
+              "magic_resist": -4
+            },
+            "EnemyRows": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_CraftedCrafting",
+    "display_name": "Crafted Crafting",
+    "tier": "silver",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "CraftedRerolls": 2
+    }
+  },
+  {
+    "id": "DA_CryMeARiver",
+    "display_name": "Cry Me A River",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "mana_regen": 1,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_TearOfTheGoddess"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CyberneticImplants_Gold",
+    "display_name": "Cybernetic Implants",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "AugmentUnitBonuses": {
+        "equipped": {
+          "health": 100,
+          "attack_damage_pct": 0.15
+        }
+      },
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_BFSword"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_CyberneticUplink_Gold",
+    "display_name": "Cybernetic Uplink",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "AugmentUnitBonuses": {
+        "equipped": {
+          "health": 100,
+          "mana_regen": 2
+        }
+      },
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_TearOfTheGoddess"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_DeadlierBlades",
+    "display_name": "Deadlier Blades",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Deathblade"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_DeadlierCaps",
+    "display_name": "Deadlier Caps",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_RabadonsDeathcap"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Dummify",
+    "display_name": "Dummify",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "clear": "remove",
+        "pick": {
+          "champions": [
+            {
+              "cost": 2,
+              "star": 2,
+              "exclude_role": "Tank"
+            }
+          ]
+        },
+        "dummy_from_army": {
+          "health": 0.6,
+          "attack": 0
+        }
+      },
+      "CombatAugment": {
+        "Dummy": {
+          "Health": 1,
+          "HealthPerStage": 1150
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_EarlyLearnings",
+    "display_name": "Early Learnings",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "attack_damage_pct": 0.05,
+      "ability_power": 5.0,
+      "DoubleGrowthAtCost": 1,
+      "GrantProgram": [
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "growth": {
+              "attack_damage_pct": 0.01,
+              "ability_power": 1.0
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ElectrochargeI",
+    "display_name": "Electrocharge I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "AttackRetaliation": {
+          "Every": 4,
+          "Cooldown": 1,
+          "Radius": 1,
+          "DamageByStage": [
+            30,
+            45,
+            60,
+            75,
+            90
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_ElectrochargeII",
+    "display_name": "Electrocharge II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "AttackRetaliation": {
+          "Every": 4,
+          "Cooldown": 1,
+          "Radius": 1,
+          "DamageByStage": [
+            50,
+            73,
+            95,
+            117,
+            140
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_ExpectedUnexpectedness",
+    "display_name": "Expected Unexpectedness",
+    "tier": "prismatic",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "roll": [
+          {
+            "gold": 18
+          },
+          {
+            "random_items": [
+              "advanced",
+              "component",
+              "component"
+            ]
+          },
+          {
+            "gold": 12,
+            "champions": [
+              4,
+              4
+            ]
+          },
+          {
+            "champions": [
+              5,
+              5
+            ],
+            "gold": 3
+          },
+          {
+            "random_items": [
+              "radiant"
+            ],
+            "gold": 8
+          },
+          {
+            "random_items": [
+              "artifact",
+              "artifact"
+            ]
+          }
+        ],
+        "dice": 3,
+        "repeat_stages": 2
+      }
+    }
+  },
+  {
+    "id": "DA_Expedition",
+    "display_name": "Expedition",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              3
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ExtraBuckles",
+    "display_name": "Extra Buckles",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_GiantsBelt"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_FeelingLucky",
+    "display_name": "Feeling Lucky",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 12
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_FindYourCenter",
+    "display_name": "Find Your Center",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "center",
+          "Stats": {
+            "damage_amp": 0.15,
+            "health_multiplier": 0.25
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_FlowingTears",
+    "display_name": "Flowing Tears",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_TearOfTheGoddess"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_FrontlineFoundation",
+    "display_name": "Frontline Foundation",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 1,
+                "star": 2,
+                "role": "Tank"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_FutureFocused",
+    "display_name": "Future Focused",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "health_cost": 20
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "champions": [
+              4,
+              4,
+              4
+            ],
+            "gold": 8
+          },
+          "delay": 4,
+          "limit": 1
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_GiantAndMighty",
+    "display_name": "Giant and Mighty",
+    "tier": "prismatic",
+    "effect_id": null,
+    "params": {
+      "health": 200,
+      "health_multiplier": 0.1
+    }
+  },
+  {
+    "id": "DA_GildedSteel",
+    "display_name": "Gilded Steel",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              5,
+              5
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_GlassCannon_Gold",
+    "display_name": "Glass Cannon II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "back",
+          "Stats": {
+            "damage_amp": 0.25
+          },
+          "StartingHealth": 0.8
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_GoingLong",
+    "display_name": "Going Long",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "interest_cap_override": 0,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 10
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "xp": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_GoldenEgg",
+    "display_name": "The Golden Egg",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "SkipBlockedGrantItems": true,
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "delay": 10,
+          "limit": 1,
+          "bonus_on_win": true,
+          "grants": {
+            "gold": 25,
+            "random_items": [
+              "artifact",
+              "radiant",
+              "advanced"
+            ],
+            "champions": [
+              5,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "DA_GroupHugI",
+    "display_name": "Group Hug I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "adjacent",
+          "Stats": {
+            "armor": 6,
+            "magic_resist": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_GroupHugII",
+    "display_name": "Group Hug II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "adjacent",
+          "Stats": {
+            "armor": 9,
+            "magic_resist": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_HardCommit",
+    "display_name": "Hard Commit",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3,
+            "random_items": [
+              "emblem"
+            ]
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "gold": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_HealingOrbsI",
+    "display_name": "Healing Orbs I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "EnemyDeathHeal": 250
+      }
+    }
+  },
+  {
+    "id": "DA_HealingOrbsII",
+    "display_name": "Healing Orbs II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "EnemyDeathHeal": 575
+      }
+    }
+  },
+  {
+    "id": "DA_HeartOfSteel",
+    "display_name": "Heart of Steel",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_SteadfastHeart"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_HedgeFund",
+    "display_name": "Hedge Fund",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "interest_cap_override": 10,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 22
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_HoldTheLine",
+    "display_name": "Hold the Line",
+    "tier": "prismatic",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "line_count",
+          "Stats": {
+            "ability_power": 10,
+            "attack_damage_pct": 0.09
+          },
+          "FrontRows": 1,
+          "RecipientFirstRow": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_Hustler",
+    "display_name": "Hustler",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "gold": 3
+          },
+          "exclude_round_kinds": [
+            "pve",
+            "carousel"
+          ]
+        }
+      ],
+      "SkipBlockedGrantItems": true,
+      "interest_cap_override": 0
+    }
+  },
+  {
+    "id": "DA_InfinityProtection",
+    "display_name": "Infinity Protection",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_InvestedPlus",
+    "display_name": "Invested+",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 26
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_InvestedPlusPlus",
+    "display_name": "Invested++",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 45
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_InvestmentStrategy",
+    "display_name": "Investment Strategy II",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "interest_cap_bonus": 2,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 8
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_InvestmentStrategyI",
+    "display_name": "Investment Strategy I",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_IronAssets",
+    "display_name": "Iron Assets",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3,
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ItemGrabBag",
+    "display_name": "Item Grab Bag I",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_JeweledLotus_I",
+    "display_name": "Jeweled Lotus I",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Stats": {
+          "crit_chance": 0.1
+        },
+        "PrecisionExtra": 0.1
+      }
+    }
+  },
+  {
+    "id": "DA_JeweledLotus_II",
+    "display_name": "Jeweled Lotus II",
+    "tier": "prismatic",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Stats": {
+          "crit_chance": 0.25,
+          "crit_damage": 0.1
+        },
+        "PrecisionExtra": 0.1
+      }
+    }
+  },
+  {
+    "id": "DA_KickStart",
+    "display_name": "Kick Start",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 2
+              }
+            ],
+            "gold": 1
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Kingslayer",
+    "display_name": "Kingslayer",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 1
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "gold": 1
+          },
+          "condition": "won"
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_KnowYourEnemy",
+    "display_name": "Know Your Enemy",
+    "tier": "gold",
+    "effect_id": null,
+    "params": {
+      "damage_amp": 0.08
+    }
+  },
+  {
+    "id": "DA_LateGameScaling",
+    "display_name": "Late Game Scaling",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "AugmentUnitBonuses": {
+        "cost_5": {
+          "health_multiplier": 0.12,
+          "attack_speed_pct": 0.12
+        }
+      },
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "grants": {
+            "xp": 2
+          },
+          "exclude_round_kinds": [
+            "pve",
+            "carousel"
+          ]
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_LatentForge",
+    "display_name": "Latent Forge",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 7,
+          "limit": 1
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_LegionOfThrees",
+    "display_name": "Legion Of Threes",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "AugmentUnitBonuses": {
+        "cost_3_or_emblem": {
+          "health": 150,
+          "attack_speed_pct": 0.12
+        }
+      },
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_LevelUp",
+    "display_name": "Level Up!",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "xp_purchase_bonus": 2,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "xp": 6
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true,
+      "PlayerLevelCap": 11
+    }
+  },
+  {
+    "id": "DA_LivingForge",
+    "display_name": "Living Forge",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "artifact_anvils": 1
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 9,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 19,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 29,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 39,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 49,
+          "limit": 1
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_LuckyGlovesPlus",
+    "display_name": "Lucky Gloves+",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_SparringGloves",
+              "DA_Component_SparringGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_Component_SparringGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 3
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_MagicRoll",
+    "display_name": "Magic Roll",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "roll": [
+          {
+            "gold": 6
+          },
+          {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          },
+          {
+            "gold": 6,
+            "champions": [
+              3,
+              3
+            ]
+          },
+          {
+            "random_items": [
+              "advanced"
+            ],
+            "gold": 5
+          },
+          {
+            "gold": 12,
+            "champions": [
+              4
+            ]
+          },
+          {
+            "random_items": [
+              "artifact"
+            ]
+          }
+        ],
+        "dice": 3
+      }
+    }
+  },
+  {
+    "id": "DA_MakeshiftArmorI",
+    "display_name": "Makeshift Armor I",
+    "tier": "silver",
+    "effect_id": "augment_unit_bonuses",
+    "params": {
+      "AugmentUnitBonuses": {
+        "unequipped": {
+          "armor": 30,
+          "magic_resist": 30
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_MakeshiftArmorII",
+    "display_name": "Makeshift Armor II",
+    "tier": "gold",
+    "effect_id": "augment_unit_bonuses",
+    "params": {
+      "AugmentUnitBonuses": {
+        "unequipped": {
+          "armor": 50,
+          "magic_resist": 50
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_MaliciousMonetization",
+    "display_name": "Malicious Monetization",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_MaxBuild",
+    "display_name": "Max Build",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "rerolls": 10
+          }
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 3,
+            "items": [
+              "DA_Consumable_ChampionDuplicator"
+            ]
+          },
+          "limit": 1,
+          "level": 9
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Min_Max",
+    "display_name": "Min-Max",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_GoldenItemRemover"
+            ],
+            "random_items": [
+              "component",
+              "component",
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_MissedConnections",
+    "display_name": "Missed Connections",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              "DA_18_Akali_AD",
+              "DA_18_Camille",
+              "DA_18_Kobuko",
+              "DA_18_Leona",
+              "DA_18_Ornn",
+              "DA_18_Rakan",
+              "DA_18_RekSai",
+              "DA_18_Sentry",
+              "DA_18_Varus",
+              "DA_18_Veigar",
+              "DA_18_Xayah",
+              "DA_18_Yorick",
+              "DA_Cinderling18",
+              "DA_Karma18"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_MoneyHungryPlus",
+    "display_name": "Money Hungry+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 13
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "gold": 7
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_MoneyHungry_NotBroken",
+    "display_name": "Money Hungry",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 7
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "gold": 7
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_NestingDollsPlus",
+    "display_name": "Nesting Dolls",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "rerolls": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_NestingDollsPlusPlus",
+    "display_name": "Nesting Dolls",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "rerolls": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_NoScoutNoPivot",
+    "display_name": "NO SCOUT NO PIVOT",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "growth": {
+              "attack_damage_pct": 0.01,
+              "ability_power": 1.0,
+              "health_multiplier": 0.01
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_OneBuffTwoBuff",
+    "display_name": "One Buff Two Buff",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_RedBuff",
+              "DA_BlueBuff",
+              "DA_Consumable_ChampionDuplicator"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_PandorasBench",
+    "display_name": "Pandora's Bench",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_PandorasItemsI",
+    "display_name": "Pandora's Items I",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_PandorasItemsII",
+    "display_name": "Pandora's Items II",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_PandorasItemsIII",
+    "display_name": "Pandora's Items III",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "radiant"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_PatienceIsAVirtue",
+    "display_name": "Patience Is A Virtue",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "rerolls": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Pilfer",
+    "display_name": "Pilfer",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "pilfer": 21
+      }
+    }
+  },
+  {
+    "id": "DA_PlotArmor",
+    "display_name": "Plot Armor",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Stats": {
+          "armor": 8,
+          "magic_resist": 8
+        },
+        "Below": {
+          "Fraction": 0.5,
+          "Stats": {
+            "armor": 32,
+            "magic_resist": 32
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_PortableForge",
+    "display_name": "Portable Forge",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "artifact_anvils": 1
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_PrismaticTicket",
+    "display_name": "Prismatic Ticket",
+    "tier": "prismatic",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "RerollRefundChance": 0.45
+    }
+  },
+  {
+    "id": "DA_PromisedProtection",
+    "display_name": "Promised Protection",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ProtectorsVow"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_RadiantRascal",
+    "display_name": "Radiant Rascal",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGlovesRadiant"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_RadiantRelic",
+    "display_name": "Radiant Relics",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_ItemRemover"
+            ],
+            "random_items": [
+              "radiant"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Recombobulator",
+    "display_name": "Recombobulator",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_ItemRemover",
+              "DA_Consumable_ItemRemover"
+            ],
+            "rerolls": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Replication",
+    "display_name": "Replication",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Retribution",
+    "display_name": "Retribution",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_HandOfJustice",
+              "DA_HandOfJustice"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SalvageBin",
+    "display_name": "Salvage Bin",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "delay": 7
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SalvageBinPlus",
+    "display_name": "Salvage Bin+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "delay": 3
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SeraphimsStaff",
+    "display_name": "Seraphim's Staff",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ArchangelsStaff"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ShimmerscaleEssence",
+    "display_name": "Shimmerscale Essence",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Artifact_GamblersBlade"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_Artifact_MogulsMail"
+            ]
+          },
+          "delay": 5,
+          "limit": 1
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_ShoppingSpree",
+    "display_name": "Shopping Spree",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 6
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Slammin",
+    "display_name": "Slammin'",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "xp": 2
+          },
+          "condition": "item_bag_empty"
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SlamminPlus",
+    "display_name": "Slammin'+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 4,
+            "xp": 10
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "xp": 2
+          },
+          "condition": "item_bag_empty"
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SliceOfLife",
+    "display_name": "Slice of Life",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "slice": true
+      }
+    }
+  },
+  {
+    "id": "DA_SlightlyMagicRoll",
+    "display_name": "Slightly Magic Roll",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "roll": [
+          {
+            "gold": 2
+          },
+          {
+            "random_items": [
+              "component"
+            ]
+          },
+          {
+            "gold": 3,
+            "champions": [
+              2
+            ]
+          },
+          {
+            "rerolls": 3
+          },
+          {
+            "gold": 5
+          },
+          {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        ],
+        "dice": 1
+      }
+    }
+  },
+  {
+    "id": "DA_SmallGrabBag",
+    "display_name": "Small Grab Bag",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SoloLeveling",
+    "display_name": "Solo Leveling",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "solo": 5
+      },
+      "CombatAugment": {
+        "Solo": {
+          "Combats": 5,
+          "Stats": {
+            "health_multiplier": 0.8,
+            "attack_damage_pct": 0.75,
+            "ability_power": 75,
+            "attack_speed_pct": 0.35
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_SoloPlate",
+    "display_name": "Solo Plate",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_GargoyleStoneplate"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SoulAwakening",
+    "display_name": "Soul Awakening",
+    "tier": "prismatic",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 1,
+            "Limit": 10,
+            "Stats": {
+              "attack_damage_pct": 0.015,
+              "ability_power": 1.5
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "DA_SpeedyDoubleKill",
+    "display_name": "Speedy Double Kill",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_GuinsoosRageblade"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SpiritOfRedemption",
+    "display_name": "Spirit Of Redemption",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_SpiritVisage"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SpreadingRoots",
+    "display_name": "Spreading Roots",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_SpreadingRootsPlus",
+    "display_name": "Spreading Roots+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 2,
+            "random_items": [
+              "emblem",
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Staffsmith",
+    "display_name": "Staffsmith",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "crafted_from:DA_Component_NeedlesslyLargeRod",
+              "crafted_from:DA_Component_NeedlesslyLargeRod"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_StandUnited",
+    "display_name": "Stand United",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "active_traits",
+          "Stats": {
+            "attack_damage_pct": 0.015,
+            "ability_power": 1.5
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_SwordOverflow",
+    "display_name": "Sword Overflow",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_BFSword",
+              "DA_Component_BFSword",
+              "DA_Component_BFSword",
+              "DA_Component_BFSword"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Swordsmith",
+    "display_name": "Swordsmith",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "crafted_from:DA_Component_BFSword",
+              "crafted_from:DA_Component_BFSword"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_TacticiansKitchen",
+    "display_name": "Tactician's Kitchen",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "items": [
+              "DA_TacticiansCape"
+            ]
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_TeamBuilding",
+    "display_name": "Team Building",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_LesserChampionDuplicator"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_Consumable_LesserChampionDuplicator"
+            ]
+          },
+          "limit": 1,
+          "delay": 4
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_TheTower",
+    "display_name": "The Tower",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Dummy": {
+          "Health": 500,
+          "HealthPerStage": 350,
+          "Interval": 4,
+          "Zap": 0.05
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_TheTraitTree",
+    "display_name": "The Trait Tree",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 2,
+            "random_items": [
+              "emblem",
+              "emblem",
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_TheTraitTreePlus",
+    "display_name": "The Trait Tree+",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 4,
+            "items": [
+              "DA_Reforger"
+            ],
+            "random_items": [
+              "emblem",
+              "emblem",
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_TimeSkip",
+    "display_name": "Time Skip",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "grants": {
+            "xp": 32
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_TraitLadder",
+    "display_name": "Trait Ladder",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_UpwardMobility",
+    "display_name": "Upward Mobility",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "xp_purchase_discount": 1,
+      "GrantProgram": [
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 2
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 3
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 4
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 5
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 6
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 7
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 8
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 9
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "rerolls": 2,
+            "health": 2
+          },
+          "limit": 1,
+          "level": 10
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_VerticalityI",
+    "display_name": "Verticality I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "shared_traits",
+          "Stats": {
+            "attack_damage_pct": 0.015,
+            "ability_power": 1.5,
+            "armor": 1.5,
+            "magic_resist": 1.5
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_VerticalityII",
+    "display_name": "Verticality II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "shared_traits",
+          "Stats": {
+            "attack_damage_pct": 0.02,
+            "ability_power": 2.0,
+            "armor": 2,
+            "magic_resist": 2
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_VerticalityIII",
+    "display_name": "Verticality III",
+    "tier": "prismatic",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "shared_traits",
+          "Stats": {
+            "attack_damage_pct": 0.035,
+            "ability_power": 3.5000000000000004,
+            "armor": 3.5,
+            "magic_resist": 3.5
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "DA_WandOverflow",
+    "display_name": "Wand Overflow",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_NeedlesslyLargeRod",
+              "DA_Component_NeedlesslyLargeRod",
+              "DA_Component_NeedlesslyLargeRod",
+              "DA_Component_NeedlesslyLargeRod"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_Warpath",
+    "display_name": "Warpath",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 2
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_WorththeWait",
+    "display_name": "Worth the Wait",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 1,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "champions": [
+              {
+                "cost": 1,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_WorththeWaitII",
+    "display_name": "Worth the Wait II",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 1,
+                "repeat_group": "champion"
+              },
+              {
+                "cost": 2,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_WovenMagic",
+    "display_name": "Woven Magic",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "DA_YoungAndWildAndFree",
+    "display_name": "Young and Wild and Free",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 5
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT10_Augment_CrashTestDummies",
+    "display_name": "Crash Test Dummies",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Dummy": {
+          "Health": 600,
+          "Count": 2,
+          "Stun": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT10_Augment_FullyAdapted",
+    "display_name": "Fully Adapted",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_AdaptiveHelm"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT11_Augment_OverEncumbered",
+    "display_name": "Over Encumbered",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "stage_start",
+          "limit": 1,
+          "grants": {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT11_Augment_Prizefighter",
+    "display_name": "Prizefighter",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT11_Augment_RadiantRefactor",
+    "display_name": "Radiant Refactor",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT11_Augment_ScoreboardScrapper",
+    "display_name": "Scoreboard Scrapper",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "scoreboard": true
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_BandOfThieves2",
+    "display_name": "Band of Thieves II",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves",
+              "DA_ThiefsGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 5
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_BandOfThieves2Plus",
+    "display_name": "Band of Thieves II+",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves",
+              "DA_ThiefsGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 4
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_BandOfThieves2PlusPlus",
+    "display_name": "Band of Thieves II++",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves",
+              "DA_ThiefsGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_ThiefsGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_Distancing",
+    "display_name": "Exiles I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "isolated",
+          "ShieldMaxHealth": 0.2,
+          "Duration": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_Distancing2",
+    "display_name": "Exiles II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "isolated",
+          "ShieldMaxHealth": 0.3,
+          "Duration": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_Electrocharge1",
+    "display_name": "Electrocharge I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "AttackRetaliation": {
+          "Every": 4,
+          "Cooldown": 1,
+          "Radius": 1,
+          "DamageByStage": [
+            30,
+            45,
+            60,
+            75,
+            90
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_Electrocharge2",
+    "display_name": "Electrocharge II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "AttackRetaliation": {
+          "Every": 4,
+          "Cooldown": 1,
+          "Radius": 1,
+          "DamageByStage": [
+            50,
+            73,
+            95,
+            117,
+            140
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_ForceOfNature",
+    "display_name": "New Recruit",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "board_slots": 1,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              4
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_ForceOfNaturePlus",
+    "display_name": "New Recruit+",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "board_slots": 1,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              4,
+              4
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_GachaAddict",
+    "display_name": "Prismatic Ticket",
+    "tier": "prismatic",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "RerollRefundChance": 0.45
+    }
+  },
+  {
+    "id": "TFT6_Augment_ItemGrabBag1",
+    "display_name": "Item Grab Bag",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_Keepers1",
+    "display_name": "Keepers I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "adjacent",
+          "Shield": 130,
+          "Duration": 8
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_Keepers2",
+    "display_name": "Keepers II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "adjacent",
+          "Shield": 210,
+          "Duration": 8
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_MakeshiftArmor1",
+    "display_name": "Makeshift Armor I",
+    "tier": "silver",
+    "effect_id": "augment_unit_bonuses",
+    "params": {
+      "AugmentUnitBonuses": {
+        "unequipped": {
+          "armor": 30,
+          "magic_resist": 30
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_MakeshiftArmor2",
+    "display_name": "Makeshift Armor II",
+    "tier": "gold",
+    "effect_id": "augment_unit_bonuses",
+    "params": {
+      "AugmentUnitBonuses": {
+        "unequipped": {
+          "armor": 50,
+          "magic_resist": 50
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_PandorasItems",
+    "display_name": "Pandora's Items",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_PortableForge",
+    "display_name": "Portable Forge",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "artifact_anvils": 1
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_RadiantRelics",
+    "display_name": "Radiant Relics",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_ItemRemover"
+            ],
+            "random_items": [
+              "radiant"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_Recombobulator",
+    "display_name": "Recombobulator",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_ItemRemover",
+              "DA_Consumable_ItemRemover"
+            ],
+            "rerolls": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_SalvageBin",
+    "display_name": "Salvage Bin",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "delay": 7
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_SalvageBinHR",
+    "display_name": "Salvage Bin",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_SecondWind1",
+    "display_name": "Second Wind",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "At": 10,
+            "HealMissing": 0.4
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_SecondWind2",
+    "display_name": "Second Wind II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "At": 10,
+            "HealMissing": 0.6
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_SunfireBoard",
+    "display_name": "Sunfire Board",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Burn": {
+          "Total": 0.18,
+          "Duration": 18,
+          "Wound": 0.33
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT6_Augment_TheGoldenEgg",
+    "display_name": "The Golden Egg",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "SkipBlockedGrantItems": true,
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "delay": 10,
+          "limit": 1,
+          "bonus_on_win": true,
+          "grants": {
+            "gold": 25,
+            "random_items": [
+              "artifact",
+              "radiant",
+              "advanced"
+            ],
+            "champions": [
+              5,
+              5
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "TFT6_Augment_TinyTitans",
+    "display_name": "Tiny Titans",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "max_health": 20
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT6_Augment_Twins2",
+    "display_name": "Double Trouble",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "twins",
+          "Stats": {
+            "attack_damage_pct": 0.3,
+            "ability_power": 30.0,
+            "armor": 30,
+            "magic_resist": 30
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT7_Augment_BigFriend",
+    "display_name": "Big Friend I",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_GiantsBelt"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT7_Augment_BigFriend2",
+    "display_name": "Big Friend II",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_GiantsBelt"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT7_Augment_CursedCrown",
+    "display_name": "Cursed Crown",
+    "tier": "prismatic",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "board_slots": 2,
+      "durability": 0.04,
+      "PvpLossDamageMultiplier": 2
+    }
+  },
+  {
+    "id": "TFT7_Augment_LivingForge",
+    "display_name": "Living Forge",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "artifact_anvils": 1
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 8,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 17,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 26,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 35,
+          "limit": 1
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 44,
+          "limit": 1
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT7_Augment_LuckyGlovesPlus",
+    "display_name": "Lucky Gloves+",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_SparringGloves",
+              "DA_Component_SparringGloves"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_Component_SparringGloves"
+            ]
+          },
+          "limit": 1,
+          "delay": 3
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT7_Augment_Preparation",
+    "display_name": "Preparation I",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "prepare": {
+          "health": 30,
+          "attack_damage_pct": 0.03,
+          "ability_power": 3
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT7_Augment_Preparation2",
+    "display_name": "Preparation II",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "prepare": {
+          "health": 50,
+          "attack_damage_pct": 0.05,
+          "ability_power": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT7_Augment_UrfsGrabBag2",
+    "display_name": "Urf's Grab Bag",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 5,
+            "items": [
+              "DA_Component_Spatula"
+            ],
+            "random_items": [
+              "component",
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT8_Augment_SalvageBinPlus",
+    "display_name": "Salvage Bin+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "delay": 3
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_AllThatShimmers",
+    "display_name": "All That Shimmers",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_ItemRemover"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_ArmyBuilding",
+    "display_name": "Team Building",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_LesserChampionDuplicator"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "items": [
+              "DA_Consumable_LesserChampionDuplicator"
+            ]
+          },
+          "limit": 1,
+          "delay": 4
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_BardPlaybook1",
+    "display_name": "Caretaker's Ally",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              2
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_BardPlaybook2",
+    "display_name": "Caretaker's Favor",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 5
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 6
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 7
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 8
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_BardPlaybook3",
+    "display_name": "Caretaker's Chosen",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 1,
+          "level": 4
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          },
+          "limit": 1,
+          "level": 6
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "random_items": [
+              "radiant"
+            ]
+          },
+          "limit": 1,
+          "level": 8
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_BuildingACollectionPlusPlus",
+    "display_name": "Buried Treasures",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          },
+          "limit": 5
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_Commander_TeamingUp1",
+    "display_name": "Teaming Up",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              3,
+              3
+            ],
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_CustomerIsAlwaysRight",
+    "display_name": "Component Buffet",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_DravenSpoilsOfWar",
+    "display_name": "Spoils of War I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "EnemyDeathGoldChance": 0.25
+      }
+    }
+  },
+  {
+    "id": "TFT9_Augment_DravenSpoilsOfWar2",
+    "display_name": "Spoils of War II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "EnemyDeathGoldChance": 0.3
+      }
+    }
+  },
+  {
+    "id": "TFT9_Augment_DravenSpoilsOfWar3",
+    "display_name": "Spoils of War III",
+    "tier": "prismatic",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "EnemyDeathGoldChance": 0.4
+      }
+    }
+  },
+  {
+    "id": "TFT9_Augment_HealingOrbsI",
+    "display_name": "Healing Orbs I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "EnemyDeathHeal": 250
+      }
+    }
+  },
+  {
+    "id": "TFT9_Augment_HealingOrbsII",
+    "display_name": "Healing Orbs II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "EnemyDeathHeal": 575
+      }
+    }
+  },
+  {
+    "id": "TFT9_Augment_KnowYourEnemy",
+    "display_name": "Know Your Enemy",
+    "tier": "gold",
+    "effect_id": null,
+    "params": {
+      "damage_amp": 0.08
+    }
+  },
+  {
+    "id": "TFT9_Augment_LongTimeCrafting",
+    "display_name": "Latent Forge",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "artifact_anvils": 1
+          },
+          "delay": 7,
+          "limit": 1
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_MissedConnections",
+    "display_name": "Missed Connections",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              "DA_18_Akali_AD",
+              "DA_18_Camille",
+              "DA_18_Kobuko",
+              "DA_18_Leona",
+              "DA_18_Ornn",
+              "DA_18_Rakan",
+              "DA_18_RekSai",
+              "DA_18_Sentry",
+              "DA_18_Varus",
+              "DA_18_Veigar",
+              "DA_18_Xayah",
+              "DA_18_Yorick",
+              "DA_Cinderling18",
+              "DA_Karma18"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_OneTwosThree",
+    "display_name": "One Two Three",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              1,
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_PandorasItems2",
+    "display_name": "Pandora's Items II",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_PandorasRadiantBox",
+    "display_name": "Pandora's Items III",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "radiant"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_PumpingUp",
+    "display_name": "Pumping Up I",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "attack_speed_pct": 0.06,
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "grants": {
+            "growth": {
+              "attack_speed_pct": 0.005
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_PumpingUp2",
+    "display_name": "Pumping Up II",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "attack_speed_pct": 0.1,
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "grants": {
+            "growth": {
+              "attack_speed_pct": 0.01
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_PumpingUp3",
+    "display_name": "Pumping Up III",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "attack_speed_pct": 0.16,
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "grants": {
+            "growth": {
+              "attack_speed_pct": 0.02
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT9_Augment_RollTheDice",
+    "display_name": "Radiant Rascal",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ThiefsGlovesRadiant"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_AllThatShimmersPlus",
+    "display_name": "All That Shimmers+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_ItemRemover"
+            ],
+            "gold": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_AnExaltedAdventure",
+    "display_name": "An Exalted Adventure",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              2,
+              2,
+              2
+            ]
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "items": [
+              "DA_Consumable_LesserChampionDuplicator"
+            ]
+          },
+          "limit": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_AnotherOnePlus",
+    "display_name": "Another One!+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ArcaneViktory",
+    "display_name": "Arcane Viktor-y",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "At": 8,
+            "Stun": 1.5
+          },
+          {
+            "At": 18,
+            "Stun": 1.5
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_AuraFarming",
+    "display_name": "Aura Farming",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "limit": 1,
+          "delay": 5,
+          "grants": {
+            "champions": [
+              {
+                "cost": 5,
+                "star": 2
+              }
+            ],
+            "random_items": [
+              "advanced"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_AwakenedSoul",
+    "display_name": "Soul Awakening",
+    "tier": "prismatic",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 1,
+            "Limit": 10,
+            "Stats": {
+              "attack_damage_pct": 0.015,
+              "ability_power": 1.5
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_BacklineBlueprint",
+    "display_name": "Backline Blueprint",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 3,
+                "star": 1,
+                "exclude_role": "Tank"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_BackupDancers",
+    "display_name": "Backup Dancers",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Dancers": {
+          "Interval": 3,
+          "AttackSpeed": 0.03
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_BloodRage",
+    "display_name": "Blood Rage",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "BloodRage": {
+          "Low": 0.12,
+          "High": 0.25,
+          "MinimumHealth": 0.3
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_BodyguardTraining",
+    "display_name": "Bodyguard Training",
+    "tier": "gold",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "armor": 15,
+      "magic_resist": 15,
+      "OwnedStatScaling": {
+        "per_level": {
+          "armor": 2,
+          "magic_resist": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_BoosterPack",
+    "display_name": "Booster Pack",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              3,
+              3,
+              2,
+              2,
+              1,
+              1
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_BoosterPackPlus",
+    "display_name": "Booster Pack+",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              4,
+              4,
+              3,
+              3,
+              2,
+              2
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_BoosterPackPlusPlus",
+    "display_name": "Booster Pack++",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              5,
+              5,
+              4,
+              4,
+              3,
+              3,
+              2
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_BranchingOut",
+    "display_name": "Branching Out",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_BranchingOutPlus",
+    "display_name": "Branching Out+",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Reforger"
+            ],
+            "random_items": [
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_BronzeForLife2",
+    "display_name": "Bronze For Life II",
+    "tier": "prismatic",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "bronze_traits",
+          "Stats": {
+            "damage_amp": 0.02,
+            "armor": 4,
+            "magic_resist": 4
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_BronzeForLifeI",
+    "display_name": "Bronze For Life I",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "bronze_traits",
+          "Stats": {
+            "damage_amp": 0.02
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_ClimbTheLadder1",
+    "display_name": "Climb The Ladder I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "SharedTraitDeathStats": {
+          "attack_damage_pct": 0.035,
+          "ability_power": 3.5000000000000004,
+          "armor": 3.5,
+          "magic_resist": 3.5
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_ClimbTheLadder2",
+    "display_name": "Climb The Ladder II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "SharedTraitDeathStats": {
+          "attack_damage_pct": 0.07,
+          "ability_power": 7.000000000000001,
+          "armor": 6,
+          "magic_resist": 6
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_CloningFacility",
+    "display_name": "Cloning Facility",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Clone": {
+          "Row": 2,
+          "Health": 0.8
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_ComebackStory",
+    "display_name": "Comeback Story",
+    "tier": "prismatic",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "OwnedStatScaling": {
+        "per_missing_health": {
+          "health": 4,
+          "attack_speed_pct": 0.004
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_ComponentQuestBow",
+    "display_name": "Backup Bows",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_RecurveBow"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ComponentQuestRod",
+    "display_name": "Continuous Conjuration",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_NeedlesslyLargeRod"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ComponentQuestSword",
+    "display_name": "Carve a Path",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_BFSword"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ComponentQuestTear",
+    "display_name": "Flowing Tears",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_TearOfTheGoddess"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Coronation",
+    "display_name": "Coronation",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_TacticiansCrown"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Corrosion",
+    "display_name": "Corrosion",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 2,
+            "EnemyFrontStats": {
+              "armor": -4,
+              "magic_resist": -4
+            },
+            "EnemyRows": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_CosmicRestart",
+    "display_name": "Cosmic Restart",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "clear": "sell",
+        "pick": {
+          "random_items": [
+            "emblem",
+            "emblem"
+          ],
+          "rerolls": 15
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_CraftedCrafting",
+    "display_name": "Crafted Crafting",
+    "tier": "silver",
+    "effect_id": "augment_owned_economy",
+    "params": {
+      "CraftedRerolls": 2
+    }
+  },
+  {
+    "id": "TFT_Augment_Crossfire2",
+    "display_name": "Piercing Sight",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Crossfire": 0.2
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_CryMeARiver",
+    "display_name": "Cry Me A River",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "mana_regen": 1,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_TearOfTheGoddess"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_DeadlierCaps",
+    "display_name": "Deadlier Caps",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_RabadonsDeathcap"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Dhampyr1",
+    "display_name": "Vampiric Vitality I",
+    "tier": "gold",
+    "effect_id": null,
+    "params": {
+      "omnivamp": 0.1
+    }
+  },
+  {
+    "id": "TFT_Augment_Dummify",
+    "display_name": "Dummify",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "clear": "remove",
+        "pick": {
+          "champions": [
+            {
+              "cost": 2,
+              "star": 2,
+              "exclude_role": "Tank"
+            }
+          ]
+        },
+        "dummy_from_army": {
+          "health": 0.6,
+          "attack": 0
+        }
+      },
+      "CombatAugment": {
+        "Dummy": {
+          "Health": 1,
+          "HealthPerStage": 1000
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_DuoQueue",
+    "display_name": "Duo Queue",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              5,
+              5
+            ],
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_EarlyLearning",
+    "display_name": "Early Learnings",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "attack_damage_pct": 0.05,
+      "ability_power": 5.0,
+      "DoubleGrowthAtCost": 1,
+      "GrantProgram": [
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "growth": {
+              "attack_damage_pct": 0.01,
+              "ability_power": 1.0
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_EvilBeyondMeasure",
+    "display_name": "Evil Beyond Measure",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "TrueDamagePerStar": 0.045
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_ExpectedUnexpectedness",
+    "display_name": "Expected Unexpectedness",
+    "tier": "prismatic",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "roll": [
+          {
+            "gold": 18
+          },
+          {
+            "random_items": [
+              "advanced",
+              "component",
+              "component"
+            ]
+          },
+          {
+            "gold": 12,
+            "champions": [
+              4,
+              4
+            ]
+          },
+          {
+            "champions": [
+              5,
+              5
+            ],
+            "gold": 3
+          },
+          {
+            "random_items": [
+              "radiant"
+            ],
+            "gold": 8
+          },
+          {
+            "random_items": [
+              "artifact",
+              "artifact"
+            ]
+          }
+        ],
+        "dice": 3,
+        "repeat_stages": 2
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_Expedition",
+    "display_name": "Expedition",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              3
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_EyeForAnEye",
+    "display_name": "Eye For An Eye",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "death_reward": 15
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_EyeForAnEyePlus",
+    "display_name": "Eye For An Eye+",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_FeedTheFlames",
+    "display_name": "Feed the Flames",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_SunfireCape"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_FeelingLucky",
+    "display_name": "Feeling Lucky",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 12
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Flexible",
+    "display_name": "Flexible",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ForgeRod",
+    "display_name": "Staffsmith",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "crafted_from:DA_Component_NeedlesslyLargeRod",
+              "crafted_from:DA_Component_NeedlesslyLargeRod"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ForgeSword",
+    "display_name": "Swordsmith",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "crafted_from:DA_Component_BFSword",
+              "crafted_from:DA_Component_BFSword"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ForgedInStrength",
+    "display_name": "Forged in Strength",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "artifact"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "health_below": 30,
+          "limit": 1,
+          "grants": {
+            "random_items": [
+              "artifact",
+              "artifact",
+              "artifact"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ForwardThinking",
+    "display_name": "Forward Thinking",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "escrow": {
+          "rounds": 5,
+          "bonus": 62
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_FrontlineFoundation",
+    "display_name": "Frontline Foundation",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 1,
+                "star": 2,
+                "role": "Tank"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_FuriousBlows",
+    "display_name": "Kahunahuna",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "NthAttack": {
+          "Every": 5,
+          "TrueDamageAD": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_GiantAndMighty",
+    "display_name": "Giant and Mighty",
+    "tier": "prismatic",
+    "effect_id": null,
+    "params": {
+      "health": 200,
+      "health_multiplier": 0.1
+    }
+  },
+  {
+    "id": "TFT_Augment_GildedSteel",
+    "display_name": "Gilded Steel",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              5,
+              5
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_GoldForDummies",
+    "display_name": "Gold For Dummies",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Dummy": {
+          "Health": 800,
+          "Gold": 1,
+          "Interval": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_GoldenQuest",
+    "display_name": "A Golden Quest",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "golden_quest": 165
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_Golemify",
+    "display_name": "Golemify",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "clear": "remove",
+        "pick": {
+          "champions": [
+            {
+              "cost": 2,
+              "star": 2,
+              "exclude_role": "Tank"
+            }
+          ]
+        },
+        "dummy_from_army": {
+          "health": 0.6,
+          "attack": 0.33
+        }
+      },
+      "CombatAugment": {
+        "Dummy": {
+          "Health": 1,
+          "HealthPerStage": 1200
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_GroupHug1",
+    "display_name": "Group Hug I",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "adjacent",
+          "Stats": {
+            "armor": 6,
+            "magic_resist": 6
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_GroupHug2",
+    "display_name": "Group Hug II",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "adjacent",
+          "Stats": {
+            "armor": 9,
+            "magic_resist": 9
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_HardCommit",
+    "display_name": "Hard Commit",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3,
+            "random_items": [
+              "emblem"
+            ]
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "gold": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_HeadStart",
+    "display_name": "Delayed Start",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "clear": "sell",
+        "lock_shop": 3,
+        "pick": {
+          "champions": [
+            {
+              "cost": 1,
+              "star": 2
+            },
+            {
+              "cost": 1,
+              "star": 2
+            },
+            {
+              "cost": 1,
+              "star": 2
+            },
+            {
+              "cost": 1,
+              "star": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_HeavyIsTheCrown",
+    "display_name": "Heavy Is the Crown",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Crown": {
+          "damage_amp": 0.3,
+          "health_multiplier": 0.3,
+          "attack_speed_pct": 0.2
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_HighVoltage",
+    "display_name": "High Voltage",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_IonicSpark"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_HowlingGale",
+    "display_name": "Howling Gale",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Gale": {
+          "Mana": 550,
+          "Duration": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_InfinityProtection",
+    "display_name": "Infinity Protection",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 3
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_InvestmentStrategy1",
+    "display_name": "Investment Strategy I",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "interest_health": 8
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_ItemGargoyleStoneplate",
+    "display_name": "Solo Plate",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_GargoyleStoneplate"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ItemSpiritVisage",
+    "display_name": "Spirit of Redemption",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_SpiritVisage"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_JustSlayer",
+    "display_name": "Indiscriminate Killer",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_GiantSlayer"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_LastSecondSave",
+    "display_name": "Last Second Save",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Below": {
+          "Fraction": 0.35,
+          "HealMax": 0.2
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_Lineup",
+    "display_name": "Lineup",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Formation": {
+          "Kind": "line_count",
+          "Stats": {
+            "armor": 2,
+            "magic_resist": 2
+          },
+          "FrontRows": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_MagicRoll",
+    "display_name": "A Magic Roll",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "roll": [
+          {
+            "gold": 6
+          },
+          {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          },
+          {
+            "gold": 6,
+            "champions": [
+              3,
+              3
+            ]
+          },
+          {
+            "random_items": [
+              "advanced"
+            ],
+            "gold": 5
+          },
+          {
+            "gold": 12,
+            "champions": [
+              4
+            ]
+          },
+          {
+            "random_items": [
+              "artifact"
+            ]
+          }
+        ],
+        "dice": 3
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_MarksMan",
+    "display_name": "Focused Fire",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Stats": {
+          "attack_damage_pct": 0.1
+        },
+        "Timers": [
+          {
+            "Interval": 5,
+            "Stats": {
+              "attack_damage_pct": 0.05
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_MinMaxer",
+    "display_name": "Min-Max",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Consumable_GoldenItemRemover"
+            ],
+            "random_items": [
+              "component",
+              "component",
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_MirroredMonetization",
+    "display_name": "Malicious Monetization",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_MoneyHungry",
+    "display_name": "Money Hungry",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 7
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "gold": 7
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Moonlight",
+    "display_name": "Moonlight",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Moonlight": {
+          "attack_damage_pct": 0.4,
+          "ability_power": 40
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_MuseumHeist",
+    "display_name": "Component Heist",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "random_items": [
+              "component",
+              "component",
+              "component",
+              "component",
+              "component",
+              "component",
+              "component",
+              "component"
+            ]
+          },
+          "limit": 1,
+          "delay": 5
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_NineLives",
+    "display_name": "Nine Lives",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "PvpLossDamageLimit": 1,
+      "PreventPlayerHealing": true,
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "reset_health": 9
+          }
+        },
+        {
+          "event": "player_combat_end",
+          "condition": "lost",
+          "grants": {
+            "gold": 1
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_NoScoutNoPivot",
+    "display_name": "NO SCOUT NO PIVOT",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "player_combat_end",
+          "grants": {
+            "growth": {
+              "attack_damage_pct": 0.01,
+              "ability_power": 1.0,
+              "health_multiplier": 0.01
+            }
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_NobleSacrifice",
+    "display_name": "Noble Sacrifice",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "FirstDeathResists": {
+          "Base": 25,
+          "Share": 0.1
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_OneBuffTwoBuff",
+    "display_name": "One Buff, Two Buff",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_RedBuff",
+              "DA_BlueBuff",
+              "DA_Consumable_ChampionDuplicator"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Overheal",
+    "display_name": "Overheal",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "NthAttack": {
+          "Every": 3,
+          "ExtraAttackDamage": 0.1,
+          "HealDamage": 0.6,
+          "ShieldCap": 400
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_PatienceIsAVirtue",
+    "display_name": "Patience is a Virtue",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "rerolls": 4
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Pilfer",
+    "display_name": "Pilfer",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "pilfer": 19
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_PlotArmor",
+    "display_name": "Plot Armor",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Stats": {
+          "armor": 8,
+          "magic_resist": 8
+        },
+        "Below": {
+          "Fraction": 0.5,
+          "Stats": {
+            "armor": 32,
+            "magic_resist": 32
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_PocketRecombobulator",
+    "display_name": "Pocket Recombobulator",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Reforger",
+              "DA_Reforger"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_PowerUp",
+    "display_name": "Augmented Power",
+    "tier": "silver",
+    "effect_id": "augment_offer_tier",
+    "params": {
+      "next_augment_tier_delta": 1
+    }
+  },
+  {
+    "id": "TFT_Augment_Protagonist",
+    "display_name": "Protagonist",
+    "tier": "prismatic",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "protagonist": 1,
+        "pick": {
+          "champions": [
+            {
+              "cost": 1,
+              "repeat": "TFT_Augment_Protagonist"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_PsychicForge",
+    "display_name": "Psychic Forge",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Pyromaniac",
+    "display_name": "Pyromaniac",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_RedBuff"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Replication",
+    "display_name": "Replication",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_RestartMission",
+    "display_name": "Restart Mission",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "clear": "remove",
+        "pick": {
+          "champions": [
+            {
+              "cost": 3,
+              "star": 2
+            },
+            {
+              "cost": 3,
+              "star": 2
+            },
+            {
+              "cost": 2,
+              "star": 2
+            },
+            {
+              "cost": 2,
+              "star": 2
+            },
+            {
+              "cost": 1,
+              "star": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_RiggedShopPlus",
+    "display_name": "Rigged Shop+",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "rerolls": 5
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SavingsAccount",
+    "display_name": "Savings Account",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 2
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true,
+      "interest_cap_override": 7
+    }
+  },
+  {
+    "id": "TFT_Augment_SeraphimsStaff",
+    "display_name": "Seraphim's Staff",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_ArchangelsStaff"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ShimmerscaleEssence",
+    "display_name": "Shimmerscale Essence",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Artifact_MogulsMail"
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "items": [
+              "DA_Artifact_GamblersBlade"
+            ]
+          },
+          "delay": 6,
+          "limit": 1
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SideEffects",
+    "display_name": "Side Effects",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 5,
+            "HealMax": 0.04
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_SizeMatters",
+    "display_name": "Size Matters",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_GiantsBelt"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SliceOfLife",
+    "display_name": "Slice of Life",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "slice": true
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_SmallGrabBag",
+    "display_name": "Small Grab Bag",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component",
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SoloLeveling",
+    "display_name": "Solo Leveling",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "solo": 5
+      },
+      "CombatAugment": {
+        "Solo": {
+          "Combats": 5,
+          "Stats": {
+            "health_multiplier": 0.8,
+            "attack_damage_pct": 0.75,
+            "ability_power": 75,
+            "attack_speed_pct": 0.35
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_SpeedyDoubleKill",
+    "display_name": "Speedy Double Kill",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_GuinsoosRageblade"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SpiritLink1",
+    "display_name": "Spirit Link",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 4,
+            "HealMax": 0.05
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_StoryOfSeven",
+    "display_name": "A Story of Seven",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              1
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SubscriptionService",
+    "display_name": "Subscription Service",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "gold": 6
+          }
+        },
+        {
+          "event": "stage_start",
+          "grants": {
+            "gold": 6
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SweetTreats",
+    "display_name": "Sweet Treats",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "OwnedStatScaling": {
+        "per_equipped_item": {
+          "health": 16
+        }
+      },
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "artifact_anvils": 1
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_SwordOverflow",
+    "display_name": "Sword Overflow",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_BFSword",
+              "DA_Component_BFSword",
+              "DA_Component_BFSword",
+              "DA_Component_BFSword"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TacticiansKitchen",
+    "display_name": "Tactician's Kitchen",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem"
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "items": [
+              "DA_TacticiansCape"
+            ]
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TeslaCoil",
+    "display_name": "Tesla Coil",
+    "tier": "gold",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 5,
+            "ItemArcs": {
+              "Items": 3,
+              "Targets": 2,
+              "DamageByStage": [
+                240,
+                250,
+                260,
+                270
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_TheBaronsLair",
+    "display_name": "Baron's Lair",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_WarmogsArmor"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true,
+      "CombatAugment": {
+        "Timers": [
+          {
+            "At": 9,
+            "Interval": 1,
+            "Stats": {
+              "attack_damage_pct": 0.05,
+              "ability_power": 5.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_TheDarkinBlade",
+    "display_name": "Blood Offering",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Bloodthirster"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TheTower",
+    "display_name": "The Tower",
+    "tier": "silver",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {},
+      "CombatAugment": {
+        "Dummy": {
+          "Health": 500,
+          "HealthPerStage": 350,
+          "Interval": 4,
+          "Zap": 0.05
+        }
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_TheVidalion",
+    "display_name": "Woven Magic",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "component"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_ThornPlatedArmor",
+    "display_name": "Thorn-Plated Armor",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_BrambleVest"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TimeSkip",
+    "display_name": "Time Skip",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "grants": {
+            "xp": 32
+          },
+          "limit": 1,
+          "delay": 2
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TitanicTitan",
+    "display_name": "Titanic Titan",
+    "tier": "silver",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "max_health": 25
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TombRaider1",
+    "display_name": "Tomb Raider I",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "tomb": 3
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_TombRaider2",
+    "display_name": "Tomb Raider II",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "advanced"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TragicalBlade",
+    "display_name": "Deadlier Blades",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Deathblade"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TreasureHunt",
+    "display_name": "Treasure Hunt",
+    "tier": "gold",
+    "effect_id": "augment_lifecycle",
+    "params": {
+      "OwnedAugment": {
+        "treasure": 18
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_TwoMuchValue",
+    "display_name": "Two Much Value",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              2
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_TwoTrick",
+    "display_name": "Two Trick",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 2
+              },
+              {
+                "cost": 1,
+                "star": 2
+              },
+              {
+                "cost": 1,
+                "star": 2
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Underdogs",
+    "display_name": "Underdogs",
+    "tier": "silver",
+    "effect_id": "augment_combat_rules",
+    "params": {
+      "CombatAugment": {
+        "Timers": [
+          {
+            "Interval": 1,
+            "HealMissing": 0.04,
+            "HealCap": 150,
+            "Outnumbered": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "TFT_Augment_Unforgotten",
+    "display_name": "Warlord's Honor",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "attack_damage_pct": 0.05,
+      "ability_power": 5.0,
+      "GrantProgram": [
+        {
+          "event": "round_start",
+          "grants": {
+            "growth": {
+              "attack_damage_pct": 0.05,
+              "ability_power": 5.0
+            }
+          },
+          "limit": 3
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_UnlimitedPower",
+    "display_name": "Unlimited Power",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_NashorsTooth",
+              "DA_JeweledGauntlet",
+              "DA_Component_NeedlesslyLargeRod",
+              "DA_Consumable_ItemRemover"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_WandOverflow",
+    "display_name": "Wand Overflow",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_Component_NeedlesslyLargeRod",
+              "DA_Component_NeedlesslyLargeRod",
+              "DA_Component_NeedlesslyLargeRod",
+              "DA_Component_NeedlesslyLargeRod"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_WarmogsBuckle",
+    "display_name": "Heart of Steel",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "items": [
+              "DA_SteadfastHeart"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_Warpath",
+    "display_name": "Warpath",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 2
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_WeStickTogether",
+    "display_name": "We Stick Together",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "random_items": [
+              "emblem",
+              "advanced"
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_WinOut",
+    "display_name": "Win Out",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "xp": 10
+          }
+        },
+        {
+          "event": "level_reached",
+          "grants": {
+            "xp": 68,
+            "rerolls": 8
+          },
+          "limit": 1,
+          "level": 9
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_WorthTheWaitGold",
+    "display_name": "Worth the Wait",
+    "tier": "gold",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 1,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "champions": [
+              {
+                "cost": 1,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  },
+  {
+    "id": "TFT_Augment_WorthTheWaitPrismatic",
+    "display_name": "Worth the Wait II",
+    "tier": "prismatic",
+    "effect_id": "augment_grant_program",
+    "params": {
+      "GrantProgram": [
+        {
+          "event": "pick",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 1,
+                "repeat_group": "champion"
+              },
+              {
+                "cost": 2,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        },
+        {
+          "event": "round_start",
+          "grants": {
+            "champions": [
+              {
+                "cost": 2,
+                "star": 1,
+                "repeat_group": "champion"
+              }
+            ]
+          }
+        }
+      ],
+      "SkipBlockedGrantItems": true
+    }
+  }
+]
