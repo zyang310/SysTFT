@@ -24,6 +24,8 @@ pick        D-24: offer_kind, choice, defaulted. runner.py: kind, index,
     defaulted, reason, or status "error" with no defaulted.
 trigger     reason, skipped (runner.py also gives reasons and replan)
 timeout     closed_by_harness (D-24) or source (runner.py)
+decision    DecisionExecutor, after each answered step (D-42): action,
+    confidence, top3 probabilities, replan_probabilities. Not counted.
 
 result.json has every key in RESULT_FIELDS (D-04, D-25).
 """
@@ -240,6 +242,8 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
                     counts[f"plans_{status}"] += 1
                 else:
                     raise ValueError(f"unknown plan status: {status!r}")
+            elif kind == "decision":
+                pass  # DecisionExecutor's confidence record (D-42); not counted
             elif kind == "trigger":
                 counts["planner_calls_skipped"] += bool(payload["skipped"])
             else:
