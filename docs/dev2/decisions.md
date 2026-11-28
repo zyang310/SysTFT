@@ -572,3 +572,12 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
   - The file is kept by hand. Refresh it before the freeze if the patch changes.
 - **Result (round 4 against round 3, dev seeds 1000 to 1004):** placements 8, 8, 7, 7, 1 became 8, 5, 5, 4, 4 (mean 6.2 to 5.2). Mean rounds survived rose from 26.2 to 29.2. Every plan's carry came from the snapshot. Seed 188266 went from 4th to 6th. Five games are noisy.
 - **Cross-check 2026-11-28 (MetaTFT):** MetaTFT's top tier for 18.7 includes Rapidfire Mama Beak (3.76 average placement) and Vanguard Alune (4.13), both already in the snapshot. It also lists Vanguard Morgana, Adaptor Master Yi, Flora Fatalis Azir and Invoker Teemo, which are missing from it. Its boards weren't available: the page is drawn by JavaScript, and reading its internal data service wasn't permitted. The user chose to keep the snapshot as it is.
+
+### D-52 A board snapshot in the trace each round
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Why:** the 8th-place analysis could only infer weak boards from the round log; the trace had no board, bench or shop.
+- **What:** DecisionExecutor emits a `board` event at the start of each planning phase (shop, bench, board, gold, items, traits, opponents' HP and level) and `LlmExecutor` and `DecisionExecutor` emit one after combat from `round_line` (the board that fought, HP after). `decision` events now carry the chosen action's `label`. `summarize` ignores both kinds, so counts and costs are unchanged.
+- **Reading it:** `scripts/show_game.py <game folder>` prints each round's start state, Jev's actions, plans and the board that fought.
+- **Cost:** no model calls; about 1 KB of trace per round.
+- **Dev 1 difference:** none in `runner.py`; the events come from the agents.
