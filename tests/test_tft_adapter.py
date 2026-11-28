@@ -1,0 +1,172 @@
+import json
+from dataclasses import asdict
+
+import pytest
+
+from engine.clock import SimulatedClock, WallClock
+from engine.loader import load_all
+from engine.set18_elderwood import TRAIT_ID
+from engine.set18_lucky_chests import LuckyChestOffer, choices_for
+from engine.unit import UnitInstance
+from systft.env.mock import MockEnvironment
+from systft.env.tft import TftEnvironment
+
+
+@pytest.fixture(scope="module")
+def data():
+    return load_all()
+
+
+@pytest.fixture
+def env(data):
+    env = TftEnvironment(clock_mode="sim", data=data)
+    env.reset(5)
+    return env
+
+
+def _action(env, label):
+    return next(index for index, text in env.legal_actions() if text.startswith(label))
+
+
+def test_state_and_pass_through_action(env):
+    state = env.state()
+    assert json.loads(json.dumps(state)) == state
+    assert len(state["opponents"]) == 7
+    assert env.act([_action(env, "End planning")]).phase_ended
+    before = env.state()
+    buy = _action(env, "Buy ")
+    result = env.act([buy])
+    assert result.applied == 1 and not result.illegal
+    after = env.state()
+    assert after["gold"] < before["gold"]
+    assert any(after["bench"])
+    assert buy not in dict(env.legal_actions())
+
+
+def test_auto_place_charges_raw_select_and_place_actions(env):
+    env.act([_action(env, "End planning")])
+    before = env.state()
+    auto = _action(env, "AUTO_PLACE")
+    result = env.act([auto])
+    assert result.applied == 1 and not result.illegal and not result.phase_ended
+    after = env.state()
+    moves = len(after["board"]) - len(before["board"])
+    assert moves > 0
+    assert all(unit["hex"] for unit in after["board"])
+    assert after["seconds_left"] == before["seconds_left"] - moves
+    assert after["actions_left"] == before["actions_left"] - 2 * moves
+    select = _action(env, "Select ")
+    env.act([select])
+    assert any(label.startswith("Move ") for _, label in env.legal_actions())
+
+
+def test_late_action_drops_rest_of_batch(env):
+    select = _action(env, "Select ")
+    assert isinstance(env.clock, SimulatedClock)
+    env.clock.advance(env.state()["seconds_left"])
+    result = env.act([select, select])
+    assert result.late and result.phase_ended
+    assert result.applied == 1 and result.dropped == [select]
+
+
+def test_close_defaults_augment_and_advances_round(env):
+    for _ in range(3):
+        env.act([_action(env, "End planning")])
+    offer = env.offers()
+    assert offer.kind == "augment"
+    assert env.state()["pending_offer"] == asdict(offer)
+    assert all(
+        choice.index in dict(env.legal_actions()) and choice.description
+        for choice in offer.choices
+    )
+    env.clock.advance(env.state()["seconds_left"])
+    result = env.close_round()
+    assert result.late and result.phase_ended
+    assert env.offers() is None
+
+
+def test_native_chest_and_elderwood_actions_have_readable_labels(env, data):
+    player = env._env.player
+    chest = next(iter(data.native_lucky_chests["Chests"]))
+    champion = next(iter(data.native_lucky_chests["ChampionTables"]))
+    count = data.native_lucky_chests["Chests"][chest]["Count"]
+    choices = choices_for(data, chest, champion)[:count]
+    player.lucky_chest_offer = LuckyChestOffer(chest, champion, choices)
+    labels = [label for _, label in env.legal_actions() if "Lucky Item Chest" in label]
+    assert labels == [
+        f"Take {data.items[item].display_name} from the Lucky Item Chest"
+        for item in choices
+    ]
+    assert not env.close_round().phase_ended
+    assert env.close_round().phase_ended
+
+    player.level = 5
+    needed = data.traits[TRAIT_ID].breakpoints[0].count
+    elderwood = [
+        champion for champion in data.champions.values() if TRAIT_ID in champion.traits
+    ][:needed]
+    for cell, champion in zip(
+        sorted(player.free_board_hexes)[:needed], elderwood, strict=True
+    ):
+        player.board[cell] = UnitInstance(
+            champion, position=cell, registry=player.registry
+        )
+    index = _action(env, "Move Elderwood Stonebark Tree from (")
+    assert not env.act([index]).illegal
+
+
+def test_wall_paused_overlapping_calls_and_round_transition(data):
+    now = [0.0]
+    clock = WallClock(now=lambda: now[0])
+    env = TftEnvironment(clock_mode="wall-paused", clock=clock, data=data)
+    env.reset(5)
+    with env.pause_for_model():
+        now[0] += 10
+        with env.pause_for_model():
+            assert env.state()["seconds_left"] == 30
+            env.act([_action(env, "End planning")])
+            now[0] += 10
+            assert env.state()["seconds_left"] == 30
+        assert clock.paused
+    now[0] += 1
+    assert env.state()["seconds_left"] == 29
+
+
+@pytest.mark.slow
+def test_seeded_end_planning_game_has_a_placement(data):
+    env = TftEnvironment.from_arm_config({"clock": {"mode": "sim"}}, data=data)
+    env.reset(5)
+    end = _action(env, "End planning")
+    saw_carousel = False
+    for _ in range(60):
+        offer = env.offers()
+        if offer and offer.kind == "carousel":
+            saw_carousel = True
+            assert all(choice.description for choice in offer.choices)
+        if offer is None and end not in dict(env.legal_actions()):
+            choice = next(
+                index
+                for index, text in env.legal_actions()
+                if "Lucky Item Chest" in text
+            )
+            env.act([choice])
+        result = env.act([end])
+        assert result.phase_ended
+        if result.game_over:
+            assert saw_carousel and 1 <= result.placement <= 8
+            return
+    pytest.fail("the seeded game did not finish")
+
+
+def test_mock_replays_seed_and_spends_gold():
+    env = MockEnvironment()
+    state = env.reset(4)
+    assert state == env.reset(4)
+    assert all(item["name"] for item in state["shop"])
+    env.act([_action(env, "END_PLANNING")])
+    env.act([env.offers().choices[0].index])
+    before = env.state()
+    env.act([_action(env, "Buy ")])
+    after = env.state()
+    assert after["gold"] == before["gold"] - before["shop"][0]["cost"]
+    assert after["bench"][0]["name"] == before["shop"][0]["name"]
