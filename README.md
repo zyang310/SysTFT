@@ -100,7 +100,7 @@ uv run systft list                    # every game played, with placement and co
 - **Output:** each game is saved in `runs/play/<arm>/arm_<x>/<seed>/` with `trace.jsonl` (every event), `ledger.md` (Sol's plans and a line per round) and `result.json` (placement and cost).
 - **Replaying a seed:** a seed that already has a game is skipped. Add `--again` to play it anyway; the earlier game is kept as `<seed>.1`, `<seed>.2`, and so on.
 - **Repeatability:** agent games vary from run to run even on one seed, because the models' answers vary. Arm S games don't.
-- **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`. Arm S needs none.
+- **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`; copy `.env.example` to `.env` to start. Arm S needs none.
 - **Arm S games:** `show` has little to display for them, because the scripted seat records no decisions or board snapshots.
 
 Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER`, `scripts/view_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
