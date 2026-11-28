@@ -1,0 +1,386 @@
+"""Play one game with a background planner and a deadline-aware executor."""
+
+from collections.abc import Callable
+from concurrent.futures import Future, ThreadPoolExecutor, wait
+from contextlib import nullcontext
+from dataclasses import asdict, dataclass, replace
+from time import time
+from typing import Protocol
+
+from systft.agents import Executor, Planner, StepDecision
+from systft.env.base import ActResult, Environment, GameState, Offer
+from systft.ledger import Ledger, Plan
+from systft.tracing import TraceEvent
+from systft.triggers import TriggerSchedule
+
+MAX_EXECUTOR_STEPS = 50
+_POLL_SECONDS = 0.02
+
+
+class TraceSink(Protocol):
+    def emit(self, event: TraceEvent) -> None: ...
+
+
+@dataclass(frozen=True)
+class GameResult:
+    game_id: str
+    seed: int
+    placement: int
+    rounds: int
+
+
+def run_game(
+    env: Environment,
+    planner: Planner,
+    executor: Executor,
+    ledger: Ledger,
+    tracer: TraceSink,
+    seed: int,
+    *,
+    game_id: str | None = None,
+    triggers: TriggerSchedule | None = None,
+) -> GameResult:
+    """Reset the environment, play its planning phases, and return a placement."""
+    game = _Game(
+        env,
+        planner,
+        executor,
+        ledger,
+        tracer,
+        game_id or str(seed),
+        triggers or TriggerSchedule.load(),
+    )
+    try:
+        return game.play(seed)
+    finally:
+        game.pool.shutdown(wait=False, cancel_futures=True)
+
+
+class _Game:
+    def __init__(
+        self,
+        env: Environment,
+        planner: Planner,
+        executor: Executor,
+        ledger: Ledger,
+        tracer: TraceSink,
+        game_id: str,
+        triggers: TriggerSchedule,
+    ) -> None:
+        self.env = env
+        self.planner = planner
+        self.executor = executor
+        self.ledger = ledger
+        self.tracer = tracer
+        self.game_id = game_id
+        self.triggers = triggers
+        self.pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="systft")
+        self.plan_call: tuple[str, Future[Plan]] | None = None
+        self.step_call: Future[StepDecision] | None = None
+
+    def play(self, seed: int) -> GameResult:
+        state = self.env.reset(seed)
+        rounds = 0
+        placement = None
+        while not self.env.done:
+            result, replan = self.play_round(state)
+            rounds += 1
+            placement = result.placement
+            state = self.env.state()
+            self.collect_plan(state)
+            self.complete_round(state, finished_round=self.round_id, replan=replan)
+            state = self.env.state()
+        self.collect_plan(state)
+        if self.plan_call is not None:
+            round_id, _ = self.plan_call
+            self.emit(
+                state, "plan", "planner", {"status": "abandoned"}, round_id=round_id
+            )
+        if placement is None:
+            raise RuntimeError("the environment ended without a placement")
+        return GameResult(self.game_id, seed, placement, rounds)
+
+    def play_round(self, state: GameState) -> tuple[ActResult, str | None]:
+        self.round_id = state["round"]
+        self.collect_plan(state)
+        result = (
+            self.pick(state, offer)
+            if (offer := self.env.offers()) is not None
+            else None
+        )
+        if result is not None and result.phase_ended:
+            self.trigger(state, phase_ended=True)
+            return result, None
+
+        self.trigger(self.env.state())
+        replan = None
+        for _ in range(min(MAX_EXECUTOR_STEPS, state["actions_left"])):
+            state = self.env.state()
+            self.collect_plan(state)
+            if self.expired(state):
+                break
+            if self.step_call is not None:
+                # A timed-out request can finish later, but its reply belongs
+                # to the round it was created in.
+                if not self.ready(self.step_call):
+                    break
+                self.step_call = None
+                state = self.env.state()
+                self.collect_plan(state)
+                if self.expired(state):
+                    break
+
+            legal = self.env.legal_actions()
+            self.step_call = self.submit(
+                self.executor.step, state, legal, self.ledger.render()
+            )
+            if not self.ready(self.step_call):
+                self.emit(
+                    self.env.state(),
+                    "action",
+                    "executor",
+                    {"status": "timeout", "actions": []},
+                )
+                break
+            step, self.step_call = self.step_call, None
+            try:
+                decision = step.result()
+            except Exception as error:
+                self.emit(
+                    state,
+                    "action",
+                    "executor",
+                    {"status": "error", "error": str(error)},
+                )
+                raise
+            replan = decision.replan or replan
+            if not decision.actions:
+                self.emit(
+                    self.env.state(),
+                    "action",
+                    "executor",
+                    {"status": "empty", "actions": []},
+                )
+                continue
+
+            result = self.env.act(decision.actions)
+            self.emit(
+                state,
+                "action",
+                "executor",
+                {"actions": decision.actions, **asdict(result)},
+            )
+            if result.late:
+                self.emit(state, "timeout", None, {"source": "action"})
+            if result.phase_ended or result.game_over:
+                return result, replan
+
+        return self.finish_round(), replan
+
+    def pick(self, state: GameState, offer: Offer) -> ActResult:
+        legal = {choice.index for choice in offer.choices}
+        first = offer.choices[0].index
+        if self.expired(state):
+            pick = None
+        else:
+            pick = self.submit(self.planner.pick, offer, state, self.ledger.render())
+        if pick is None or not self.ready(pick):
+            self.emit(
+                self.env.state(),
+                "pick",
+                "planner",
+                {
+                    "kind": offer.kind,
+                    "index": first,
+                    "defaulted": True,
+                    "reason": "timeout",
+                },
+            )
+            return self.finish_round()
+
+        try:
+            index = pick.result()
+        except Exception as error:
+            self.emit(
+                state,
+                "pick",
+                "planner",
+                {"kind": offer.kind, "status": "error", "error": str(error)},
+            )
+            raise
+        valid = index in legal
+        result = self.env.act([index if valid else first])
+        defaulted = not valid or result.late
+        payload = {
+            "kind": offer.kind,
+            "index": first if defaulted else index,
+            "defaulted": defaulted,
+            **asdict(result),
+        }
+        if defaulted:
+            payload["reason"] = "timeout" if result.late else "invalid_index"
+        self.emit(state, "pick", "planner", payload)
+        if result.late:
+            self.emit(state, "timeout", None, {"source": "pick"})
+        return result
+
+    def trigger(self, state: GameState, *, phase_ended: bool = False) -> None:
+        replan = self.ledger.replan
+        reasons = self.triggers.reasons(state["round"], replan)
+        if not reasons:
+            return
+        self.collect_plan(self.env.state())
+        ledger_text = self.ledger.render()
+        if replan is not None:
+            self.ledger.take_replan()
+
+        skipped = None
+        if phase_ended or self.expired(state):
+            skipped = "deadline" if self.expired(state) else "phase_ended"
+        elif self.plan_call is not None:
+            skipped = "planner_busy"
+        else:
+            self.plan_call = (
+                state["round"],
+                self.submit(self.planner.plan, state, ledger_text),
+            )
+        self.emit(
+            state,
+            "trigger",
+            "planner",
+            {
+                "reasons": reasons,
+                "replan": replan,
+                "skipped": skipped is not None,
+                "reason": skipped,
+            },
+        )
+
+    def collect_plan(self, state: GameState) -> None:
+        if self.plan_call is None:
+            return
+        based_on, future = self.plan_call
+        if not future.done():
+            return
+        self.plan_call = None
+        try:
+            plan = replace(future.result(), based_on_round=based_on)
+            entry = self.ledger.write_plan(
+                plan, state["round"], phase_closed=self.env.done or self.expired(state)
+            )
+        except Exception as error:
+            self.emit(
+                state,
+                "plan",
+                "planner",
+                {"status": "error", "error": str(error)},
+                round_id=based_on,
+            )
+        else:
+            self.emit(
+                state,
+                "plan",
+                "planner",
+                {
+                    "status": "written",
+                    **asdict(entry),
+                    "plan": asdict(replace(plan, version=entry.version)),
+                },
+                round_id=based_on,
+            )
+
+    def finish_round(self) -> ActResult:
+        state = self.env.state()
+        timed_out = self.expired(state)
+        if timed_out:
+            self.emit(state, "timeout", None, {"source": "deadline"})
+        # A required native artifact choice can still be pending at timeout.
+        # Resolve that choice and keep closing the same phase until it ends.
+        for _ in range(MAX_EXECUTOR_STEPS):
+            if not self.expired(self.env.state()):
+                end = next(
+                    (
+                        index
+                        for index, label in self.env.legal_actions()
+                        if label.replace("_", " ").casefold() == "end planning"
+                    ),
+                    None,
+                )
+            else:
+                end = None
+            result = self.env.close_round() if end is None else self.env.act([end])
+            if result.phase_ended or result.game_over:
+                if result.late and not timed_out:
+                    self.emit(state, "timeout", None, {"source": "deadline"})
+                return result
+            if result.illegal:
+                raise RuntimeError(f"could not close planning in round {self.round_id}")
+        raise RuntimeError(
+            f"could not resolve mandatory choices in round {self.round_id}"
+        )
+
+    def complete_round(
+        self, state: GameState, finished_round: str, replan: str | None
+    ) -> None:
+        line_state = {**state, "round": finished_round}
+        call = self.submit(self.executor.round_line, line_state)
+        if self.env.done or self.ready(call):
+            line = call.result()
+        else:
+            call.cancel()
+            line = f"HP {state['hp']} · Gold {state['gold']} · Level {state['level']}"
+        self.ledger.append_round(finished_round, line)
+        if replan:
+            self.ledger.flag_replan(replan)
+
+    def ready(self, future: Future) -> bool:
+        while True:
+            state = self.env.state()
+            self.collect_plan(state)
+            if self.expired(state):
+                future.cancel()
+                return False
+            if future.done():
+                return True
+            seconds = state["seconds_left"]
+            wait(
+                (future,),
+                timeout=_POLL_SECONDS
+                if seconds is None
+                else min(seconds, _POLL_SECONDS),
+            )
+
+    def submit[T](self, fn: Callable[..., T], *args) -> Future[T]:
+        pause = getattr(self.env, "pause_for_model", nullcontext)
+
+        def call() -> T:
+            with pause():
+                return fn(*args)
+
+        return self.pool.submit(call)
+
+    @staticmethod
+    def expired(state: GameState) -> bool:
+        seconds = state["seconds_left"]
+        return seconds is not None and seconds <= 0
+
+    def emit(
+        self,
+        state: GameState,
+        kind: str,
+        agent: str | None,
+        payload: dict,
+        *,
+        round_id: str | None = None,
+    ) -> None:
+        self.tracer.emit(
+            TraceEvent(
+                self.game_id,
+                round_id or self.round_id,
+                kind,
+                agent,
+                time(),
+                state["seconds_left"],
+                payload,
+            )
+        )
