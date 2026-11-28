@@ -1,0 +1,50 @@
+{
+  "provider": "typesafe",
+  "request": {
+    "model": "jev-1.14.0",
+    "state": {
+      "round": "2-1",
+      "gold": 10,
+      "shop": [
+        "Unit A (2 gold)"
+      ]
+    },
+    "questions": {
+      "action": {
+        "type": "choice",
+        "instructions": "Which action should the player take next?",
+        "criteria": {
+          "0": "End planning",
+          "1": "Buy Unit A"
+        }
+      },
+      "replan_0": {
+        "type": "noul",
+        "instructions": "Is gold below 5?"
+      }
+    }
+  },
+  "response": {
+    "model": "jev-1.14.0",
+    "answers": {
+      "action": {
+        "type": "choice",
+        "choice": "1",
+        "confidence": 0.72,
+        "probabilities": {
+          "0": 0.14,
+          "1": 0.86
+        }
+      },
+      "replan_0": {
+        "type": "noul",
+        "noul": 0.01
+      }
+    },
+    "usage": {
+      "input_tokens": 355,
+      "output_tokens": 51
+    }
+  },
+  "latency_s": 0.19
+}

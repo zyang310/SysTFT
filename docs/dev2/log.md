@@ -1,0 +1,351 @@
+# Dev 2 log
+
+The newest entry goes at the top. Each entry gives the date, the branch, what was done, test results, decisions made or changed, and anything that changes the plan.
+
+---
+
+## 2026-11-27: dependencies moved from `anthropic` to `openai`
+
+**Branch:** `agents/model-client`
+
+**Done:**
+- `pyproject.toml` drops `anthropic==2.14.0` and adds `openai==3.50.0` (released 2026-11-12, the newest at least two weeks old) and `httpx2>=2.12,<3`. `httpx2` is listed directly because `systft/models.py` imports it, and it used to arrive only through `anthropic`.
+- Reinstalled with `uv pip install -e '.[dev]'` and removed `anthropic` from `.venv`. The resolved versions are `openai` 3.50.0 and `httpx2` 2.16.2.
+- `docs/split-plan.md` and `docs/dev2/plan.md` now name `openai`.
+- `engine/`, `rl/` and `data/` weren't touched; none of them referenced `anthropic`.
+
+**Tests:** `pytest -m 'not slow'`: 79 passed, 2 deselected. `ruff check`: clean. No file in `systft/`, `tests/` or `configs/` imports `anthropic`.
+
+**Note:** `models.py` calls the APIs over `httpx2` and doesn't import the `openai` SDK, so `openai` is declared but unused for now (D-36).
+
+**Needs Dev 1:** `pyproject.toml` and `split-plan.md` are shared files, so tell Dev 1 about the change.
+
+---
+
+## 2026-11-27: Sol is OpenAI's GPT-6.2 Sol, so the plan was revised
+
+**Branch:** `agents/model-client`
+
+**What changed:** Sol was planned as `claude-opus-5-5`. It's OpenAI's GPT Sol, so `gpt-6.2-sol`, the "Sol 6.2" in `original-approach.md`, through the Responses API. The facts and sources are in D-36.
+
+**Plan changes (Phase 2)**
+- New step 0b: one live OpenAI probe, to settle the effort values, forced `tool_choice`, usage fields, `store` and caching.
+- New step R: rebuild `LlmClient` on `v1/responses` over plain HTTPS, change the planner block in `arm_a.toml`, and replace the made-up Claude reply in the tests.
+- Steps 1, 2, 3 and 6 now give OpenAI defaults, Responses-style requests and replies, prefix-ordered caching, and `gpt-6.2-sol` prices. There are two new tests in Phase 2's list.
+- The "What Jev is" table now also describes Sol, and Phase 4's arm-config keys are `effort` and `max_output_tokens`.
+
+**Decisions:** new D-36, which uses the number the previous entry left free. Revision lines added to D-08, D-11, D-24, D-27, D-32, D-33, D-34 and D-35. D-37 (deadlines and retries) is unchanged; only its `anthropic` exception handling goes in step R.
+
+**Code:** not changed in this step. `systft/models.py`, `configs/arm_a.toml` and the tests still use Claude until step R.
+
+**Needs Dev 1:** swap `anthropic==2.14.0` in `pyproject.toml` for a direct pin on the HTTP client that `models.py` imports.
+
+**Blocked:** step 0b needs `OPENAI_API_KEY` in `.env`.
+
+---
+
+## 2026-11-27: Phase 2, step 6 (prices and cost), phase exit check
+
+**Branch:** `agents/model-client`
+
+**Done:** added `configs/pricing.toml` and `call_cost`; `summarize` now gives `cost_usd` by role and counts `tokens_reasoning`.
+
+**Decisions:** D-39 (list prices, `null` cost for an unpriced model, long-context factors). Plan step 6 updated.
+
+**Tests:** 3 new, and the hand-written summary gained the new keys. Full suite: 91 passed, `ruff check` clean.
+
+**Exit check:** all 91 tests also pass with every network connection blocked. Each test in the plan's Phase 2 list is covered. The endpoints are recorded in D-27 and D-36.
+
+**Still open:** the D-24 payload mismatch with `runner.py` on `origin/harness/core` (step 1 entry). What UNC's gateway bills and its rate limits are unknown.
+
+---
+
+## 2026-11-27: Phase 2, step 5 (record and replay)
+
+**Branch:** `agents/model-client`
+
+**Done:** added the `live`, `record` and `replay` modes, `ReplayMiss`, `tests/conftest.py` (forces replay) and `scripts/record_fixtures.py`. Ran the script once: one recording per backend (Sol 1.76 s, Jev 0.19 s). No key or gateway address is in any fixture.
+
+**Decisions:** D-38. Plan step 5 updated.
+
+**Tests:** 7 new. Full suite: 88 passed, `ruff check` clean.
+
+---
+
+## 2026-11-27: Phase 2, step 3 reworked (caching for Sol)
+
+**Branch:** `agents/model-client`
+
+**Done:** removed the Anthropic cache breakpoints; Sol requests carry a `prompt_cache_key`. `ledger_blocks` marks the stable prefix with `prompt_cache_breakpoint`.
+
+**Found:** only the instructions are cached automatically. A stable prefix in a user message, as parts or as its own message, was never read back without the breakpoint. With it, repeats read 2824 of 2839 tokens while the state changed.
+
+**Correction:** this entry first said a live repeat had read from the cache before that was checked. The check then showed no read, which led to the breakpoint.
+
+**Tests:** 1 new. Full suite: 81 passed.
+
+---
+
+## 2026-11-27: Phase 2, step R (steps 1 and 2 reworked for Sol)
+
+**Branch:** `agents/model-client`
+
+**Done:** `LlmClient` now calls the gateway's Chat Completions path over plain HTTPS, and the Anthropic SDK is no longer imported. The planner block in `arm_a.toml` is Sol on `gpt-6.1-sol`. `base_url` or `OPENAI_ENDPOINT` must be set and must be https. Usage gained `tokens_reasoning`.
+
+**Tests:** the Claude tests were replaced, using the 0b reply. Full suite: 80 passed, `ruff check` clean. One live call per client also succeeded: Sol 1.28 s, Jev 0.29 s.
+
+**Needs Dev 1:** swap `anthropic==2.14.0` for a pin on `httpx2` in `pyproject.toml`.
+
+---
+
+## 2026-11-27: Phase 2, step 0b (Sol probe)
+
+**Branch:** `agents/model-client`
+
+**Done:** the user chose `gpt-6.1-sol`. One live call with a strict response schema, saved as `tests/fixtures/replies/openai_probe.json`, plus cache checks.
+
+**Result:** HTTP 200 in 2.35 s, resolved model `gpt-6.1-sol-2026-09-29`. Cached, cache-write and reasoning tokens are inside the totals. Caching is automatic.
+
+**Decisions:** D-36 revised (model, path, schema output, address, effort, usage). Plan Phase 2 updated.
+
+**Note:** `.env` spells the model `gpt-6.1.sol`; the clients read the model from the arm config, so it isn't used.
+
+---
+
+## 2026-11-27: what the UNC gateway serves (part of step 0b)
+
+**Done:** probed `https://azureaiapi.cloud.unc.edu` with made-up inputs. It has no working model list, so names were tried one by one; the list isn't exhaustive.
+
+- **Route that works:** `POST /openai/deployments/<model>/chat/completions?api-version=2025-04-01-preview` with an `api-key` header.
+- **No `gpt-6.2` deployment** under any name tried. Newest Sol: `gpt-6.1-sol` (resolves to `gpt-6.1-sol-2026-09-29`). Also served: `gpt-6-luna`, `gpt-5.6-sol`, `-terra` and `-luna`, `gpt-5.5`, `gpt-5.4`, `-mini` and `-nano`, `gpt-5.2`, `gpt-5.1`, `gpt-5`, `-mini` and `-nano`, and `gpt-4.1` and `gpt-4o` variants.
+- **`gpt-6.1-sol` effort:** `low`, `medium`, `high`, `xhigh`. Not `none` or `max`.
+- **Tools:** `gpt-6.1-sol` refuses function tools with reasoning on Chat Completions. A strict `json_schema` response format with `reasoning_effort = "high"` works.
+- **Responses API:** no working path found (500, empty 400 or 401).
+- **Usage fields:** `prompt_tokens` and `completion_tokens`, with `cached_tokens`, `cache_write_tokens` and `reasoning_tokens` in the details.
+
+**Not decided:** which model and output method Sol uses. D-36 and the plan still say `gpt-6.2-sol` on the Responses API.
+
+---
+
+## 2026-11-27: Phase 2 paused for the Sol rework
+
+**Branch:** `agents/model-client`
+
+**Found:** `plan.md` now makes Sol OpenAI's `gpt-6.2-sol` and adds step 0b (live probe) and step R (replace the Claude backend) before steps 4 to 6. Step 4 had already been built when this was read.
+
+- Still good: `DecisionClient`, and step 4's deadline, retries, errors and tracing, apart from catching the Anthropic SDK's exceptions.
+- To redo in step R: `LlmClient`, the Claude defaults and key checks, the planner block in `arm_a.toml`, the Claude test reply, and D-33 to D-35 where they describe Claude.
+- D-36 (the OpenAI decision) was added while step 4 was in progress, so the step 4 entry became D-37. Some "Revised" lines about Sol in `decisions.md` still cite D-37 and mean D-36.
+- `.env` sets `OPENAI_ENDPOINT` to UNC's gateway and `OPENAI_MODEL` to `gpt-6.1-luna`. D-36 and the plan assume `api.openai.com` and `gpt-6.2-sol`.
+- **Mistake:** a 0b probe script with `api.openai.com` hardcoded was run once with the gateway key. OpenAI rejected it (401). Nothing was saved. Treat that key as exposed.
+
+**Blocked:** step 0b needs the endpoint and model settled. Steps 5 and 6 haven't started.
+
+**Tests:** 72 passed.
+
+---
+
+## 2026-11-27: Phase 2, step 4 (errors and retries)
+
+**Branch:** `agents/model-client`
+
+**Done:** added `ModelError`, `ModelTimeout`, `ModelRateLimited`, a wall-clock deadline, retries with backoff, and a `model_call` event for every attempt. `summarize` counts these events as expected.
+
+**Decisions:** D-37 (first numbered D-36). Plan step 4 updated.
+
+**Tests:** 10 new cases, covering the plan's timeout and 429-then-200 tests on both backends. Full suite: 72 passed.
+
+**For Phase 4:** agents pass `CallContext` from the state, and their fallbacks shouldn't hide a rejected key.
+
+---
+
+## 2026-11-27: Phase 2, step 3 (prompt caching)
+
+**Branch:** `agents/model-client`
+
+**Done:** a `system` string now gets a cache breakpoint, and `ledger_blocks` adds the second one after the ledger's stable prefix. Jev has no caching.
+
+**Decisions:** D-35 (split at `## Current plan`). Plan step 3 updated.
+
+**Tests:** 1 new, and the Claude request test now expects the breakpoint. Full suite: 62 passed. Real cache hits are unmeasured until Phase 5.
+
+**Needs Dev 1:** keep `## Current plan` as the heading that ends the stable prefix in `Ledger.render()`.
+
+---
+
+## 2026-11-27: Phase 2, step 2 (two backends)
+
+**Branch:** `agents/model-client`
+
+**Done:** added `LlmClient`, `DecisionClient`, their reply types and `make_client` to `systft/models.py`. Keys come from the environment or `.env`.
+
+**Decisions:** D-34 (key lookup, injectable transport, replies parsed from a dict, SDK retries off).
+
+**Found:** `anthropic==2.14.0` sends the API key as `Authorization: Bearer`, not `x-api-key`.
+
+**Tests:** 4 new, using a fake transport. The TypeSafe test parses the real reply from step 0; the Claude reply is made up from the API's documented shape and hasn't been checked against a live call. Full suite: 61 passed.
+
+---
+
+## 2026-11-27: Phase 2, step 1 (role settings)
+
+**Branch:** `agents/model-client`
+
+**Done:** added `systft/models.py` with `RoleSettings` and `role_settings`, started `tests/test_models.py`, and moved `configs/arm_a.toml`'s executor to Jev with both blocks written out. Updated the one tracing test that named the old executor model.
+
+**Decisions:** D-33 (keys, defaults, adaptive thinking, no refusal fallback; settles D-11's check). Plan step 1 updated.
+
+**Tests:** 6 new; full suite 57 passed.
+
+**Needs Dev 1 (found in `origin/harness/core` at `0882475`):** `runner.py` doesn't emit D-24's payloads, so `summarize` would give an error instead of counts for real games.
+- `action` events carry the `ActResult` fields or a `status` of `timeout`, `error` or `empty`, not `applied`, `denied` or `late`.
+- `pick` uses `kind` and `index`, not `offer_kind` and `choice`; an error `pick` has no `defaulted`.
+- `plan` events with status `abandoned` or `error` have no `version`.
+- `timeout` uses `source`, not `closed_by_harness`.
+
+Agree one set of fields before merging: either `runner.py` follows D-24, or D-24 and `summarize` change to match it.
+
+---
+
+## 2026-11-27: Phase 2, step 0 (TypeSafe endpoint)
+
+**Branch:** `agents/model-client`, from `feature/agents-and-evals` at `1072b38`.
+
+**Done:** one live call to `https://api.typesafe.ai/v1/systemone` with a made-up state, saved as `tests/fixtures/replies/typesafe_probe.json`. The key is in `.env` (gitignored) and isn't in the fixture.
+
+**Result:** HTTP 200, model `jev-1.14.0`, 0.200 s (one sample), 375 input and 58 output tokens.
+
+**Decisions:** D-27 settled on TypeSafe directly; D-32 revised, because replies carry no USD. Plan steps 0, 1, 2, 4, 6 and the tests updated.
+
+**Tests:** baseline before the step was 51 passed and `ruff check` clean.
+
+**Needs Dev 1:** add `httpx2` (not `httpx`) to `pyproject.toml`.
+
+---
+
+## 2026-11-27: Jev is TypeSafe's decision model, so the plan was revised
+
+**Branch:** `feature/agents-and-evals`
+
+**What changed:** Jev was planned as a fast chat LLM (`claude-haiku-5-5`). It's actually TypeSafe's Jev decision model, which returns typed answers (`noul`, `choice` from up to 255 options, `score`) with probabilities, and never text or tool calls. The facts and sources are in D-27.
+
+**Plan changes**
+- New "What Jev is" section at the top of `plan.md`.
+- Phase 2: two backends, `LlmClient` and `DecisionClient`, a `provider` key, `typesafe/jev-1.14` pinned, and a new step 0 to settle the endpoint.
+- Phase 4 rewritten: four agent classes (two planners and two executors, one of each per backend), shared role task files, `plan_menus.toml`, the two-stage choice, and new tests.
+- Phases 5, 6 and 8: track Jev latency and whether the action cap ends rounds, tune and freeze the thresholds, and add validity notes.
+
+**Decisions:** new D-27 to D-32. Revised D-08, D-09, D-10, D-11, D-12, D-13, D-15, D-16, D-20 and D-22; each gained a "Revised 2026-11-27" line, and the earlier reasoning is kept.
+
+**Phase 1 code:** no change needed. `model_call` keeps the cache token fields, which are 0 for Jev, and `usd_reported` is an extra payload field. `summarize` reads only the fields it names, so extra fields are safe.
+
+**Needs Dev 1:** add `httpx` to `pyproject.toml`, and change the README's "a fast model" to "a fast decision model" (D-27). Readable labels for operand actions matter more now, because a label is all Jev sees of an action (D-13).
+
+**Open:** the TypeSafe endpoint and API key (D-27).
+
+---
+
+## 2026-11-27: Phase 1, step 5 (summarize)
+
+**Branch:** `eval/tracing`
+
+**Done:** added `summarize` to `systft/tracing.py`; `write_result` now fills `summary`. This completes Phase 1's code.
+
+**Decisions:** D-26 (strict counting that never blocks a result; no cost yet). Plan step 5 and Phase 2 step 6 updated.
+
+**Tests:** 3 new, including the hand-written trace the plan asks for. Full suite: 51 passed, `ruff check` clean.
+
+**Exit check:** tests and `ruff` are met. The seed files are committed but not yet merged to main, so merge them before any prompt file exists.
+
+**Left for later:** cost in `summarize` (Phase 2, with `pricing.toml`).
+
+---
+
+## 2026-11-27: Phase 1, step 4 (result.json schema)
+
+**Branch:** `eval/tracing`
+
+**Done:** every result now has every field in `RESULT_FIELDS`. Added `result_meta`, `git_sha` and `prompts_sha` to `systft/tracing.py`. `summary` is `null` until step 5.
+
+**Decisions:** D-25 (how the hashes and model fields are filled). Plan step 4 updated.
+
+**Tests:** 4 new tracing tests, and two older ones now check the full set of fields. Full suite: 48 passed.
+
+---
+
+## 2026-11-27: Phase 1, step 3 (payload conventions)
+
+**Branch:** `eval/tracing`
+
+**Done:** wrote the payload fields into the `systft/tracing.py` docstring, as D-03 asks. No code change.
+
+**Decisions:** D-24 (what each field means when counted; adds `model_call.reason` on retries). Plan step 3 updated.
+
+**Tests:** no new tests; the full suite still passes (44).
+
+**Needs Dev 1:** D-24, since `runner.py` emits most of these events.
+
+---
+
+## 2026-11-27: Phase 1, step 2 (Tracer)
+
+**Branch:** `eval/tracing`
+
+**Done:** added `Tracer` to `systft/tracing.py` and started `tests/test_tracing.py`. `TraceEvent` is unchanged.
+
+**Decisions:** D-23 (reruns keep old files; `meta` argument; a crash always leaves a `failed` result). Plan step 2 updated to match.
+
+**Tests:** 6 new tests pass, including the two-thread and exception tests the plan asks for.
+
+**Needs Dev 1:** `run_game` should wait for the planner thread before the tracer closes, because `emit` raises afterwards (D-23).
+
+---
+
+## 2026-11-27: Phase 1, step 1 (seed lists)
+
+**Branch:** `eval/tracing`, created from `feature/agents-and-evals` at `1a6b887`.
+
+**Done:** added `seeds/heldout.txt` (100000 to 100049) and `seeds/dev.txt` (1000 to 1019), each with a `#` header (D-02). No `prompts/` folder exists yet, so both lists are fixed before any prompt work.
+
+**Tests:** a one-off script confirmed the ranges, counts and no overlap. Set up `.venv` (Python 3.12.13); the baseline before this step was 38 passed and `ruff check` clean. `ruff format --check` already flags two existing files.
+
+---
+
+## 2026-11-27: merged main (Step 0 contracts)
+
+**Branch:** `feature/agents-and-evals`, fast-forwarded to `90b5c5d` ("add shared harness contracts, mock game, and arm A config").
+
+**What came in:** `systft/` stubs (`agents.py`, `ledger.py`, `tracing.py`, `env/base.py`, `env/mock.py`), `configs/arm_a.toml`, `tests/test_harness_contracts.py`, the `anthropic==2.14.0` and `mcp==2.3.0` pins, and updates to `README.md` and `split-plan.md`.
+
+**What it changed in the plan**
+- **D-08 revised.** The arm config puts `model` directly in each role table, so the named profiles and `configs/models.toml` are dropped. The extra model settings go beside `model`, and a test checks that the arms differ only in those blocks.
+- **D-14 note.** `OfferChoice` has `description`, filled by Dev 1's adapter. There's still no source text in `data/`, so check what the adapter produces.
+- **`SimulatedClock` costs settled.** 0.5 s per action and 0 s for `END_PLANNING`. Nothing to do on Dev 2's side.
+- **D-03 holds.** `TraceEvent.kind` is a plain `str`.
+- **D-07 holds.** `agents.py` has only the protocols and scripted agents, so the client still goes in `models.py`.
+- **D-17 is still needed.** `arm_a.toml` has no setting for a scripted seat.
+
+**Tests:** not run. There's still no `.venv`.
+
+---
+
+## 2026-11-27: plan written
+
+**Branch:** `feature/agents-and-evals`
+
+**Done**
+- Read `README.md`, `docs/split-plan.md` and `docs/original-approach.md`.
+- Wrote [plan.md](plan.md) (Phases 1 to 8, assuming Step 0 is merged) and [decisions.md](decisions.md) (D-01 to D-22).
+
+**Found in the repo while planning**
+- `data/augments.json` has 592 augments with `effect_id` and `params`, but no description text, so offers can't show descriptions (D-14).
+- `data/` doesn't record which traits pass the engine's checks. The "25 of 35" figure needs a small hand-kept file (D-14).
+- `data/config.json` has `augments.rounds` at 2-1, 3-2 and 4-2, `realm.rounds` at 1-1 and 2-4 through 9-4, and `planning_timer.default_seconds` at 30, all as the split plan says.
+- `rl/evaluate.py` has `EvalResult`, `LP_BY_PLACEMENT` and `scripted_policy(env, econ=...)`. `rl/opponents.py` has `STANDARD` and the other `EconStrategy` presets, which is what arm S needs (D-17).
+- There's no `.venv` yet, so the legal-action list size wasn't measured. That's now the first step of Phase 4 (D-13).
+
+**Needs Dev 1**
+- D-17: a scripted-seat mode in the adapter for arm S.
+- D-22: start the planner straight away when the replan flag is raised mid-round.
+
+**Next:** Phase 1, `eval/tracing`, starting with the seed files.

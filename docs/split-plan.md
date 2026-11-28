@@ -25,7 +25,7 @@ This branch writes down every interface the two developers share, as stub files,
 
 **Files**
 
-- `pyproject.toml`: add `systft*` to the package list. Add the `anthropic` and `mcp` dependencies, at current pinned versions checked against Python 3.12.
+- `pyproject.toml`: add `systft*` to the package list. Add the `openai` and `mcp` dependencies, at current pinned versions checked against Python 3.12. (Originally `anthropic`; switched to `openai==3.50.0`, plus `httpx2`, on 2026-11-27 because Sol is OpenAI's GPT Sol.)
 - `systft/env/base.py`: the environment interface.
 
   ```python
@@ -213,7 +213,7 @@ Looping over seeds and arms is Dev 2's `scripts/run.py`. This module plays exact
 
 In `systft/agents.py`: `ModelClient.call(system, messages, tools=None) -> ModelReply`, with the text, the tool calls and usage (input, output and cached tokens, latency). If the file grows too large, split the client out into `systft/models.py`.
 
-- Uses the Anthropic SDK, with the model ID set in the arm config and never hard-coded. Sol and Jev are roles; the model behind each role is config.
+- Calls OpenAI's API for Sol (and TypeSafe's for Jev), with the model ID set in the arm config and never hard-coded. Sol and Jev are roles; the model behind each role is config.
 - Uses prompt caching on the system prompt, the cheat sheet and the ledger prefix.
 - Timeouts and retries with backoff; rate-limit errors are logged as trace events.
 - **Record and replay mode:** stores replies keyed by a hash of the request, so tests and CI run with no API calls.

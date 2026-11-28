@@ -1,0 +1,465 @@
+# Dev 2 decisions
+
+Each entry gives the choice, the options that were weighed, why, and what it costs. Status is **decided**, **open** (settle at the step named) or **needs Dev 1** (a change to Dev 1's files or a shared type; goes in a small PR that Dev 1 reviews).
+
+---
+
+### D-01 Branch order: tracing, then whichever of the runner or model client can start
+**Status:** decided
+
+- **Choice:** `eval/tracing` comes first. Then `eval/runner-baseline` if Dev 1's `env/adapter` has merged, and `agents/model-client` if not. `agents/prompts` comes last.
+- **Why:** tracing waits on nothing, and every run needs it. Getting arm S running early does two things: it starts the baseline the brief asks for first, and it measures the spread in placement that the sample-size check needs (D-20). The model client waits on nothing either, so it fills the gap while the adapter isn't ready.
+- **Cost:** none. It's only the order of work within the split plan's merge steps.
+
+### D-02 Seed lists: fixed, separate ranges, committed first
+**Status:** decided
+
+- **Choice:** held-out is 100000 to 100049 and dev is 1000 to 1019. They're committed on the first branch, before any prompt exists.
+- **Options:** random seeds drawn once, or low seeds such as 0 to 49.
+- **Why:** `rl/evaluate.py` defaults to `range(episodes)`, so tft_rl's scripted strategies were most likely tuned on low seeds. A range far from those, and from dev, avoids overlap. A plain range can be checked at a glance and needs no recorded random state. Committing it first proves the list was fixed before tuning.
+- **Cost:** none.
+
+### D-03 Trace detail goes in the payload, not new `kind` values
+**Status:** decided
+
+- **Choice:** keep Step 0's six `kind` values. Denied actions, retries, fallbacks, rate limits and errors are fields in `payload`, such as `action.status` and `model_call.outcome`.
+- **Options:** add new kinds to the shared `TraceEvent` in a shared PR.
+- **Why:** this needs no change to Step 0 types and no work from Dev 1. Each count is still one filter, for example `kind == "model_call" and payload.outcome == "fallback"`.
+- **Cost:** the payload fields have to be written down, in `plan.md` Phase 1 and in the `tracing.py` docstring, because the type can't enforce them.
+
+### D-04 `result.json` is always written and records provenance
+**Status:** decided
+
+- **Choice:** write it from a `finally`, with `status` set to `ok` or `failed`. It includes `git_sha`, `prompts_sha`, `config_sha` and the model ID for each role.
+- **Why:** the split plan says failed games must be kept, and leaving them out would make the arms look better than they are. The hashes let `analyze.py` check that every held-out game used the frozen prompts (D-21).
+- **Cost:** a little bookkeeping. A dirty working tree is recorded as `<sha>-dirty`.
+
+### D-05 Tracer: a lock and a flush on every event
+**Status:** decided
+
+- **Choice:** append one line under a `threading.Lock` and flush each time.
+- **Options:** a queue and a writer thread.
+- **Why:** a game emits hundreds of events, not millions, so the lock never contends in practice. Flushing each event means a crash loses nothing. A writer thread would add shutdown ordering bugs for no gain.
+- **Cost:** about one syscall per event, which doesn't matter next to model latency.
+
+### D-06 Store tokens; work out cost later
+**Status:** decided
+
+- **Choice:** traces hold raw token counts by type (in, out, cache read, cache write). Cost comes from `configs/pricing.toml` in `summarize` and `analyze.py`.
+- **Why:** prices change and can be wrong. Keeping cost out of the raw data means a price fix needs only a rerun of `analyze.py`, not of any games.
+- **Cost:** `pricing.toml` has to be kept up to date by hand, and its date goes in the results table.
+
+### D-07 The model client lives in `systft/models.py`
+**Status:** decided
+
+- **Choice:** split it out from the start, which the split plan allows if `agents.py` grows too large.
+- **Why:** the client (transport, retries, replay) and the agents (prompts, parsing) change for different reasons and are tested separately. Tests of the client then never load prompts.
+- **Cost:** one more file in Dev 2's area. Dev 1 doesn't import it.
+
+### D-08 An arm swaps a role's whole block of model settings
+**Status:** decided; revised 2026-11-27 after Step 0 merged
+
+- **Choice:** a role's model settings are `model`, `thinking`, `max_tokens`, `timeout_s` and `max_retries`. Arm B's executor copies the planner's whole block, thinking included.
+- **Options:** swap only the model ID and keep each role's other settings.
+- **Why:** the question is whether a fast executor beats a reasoning one. A reasoning model with thinking turned off isn't the reasoning setup. "Change one model" means changing all of its settings.
+- **How it's stored:** Step 0's `configs/arm_a.toml` puts `model` and `prompt` directly in `[planner]` and `[executor]`. The first version of this decision used named profiles in a separate `configs/models.toml`. That would have changed the shared config format, so the extra keys now sit beside `model` in the same table, and Step 0's format stays as it is. The settings are copied by hand into each arm file, so a test checks that arms A, B and C differ only in those blocks.
+- **Cost:** arm B may hit timer cutoffs often. That's a result to report, not a bug to tune away. The defaults are `claude-opus-5-5` for Sol and `claude-haiku-5-5` for Jev, set only in config. Check them against the docs for `anthropic==2.14.0` when building.
+- **Revised 2026-11-27 (Jev is TypeSafe, D-27):** the block gains `provider`. Jev's settings are `provider = "typesafe"` and `model = "typesafe/jev-1.14"`, with no thinking or `max_tokens`. Swapping a block now also swaps the agent class (D-30, D-31), which is the only way to "change one model" when the two models take different kinds of input.
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** Sol's block is now `provider = "openai"`, `model = "gpt-6.2-sol"`, `effort`, `max_output_tokens`, `timeout_s` and `max_retries`. `thinking` is gone: reasoning is always on for this model, and `effort` sets its depth. Arm B's executor still copies the whole block.
+
+### D-09 Replay keys are a hash of the full request; a miss is an error
+**Status:** decided
+
+- **Choice:** SHA-256 of the canonical JSON of model, system, messages, tools, tool_choice, thinking and max_tokens. In replay mode a miss raises, and fixtures live in `tests/fixtures/replies/`.
+- **Options:** key on the prompt text only, or fall back to a live call on a miss.
+- **Why:** a full-request key never serves a reply recorded for a different request. Raising on a miss guarantees that CI makes no API calls, which the split plan requires for every PR.
+- **Cost:** any prompt edit invalidates the fixtures for that prompt. To soften this, client tests use small synthetic prompts, so only the agent tests depend on the real prompts, and `scripts/record_fixtures.py` records them again in one command.
+- **Revised 2026-11-27:** the key is now `provider` plus the full request body, so it covers TypeSafe's `{model, state, questions}` the same way.
+
+### D-10 Retries are bounded per profile and spend round time
+**Status:** decided
+
+- **Choice:** retry 429, 5xx and overloaded errors with exponential backoff and jitter, up to `max_retries` (default 1 for `jev`, 2 for `sol`). Timeouts aren't retried.
+- **Why:** under `wall`, a retry spends the same clock the agent is playing against, which is realistic. Retrying a timeout would usually just time out again past the deadline. Jev gets fewer retries because a round has room for many of its steps.
+- **Cost:** a bad stretch on the provider's side shows up as worse play. D-19 covers how that's tracked.
+- **Revised 2026-11-27:** Jev's settings use `timeout_s = 3` and `max_retries = 1`. A healthy call takes about 0.1 to 0.3 s, so 3 s means something is wrong, and failing fast leaves time for the next step.
+
+### D-11 Structured output through one tool per role
+**Status:** decided; one point to check
+
+- **Choice:** each call offers one tool (`step`, `write_plan` or `pick`) whose JSON schema comes from `systft/tools.py`. The tool is forced with `tool_choice` where the API allows it.
+- **Options:** (a) JSON in the reply text, parsed afterwards; (b) a forced tool call; (c) agents drive the MCP server themselves in a multi-turn loop.
+- **Why:** (b) is one call per step and the API checks the schema. It also fits the Step 0 protocols, where the round loop owns `env.act`. Option (c) adds round-trips inside a 30-second round. Sharing the schemas with `tools.py` keeps the field names in one place.
+- **Check:** extended thinking may not allow a forced `tool_choice`. If not, the `sol` profile uses `auto` with a single tool and the parse-and-retry path in D-16.
+- **Revised 2026-11-27:** this applies to the LLM backend only (`LlmPlanner`, `LlmExecutor`). Jev has no tools, and its typed questions take their place (D-28, D-31).
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** the forced-`tool_choice` check now applies to OpenAI's Responses API. The model page doesn't say whether forcing works with reasoning, so the 0b probe settles it. Until then, the fallback is `auto` with a single strict function tool and D-16's parse-and-retry. Strict schemas (`"strict": true`) make a malformed plan less likely than with Claude, but they don't check `Plan`'s own rules, so validation stays.
+
+### D-12 State goes into prompts as compact text
+**Status:** open; settle at Phase 4, step 1
+
+- **Choice (provisional):** `render_state()` writes short labelled lines. The full JSON stays in the trace.
+- **Why:** indented JSON spends many tokens on keys and punctuation, and Jev reads the state on every step. Text that names units directly is also easier for a model to read.
+- **Cost:** the renderer can drop a field by mistake. A test checks that every `GameState` field shows up. If the measurement shows little saving, switch to minified JSON.
+- **Revised 2026-11-27:** compact text is for the LLM backend only. TypeSafe's `state` accepts a JSON object directly, and Jev's cost per token is tiny, so Jev gets `GameState` as JSON with no rendering step. What's left to measure is whether a large `state` slows Jev down (Phase 4, step 1).
+
+### D-13 Measure the legal-action list before formatting it
+**Status:** open; settle at Phase 4, step 1
+
+- **Question:** the raw `PLACE` and move actions for a full bench and board could produce hundreds of lines per step.
+- **Plan:** measure at 2-1, 3-2, 4-2 and 5-1. If the list is over about 150 lines, group the placement actions onto one line per unit, listing each hex with its index. Indices are never renumbered, so validation is unchanged.
+- **Why wait:** there was no environment set up when this plan was written (see the log), so the size is unknown.
+- **Revised 2026-11-27:** for Jev, every legal action is a `choice` option, so its label is the whole description Jev gets. Readable labels matter more than line count, and operand labels such as `SET_ALPHA(0, 4)` will likely be chosen badly. Count them in the measurement and raise them with Dev 1. The hard limit of 255 options is handled in D-29.
+
+### D-14 Cheat sheet: generated, with one small hand-kept file
+**Status:** decided
+
+- **Finding:** `data/` doesn't record which traits pass the engine's checks (the "25 of 35" figure comes from tft_rl's migration check). Augments in `data/augments.json` have an `effect_id` and `params`, but no description text.
+- **Choice:** `prompts/engine_status.toml` lists the incomplete traits and mechanics, sourced from tft_rl's check at `bf0ddd3`. The build script merges it in, and a test checks that every ID in it exists in `data/`.
+- **Offers:** Step 0's `OfferChoice` has a `description` field, which Dev 1's adapter fills. With no description text in `data/`, the adapter will most likely build it from `effect_id` and `params`. The Sol prompt treats `description` as the only source and doesn't try to read it more closely. Check what the adapter produces once `env/adapter` merges.
+- **Options:** hard-code the list in the build script, or leave the gaps out.
+- **Why:** this is the only fact not in `data/`. Keeping it in one small file with its source noted is the least hand-written approach that's still honest. Leaving the gaps out would let the agents build around traits that don't work.
+- **Cost:** the file has to be updated by hand when the simulator is copied again. The split plan already says not to do that mid-experiment.
+
+### D-15 One cheat sheet per role
+**Status:** decided
+
+- **Choice:** Sol's sheet adds augment names by tier, which is about 592 names. Jev's leaves them out.
+- **Why:** only the planner picks augments. Jev reads its prompt on every step, so each token there is paid many times, even with caching, because cache writes still happen per game. The sheet goes with the role, not the model, so arms B and C still use the same prompts per role.
+- **Cost:** two generated files instead of one.
+- **Revised 2026-11-27:** Jev's sheet is JSON (`cheat_sheet_jev.json`), so it can go into the `state` object. The token-cost argument mostly falls away, since Jev costs about $0.00002 per call. The argument that still holds is latency. Keep the sheet in Jev's input only if the Phase 4 timing shows it doesn't slow calls much.
+
+### D-16 Fallbacks follow the split plan
+**Status:** decided
+
+- **Choice:** if any index in a batch is outside the legal list, the whole batch is rejected. One retry is made with the error message, then Jev falls back to `END_PLANNING`, or Sol falls back to the previous plan. Each fallback is counted.
+- **Options:** drop only the bad indices and run the rest.
+- **Why:** a batch is an ordered intent, such as buy, buy, level. Running part of it can do something the model didn't mean. Rejecting the whole batch is simple to explain and to count.
+- **Cost:** falling back to `END_PLANNING` gives up the rest of the round. Phase 6 aims to push fallbacks under about 2% of steps.
+- **Revised 2026-11-27:** with Jev, a `choice` answer is always one of the keys we sent, so a bad index can't happen. Its fallback covers only API errors, timeouts and the two-stage path finding no match. The batch-rejection rule still applies to `LlmExecutor` (arm B). Fallback rates should be reported per executor class, because the two can fail in different ways.
+
+### D-17 Arm S goes through the adapter
+**Status:** needs Dev 1
+
+- **Choice:** ask Dev 1 for a scripted-seat mode in `systft/env/tft.py`, such as `TftEnvironment(agent_strategy="STANDARD")`, which plays tft_rl's `scripted_policy(env, econ=STANDARD)` and emits the same trace and result.
+- **Options:** `scripts/run.py` calls `rl.evaluate.scripted_policy` directly.
+- **Why:** the README says only `tft.py` imports the simulator. Going through the adapter also means arm S's `result.json` is built by the same code as the other arms, so `analyze.py` treats all arms the same way.
+- **Fallback:** if the adapter is late, use one function in `scripts/run.py`, marked temporary, that does the direct call. Remove it once Dev 1's mode lands.
+
+### D-18 Arm S runs under the `sim` clock
+**Status:** decided
+
+- **Why:** scripted seats act instantly, so every clock gives the same game. `sim` is reproducible and fastest. The clock is recorded in `result.json` anyway.
+
+### D-19 Parallel runs: the same load for every arm, interleaved by seed
+**Status:** decided
+
+- **Problem:** under `wall`, model latency counts against the round. Provider load and our own rate limits change latency, which makes load a hidden factor.
+- **Choice:** run the arms interleaved (A, B, C for seed 1, then seed 2, and so on) with the same `--workers` for all of them. Record latency and 429s on every call. Compare latency distributions per arm before reading placements.
+- **Options:** run each arm in its own block, one after another.
+- **Why:** running arm by arm would put each arm on a different day's provider load. Interleaving spreads drift evenly across the arms.
+- **Cost:** no arm finishes early, so partial results come in for every arm at once.
+
+### D-20 Statistics: paired by seed, bootstrap intervals, three planned contrasts
+**Status:** decided; check against arm S data
+
+- **Choice:**
+  - Primary outcome: mean placement.
+  - Arm comparisons: the paired-by-seed difference, with a 95% bootstrap interval (10,000 resamples, fixed RNG seed).
+  - Top-4 and win rate: Wilson intervals.
+  - Contrasts: A vs S, A vs B and A vs C, with Holm correction.
+  - Second outcome: tokens per game.
+- **Why:**
+  - Placement is a bounded 1 to 8 rank, so bootstrap intervals don't assume a normal shape.
+  - Games on the same seed drift apart, but they share the opening shops and opponents, so pairing can only reduce variance.
+  - Fixing three contrasts in advance keeps the error rate honest.
+- **Sample size:** if every placement were equally likely, the SD would be about 2.3. With 50 games per arm, the 95% interval on a difference is then about ±0.9 placement, so only effects of about 1 placement or more will show clearly. Tokens per game vary much less, so that comparison will be sharper. Recompute this with arm S's measured SD in Phase 3, and say in the writeup what size of effect could be detected.
+- **Revised 2026-11-27:** the second outcome is now cost per game (USD), with latency per role alongside it, not tokens. See D-32.
+
+### D-21 Prompt freeze is enforced, not just promised
+**Status:** decided
+
+- **Choice:** tag `prompts-frozen-v1`. `result.json` carries `prompts_sha`, and `analyze.py` flags held-out games that don't match. In `live` mode, `run.py` refuses `seeds/heldout.txt` without `--final`.
+- **Why:** tuning on held-out seeds by accident is the easiest way to spoil the result, and these checks make it hard to do.
+- **Cost:** a small amount of friction when running the final arms.
+
+### D-22 The round line comes from a template, not a model call
+**Status:** decided; one point **needs Dev 1**
+
+- **Choice:** `round_line(state)` fills a fixed template, for example `3-2 L hp 72 (-6) lvl 6 gold 34 streak L2 | board: ... | plan v3`. The replan flag still comes only from Jev's `StepDecision.replan`.
+- **Options:** one Jev call per round, as the split plan sketches.
+- **Why:**
+  - It costs no tokens.
+  - It's the same in every arm. Otherwise arm B would spend a reasoning call each round writing a log line, which inflates its token count for reasons unrelated to the research question.
+  - Its length is fixed, which keeps the ledger inside Dev 1's 4,000-token test.
+- **Cost:** the log loses Jev's own commentary. The replan reason keeps the part that matters.
+- **Revised 2026-11-27:** this is now required, not just preferred. Jev can't write text, so a model-written round line was never possible in arms A and C. The replan reason is the text of whichever `replan_if` condition fired (D-28).
+- **Needs Dev 1:** Jev sees a fight's result on the first step of the next round. If it raises the flag then, the "round after the flag" trigger rule makes Sol wait one more round. Ask Dev 1 for `run_game` to start the planner straight away when the flag is raised mid-round and the planner is idle.
+
+### D-23 Tracer: reruns keep old files; a result can't stay `ok` after a crash
+**Status:** decided (Phase 1, step 2)
+
+- **Choice:**
+  - Opening a `Tracer` on a folder that already has `trace.jsonl` or `result.json` renames them with the next free number, such as `trace.1.jsonl` and `result.1.json`. The new run starts empty.
+  - `Tracer` takes an optional `meta` dict of fields known before the game starts. It goes into every result, so a crashed game's result still says which arm and seed it was.
+  - If an exception leaves the context, `result.json` ends up `failed` with the error, even if an `ok` result was already written. Leaving without any result also writes `failed`. The exception is re-raised.
+  - `result.json` is written to a temporary file and renamed into place.
+  - `emit` after the tracer is closed raises.
+- **Options:** append to the old trace, or overwrite it.
+- **Why:** appending would count two games as one. Overwriting would break the root README's "every run is kept", and Phase 7 reruns infrastructure failures. A half-written or wrongly `ok` result would make `run.py` skip a game that needs rerunning.
+- **Cost:** run folders can collect numbered files; readers use only the unnumbered ones. A planner thread still running when the game ends would get an error from `emit`, so `run_game` should wait for it before the tracer closes.
+
+### D-24 What the payload fields mean when counted
+**Status:** decided (Phase 1, step 3); **needs Dev 1** to follow it in `runner.py`
+
+- **Choice:**
+  - `agent` is the role, `planner` or `executor`, on events an agent causes, and `None` otherwise. `model_call.role` repeats it.
+  - `model_call` is one event per API attempt. `retry` is a failed attempt that will be tried again; `timeout`, `rate_limited` and `error` are failed attempts that gave up. A `retry` adds `reason`: `rate_limited`, `overloaded` or `server`.
+  - `fallback` is a `model_call` event that marks a reply given up on after parsing. It isn't an API attempt, so it carries no tokens and isn't counted as a model call.
+  - `tokens_in` excludes cache reads and writes, as the Anthropic API reports it.
+  - `action` is one event per executor step, meaning one `env.act` batch. A pick is a `pick` event, not an `action`.
+  - A timer cutoff is a round with a `timeout` event or a `late` action.
+  - `pick.choice` is the action index of the choice.
+- **Why:** Phase 2's test wants a 429 then a 200 to give one `retry` and one `ok`, so without `reason` the retried 429s that D-19 tracks would be lost. The rest stops a count from including the same thing twice.
+- **Cost:** `reason` is one field more than the plan listed. Most `action`, `plan`, `pick`, `trigger` and `timeout` events come from Dev 1's loop, so it has to use these meanings.
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** "as the Anthropic API reports it" no longer applies. If OpenAI's usage counts cached tokens inside input tokens, the client subtracts them, so `tokens_in` keeps meaning uncached input. Reasoning tokens go in a separate `tokens_reasoning` payload field and are never also added to `tokens_out` if output already includes them. The 0b probe settles both points.
+
+### D-25 How the result's provenance fields are filled
+**Status:** decided (Phase 1, step 4)
+
+- **Choice:**
+  - `result_meta(config_path, seed)` builds the fields known before a game, and goes to `Tracer` as `meta`.
+  - `git_sha` is `HEAD`, plus `-dirty` if `git status` shows any change or untracked file.
+  - `prompts_sha` hashes the paths and contents of every file under `prompts/`, skipping hidden files. It's `null` if there are none.
+  - `config_sha` hashes the arm file's bytes.
+  - The model IDs are `planner_model` and `executor_model`, `null` for a role the arm file doesn't have. `clock` is `[clock].mode`.
+  - Every result has every field, `null` where unknown. `status` must be `ok` or `failed`. The tracer sets `started_at` and `ended_at` in UTC.
+- **Options for `prompts_sha`:** hash only the prompt files the arm file names.
+- **Why:** the cheat sheets and `engine_status.toml` change what a model reads, but the arm file doesn't name them. Hashing the folder catches them, and gives every arm the same value, so the freeze check compares one number. Hidden files such as `.DS_Store` would change it for no reason.
+- **Cost:** any file added to `prompts/` changes the hash, notes included. All hashes are SHA-256.
+
+### D-26 `summarize` is strict, but never blocks a result
+**Status:** decided (Phase 1, step 5)
+
+- **Choice:** `summarize` raises on an unknown `kind` or a missing payload field. `write_result` catches that and stores `{"error": ...}` as the summary. Tokens and model calls are keyed by role. Cost is left out until `configs/pricing.toml` exists (Phase 2).
+- **Options:** skip events it can't read.
+- **Why:** skipping would give counts that look right and aren't. Raising out of `write_result` would be worse: the crash handler calls it too, so a bad event would leave no result at all.
+- **Cost:** one bad event blanks that game's summary. The trace is untouched, so `summarize` can be run again after a fix.
+
+### D-27 Jev is TypeSafe's decision model, behind its own client
+**Status:** decided, endpoint included (Phase 2, step 0); one point **needs Dev 1**
+
+- **Finding (2026-11-27):** "Jev" is TypeSafe's Jev, a "System One" decision model, not a fast chat LLM.
+  - It returns typed answers: `noul` (yes probability), `choice` (exactly one of 1 to 255 options), `score` (a level on an ordered scale of 2 to 10), and an experimental `box` for images. Each comes with `confidence` and `probabilities`.
+  - It never writes text, has no tools, and doesn't stream.
+  - The request is `{model, state, questions}`. The response is `{model, answers, usage: {input_tokens, output_tokens}}`, plus, at least on the AI/ML API, `meta.usage.usd_spent` and `meta.metrics.duration_ms`.
+  - Context is 262,144 tokens. Calls take about 0.1 to 0.3 s and cost around $0.00002 each.
+  - Pinned model IDs are `typesafe/jev-1.14` and `typesafe/jev-1.13`; `typesafe/jev` floats to the newest.
+  - Caching, seeds and rate limits aren't documented.
+  - Sources: the [AI/ML API Jev reference](https://docs.aimlapi.com/api-references/decision-models/typesafe/jev.md), the [Spring AI TypeSafe post](https://spring.io/blog/2026/09/21/spring-ai-typesafe-structured-judgment) and the [Pydantic AI decision models page](https://pydantic.dev/docs/ai/models/decision/). The speed and cost figures are the vendor's or third parties', not ours.
+- **Choice:** a separate `DecisionClient` in `systft/models.py`, next to `LlmClient` for Claude. They share errors, retries, tracing and record and replay. `make_client` picks one from the role's `provider`. Use plain HTTPS, not a vendor SDK, because the Python SDK's package name and API aren't confirmed. Pin `typesafe/jev-1.14` so the model can't change during the experiment.
+- **Options:** route Jev through an LLM-style wrapper such as Pydantic AI's `TypeSafeModel`.
+- **Why:** the two APIs don't share a request shape. Hiding that would make the agents pretend Jev is a chat model, which it isn't. A thin client of our own also keeps the replay key exact (D-09).
+- **Open:** which endpoint to call. TypeSafe direct (`/v1/systemone`, `TYPESAFE_API_KEY`) is what Pydantic AI and Spring use, but we found no public schema for it. The AI/ML API (`POST /v1/decisions`) has the full schema, but it's a reseller, which may add latency and has its own rate limits. Settle it with one live call and record the result here.
+- **Needs Dev 1:** add `httpx` to `pyproject.toml`'s dependencies explicitly. It's already installed through `anthropic`, but we'd be importing it directly. Also, the README's "Jev, a fast model" should say "a fast decision model".
+- **Checked 2026-11-27, before the live call.** These correct points above:
+  - TypeSafe does publish its direct schema: [System One API](https://docs.typesafe.ai/api/system-one.md), [models](https://docs.typesafe.ai/models), [errors](https://docs.typesafe.ai/api/errors.md). So the main reason to prefer the reseller is gone.
+  - Direct model IDs are `jev-1.14.0` and `jev-1.13.0`, with `jev-latest` floating. `typesafe/jev-1.14` is the reseller's name.
+  - The default limit is 64k tokens per request and 32k per question. 262k needs the `TypeSafe-Danger-Zone-Long-Context` header, and the docs say it's slower and less accurate.
+  - `score` takes 1 to 10 levels. Errors to retry are 429 and 529. Input costs $0.042 per million tokens and output is free. The direct response schema has no USD field, so cost would come from `pricing.toml` (affects D-32).
+  - The docs list a Python SDK, `typesafe-sdk`. Plain HTTPS is still the choice.
+  - `anthropic==2.14.0` installs `httpx2`, not `httpx`. Use `httpx2`, and ask Dev 1 to add that instead.
+  - The [weak spots page](https://docs.typesafe.ai/model-jaggedness.md) says Jev counts and does arithmetic poorly, leans toward the first `choice` option, and loses accuracy as unrelated `state` grows. Check these in Phase 4: gold maths, the order of legal actions and the size of the state.
+- **Endpoint decided 2026-11-27: TypeSafe directly**, `POST https://api.typesafe.ai/v1/systemone` with `TYPESAFE_API_KEY`, model pinned to `jev-1.14.0`. One live call returned HTTP 200 in 0.200 s (a single sample, with a new connection) and resolved to `jev-1.14.0`, using 375 input and 58 output tokens. It's saved in `tests/fixtures/replies/typesafe_probe.json`.
+  - **Why direct:** the schema is published, the key we have is TypeSafe's, and there's no reseller in the path to add latency or limits.
+  - **From the reply:** a `choice` answer has `choice`, `confidence` and `probabilities`. A `noul` answer has only `noul`. There is no cost or duration field.
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** drop the `anthropic` dependency. Ask Dev 1 to replace `anthropic==2.14.0` in `pyproject.toml` with a direct pin on the HTTP client `models.py` imports, since `httpx2` arrived only through `anthropic`.
+
+### D-28 Jev's step: one action from a `choice`, replans from `noul`
+**Status:** decided
+
+- **Choice:** each step is one `decide` call.
+  - An `action` question is a `choice` over the legal list, keyed by index, with each label as its criterion.
+  - Each condition in the plan's `replan_if` is one `noul` question. If any reaches `replan_threshold` (default 0.8, tuned on dev seeds), its text becomes the replan reason.
+  - The step returns `StepDecision(actions=[index])`.
+- **Options:**
+  - (a) A batch, built from several `choice` questions in one request (`action_1`, `action_2`, ...). The answers are independent, so `action_2` can't depend on `action_1`. "Buy, then buy again" turns into two guesses about the same shop.
+  - (b) One action per call, as chosen.
+  - (c) A `score` per action. That costs more questions and gives no clear gain over `choice` probabilities.
+- **Why:** at about 0.2 s a call, one action per step still fits about 100 steps in a 30-second round, more than the engine's 50-action cap. So batching would save time we don't need and cost coherence. `replan_if` is already a list of plain-language conditions, which is exactly a set of yes/no questions, so its probabilities can be thresholded.
+- **Cost:**
+  - More calls per round. That's cheap, but it puts more weight on rate limits (D-19).
+  - The 0.8 threshold is a tuned setting and freezes with the prompts.
+  - `confidence` isn't on the same scale for different kinds of question, so the replan threshold isn't shared with anything else.
+
+### D-29 More than 255 legal actions: choose in two stages
+**Status:** decided; the measurement in D-13 decides how often it happens
+
+- **Choice:** when the legal list has more than 255 entries, the first call asks a `category` `choice` (buy, sell, reroll, level, place, auto-place, items, end planning, other). The second asks `action` among that category's actions. Categories come from label prefixes.
+- **Options:**
+  - Drop raw `PLACE` actions whenever `AUTO_PLACE` exists. That goes against Step 0, which says Jev also sees the raw actions.
+  - Truncate the list. That would hide legal moves without saying so.
+- **Why:** it keeps every legal action reachable and leaves Step 0 as it is. It costs one more call, about 0.2 s, only on the steps that need it.
+- **Cost:** a wrong category can't be undone within that step. Log the two-stage path as its own `model_call` pair, so its rate can be seen.
+
+### D-30 One executor task, written for each backend; Sol may batch
+**Status:** decided
+
+- **Problem:** the split plan says "the prompts are the same for each role across arms". With Jev, that can't be true word for word: Jev takes `instructions` and `criteria` per question, while Claude takes a system prompt and a tool.
+- **Choice:** `prompts/executor.md` and `prompts/planner.md` each hold the role's task once. Thin per-backend wrappers render it, the same in every arm. `LlmExecutor` (Sol, arm B) may return up to `max_batch = 5` actions per step. `DecisionExecutor` returns 1.
+- **Options:** force Sol to one action per step as well.
+- **Why:** batching is how a slow model copes with the timer. Taking it away would handicap arm B for reasons unrelated to the research question, and make A vs B look better than it is. Each executor uses the interface its model was built for, and the wording of the task is shared.
+- **Cost:** arms A and B differ in action granularity as well as model. Report actions per step and steps per round for both, and name this as a threat to validity in the writeup.
+
+### D-31 Jev as planner (arm C) builds the plan from menus
+**Status:** decided
+
+- **Problem:** `Plan` has free-form fields (`target_units`, `replan_if`, `notes`), and Jev can't write text.
+- **Choice:** `DecisionPlanner` asks typed questions over menus fixed in `prompts/plan_menus.toml`:
+  - `econ`: a `choice` among the five `EconStrategy` presets, copied from `rl/opponents.py` by the build script
+  - `carry`: a `choice` among the champions, plus `none`
+  - `unit_<id>` and `item_<id>`: one `noul` each, keeping the top 8 units and top 4 items at or above the threshold
+  - `replan_<k>`: one `noul` per condition in a fixed menu
+  
+  `notes` stays empty. Picks are one `choice` over the offer, which is a natural fit.
+- **Options:**
+  - Hold Sol to the same menus in every arm. That's fairer for A vs C, but it cripples the proposed system, arm A.
+  - Leave arm C out. That loses the question "does the reasoning planner help?".
+- **Why:** this is what a decision model can do as a planner, so the A vs C comparison measures the real thing: a free-form reasoning plan against the best plan a decision model can assemble. The presets come from the same `EconStrategy` shape that `Plan` mirrors, so the menu covers the economy fields exactly.
+- **Cost:** in arm C, plan expressiveness and model change together. Name this as a threat to validity. If the budget allows, add a sensitivity arm, `A-menu` (Sol filling the same menus with `LlmPlanner`), to separate the two. About 70 `noul` questions per plan call is fine for Jev's context, but time it in Phase 4.
+
+### D-32 Cost and latency, not tokens, are the efficiency measures
+**Status:** decided; revises D-06 and D-20
+
+- **Problem:** a Jev token and a Claude token aren't comparable units, by tokenizer or by price. Jev's answers are also only a few output tokens. "Fewer tokens" in the research question would then mostly measure how many Claude calls an arm makes.
+- **Choice:**
+  - The second outcome is **cost per game in USD**, by role, with **latency by role** (median, p95, and total model time per round) alongside it.
+  - Tokens are still recorded and reported by role, but never summed across providers.
+  - For Jev, store the provider's `usd_reported` in the `model_call` payload when the response has it. `pricing.toml` is the fallback, and also the only source for Claude.
+- **Why:** dollars and seconds are what the research question is really asking about. "Under a round timer, using fewer tokens" means cheaper and fast enough. Using the reported USD for Jev avoids guessing at its credit-to-token rate.
+- **Revised 2026-11-27 (direct endpoint, D-27):** replies carry no USD, so Jev's cost comes from `pricing.toml` too. `usd_reported` is left out of the payload, and used only if a reply ever has one.
+- **Cost:** D-06 said to store tokens and work out cost later. That still holds for Claude. For Jev, a reported value is kept as it was billed, which is the more accurate number. Say in the writeup that the research question's "fewer tokens" is measured as cost.
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** read "Claude" above as Sol on `gpt-6.2-sol`. Its cost comes from `pricing.toml` ($2 input, $0.10 cached, $2.50 cache write, $10 output per 1M), counting reasoning tokens at the output rate. Report reasoning tokens per role, because they drive Sol's cost and latency.
+
+### D-33 Role settings: keys, defaults and checks
+**Status:** decided (Phase 2, step 1)
+
+- **Choice:**
+  - A role table takes `model`, `prompt`, and optionally `provider`, `base_url`, `api_key_env`, `thinking`, `effort`, `max_tokens`, `timeout_s` and `max_retries`. `provider` is read from the model name (`claude-` or `jev-`) when left out, and the other defaults follow the provider.
+  - TypeSafe: `https://api.typesafe.ai`, `TYPESAFE_API_KEY`, `timeout_s = 3`, `max_retries = 1`.
+  - Anthropic: `ANTHROPIC_API_KEY`, `thinking = "adaptive"`, `effort = "medium"`, `max_tokens = 16000`, `timeout_s = 60`, `max_retries = 2`.
+  - An unknown key, or a Claude-only key on a TypeSafe role, is an error.
+  - No server-side refusal fallback to another model.
+- **Options:** ignore unknown keys; let the API's own default pick the effort; turn on refusal fallbacks.
+- **Why:**
+  - A mistyped key that's ignored would silently change an arm.
+  - `claude-opus-5-5` takes only adaptive thinking: a thinking budget is rejected, so "extended thinking" in the plan means adaptive, with `effort` setting the depth. `medium` is that model's default, written out so it's fixed and visible. Arm configs copy it with the rest of the block (D-08).
+  - It also rejects a forced `tool_choice`, which settles D-11's open check: use `auto` with one tool.
+  - A fallback would answer with a different model without the arm changing. A refusal is counted as an error instead.
+- **Cost:** `timeout_s = 60` for Sol is a guess, longer than a round, because the planner runs in the background. Check it against measured latency in Phase 5.
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** the Anthropic defaults are replaced by OpenAI ones: `OPENAI_API_KEY`, `effort = "medium"` (if 0b shows 6.2 accepts it; `none` is rejected), `max_output_tokens = 16000`, `timeout_s = 60`, `max_retries = 2`. A `gpt-` model name gives `provider = "openai"`. A `claude-` name or a `thinking` key is now an error. The points about adaptive thinking and refusal fallbacks were Claude-specific and lapse. Keeping `effort` written out still holds.
+
+### D-34 Keys, transports and replies
+**Status:** decided (Phase 2, step 2)
+
+- **Choice:**
+  - A key is read from the environment variable named by `api_key_env`, then from `.env` at the repo root, with a few lines of our own. It's looked up only when a request is sent. A missing TypeSafe key is an error; with no Anthropic key, the SDK looks for its other credentials.
+  - Both clients take an optional `httpx2` transport, so tests can answer requests without a network.
+  - Each backend turns the raw response, as a dict, into its reply. `LlmReply` also keeps `content`, `stop_reason` and `model_resolved`.
+  - The Anthropic SDK's own retries are off.
+- **Options:** add `python-dotenv`; export `.env` into the process.
+- **Why:** one lookup doesn't justify a shared dependency, and leaving the environment alone keeps the key out of subprocesses. Parsing a dict means a live and a replayed reply go through the same code. `content` is what a parse-and-retry has to send back unchanged. SDK retries would hide attempts that D-10 wants traced.
+- **Cost:** the `.env` reader handles only `NAME=value` lines, with optional `export` and quotes.
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** the OpenAI client uses the same plain HTTPS transport as `DecisionClient`, not an SDK, so the "SDK retries off" point lapses. `LlmReply` keeps the raw `output` items, not Anthropic `content` blocks, because a retry has to send them back, reasoning items included. If `store: false` is set, encrypted reasoning content may have to be requested for that to work; check this against the docs in step R. A missing OpenAI key is a plain `RuntimeError`, like TypeSafe's.
+
+### D-35 Where the two cache breakpoints go
+**Status:** decided (Phase 2, step 3); **needs Dev 1** to keep the heading
+
+- **Choice:** `LlmClient.call` puts a breakpoint after a `system` string by itself. `ledger_blocks(ledger_text)` splits the rendered ledger before `## Current plan` and puts the second breakpoint after the first part. Without that heading, the ledger is one uncached block. A caller that passes `system` as blocks places its own breakpoints.
+- **Options:** ask Dev 1 for a method that returns the two parts.
+- **Why:** `Planner` and `Executor` receive the ledger as one string (Step 0), so splitting it needs no change to a shared type.
+- **Cost:** if Dev 1 renames the heading, caching stops without an error. Watch the cache hit rate in Phase 5. A prefix under the model's minimum cacheable length isn't cached either.
+- **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** the two `cache_control` breakpoints were Anthropic-only and are dropped. Keep the stable-first ordering and the `## Current plan` split, since any prefix cache needs the stable prefix to come first. Whether OpenAI caching also needs a `prompt_cache_key` or a retention setting isn't on the model page; check the prompt-caching guide in step R. The cache-write price ($2.50 per 1M, 30-minute retention) means a game shorter than 30 minutes pays for each cache write once.
+- **Revised 2026-11-27 (Phase 2, step 3):** on the gateway, caching is automatic (D-36). The instructions are cached by themselves. A prefix in a user message is not, so `ledger_blocks` puts `prompt_cache_breakpoint: {mode: explicit}` on the stable part (measured: no reads without it). The client also sends `prompt_cache_key`, a hash of the instructions; games with the same instructions share a key.
+
+### D-36 Sol is OpenAI's GPT-6.2 Sol, through the Responses API over plain HTTPS
+**Status:** decided; the probe points are **open** (settle at Phase 2, step 0b); one point **needs Dev 1**
+
+- **Finding (2026-11-27):** Sol is OpenAI's GPT Sol, not a Claude model. The original design's "Sol 6.2" is `gpt-6.2-sol`. From the [GPT-6.2 Sol model page](https://developers.openai.com/api/docs/models/gpt-6.2-sol.md) and the [GPT-6 Sol page](https://developers.openai.com/api/docs/models/gpt-6-sol.md):
+  - **Interface:** text and image input, text output. Endpoints are Responses (`v1/responses`), Chat Completions and Batch. Features include function calling, structured outputs, streaming and prompt caching.
+  - **Reasoning:** always on, and the API rejects `reasoning.effort = "none"`. The 6.2 page doesn't list the allowed values. GPT-6 Sol's were `none`, `low`, `medium` (its default), `high`, `xhigh` and `max`.
+  - **Function calling on GPT-6 Sol:** with Chat Completions, it works only when effort is `none`. Responses supports it normally.
+  - **Limits:** context of 1,050,000 tokens, up to 922,000 input and 128,000 output. Knowledge cutoff is June 1, 2026.
+  - **Price per 1M tokens:** $2 input, $0.10 cached input, $2.50 cache write (30-minute retention) and $10 output. Above 272K input, input and cache rates double and output is 1.5x.
+  - **Standard rate limits:** 5,000 requests and 1M tokens per minute at the Build tier.
+  - **Not stated:** no dated snapshot IDs, latency, usage field names, or whether a forced `tool_choice` works with reasoning.
+- **Choice:**
+  - `provider = "openai"` and `model = "gpt-6.2-sol"`, through `POST https://api.openai.com/v1/responses`.
+  - Requests go over the same plain HTTPS transport as `DecisionClient`, with no SDK. Function tools use `"strict": true`, with schemas from `systft/tools.py`.
+  - `effort = "medium"`, the same block in every arm that uses Sol (D-08).
+  - Every call records the `model` the response echoes as `model_resolved`.
+- **Options:**
+  - Chat Completions: ruled out, since GPT-6 Sol allows function calling there only with reasoning off, and a Sol without reasoning isn't Sol.
+  - The `openai` Python SDK: another pinned dependency, with its own retries and timeouts to switch off. Plain HTTPS already works for TypeSafe, keeps the replay key the exact request body (D-09), and lets one fake transport test both backends (D-34).
+  - The older `gpt-6.1-sol` or `gpt-6-sol`: no reason found to prefer them.
+- **Why:**
+  - It's the model the design named.
+  - The Responses API is the documented way to combine reasoning with function calling.
+  - Recording `model_resolved` is the only pin available without dated snapshots. `analyze.py` should flag held-out games whose resolved Sol model differs from the one frozen in Phase 6 (D-21).
+- **Cost:**
+  - Steps 1 to 3 of Phase 2 were built on Claude and must be reworked (plan, Phase 2, step R).
+  - The Claude reply in the tests was made up, so nothing measured is lost, but the TypeSafe-only work stands.
+  - Reasoning tokens are billed as output at $10 per 1M, so arm B (Sol in both roles) may cost far more than arm A. That's part of the result.
+  - The model's knowledge cutoff (June 2026) is likely before our Set 18 data, which `data/VERSION.json` dates to 2026-10-24, so the cheat sheet (D-14) still matters.
+- **Open (0b probe):** which effort values 6.2 accepts, whether a forced `tool_choice` works, the usage field names (whether cached tokens are inside input and reasoning tokens inside output), whether `store: false` needs encrypted reasoning content to make retries work, and how caching is switched on and keyed.
+- **Done 2026-11-27:** `anthropic==2.14.0` is replaced in `pyproject.toml` by `openai==3.50.0` (released 2026-11-12, the newest at least two weeks old) and a direct `httpx2>=2.12,<3`, the same range `openai` requires, because `models.py` imports `httpx2`. `models.py` makes its calls over `httpx2` and doesn't import the `openai` SDK yet, so `openai` is declared for the project rather than used by that client. Tell Dev 1, since `pyproject.toml` came from Step 0.
+- **Revised 2026-11-27 (UNC gateway; decided by the user):** this replaces the model and API in **Choice** above. Wherever this file says `gpt-6.2-sol` or the Responses API, read the following.
+  - **Why:** the key we have is for UNC's Azure gateway. No `gpt-6.2` deployment or working Responses path was found there (log, "what the UNC gateway serves"). `gpt-6.1-sol` was the newest Sol it served.
+  - **Model and path:** `model = "gpt-6.1-sol"`, through `POST /openai/deployments/<model>/chat/completions?api-version=2025-04-01-preview` with an `api-key` header.
+  - **Structured output:** a strict `json_schema` response format, not a function tool, because Chat Completions refuses tools with reasoning on this model. This also replaces D-11's tool for Sol.
+  - **Address:** the role's `base_url`, or else `OPENAI_ENDPOINT` from the environment or `.env`. There's no built-in default, so the key only goes where it's configured.
+  - **Effort:** `low`, `medium`, `high` or `xhigh`; default `medium`.
+  - **Replies:** a JSON reply that doesn't parse (a cut-off one, say) is returned with no data, so the agent can retry it. A refusal or content filter is a `ModelError`.
+  - **Retries:** the assistant message is sent back as it came. There are no reasoning items to return.
+  - **Cost:** strict schemas don't allow open-ended objects, so Phase 4 must write `Plan.level_targets` and `roll_floors` as lists of pairs. Prices and billing on the gateway aren't known to us.
+- **0b results (2026-11-27, one live call plus cache checks; `tests/fixtures/replies/openai_probe.json`):**
+  - The reply's `model` is `gpt-6.1-sol-2026-09-29`, a dated snapshot, recorded as `model_resolved`.
+  - `prompt_tokens` includes `cached_tokens` and `cache_write_tokens` (2473 = 2470 + 3), so the client subtracts both. `completion_tokens` includes `reasoning_tokens` (prompt + completion = total).
+  - The instructions' prefix is cached automatically (a prefix in a user message needs a breakpoint, D-35). With a `prompt_cache_key` a repeat hit on the second call, without one only on the third (one trial each), so the client sends a key made from a hash of the instructions.
+  - Tools aren't used, so the forced-`tool_choice` question lapses.
+
+### D-37 Deadlines, retries and what a client traces
+**Status:** decided (Phase 2, step 4)
+
+- **Choice:**
+  - Each attempt runs in a background thread and is abandoned after `timeout_s` of wall time. `ModelTimeout` isn't retried (D-10).
+  - 429, 529 and other 5xx replies are retried after `0.5 s × 2^n`, capped at 8 s, times a random 0.5 to 1.5. `Retry-After` is ignored. Connection errors and other 4xx replies fail at once.
+  - A refusal or a reply that can't be parsed is a `ModelError`.
+  - A client takes `role` and `tracer`. Each call takes an optional `context=CallContext(round, seconds_left)`.
+  - A missing key stays a plain `RuntimeError`, not a `ModelError`.
+- **Options:** rely on the HTTP library's timeout; let the client ask the environment for the round.
+- **Why:** the library's timeout restarts with every chunk read, so a slow reply could run far past the deadline. Passing the context with the call is safe when the planner's pick and plan run at once. A missing key must stop the game, not trigger a fallback on every step.
+- **Cost:** an abandoned request still runs, and may still be billed, with no token record. A rejected key (401) is a `ModelError` like any 4xx, so Phase 4's fallbacks should not hide it.
+
+### D-38 How record and replay work
+**Status:** decided (Phase 2, step 5)
+
+- **Choice:**
+  - A client's `mode` argument wins, then `SYSTFT_MODEL_MODE`, then `live`. Any other value is an error.
+  - The key hashes `provider` and the request body **with its keys in the order sent**. Each reply is one file, `<key>.json`, holding the request, response and latency.
+  - Replay needs no key or address, reports the recorded latency, and raises `ReplayMiss`, which isn't a `ModelError`. Only successful replies are recorded.
+  - `tests/conftest.py` sets replay for every test. Tests that use a fake transport pass `mode="live"`.
+- **Options:** sort the keys before hashing, as "canonical JSON" suggests.
+- **Why:** Jev leans toward the first option (D-27), so a reordered `criteria` is a different request. A miss must not look like a model failure, or a fallback would hide it.
+- **Cost:** building the same request with keys in another order misses. The key doesn't include the address, so a reply recorded on one gateway replays for any.
+
+### D-39 Prices and how cost is counted
+**Status:** decided (Phase 2, step 6)
+
+- **Choice:**
+  - `configs/pricing.toml` holds prices per million tokens by the model ID in the arm config, with the date they were read.
+  - `summarize` adds `cost_usd` by role and counts `tokens_reasoning`. Reasoning is already in `tokens_out`, so it isn't charged twice.
+  - A call with `usd_reported` uses it. A model with no price makes that role's cost `null`, and the other counts stand.
+  - Above 272K input tokens, Sol's input and cache prices double and output is 1.5x, per call.
+- **Options:** raise on an unpriced model (D-26's rule for bad events).
+- **Why:** a missing price is a gap in our table, not a bad trace, and shouldn't blank the counts. The prices are in the traces' terms, so `analyze.py` can price them again (D-06).
+- **Cost:** these are the vendors' list prices ([GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol.md), [Jev](https://docs.typesafe.ai/models)). What UNC's gateway bills isn't known, so say in the writeup that cost is at list price.
