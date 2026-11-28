@@ -56,6 +56,19 @@ def test_heldout_needs_final_for_agent_arms_in_live_mode(monkeypatch):
     run.check_heldout([arm_a], heldout, final=False)
 
 
+def test_seeds_can_be_given_as_numbers_and_held_out_ones_are_still_guarded(
+    monkeypatch,
+):
+    assert run.seeds_from("149905") == [149905]
+    assert run.seeds_from("149905,1013") == [149905, 1013]
+    assert run.seeds_from(str(REPO_ROOT / "seeds" / "dev.txt"))[0] == 1000
+    arm_a = str(REPO_ROOT / "configs" / "arm_a.toml")
+    monkeypatch.setenv("SYSTFT_MODEL_MODE", "live")
+    with pytest.raises(SystemExit, match="--final"):
+        run.check_heldout([arm_a], "1013,100007", final=False)
+    run.check_heldout([arm_a], "149905", final=False)
+
+
 def test_a_finished_game_is_skipped(tmp_path):
     config = REPO_ROOT / "configs" / "arm_s.toml"
     done = tmp_path / "arm_s" / "7"

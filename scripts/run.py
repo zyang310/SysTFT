@@ -2,6 +2,9 @@
 
     python scripts/run.py configs/arm_s.toml seeds/dev.txt --games 20 --workers 4
     python scripts/run.py configs/arm_a.toml configs/arm_b.toml seeds/dev.txt
+    python scripts/run.py configs/arm_a_min10.toml 149905 --out runs/mine
+
+The last argument is a seed file, or seed numbers separated by commas.
 
 Each game writes runs/arm_<arm>/<seed>/ with trace.jsonl, result.json and,
 for agent arms, ledger.md. Several arm files are interleaved seed by seed, so
@@ -34,6 +37,13 @@ def read_seeds(path: str | Path) -> list[int]:
         if line:
             seeds.append(int(line))
     return seeds
+
+
+def seeds_from(arg: str) -> list[int]:
+    """A seed file, or seed numbers separated by commas ("149905,1013")."""
+    if not Path(arg).is_file() and arg.replace(",", "").strip().isdigit():
+        return [int(s) for s in arg.split(",") if s.strip()]
+    return read_seeds(arg)
 
 
 def load_config(path: str | Path) -> dict:
@@ -174,20 +184,22 @@ def jobs_for(
 def check_heldout(configs: list[str], seed_file: str, final: bool) -> None:
     mode = os.environ.get("SYSTFT_MODEL_MODE") or "live"
     agent_arms = [c for c in configs if not is_scripted(load_config(c))]
-    if (
-        Path(seed_file).resolve() == HELDOUT
-        and agent_arms
-        and mode == "live"
-        and not final
-    ):
+    heldout = Path(seed_file).resolve() == HELDOUT or bool(
+        set(seeds_from(seed_file)) & set(read_seeds(HELDOUT))
+    )
+    if heldout and agent_arms and mode == "live" and not final:
         raise SystemExit(
-            "refusing to run agent arms on seeds/heldout.txt without --final (D-21)"
+            "refusing to run agent arms on held-out seeds without --final (D-21)"
         )
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("paths", nargs="+", help="arm config files, then a seed file")
+    parser.add_argument(
+        "paths",
+        nargs="+",
+        help="arm config files, then a seed file or seeds like 149905,1013",
+    )
     parser.add_argument("--games", type=int, default=None, help="first N seeds only")
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--out", default=str(REPO_ROOT / "runs"))
@@ -197,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("give at least one arm config and a seed file")
     *configs, seed_file = args.paths
     check_heldout(configs, seed_file, args.final)
-    seeds = read_seeds(seed_file)[: args.games]
+    seeds = seeds_from(seed_file)[: args.games]
     jobs = jobs_for(configs, seeds, args.out)
 
     failed = 0
