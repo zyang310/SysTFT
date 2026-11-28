@@ -93,6 +93,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Check:** extended thinking may not allow a forced `tool_choice`. If not, the `sol` profile uses `auto` with a single tool and the parse-and-retry path in D-16.
 - **Revised 2026-11-27:** this applies to the LLM backend only (`LlmPlanner`, `LlmExecutor`). Jev has no tools, and its typed questions take their place (D-28, D-31).
 - **Revised 2026-11-27 (Sol is GPT-6.2 Sol, D-36):** the forced-`tool_choice` check now applies to OpenAI's Responses API. The model page doesn't say whether forcing works with reasoning, so the 0b probe settles it. Until then, the fallback is `auto` with a single strict function tool and D-16's parse-and-retry. Strict schemas (`"strict": true`) make a malformed plan less likely than with Claude, but they don't check `Plan`'s own rules, so validation stays.
+- **Revised 2026-11-28 (D-41):** built on Chat Completions, as `models.py` is, so the "tool" is a strict `response_format` schema named `plan`, `pick` or `step`. One call per decision as before. The parse, validate and retry path is unchanged.
 
 ### D-12 State goes into prompts as compact text
 **Status:** open; settle at Phase 4, step 1
@@ -101,6 +102,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Why:** indented JSON spends many tokens on keys and punctuation, and Jev reads the state on every step. Text that names units directly is also easier for a model to read.
 - **Cost:** the renderer can drop a field by mistake. A test checks that every `GameState` field shows up. If the measurement shows little saving, switch to minified JSON.
 - **Revised 2026-11-27:** compact text is for the LLM backend only. TypeSafe's `state` accepts a JSON object directly, and Jev's cost per token is tiny, so Jev gets `GameState` as JSON with no rendering step. What's left to measure is whether a large `state` slows Jev down (Phase 4, step 1).
+- **Settled 2026-11-28 (measurement):** at 2-1, 3-2 and 4-2 on seed 1000, the state is 1.5k to 2.8k characters as minified JSON. `render_state()` writes one `key: value` line per field, nested values as minified JSON, and skips empty fields. Jev gets the JSON object.
 
 ### D-13 Measure the legal-action list before formatting it
 **Status:** open; settle at Phase 4, step 1
@@ -109,6 +111,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Plan:** measure at 2-1, 3-2, 4-2 and 5-1. If the list is over about 150 lines, group the placement actions onto one line per unit, listing each hex with its index. Indices are never renumbered, so validation is unchanged.
 - **Why wait:** there was no environment set up when this plan was written (see the log), so the size is unknown.
 - **Revised 2026-11-27:** for Jev, every legal action is a `choice` option, so its label is the whole description Jev gets. Readable labels matter more than line count, and operand labels such as `SET_ALPHA(0, 4)` will likely be chosen badly. Count them in the measurement and raise them with Dev 1. The hard limit of 255 options is handled in D-29.
+- **Settled 2026-11-28 (measurement):** 38, 121 and 184 legal actions at 2-1, 3-2 and 4-2 (seed 1000; the game ended before 5-1). Most are `Equip` (18, 88 and 144). None is over 255. The labels are readable sentences (Dev 1 wrote them), longest 58 characters, so nothing is grouped or relabelled. The two-stage path (D-29) stays as a guard for late-game boards.
 
 ### D-14 Cheat sheet: generated, with one small hand-kept file
 **Status:** decided
@@ -119,6 +122,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Options:** hard-code the list in the build script, or leave the gaps out.
 - **Why:** this is the only fact not in `data/`. Keeping it in one small file with its source noted is the least hand-written approach that's still honest. Leaving the gaps out would let the agents build around traits that don't work.
 - **Cost:** the file has to be updated by hand when the simulator is copied again. The split plan already says not to do that mid-experiment.
+- **Revised 2026-11-28 (D-43):** there is no `engine_status.toml`. The build script asks the engine itself (`engine.trait_capabilities.trait_capability`) after building one game, which is when Coven, Elderwood and Greenfather register. With that, all 35 traits are modelled, so no trait is flagged. The flag stays in the builder in case the engine changes.
 
 ### D-15 One cheat sheet per role
 **Status:** decided
@@ -127,6 +131,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Why:** only the planner picks augments. Jev reads its prompt on every step, so each token there is paid many times, even with caching, because cache writes still happen per game. The sheet goes with the role, not the model, so arms B and C still use the same prompts per role.
 - **Cost:** two generated files instead of one.
 - **Revised 2026-11-27:** Jev's sheet is JSON (`cheat_sheet_jev.json`), so it can go into the `state` object. The token-cost argument mostly falls away, since Jev costs about $0.00002 per call. The argument that still holds is latency. Keep the sheet in Jev's input only if the Phase 4 timing shows it doesn't slow calls much.
+- **Settled 2026-11-28 (measurement):** live Jev calls at 2-1, 3-2 and 4-2 took 0.12 to 0.43 s without the sheet and 0.15 to 0.18 s with it. The sheet adds about 7.5k input tokens per call (about $0.0003 at $0.042 per million). The first call (0.43 s) was a cold start. The sheet goes in Jev's `state` as `rules`.
 
 ### D-16 Fallbacks follow the split plan
 **Status:** decided
@@ -144,6 +149,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Options:** `scripts/run.py` calls `rl.evaluate.scripted_policy` directly.
 - **Why:** the README says only `tft.py` imports the simulator. Going through the adapter also means arm S's `result.json` is built by the same code as the other arms, so `analyze.py` treats all arms the same way.
 - **Fallback:** if the adapter is late, use one function in `scripts/run.py`, marked temporary, that does the direct call. Remove it once Dev 1's mode lands.
+- **Status 2026-11-28:** the fallback is in use (`play_scripted` in `scripts/run.py`). See `dev1-differences.md` item 2.
 
 ### D-18 Arm S runs under the `sim` clock
 **Status:** decided
@@ -478,3 +484,50 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Options:** ask Dev 1 to emit D-24's fields.
 - **Why:** `runner.py` is the code that actually runs. Adapting the reader is a few lines in a Dev 2 file and keeps strictness for what it doesn't know. Asking Dev 1 would block Phase 3.
 - **Cost:** `summarize` has two shapes to keep working. A test runs the real loop on the mock environment, so a change on Dev 1's side shows up as a failing test. See `dev1-differences.md` item 1.
+
+### D-41 Sol's structured output is a strict response schema
+**Status:** decided (Phase 4)
+
+- **Problem:** D-11 says one forced tool per call. `models.py` talks to the gateway over Chat Completions, which accepts a strict `response_format` JSON schema directly.
+- **Choice:** `LlmPlanner` and `LlmExecutor` send one strict schema per call: `plan`, `pick` (an integer `enum` of the offer's indices) or `step` (`actions` and `replan`). Plan maps are sent as lists of `{round, value}` pairs, because strict mode needs fixed keys. `plan_from_reply` turns them back into dicts and validates `Plan` strictly. A failed plan gets one retry with the error, and after that `plan` raises. The round loop then keeps the previous plan and traces the plan as `error`.
+- **Options:** a single function tool with `tool_choice` forced.
+- **Why:** it is the same guarantee in one fewer layer. A reply is never a tool call, so there's no "the model answered in text" case to handle.
+- **Cost:** `max_batch` isn't in the schema, because strict mode may not accept `maxItems`. The executor truncates to 5 itself.
+
+### D-42 Jev's confidence goes in a `decision` trace event
+**Status:** decided (Phase 4)
+
+- **Problem:** the plan puts Jev's `confidence` and top three probabilities in the `action` event, but `runner.py` writes that event, and agents can't add fields to it.
+- **Choice:** `DecisionExecutor` emits its own `decision` event after each answered step: `action`, `confidence`, `top3` and `replan_probabilities`. `summarize` accepts the kind and doesn't count it.
+- **Why:** this needs no change from Dev 1, and the analysis can join the two events by round and time.
+
+### D-43 Engine support comes from the engine, not a hand-kept file
+**Status:** decided (Phase 4); revises D-14
+
+- **Choice:** `scripts/build_cheat_sheet.py` marks a trait `[engine: not modelled]` only if `trait_capability` says `unimplemented` after one game has been built.
+- **Why:** the engine already records this, so a hand-kept list could only drift. The first build, without a game, wrongly flagged three traits, because they register lazily. A test now compares the flags with the engine after a reset.
+- **Cost:** building the sheets starts one game, a few seconds. `scripts/` reaches into `engine/` for this; `systft/` still doesn't.
+
+### D-44 The executor reads the current plan from the ledger
+**Status:** decided (Phase 4)
+
+- **Problem:** `Executor.step` gets `ledger_text`, not a `Plan`. `DecisionExecutor` needs the plan's `replan_if` list to ask one `noul` per condition, and Jev's `state` should carry the plan as JSON.
+- **Choice:** `build_agents(config, ledger=...)` passes the game's `Ledger` to `DecisionExecutor`, which reads `ledger.plans[-1]`. The `Ledger` is thread-safe, and the round loop writes to it.
+- **Options:** parse the rendered ledger text back into a plan.
+- **Why:** parsing what we just rendered is fragile, and the `Ledger` object is already there.
+- **Cost:** one agent holds a reference to shared state. It only reads it.
+
+### D-45 Prompts are per role, not per model
+**Status:** decided (Phase 4)
+
+- **Choice:** `prompts/planner.md` and `prompts/executor.md` hold each role's task, as D-30 says. Every arm's `prompt` keys point at them. `prompts/sol.md` and `prompts/jev.md`, named in Step 0's `arm_a.toml`, are gone. Thin wrappers in `systft/agents.py` add the backend's format instructions.
+- **Why:** with files named after models, arm B's Sol executor would read either the wrong file or a third copy. Per-role files make "same prompt per role in every arm" true.
+- **Cost:** Step 0's `arm_a.toml` changed its two `prompt` paths. See `dev1-differences.md` item 7.
+
+### D-46 Arm B's executor and arm C's planner copy whole blocks
+**Status:** decided (Phase 4); applies D-08
+
+- **Choice:** arm B's `[executor]` is arm A's `[planner]` block exactly: `effort = "medium"`, `max_output_tokens = 16000`, `timeout_s = 60`, `max_retries = 2`. Arm C's `[planner]` is arm A's `[executor]` block exactly, with `timeout_s = 3`. Only `prompt` differs, because it names the role. A test checks this.
+- **Options:** give arm B's executor a lower effort and a shorter timeout, so it fits the 30-second round.
+- **Why:** D-08. Tuning Sol to be fast would answer a different question. If arm B times out a lot, that's the result.
+- **Cost:** arm C's plan is one call of about 110 questions under a 3-second timeout. That held in the mock test, and Phase 5 checks it live.
