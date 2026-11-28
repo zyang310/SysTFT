@@ -4,6 +4,21 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## Phase 1 integration on local main (2026-11-28)
+
+The `harness/d17-d22`, `agents/prompts`, and `eval/runner-baseline` branches follow the `feature/agents-and-evals` and `harness/core` merges. The integration reused Dev 2's Phase 1 work. The later prompt-tuning and CLI commits remain on the upstream branch.
+
+- The adapter drives the `STANDARD` scripted seat. Replans start in the current round and a busy planner produces a skipped trigger.
+- Both model backends validate legal indices, retry invalid replies once with the error, and count fallbacks. A failed Sol plan preserves the previous ledger version. The Arm A, B and C mock games use provider-shaped replies captured offline and replayed from exact request hashes.
+- The configured planner and executor keep the split plan's `sol.md` and `jev.md` paths. The generated `cheat_sheet.md` and Jev JSON distinguish runtime trait support from the pinned migration check. Seven traits miss the check. Elder Dragon's base ability passes at `bf0ddd3` and was partial in the earlier audit. Generation matched across two Python hash seeds.
+- D-13 measurement on dev seed 1000, under `sim` with `STANDARD`. At 2-1, 3-2, and 4-2, the peak legal counts were 47, 133, and 186. The largest label at those peaks had 47, 63, and 56 characters, respectively. No step exceeded 255 options or exposed a raw operand label. The seat was eliminated before 5-1. A separate input stress check reused dev seed 1000 with starting HP raised to 200 in memory. At 5-1 it had 286 legal actions, 12,375 label characters, and a 3,095-character JSON state (3,055 as text). Lists above 150 entries group repeated move labels for Sol. Jev's two-stage chooser retains every legal index, including when a category needs more than one page.
+- The CLI resumed both completed Arm S games. Seeds 1000 and 1001 reached 8th in 19 and 22 planning phases under `sim`, with zero model calls. Both wrote a ledger, trace, and successful result. The analyzer counted both and reused tft_rl's placement helpers through the adapter. Dev 2's earlier Arm S reports remain historical results. The current trace records the individual scripted actions.
+- The prompt merge passed 149 quick tests. The baseline integration passed 156 quick tests with 4 deselected, the dedicated two-game baseline test passed, and Ruff was clean. Verification used the existing `.venv`, with no live model calls or edits to the held-out seeds.
+
+Phase 2 starts by verifying the merged Arm A path under both wall clocks. Dev-seed tuning, prompt freeze, and final evaluation follow. Multi-seat lobbies, replay export, and the final report also remain.
+
+---
+
 ## 2026-11-28: Phase 3 (arm S on dev and held-out seeds)
 
 **Branch:** `eval/runner-baseline` (local commit `047d409`).

@@ -143,7 +143,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Revised 2026-11-27:** with Jev, a `choice` answer is always one of the keys we sent, so a bad index can't happen. Its fallback covers only API errors, timeouts and the two-stage path finding no match. The batch-rejection rule still applies to `LlmExecutor` (arm B). Fallback rates should be reported per executor class, because the two can fail in different ways.
 
 ### D-17 Arm S goes through the adapter
-**Status:** needs Dev 1
+**Status:** implemented in Phase 1
 
 - **Choice:** ask Dev 1 for a scripted-seat mode in `systft/env/tft.py`, such as `TftEnvironment(agent_strategy="STANDARD")`, which plays tft_rl's `scripted_policy(env, econ=STANDARD)` and emits the same trace and result.
 - **Options:** `scripts/run.py` calls `rl.evaluate.scripted_policy` directly.
@@ -189,7 +189,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Cost:** a small amount of friction when running the final arms.
 
 ### D-22 The round line comes from a template, not a model call
-**Status:** decided; one point **needs Dev 1**
+**Status:** implemented in Phase 1
 
 - **Choice:** `round_line(state)` fills a fixed template, for example `3-2 L hp 72 (-6) lvl 6 gold 34 streak L2 | board: ... | plan v3`. The replan flag still comes only from Jev's `StepDecision.replan`.
 - **Options:** one Jev call per round, as the split plan sketches.
@@ -325,7 +325,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
   - `carry`: a `choice` among the champions, plus `none`
   - `unit_<id>` and `item_<id>`: one `noul` each, keeping the top 8 units and top 4 items at or above the threshold
   - `replan_<k>`: one `noul` per condition in a fixed menu
-  
+
   `notes` stays empty. Picks are one `choice` over the offer, which is a natural fit.
 - **Options:**
   - Hold Sol to the same menus in every arm. That's fairer for A vs C, but it cripples the proposed system, arm A.
@@ -531,3 +531,12 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Options:** give arm B's executor a lower effort and a shorter timeout, so it fits the 30-second round.
 - **Why:** D-08. Tuning Sol to be fast would answer a different question. If arm B times out a lot, that's the result.
 - **Cost:** arm C's plan is one call of about 110 questions under a 3-second timeout. That held in the mock test, and Phase 5 checks it live.
+
+
+### Phase 1 integration notes
+
+- **D-17 and D-22.** The runner uses the adapter for Arm S. Executor requests start a planner call during the current round, with a recorded skip if planning is already in flight.
+- **D-41.** Invalid Sol plans raise a recoverable plan error after one retry. The runner preserves the prior ledger entry. The trace counts the fallback and the local validation retry, and credential and replay errors still fail the game.
+- **D-43.** Runtime capabilities and the pinned migration check measure different things. The generated sheets include both. The seven traits that miss the `bf0ddd3` check are listed in `prompts/engine_status.toml`, alongside the earlier partial Elder Dragon finding and the pinned base-ability pass.
+- **D-45.** The planner role uses `prompts/sol.md` and the executor role uses `prompts/jev.md`, as named in the split plan. Each role keeps its prompt when the provider is swapped. `prompts/cheat_sheet.md` is the generated planner reference.
+- **D-29.** When a single category exceeds Jev's 255-option cap, the first choice can select a page within that category. All legal indices remain reachable in two calls.

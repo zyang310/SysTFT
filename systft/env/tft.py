@@ -21,7 +21,7 @@ from engine.traits import trait_counts
 from engine.unit import UnitInstance
 from rl.action import SPRYKIN_RIDER_MODES, Action, ActionKind
 from rl.env import DEFAULT_MAX_ACTIONS_PER_ROUND, TFTEnv
-from rl.evaluate import scripted_policy
+from rl.evaluate import EvalResult, scripted_policy
 from rl.opponents import STANDARD, STRATEGIES, _field_choice, _strength
 from systft.env.base import ActResult, GameState, LegalAction, Offer, OfferChoice
 
@@ -79,7 +79,9 @@ class TftEnvironment:
         sim = clock.get("sim", {})
         return cls(
             agent_seat=seats[0],
-            agent_strategy=config.get("agent_strategy"),
+            agent_strategy=config.get(
+                "agent_strategy", config.get("seat", {}).get("strategy")
+            ),
             clock_mode=clock.get("mode", "wall"),
             default_cost=sim.get("default_cost", 0.5),
             action_costs=sim.get("action_costs"),
@@ -436,6 +438,11 @@ def economy_presets() -> dict:
         }
         for name, strategy in sorted(STRATEGIES.items())
     }
+
+
+def placement_evaluation(placements: list[int]) -> EvalResult:
+    """Evaluate placements using the simulator's existing report helpers."""
+    return EvalResult(episodes=len(placements), placements=placements)
 
 
 def _unit_state(unit: UnitInstance, cell: Hex | None = None) -> dict:

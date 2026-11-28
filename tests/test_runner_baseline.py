@@ -2,6 +2,8 @@
 
 import importlib.util
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -69,14 +71,36 @@ def test_a_finished_game_is_skipped(tmp_path):
 @pytest.mark.slow
 def test_arm_s_plays_two_seeded_games_and_the_report_runs(tmp_path):
     config = str(REPO_ROOT / "configs" / "arm_s.toml")
-    rows = [run.play_one((config, seed, str(tmp_path))) for seed in (1000, 1001)]
-    assert [row["status"] for row in rows] == ["ok", "ok"]
+    subprocess.run(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "run.py"),
+            config,
+            str(REPO_ROOT / "seeds" / "dev.txt"),
+            "--games",
+            "2",
+            "--workers",
+            "2",
+            "--out",
+            str(tmp_path),
+        ],
+        cwd=REPO_ROOT,
+        check=True,
+    )
     for seed in (1000, 1001):
         result = json.loads(
             (tmp_path / "arm_s" / str(seed) / "result.json").read_text()
         )
         assert result["status"] == "ok" and 1 <= result["placement"] <= 8
         assert result["clock"] == "sim" and "error" not in result["summary"]
+        assert result["summary"]["model_calls"] == {}
+        folder = tmp_path / "arm_s" / str(seed)
+        assert (folder / "ledger.md").is_file()
+        events = [
+            json.loads(line)
+            for line in (folder / "trace.jsonl").read_text().splitlines()
+        ]
+        assert any(e["kind"] == "action" and e["payload"]["indices"] for e in events)
     assert run.play_one((config, 1000, str(tmp_path)))["status"] == "skipped"
 
     out = tmp_path / "report"
@@ -160,10 +184,16 @@ def test_report_counts_failures_pairs_by_seed_and_flags_unfrozen_prompts(tmp_pat
     assert arm_a["mean_placement"] == pytest.approx(3.0)
     assert arm_a["seeds_not_frozen"] == [10]
     assert arm_a["cost_per_game_usd"] == pytest.approx(0.011)
+    assert arm_a["cost_per_game_usd_by_role"] == pytest.approx(
+        {"planner": 0.01, "executor": 0.001}
+    )
     assert arm_a["steps_per_round"] == pytest.approx(3.0)
     assert arm_a["latency_s"]["planner"]["p50"] == 2.0
+    assert arm_a["model_seconds_per_active_round"]["planner"] == 2.0
     (contrast,) = summary["contrasts"]
     assert contrast["contrast"] == "A - S" and contrast["paired_games"] == 4
     assert contrast["mean_difference"] == pytest.approx(-4.75)
     assert contrast["p_holm"] == contrast["p"] == pytest.approx(2 / 16)
-    assert "Prompts differ" in (out / "arm_a.md").read_text()
+    arm_report = (out / "arm_a.md").read_text()
+    assert "Prompts differ" in arm_report
+    assert "Input tokens/game" in arm_report and "Denials/game" in arm_report
