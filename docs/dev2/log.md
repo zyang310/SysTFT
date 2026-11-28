@@ -4,6 +4,16 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-27: Phase 1, step 1 (seed lists)
+
+**Branch:** `eval/tracing`, created from `feature/agents-and-evals` at `1a6b887`.
+
+**Done:** added `seeds/heldout.txt` (100000 to 100049) and `seeds/dev.txt` (1000 to 1019), each with a `#` header (D-02). No `prompts/` folder exists yet, so both lists are fixed before any prompt work.
+
+**Tests:** a one-off script confirmed the ranges, counts and no overlap. Set up `.venv` (Python 3.12.13); the baseline before this step was 38 passed and `ruff check` clean. `ruff format --check` already flags two existing files.
+
+---
+
 ## 2026-11-27: merged main (Step 0 contracts)
 
 **Branch:** `feature/agents-and-evals`, fast-forwarded to `90b5c5d` ("add shared harness contracts, mock game, and arm A config").
