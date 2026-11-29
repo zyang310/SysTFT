@@ -40,7 +40,7 @@ def test_run_scripted_emits_one_action_event_per_action():
     per_round = Counter(e.round for e in actions)
     # 1-1 has no shop buy; later rounds buy, then end planning.
     assert per_round["1-1"] == 1 and per_round["2-2"] == 2
-    assert result.rounds == 3  # the mock has no rounds_played, so phases count
+    assert result.rounds == 3  # one per planning phase
 
 
 def test_run_scripted_records_boards_and_labels_like_jevs_executor():
@@ -116,7 +116,8 @@ def test_scripted_tft_game_reaches_a_placement_with_real_steps():
     result = run_scripted(env, trace, seed=1000)
     actions = [e for e in trace.events if e.kind == "action"]
     assert 1 <= result.placement <= 8
-    assert result.rounds == env.rounds_played > 0
+    # Rounds count planning phases, as for agent arms; the match also counts 1-1.
+    assert result.rounds == len({e.round for e in actions}) == env.rounds_played - 1
     assert len(actions) > result.rounds  # more than one action per round
     assert all(e.seconds_left is not None for e in actions)
     boards = [e for e in trace.events if e.kind == "board"]

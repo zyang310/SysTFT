@@ -145,8 +145,9 @@ def run_scripted(
             )
     if result is None or result.placement is None:
         raise RuntimeError("the environment ended without a placement")
-    rounds = getattr(env, "rounds_played", phases)
-    return GameResult(game_id, seed, result.placement, rounds)
+    # Planning phases, as run_game counts rounds. The match's own count also
+    # includes the 1-1 opening, which has no planning phase.
+    return GameResult(game_id, seed, result.placement, phases)
 
 
 class _Game:
