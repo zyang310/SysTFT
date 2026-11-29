@@ -1,0 +1,93 @@
+"""The scripted seat plays through the adapter (D-17)."""
+
+from collections import Counter
+
+import pytest
+
+from rl.opponents import STRATEGIES
+from systft.env.mock import MockEnvironment
+from systft.env.tft import TftEnvironment
+from systft.runner import run_scripted
+
+
+class _Trace:
+    def __init__(self):
+        self.events = []
+
+    def emit(self, event):
+        self.events.append(event)
+
+
+class _ScriptedMock(MockEnvironment):
+    """Buys when it can, otherwise ends planning."""
+
+    def scripted_action(self) -> int:
+        legal = dict(self.legal_actions())
+        return 3 if 3 in legal else min(legal)
+
+
+def test_run_scripted_emits_one_action_event_per_action():
+    trace = _Trace()
+    result = run_scripted(_ScriptedMock(), trace, seed=4, game_id="g")
+    assert result.placement == 1 and result.game_id == "g"
+    actions = [e for e in trace.events if e.kind == "action"]
+    assert all(e.payload["applied"] == 1 for e in actions)
+    assert all(len(e.payload["indices"]) == 1 for e in actions)
+    assert all(e.payload["status"] == "applied" for e in actions)
+    per_round = Counter(e.round for e in actions)
+    # 1-1 has no shop buy; later rounds buy, then end planning.
+    assert per_round["1-1"] == 1 and per_round["2-2"] == 2
+    assert result.rounds == 3  # the mock has no rounds_played, so phases count
+
+
+def test_run_scripted_refuses_a_game_that_never_ends():
+    class Stuck(_ScriptedMock):
+        def scripted_action(self) -> int:
+            return 3 if 3 in dict(self.legal_actions()) else 1
+
+    with pytest.raises(RuntimeError, match="exceeded"):
+        run_scripted(Stuck(), _Trace(), seed=0, max_actions=3)
+
+
+@pytest.mark.parametrize("name", sorted(STRATEGIES))
+def test_every_preset_is_a_scripted_seat_strategy(name, monkeypatch):
+    seen = []
+
+    def policy(env, *, econ):
+        seen.append(econ)
+        return lambda obs, mask: env.action_space_helper.end_index
+
+    monkeypatch.setattr("systft.env.tft.scripted_policy", policy)
+    env = TftEnvironment(clock_mode="sim", agent_strategy=name.upper())
+    assert env.scripted and seen == [STRATEGIES[name]]
+
+
+def test_unknown_strategy_is_refused():
+    with pytest.raises(ValueError, match="expected one of"):
+        TftEnvironment(clock_mode="sim", agent_strategy="turbo")
+
+
+def test_arm_s_config_names_its_strategy_under_seat(monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        "systft.env.tft.scripted_policy",
+        lambda env, *, econ: seen.append(econ) or (lambda obs, mask: 0),
+    )
+    env = TftEnvironment.from_arm_config(
+        {"agent_seats": [0], "seat": {"strategy": "STANDARD"}, "clock": {"mode": "sim"}}
+    )
+    assert env.scripted and seen == [STRATEGIES["standard"]]
+    assert not TftEnvironment.from_arm_config({"clock": {"mode": "sim"}}).scripted
+
+
+@pytest.mark.slow
+def test_scripted_tft_game_reaches_a_placement_with_real_steps():
+    """A short real game: every scripted action is its own trace event."""
+    env = TftEnvironment(clock_mode="sim", agent_strategy="STANDARD")
+    trace = _Trace()
+    result = run_scripted(env, trace, seed=1000)
+    actions = [e for e in trace.events if e.kind == "action"]
+    assert 1 <= result.placement <= 8
+    assert result.rounds == env.rounds_played > 0
+    assert len(actions) > result.rounds  # more than one action per round
+    assert all(e.seconds_left is not None for e in actions)
