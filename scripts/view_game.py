@@ -51,7 +51,10 @@ def rounds_from(events: list[dict]) -> list[dict]:
                     {
                         "who": "jev",
                         "text": p.get("label") or f"action {p['action']}",
-                        "note": f"{p['confidence']:.2f}",
+                        # Arm S decisions carry no confidence.
+                        "note": ""
+                        if p.get("confidence") is None
+                        else f"{p['confidence']:.2f}",
                     }
                 )
             elif e["kind"] == "plan" and p.get("status") == "written":

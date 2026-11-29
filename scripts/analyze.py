@@ -22,7 +22,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 # Copied from rl/evaluate.py (LP_BY_PLACEMENT) so scripts/ needn't import rl/.
 LP_BY_PLACEMENT = {1: 40, 2: 28, 3: 18, 4: 8, 5: -8, 6: -16, 7: -24, 8: -32}
 # Planned contrasts (D-20): A against each other arm. Negative means A placed better.
-CONTRASTS = (("a", "s"), ("a", "b"), ("a", "c"))
+CONTRASTS = (("a", "s"), ("a", "s2"), ("a", "b"), ("a", "c"))  # s2: D-55
 RESAMPLES = 10_000
 RNG_SEED = 0
 
