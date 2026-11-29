@@ -1,5 +1,5 @@
 <!--
-Hand-kept strategy primer for Sol (D-56). scripts/build_cheat_sheet.py renders
+Hand-kept strategy primer for Sol (D-57). scripts/build_cheat_sheet.py renders
 it into prompts/cheat_sheet_sol.md under "Strategy primer"; the numbers it
 relies on are in the generated "Gold and HP rules" section above it. These are
 judgement calls from standard play, not simulator facts. Edit here, then

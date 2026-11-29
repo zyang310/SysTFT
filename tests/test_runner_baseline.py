@@ -189,7 +189,7 @@ def test_cli_resolves_arms_and_games_and_sets_old_games_aside(tmp_path, monkeypa
     from systft import cli
 
     assert cli.config_for("a") == REPO_ROOT / "configs" / "arm_a.toml"
-    assert "a10" not in cli.ARMS  # D-55 replaced the 10 s hold (D-51)
+    assert "a10" not in cli.ARMS  # D-56 replaced the 10 s hold (D-51)
     with pytest.raises(SystemExit, match="unknown arm"):
         cli.config_for("z")
     monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)

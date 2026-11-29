@@ -72,7 +72,7 @@ def engine_status() -> dict[str, str]:
     return {tid: trait_capability(data, tid).mode for tid in sorted(data.traits)}
 
 
-# Utility items the primer explains (D-56), by display name in
+# Utility items the primer explains (D-57), by display name in
 # data/native_items183.json. What each does comes from its InstantUse there.
 UTILITY_ITEMS = (
     "Item Remover",
@@ -92,7 +92,7 @@ _UTILITY_EFFECTS = {
 
 
 def gold_hp_rules() -> list[str]:
-    """The economy and damage rules behind the primer, from config.json (D-56)."""
+    """The economy and damage rules behind the primer, from config.json (D-57)."""
     c = load("config")
     interest_every, cap = c["interest_per_gold"], c["interest_cap"]
     breakpoints = ", ".join(str(interest_every * n) for n in range(1, cap + 1))
@@ -127,7 +127,7 @@ def gold_hp_rules() -> list[str]:
 
 
 def utility_section() -> list[str]:
-    """What the utility items do in this simulator (D-56)."""
+    """What the utility items do in this simulator (D-57)."""
     native = load("native_items183")["items"]
     by_name = {
         i["display_name"]: i
@@ -152,7 +152,7 @@ def utility_section() -> list[str]:
 
 
 def strategy_primer() -> list[str]:
-    """The hand-kept primer (prompts/strategy_primer.md) minus its header (D-56)."""
+    """The hand-kept primer (prompts/strategy_primer.md) minus its header (D-57)."""
     text = (PROMPTS / "strategy_primer.md").read_text(encoding="utf-8")
     if text.startswith("<!--"):
         text = text.split("-->", 1)[1]

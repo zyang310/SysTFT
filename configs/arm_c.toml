@@ -25,7 +25,7 @@ unit_threshold = 0.5
 max_units = 8
 max_items = 4
 max_batch = 5
-hold_for_plan = true  # D-55: trigger rounds wait for Sol's plan
+hold_for_plan = true  # D-56: trigger rounds wait for Sol's plan
 
 [clock]
 mode = "wall"  # wall, wall-paused, or sim

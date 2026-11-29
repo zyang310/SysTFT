@@ -81,7 +81,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PROMPTS = REPO_ROOT / "prompts"
 MAX_CHOICES = 255  # Jev's limit on a choice question's options
 END_PLANNING_LABEL = "end planning"
-# Longest a plan wait lasts when the state has no round timer (D-55); with a
+# Longest a plan wait lasts when the state has no round timer (D-56); with a
 # timer, the wait ends 1 s before it runs out, whichever comes first.
 MAX_HOLD_S = 30.0
 CATEGORIES = {
@@ -122,7 +122,7 @@ class AgentSettings:
     min_round_s: float = 0.0
     # On a round that asks Sol for a plan (stage start, augment, carousel,
     # or a replan Jev raised), hold Jev's END_PLANNING until a plan lands,
-    # capped by the round timer (D-55). Other rounds end when Jev is done.
+    # capped by the round timer (D-56). Other rounds end when Jev is done.
     hold_for_plan: bool = False
 
     @classmethod
@@ -197,11 +197,11 @@ def _interest_note(gold: int, spend: int) -> str | None:
 
 
 # Below this HP the primer says go all in, so a roll floor no longer applies
-# (D-58). Matches prompts/strategy_primer.md.
+# (D-59). Matches prompts/strategy_primer.md.
 LOW_HP = 30
 REROLL_GOLD = 2
 
-# What each utility item does when equipped (D-58, D-56's "Utility items").
+# What each utility item does when equipped (D-59, D-57's "Utility items").
 _UTILITY_NOTES = {
     "Item Remover": "returns this unit's items to the bag",
     "Golden Item Remover": "returns this unit's items to the bag; reusable",
@@ -223,7 +223,7 @@ _RECIPES: dict[frozenset, str] | None = None
 
 
 def _recipes() -> dict[frozenset, str]:
-    """Completed item by its pair of components, from Jev's sheet (D-58)."""
+    """Completed item by its pair of components, from Jev's sheet (D-59)."""
     global _RECIPES
     if _RECIPES is None:
         path = PROMPTS / "cheat_sheet_jev.json"
@@ -237,7 +237,7 @@ def _recipes() -> dict[frozenset, str]:
 
 
 def item_holder(state: GameState, plan: Plan | None) -> str | None:
-    """The fielded unit that should take items now (D-58).
+    """The fielded unit that should take items now (D-59).
 
     The carry if it's on the board; otherwise the first target unit on the
     board; otherwise the fielded unit with the most stars, then items.
@@ -283,7 +283,7 @@ def _equip_note(
             )
             break
     # The holder is named once, in the END_PLANNING note: repeating it on
-    # every Equip option cost more tokens than the cut sheet saved (D-58).
+    # every Equip option cost more tokens than the cut sheet saved (D-59).
     return "; ".join(parts) or None
 
 
@@ -467,7 +467,7 @@ def end_planning(legal: list[LegalAction]) -> int:
 
 
 def rules_in_play(rules: dict, state: GameState, plan: Plan | None) -> dict:
-    """Jev's sheet cut to what this state can use (D-58).
+    """Jev's sheet cut to what this state can use (D-59).
 
     Champions on the board, bench or shop or in the plan; their traits; items
     held or planned (an Equip note says when an equip completes an item); and the odds for
@@ -522,7 +522,7 @@ def _end_index(legal: list[LegalAction]) -> int | None:
 
 
 class _PlanWait:
-    """Hold END_PLANNING while a plan is due (D-51, D-55), for both executors.
+    """Hold END_PLANNING while a plan is due (D-51, D-56), for both executors.
 
     Needs ``settings``, ``ledger``, ``triggers``, ``_round_started`` and
     ``_awaiting`` on the class that uses it.
@@ -539,12 +539,12 @@ class _PlanWait:
             and self.ledger is not None
             and self.triggers.reasons(round_id)
         ):
-            # The runner asked Sol before this first step (D-55).
+            # The runner asked Sol before this first step (D-56).
             self._awaiting[round_id] = len(self.ledger.plans)
         return True
 
     def _waiting(self, round_id: str) -> bool:
-        """True while this round waits for a plan that hasn't landed (D-55)."""
+        """True while this round waits for a plan that hasn't landed (D-56)."""
         baseline = self._awaiting.get(round_id)
         return (
             baseline is not None
@@ -583,7 +583,7 @@ class _PlanWait:
     def _hold(
         self, state: GameState, decision: StepDecision, until: float
     ) -> StepDecision:
-        """Keep the round open until ``until`` (D-51, D-55).
+        """Keep the round open until ``until`` (D-51, D-56).
 
         Returns an empty decision when a new plan arrives, so the runner asks
         again with fresh state; otherwise END_PLANNING once the time is up.
@@ -706,7 +706,7 @@ class _Agent:
         )
 
 
-# One schema for every pick (D-57). The gateway caches the response schema
+# One schema for every pick (D-58). The gateway caches the response schema
 # ahead of the instructions, so a schema listing each offer's own indices
 # missed the cache whenever the offer changed. pick() checks the index.
 PICK_SCHEMA = {
@@ -959,7 +959,7 @@ class DecisionExecutor(_PlanWait, _Agent):
     triggers: TriggerSchedule = field(default_factory=TriggerSchedule.load)
     _round_started: dict = field(default_factory=dict, init=False, repr=False)
     # round -> how many plans the ledger held when that round began waiting
-    # for one (D-55). The wait is over once the count moves past it.
+    # for one (D-56). The wait is over once the count moves past it.
     _awaiting: dict = field(default_factory=dict, init=False, repr=False)
 
     def payload(self, state: GameState) -> dict:
@@ -991,7 +991,7 @@ class DecisionExecutor(_PlanWait, _Agent):
         flags = None  # the reply that answered the replan questions
         if len(legal) > MAX_CHOICES:
             # Two stages: a category first, then an action within it (D-29).
-            # The replan questions ride on the first call (D-58).
+            # The replan questions ride on the first call (D-59).
             present = {category(label) for _, label in legal}
             flags = self._decide(
                 state,
@@ -1013,7 +1013,7 @@ class DecisionExecutor(_PlanWait, _Agent):
             options = [(i, label) for i, label in legal if category(label) == chosen]
             options = options[:MAX_CHOICES] or legal[:MAX_CHOICES]
         if flags is not None and len(options) == 1:
-            # Only one action in the category: no second call (D-58).
+            # Only one action in the category: no second call (D-59).
             index, label = options[0]
             replan, probabilities = self._replan(flags, conditions)
             self.emit(

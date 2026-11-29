@@ -687,6 +687,7 @@ class Match:
         *,
         pause_after_player_id: int | None = None,
         start_after_player_id: int | None = None,
+        hold_player_ids: frozenset[int] = frozenset(),
     ) -> bool:
         """Run planning, optionally pausing after one seat for an external agent.
 
@@ -694,6 +695,10 @@ class Match:
         after its seat has received shop/augment setup, lets it take an action
         sub-episode, then resumes later seats; this preserves Match's normal
         seat-order timing (doc 99 entry 159).
+
+        ``hold_player_ids`` (SysTFT multi-seat): seats whose planning window
+        stays open after setup, so several external seats can plan at once.
+        The caller closes each one with ``close_wisp_planning``.
         """
         started = start_after_player_id is None
         if start_after_player_id is not None:
@@ -801,6 +806,8 @@ class Match:
                 self._resolve_lucky_chest(player)
             if player.player_id == pause_after_player_id:
                 return True
+            if player.player_id in hold_player_ids:
+                continue
             self.close_wisp_planning(player)
         return False
 

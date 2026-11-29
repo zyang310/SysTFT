@@ -591,7 +591,24 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Live view later:** the trace is flushed per event (D-05), so a `--live` mode could serve the folder and re-read `trace.jsonl` every few seconds. The page's `render()` already redraws from the round list.
 - **Cost:** no model calls; about 10 bytes of trace per board unit.
 
-### D-55 Trigger rounds wait for Sol's plan; other rounds end when Jev is done
+### D-54 Prompts frozen for the held-out runs
+**Status:** decided by the user, 2026-11-28 (recorded by Dev 1). **Superseded by D-60**, which freezes the prompts again after D-56 to D-59.
+
+- **Choice:** freeze `prompts/` and the shared `[agents]` settings as they are on `main` at `7267ff1`. The local tag `prompts-frozen-v1` marks that commit, and the frozen `prompts_sha` is `37e47a24c1a140e0ecd9b20d950a77a33a5b9ae2f649295659eeecfc6489db7e`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
+- **Why:** the re-check on the resynced engine (log, 2026-11-28) kept arm A's lead over arm S: A - S -3.25 (95% CI -4.40 to -2.10) on 20 check seeds, against -2.90 before the resync, with no fallbacks or failed games.
+- **Not frozen by this:** harness fixes outside `prompts/` and `configs/`. Two land after the re-check and change arm A's conditions, so held-out arm A games should run with both: the wall clock no longer counts the simulator's compute time (`env/engine-time-off-clock`), and arm S counts rounds as planning phases (`eval/scripted-seat-events`).
+- **Still open:** whether arms B and C come back (D-47). The arm S2 baseline is D-55.
+
+### D-55 Arm S2: the opponents' greedy policy as a stronger scripted baseline
+**Status:** decided by the user, 2026-11-28 (recorded by Dev 1)
+
+- **Choice:** add arm S2 (`configs/arm_s2.toml`): tft_rl's `greedy_action_policy`, the action-space form of the `GreedyPolicy` the opponents use, with the same `STANDARD` economy plan as arm S. Keep arm S, and add the A - S2 contrast to `scripts/analyze.py`.
+- **Why:** arm S (`scripted_policy`) is close to the floor. On the 20 dev seeds every `STRATEGIES` preset placed 7.70 to 7.90 with it, so A - S mostly measures how often an agent avoids 8th. With `greedy_action_policy` the presets placed 4.05 (FAST8) to 6.33 (SLOWROLL7), and STANDARD placed 5.32.
+- **Why STANDARD and not FAST8:** FAST8 was best on the same dev seeds, so choosing it would be choosing on noise. STANDARD is the plan arm S already uses, so S and S2 differ only in the policy.
+- **Result on the 20 check seeds (sim):** S2 4.60 (95% CI 3.75 to 5.50), SD 2.04, top 4 in 9 games, one win, no 8th. **A - S2 = 0.00 (95% CI -1.35 to 1.35)**: arm A was better on 9 seeds, the same on 3, worse on 8. Arm A ties the stronger baseline; its lead over arm S is about arm S being weak.
+- **Cost:** `greedy_action_policy` hit the engine's `native artifact occurrence inventory is not a bijection` error (as in `dev1-differences.md` item 11) in 5 of 100 dev-seed games, all presets counted, and in none of the 20 check games. `scripts/run.py` records such a game as failed. Report S2's failure count beside its placement.
+
+### D-56 Trigger rounds wait for Sol's plan; other rounds end when Jev is done
 **Status:** decided by the user, 2026-11-28 (Phase 6)
 
 - **Problem:** in the 20-seed check run, 129 of 143 plans arrived after the round they were asked for, and 101 triggers were skipped because Sol was still busy. Jev ends planning early (median executor round 3.4 s) while Sol takes 9.0 s median, 20.4 s p95 and 23.1 s at most (272 calls). The D-51 experiment held every round open 10 s: plans then lagged one round instead of 3 to 6, but 10 s is shorter than about half of Sol's calls.
@@ -607,7 +624,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
   - A Sol call longer than about 29 s still misses its round.
 - **Dev 1 difference:** none in `runner.py`; the wait is inside `DecisionExecutor`.
 
-### D-56 A strategy primer and the gold and HP rules in Sol's sheet
+### D-57 A strategy primer and the gold and HP rules in Sol's sheet
 **Status:** decided by the user, 2026-11-28 (Phase 6)
 
 - **Problem:** Sol's sheet was all data (units, traits, items, odds) with no strategy, and left out rules in `data/config.json` that decide gold and HP. Observed play hoarded gold to the end, held components unused, and kept one carry all game (D-52 game, seed 149905).
@@ -620,7 +637,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Not changed:** Jev's sheet (`cheat_sheet_jev.json`), to keep its input size and latency as measured (D-15). Jev still doesn't know what an Item Remover does; that belongs with the executor-rule changes.
 - **Cost:** about 4,400 more characters (18.0K to 22.4K) in Sol's cached prefix, so little extra per call after the first.
 
-### D-57 One fixed schema for Sol's picks, so picks hit the prompt cache
+### D-58 One fixed schema for Sol's picks, so picks hit the prompt cache
 **Status:** decided by the user, 2026-11-28 (Phase 6)
 
 - **Problem:** the pick schema listed the offer's own indices (`"enum": sorted(choices)`). OpenAI caches the response schema ahead of the instructions, so an offer whose indices differed from earlier picks missed the cache and wrote the whole 7-10K-token prefix again at $2.50/M instead of reading it at $0.10/M. In four arm A games (`runs/hold`, `runs/primer` on seeds 1013 and 149905), 8 of the 11 cache misses were picks, mostly carousels, costing $0.04 to $0.08 a game, 15 to 25% of Sol's spend.
@@ -628,10 +645,10 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Why:** no change to what Sol sees about the offer, and the validity check was already in code.
 - **Cost:** Sol can now return an index outside the offer; that shows up as a pick fallback (Phase 6 tracks fallbacks). Check the fallback count and cache misses on the next dev run.
 
-### D-58 Executor rules for spending and items, and cheaper agent calls
+### D-59 Executor rules for spending and items, and cheaper agent calls
 **Status:** decided by the user, 2026-11-28 (Phase 6)
 
-- **Problem:** with the primer (D-56), Jev still held 70g on average in stages 3 to 5 (seed 1013) and left components in the bag. Separately, Jev's sheet was 43 to 73% of every Jev request.
+- **Problem:** with the primer (D-57), Jev still held 70g on average in stages 3 to 5 (seed 1013) and left components in the bag. Separately, Jev's sheet was 43 to 73% of every Jev request.
 - **Spending** (`prompts/executor.md` rule 5, `annotations()`):
   - Spend gold above the plan's roll floor; before the first floor, roll only gold above 50; below 30 HP (`LOW_HP`, as in the primer), roll down whatever the floor says.
   - A reroll's note says how much gold is above the floor, or that low HP overrides it. The END_PLANNING note lists gold above the floor, or unspent gold at low HP.
@@ -639,10 +656,19 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
   - The item holder is the carry if it's on the board, else the first target unit on the board, else the fielded unit with the most stars, then items. This stands in for a plan field, so the Plan contract shared with Dev 1 is unchanged.
   - An Equip note says "on the carry" or "on the item holder", and "completes <item>" (and whether it's a priority) when the unit already holds the matching component. Utility items get what they do; a Duplicator notes a third copy. Other Equip options get no note: naming the holder on each of up to 144 options cost more than the cut sheet saved.
   - The END_PLANNING note counts ways to equip a component on the board and names the item holder once.
-- **Arm B** (D-55's open point): `LlmExecutor` uses the same plan wait through `_PlanWait`. A batch keeps its actions before END_PLANNING; the END waits. The wait now looks for the END_PLANNING label itself, so a pending choice (which hides END) is never held.
+- **Arm B** (D-56's open point): `LlmExecutor` uses the same plan wait through `_PlanWait`. A batch keeps its actions before END_PLANNING; the END waits. The wait now looks for the END_PLANNING label itself, so a pending choice (which hides END) is never held.
 - **Cost:**
   - `rules_in_play()`: Jev's sheet is cut to the champions on the board, bench, shop or in the plan, their traits, items held or planned (with recipes), and the shop odds for this level and the next. The Equip notes say when an equip completes an item, so the full recipe list isn't needed. A first version kept every item buildable from held components: 54 items at 4-2 in seed 1013.
   - Two-stage steps (D-29) ask the replan questions with the category, and skip the second call when the category has one action.
   - `planner.md`: notes at most 40 words. They ran 90 to 120.
   - Tested and not changed: without the ledger breakpoint, the gateway still writes the whole new prompt to the cache (4 calls, 2026-11-28), so removing it saves nothing. A saving is possible by putting the append-only round log before the current plan in `Ledger.render()`, which is Dev 1's file.
 - **Not changed:** arm C's `DecisionPlanner` still gets the full sheet.
+
+### D-60 Prompts frozen again, after D-56 to D-59
+**Status:** decided by the user, 2026-11-28 (Phase 6). Replaces D-54's freeze.
+
+- **Choice:** the held-out runs use the improved agents: the plan hold (D-56), the strategy primer and Sol's sheet (D-57), the fixed pick schema (D-58) and the executor rules (D-59). Freeze `prompts/`, the shared `[agents]` settings and `configs/arm_*.toml` as they are on `main` at the commit that merges this decision. Tag it `prompts-frozen-v2`. The frozen `prompts_sha` is `6d17937b1f97aaa3b326950397a6b777ca22e76d45ba889fc51246b70425c61f`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
+- **Why:** D-56 to D-59 were built on dev seeds after D-54's freeze and change how arms A, B and C play. Freezing the earlier prompts would test a system we no longer mean to report.
+- **How this came about:** D-56 to D-59 were numbered D-55 to D-58 on a local branch while Dev 1 recorded D-54 and D-55 on `main`. They were renumbered when the branches were merged, along with every reference in code, configs, prompts and `BUGS.md`.
+- **Still to do before the held-out runs:** D-54's justification, the arm A re-check, used the old prompts. Re-run the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) with these prompts, and record the result here. Tell Dev 1, who recorded D-54.
+- **Not frozen by this:** harness fixes outside `prompts/` and `configs/`, as in D-54.

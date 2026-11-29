@@ -175,7 +175,7 @@ def test_decision_executor_takes_two_stages_over_255_actions():
     def answer(questions):
         if "category" in questions:
             assert set(questions["category"]["criteria"]) == {"end", "items", "reroll"}
-            # The replan questions ride on the first call (D-58).
+            # The replan questions ride on the first call (D-59).
             assert {"replan_0", "replan_1"} <= set(questions)
             pick = "reroll" if len(client.calls) == 1 else "items"
             return {
@@ -367,7 +367,7 @@ def test_llm_planner_pick_falls_back_on_an_invalid_index():
 
 
 def test_every_pick_sends_the_same_schema():
-    """So picks share one cache entry, whatever the offer (D-57)."""
+    """So picks share one cache entry, whatever the offer (D-58)."""
     schemas = []
 
     class Client(FakeLlm):
@@ -801,7 +801,7 @@ def test_no_hold_by_default_or_for_other_actions():
     assert time.monotonic() - began < 0.5
 
 
-# --- hold for the plan on trigger rounds (D-55) ----------------------------
+# --- hold for the plan on trigger rounds (D-56) ----------------------------
 
 HOLD = AgentSettings(hold_for_plan=True)
 ORDINARY = {**STATE, "round": "3-3"}  # no stage start, augment or carousel
@@ -928,7 +928,7 @@ def test_board_events_are_valid_trace_events(tmp_path):
     assert "error" not in summarize(tmp_path / "trace.jsonl")
 
 
-# --- spending, items and Jev's trimmed sheet (D-58) ------------------------
+# --- spending, items and Jev's trimmed sheet (D-59) ------------------------
 
 ITEM_STATE = {
     "round": "4-2",

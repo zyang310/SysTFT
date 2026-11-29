@@ -20,12 +20,36 @@ from engine.traits import trait_counts
 from engine.unit import UnitInstance
 from rl.action import SPRYKIN_RIDER_MODES, Action, ActionKind
 from rl.env import DEFAULT_MAX_ACTIONS_PER_ROUND, TFTEnv
-from rl.evaluate import scripted_policy
-from rl.opponents import STANDARD, _field_choice, _strength
+from rl.evaluate import greedy_action_policy, scripted_policy
+from rl.opponents import STRATEGIES, _field_choice, _strength
 from systft.env.base import ActResult, GameState, LegalAction, Offer, OfferChoice
 
 ClockMode = Literal["wall", "wall-paused", "sim"]
+# How a scripted seat plays its economy plan: tft_rl's scripted_policy (arm S),
+# or the action-space form of the opponents' GreedyPolicy (arm S2, D-55).
+SEAT_POLICIES = ("scripted", "greedy")
 MAX_ACTIONS_PER_ROUND = DEFAULT_MAX_ACTIONS_PER_ROUND
+
+
+def make_clock(
+    clock_mode: ClockMode,
+    clock: PlanningClock | None = None,
+    *,
+    default_cost: float = 0.5,
+    action_costs: Mapping[str, float] | None = None,
+) -> PlanningClock:
+    """The planning clock for a clock mode, unless one is given."""
+    if clock_mode not in ("wall", "wall-paused", "sim"):
+        raise ValueError(f"unknown clock mode {clock_mode!r}")
+    if clock is None:
+        if clock_mode == "sim":
+            costs = {"END_PLANNING": 0.0, **(action_costs or {})}
+            clock = SimulatedClock(costs, default_cost=default_cost)
+        else:
+            clock = WallClock()
+    if clock_mode == "wall-paused" and not isinstance(clock, WallClock):
+        raise ValueError("wall-paused requires a WallClock")
+    return clock
 
 
 class TftEnvironment:
@@ -41,30 +65,42 @@ class TftEnvironment:
         data: GameData | None = None,
         agent_seat: int = 0,
         agent_strategy: str | None = None,
+        agent_policy: str = "scripted",
     ) -> None:
-        if clock_mode not in ("wall", "wall-paused", "sim"):
-            raise ValueError(f"unknown clock mode {clock_mode!r}")
-        if clock is None:
-            if clock_mode == "sim":
-                costs = {"END_PLANNING": 0.0, **(action_costs or {})}
-                clock = SimulatedClock(costs, default_cost=default_cost)
-            else:
-                clock = WallClock()
-        if clock_mode == "wall-paused" and not isinstance(clock, WallClock):
-            raise ValueError("wall-paused requires a WallClock")
-        if agent_strategy not in (None, "STANDARD"):
-            raise ValueError(f"unknown scripted seat strategy {agent_strategy!r}")
-        self.clock = clock
-        self.clock_mode = clock_mode
-        self._env = TFTEnv(data, agent_seat=agent_seat, clock=clock)
-        self._scripted_policy = None
-        if agent_strategy == "STANDARD":
-            self._scripted_policy = scripted_policy(self._env, econ=STANDARD)
+        clock = make_clock(
+            clock_mode, clock, default_cost=default_cost, action_costs=action_costs
+        )
+        if agent_policy not in SEAT_POLICIES:
+            raise ValueError(
+                f"unknown scripted seat policy {agent_policy!r}; "
+                f"expected one of {sorted(SEAT_POLICIES)}"
+            )
+        econ = None
+        if agent_strategy is not None:
+            econ = STRATEGIES.get(agent_strategy.lower())
+            if econ is None:
+                raise ValueError(
+                    f"unknown scripted seat strategy {agent_strategy!r}; "
+                    f"expected one of {sorted(STRATEGIES)}"
+                )
+        self._attach(TFTEnv(data, agent_seat=agent_seat, clock=clock), clock_mode)
+        if econ is not None:
+            factory = (
+                greedy_action_policy if agent_policy == "greedy" else scripted_policy
+            )
+            self._scripted_policy = factory(self._env, econ=econ)
             self._env.register_external_policy(self._scripted_policy)
-        self._auto_place_index = self._env.action_space_helper.n
-        self._clock_lock = RLock()
+
+    def _attach(self, env: TFTEnv, clock_mode: ClockMode, lock=None) -> None:
+        """Bind to one seat's TFTEnv; a lobby passes its shared lock."""
+        self.clock = env.clock
+        self.clock_mode = clock_mode
+        self._env = env
+        self._scripted_policy = None
+        self._auto_place_index = env.action_space_helper.n
+        self._clock_lock = lock or RLock()
         self._clock_epoch = 0
-        self._model_calls = 0
+        self._clock_holds = 0
 
     @classmethod
     def from_arm_config(
@@ -76,14 +112,34 @@ class TftEnvironment:
             raise ValueError("the TFT adapter supports exactly one agent seat")
         clock = config.get("clock", {})
         sim = clock.get("sim", {})
+        # Arm S configs name the strategy under [seat] (configs/arm_s.toml).
+        strategy = config.get("agent_strategy") or config.get("seat", {}).get(
+            "strategy"
+        )
         return cls(
             agent_seat=seats[0],
-            agent_strategy=config.get("agent_strategy"),
+            agent_strategy=strategy,
+            agent_policy=config.get("seat", {}).get("policy", "scripted"),
             clock_mode=clock.get("mode", "wall"),
             default_cost=sim.get("default_cost", 0.5),
             action_costs=sim.get("action_costs"),
             data=data,
         )
+
+    @property
+    def scripted(self) -> bool:
+        """True when a scripted strategy, not an agent, plays the seat."""
+        return self._scripted_policy is not None
+
+    @property
+    def rounds_played(self) -> int:
+        """Rounds the match has played, including ones without a planning phase."""
+        match = self._env.match
+        return 0 if match is None else match.rounds_played
+
+    @property
+    def n_players(self) -> int:
+        return self._env.n_players
 
     def scripted_action(self) -> int:
         """Choose an action for the configured scripted seat."""
@@ -98,26 +154,47 @@ class TftEnvironment:
         if self.clock_mode != "wall-paused":
             yield
             return
+        with self._hold_clock():
+            yield
+
+    @contextmanager
+    def _simulator_time(self) -> Iterator[None]:
+        """Keep the simulator's own compute time off a wall clock.
+
+        Live TFT applies an action instantly, but the simulator takes about a
+        second per act or legal-action call by stage 4, which would otherwise
+        cut rounds short. The deadline is still checked when the action
+        arrives, because the pause freezes the clock at that moment.
+        """
+        if not isinstance(self.clock, WallClock):
+            yield
+            return
+        with self._hold_clock():
+            yield
+
+    @contextmanager
+    def _hold_clock(self) -> Iterator[None]:
+        """Pause the wall clock until the last overlapping holder returns."""
         clock = self.clock
         assert isinstance(clock, WallClock)
         with self._clock_lock:
             epoch = self._clock_epoch
-            if not self._model_calls:
+            if not self._clock_holds:
                 clock.pause()
-            self._model_calls += 1
+            self._clock_holds += 1
         try:
             yield
         finally:
             with self._clock_lock:
                 if epoch == self._clock_epoch:
-                    self._model_calls -= 1
-                    if not self._model_calls:
+                    self._clock_holds -= 1
+                    if not self._clock_holds:
                         clock.resume()
 
     def reset(self, seed: int) -> GameState:
         with self._clock_lock:
             self._clock_epoch += 1
-            self._model_calls = 0
+            self._clock_holds = 0
             self._env.reset(seed=seed)
         return self.state()
 
@@ -242,13 +319,25 @@ class TftEnvironment:
         env = self._env
         if env.match is None or self.done:
             return []
-        actions = [
-            (index, self._mechanic_label(index, label))
-            for index, label in env.legal_actions()
-        ]
+        with self._simulator_time():
+            actions = [
+                (index, self._mechanic_label(index, label))
+                for index, label in env.legal_actions()
+            ]
         if self._auto_place_choice() is not None:
             actions.append((self._auto_place_index, "AUTO_PLACE"))
         return actions
+
+    def action_label(self, index: int) -> str:
+        """The label ``legal_actions`` gives ``index`` now, without listing every action."""
+        if index == self._auto_place_index:
+            return "AUTO_PLACE"
+        label = self._env.describe_action(index)
+        try:
+            return self._mechanic_label(index, label)
+        except (IndexError, KeyError, AttributeError):
+            # Only an index that isn't legal now lacks the state these read.
+            return label
 
     def _mechanic_label(self, index: int, label: str) -> str:
         env = self._env
@@ -342,7 +431,7 @@ class TftEnvironment:
             raise ValueError("a batch needs at least one action")
         if self.done:
             raise RuntimeError("the TFT game is over")
-        with self._clock_lock:
+        with self._clock_lock, self._simulator_time():
             applied = 0
             for raw, group in groupby(
                 indices, key=lambda index: 0 <= index < self._auto_place_index
@@ -387,7 +476,7 @@ class TftEnvironment:
     def _restore_pause(self) -> None:
         # TFTEnv starts a new planning clock when a phase ends.
         if (
-            self._model_calls
+            self._clock_holds
             and isinstance(self.clock, WallClock)
             and not self.clock.paused
         ):
