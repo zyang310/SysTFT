@@ -597,7 +597,8 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Choice:** freeze `prompts/` and the shared `[agents]` settings as they are on `main` at `7267ff1`. The local tag `prompts-frozen-v1` marks that commit, and the frozen `prompts_sha` is `37e47a24c1a140e0ecd9b20d950a77a33a5b9ae2f649295659eeecfc6489db7e`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
 - **Why:** the re-check on the resynced engine (log, 2026-11-28) kept arm A's lead over arm S: A - S -3.25 (95% CI -4.40 to -2.10) on 20 check seeds, against -2.90 before the resync, with no fallbacks or failed games.
 - **Not frozen by this:** harness fixes outside `prompts/` and `configs/`. Two land after the re-check and change arm A's conditions, so held-out arm A games should run with both: the wall clock no longer counts the simulator's compute time (`env/engine-time-off-clock`), and arm S counts rounds as planning phases (`eval/scripted-seat-events`).
-- **Still open:** the arm S2 baseline, and whether arms B and C come back (D-47).
+- **Still open:** whether arms B and C come back (D-47). The arm S2 baseline is D-55.
+
 ### D-55 Arm S2: the opponents' greedy policy as a stronger scripted baseline
 **Status:** decided by the user, 2026-11-28 (recorded by Dev 1)
 

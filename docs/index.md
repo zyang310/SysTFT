@@ -69,6 +69,8 @@ The planning phase lasts 30 seconds, the long-standing community figure; no Set 
 
 Arm S puts tft_rl's scripted `STANDARD` strategy in the agent seat. It plays through the same adapter and the same trace format as the agent arms: one action event per action, a label for each, and the boards each round, so the same tools read every arm. Rounds are counted as planning phases for every arm.
 
+Arm S2 is a stronger scripted baseline: tft_rl's `greedy_action_policy`, the action-space form of the policy the seven opponents use, with the same `STANDARD` economy plan. Arm S's own policy places 7.7 to 7.9 on average with every economy preset; S2 places 4.6 on the check seeds, which makes it the baseline worth beating.
+
 ### Several agent seats
 
 `systft/env/multi.py` puts up to eight agent seats in one game. Every agent seat's planning phase opens at the same time, each on its own clock, and the round's fights run once the last agent seat has ended planning. Seats think in parallel but act one batch at a time on the shared game. Shops are still rolled in seat order, and the carousel is still drafted one seat at a time in HP order. With a single agent seat, a lobby plays exactly the same game as the single-seat adapter. Scripted two-seat and eight-seat games ran to a placement for every seat. Live multi-seat games weren't run: a full lobby costs about eight times the tokens of a one-seat game.
