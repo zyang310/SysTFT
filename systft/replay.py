@@ -15,12 +15,15 @@ provider names, run ids and hashes from the game's own result replaced by
 ``[redacted]``, and the finished text is checked for them again.
 
 **What blinding can't hide.** Which sections a game records depends on its
-agents: Jev as executor (arms A and C) records action labels and start
-boards, Sol as executor (arm B) records neither, and the scripted seat (arm S)
-records no boards, plans or labels. ``export`` refuses a batch whose games
-record different sections, because that alone would reveal the arm, unless
-``allow_uneven`` is set. Playing style can still differ by arm; that is what
-the ratings measure.
+agents: Jev as executor (arms A and C) and the scripted seat (arm S, since
+``run_scripted`` records boards and labels) record action labels and start
+boards, while Sol as executor (arm B) records neither, and only agent arms
+have a planner's plans. ``export`` refuses a batch whose games record
+different sections, because that alone would reveal the arm, unless
+``allow_uneven`` is set; ``include_plans=False`` drops plans from every game,
+so arm S can be blinded next to an agent arm. Augment and carousel picks are
+shown the same way whether a planner or the seat's own action made them.
+Playing style can still differ by arm; that is what the ratings measure.
 
 **IDs and the key.** ``assign_ids`` gives each folder a random 8-hex ID from
 a seeded RNG, in shuffled order, so the same folders and seed always give the
@@ -61,6 +64,8 @@ _RESULT_SECRETS = (
     "ended_at",
 )
 SECTIONS = ("start_boards", "end_boards", "action_labels", "plans", "picks")
+# A scripted seat picks with an action; an agent arm's planner with a pick event.
+_PICK_ACTION = re.compile(r"^Pick (augment|carousel) ")
 
 
 @dataclass
@@ -104,19 +109,23 @@ def leaks(text: str, secrets: Iterable[str] = ()) -> list[str]:
     return found
 
 
-def render_game(folder: str | Path, replay_id: str) -> Replay:
+def render_game(
+    folder: str | Path, replay_id: str, *, include_plans: bool = True
+) -> Replay:
     """The blinded replay text for one game folder."""
     folder = Path(folder)
     secrets = secrets_of(folder)
     result = _read_json(folder / RESULT_FILE)
-    rounds, sections = _rounds(folder, secrets)
+    rounds, sections = _rounds(folder, secrets, include_plans=include_plans)
 
     lines = [f"Replay {replay_id}", ""]
     placement = result.get("placement")
     lines.append(
         "Final placement: "
         + (f"{placement} of 8" if placement else "not reached")
-        + f" · Rounds played: {result.get('rounds_played', len(rounds))}"
+        # Counted from the replay: result.json's rounds_played counts match
+        # rounds for arm S but planning phases for agent arms.
+        + f" · Rounds played: {len(rounds)}"
     )
     for round_id in sorted(rounds, key=_round_key):
         lines += ["", f"== Round {round_id} ==", *_render_round(rounds[round_id])]
@@ -159,14 +168,21 @@ def read_key(path: str | Path) -> dict[str, str]:
 
 
 def export(
-    key: Mapping[str, str], out_dir: str | Path, *, allow_uneven: bool = False
+    key: Mapping[str, str],
+    out_dir: str | Path,
+    *,
+    allow_uneven: bool = False,
+    include_plans: bool = True,
 ) -> list[Path]:
     """Write ``<out_dir>/<id>.txt`` for every ID in ``key``.
 
     Raises if the games record different sections (which would reveal the
     arm), unless ``allow_uneven``. Nothing is written if a check fails.
     """
-    replays = {rid: render_game(folder, rid) for rid, folder in sorted(key.items())}
+    replays = {
+        rid: render_game(folder, rid, include_plans=include_plans)
+        for rid, folder in sorted(key.items())
+    }
     kinds = {replay.sections for replay in replays.values()}
     if len(kinds) > 1 and not allow_uneven:
         detail = "; ".join(
@@ -190,7 +206,9 @@ def export(
 # -- reading a game ---------------------------------------------------------
 
 
-def _rounds(folder: Path, secrets: list[str]) -> tuple[dict[str, _Round], set[str]]:
+def _rounds(
+    folder: Path, secrets: list[str], *, include_plans: bool = True
+) -> tuple[dict[str, _Round], set[str]]:
     rounds: dict[str, _Round] = {}
     sections: set[str] = set()
     pending: tuple[int, str] | None = None  # the decision awaiting its action
@@ -218,21 +236,30 @@ def _rounds(folder: Path, secrets: list[str]) -> tuple[dict[str, _Round], set[st
                 sections.add("action_labels")
             else:
                 label = "an action with no label recorded"
+            if applied and (pick := _PICK_ACTION.match(label)):
+                at(round_id).picks.append(_pick_line(pick.group(1)))
+                sections.add("picks")
+                pending = None
+                continue
             at(round_id).actions.append(
                 redact(label, secrets) + ("" if applied else " (not applied)")
             )
             pending = None
         elif kind == "pick":
             what = payload.get("offer_kind") or payload.get("kind") or "offer"
-            at(round_id).picks.append(f"Planner made the {what} pick")
+            at(round_id).picks.append(_pick_line(what))
             sections.add("picks")
-        elif kind == "plan" and payload.get("status") == "written":
+        elif include_plans and kind == "plan" and payload.get("status") == "written":
             shown = payload.get("recorded_round") or round_id
             at(shown).plans.append(_plan_view(payload, secrets))
             sections.add("plans")
     for round_id, line in _round_log(folder / LEDGER_FILE).items():
         at(round_id).log_line = redact(line, secrets)
     return rounds, sections
+
+
+def _pick_line(kind: str) -> str:
+    return f"The {kind} pick was made"
 
 
 def _plan_view(payload: dict, secrets: list[str]) -> dict:
