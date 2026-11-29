@@ -89,3 +89,9 @@ Status: **handled** (Dev 2 adapted; Dev 1 only needs to know), **ask** (needs a 
 
 - `evaluate_scripted_parallel(..., buy_synergy=True, match_items=True, corner_carry=True, sell_bench=True)` on seeds 1000 to 1003 failed with `ValueError: native artifact occurrence inventory is not a bijection`. With the flags off, the same seeds play to the end.
 - Not used by any arm, so nothing is blocked. Worth knowing if item 10 leads to a stronger baseline.
+
+### 12. Two hooks in tft_rl's copied code (info)
+
+- `rl/env.py`: `TFTEnv.before_combat`, an optional callback run just before the combat phase. The adapter uses it to start a stage's plan request as the previous fight begins (D-67).
+- `rl/opponents.py`: `GreedyPolicy._field_board()`, a method wrapping the old `_fill_board` call, so `scripts/evaluate_meta_comps.py` can field a lineup's units first (D-68). Default behaviour is unchanged.
+- Re-copying `rl/` from tft_rl would drop both; reapply them, or upstream them.

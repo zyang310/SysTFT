@@ -4,6 +4,179 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-29: Merged D-62 and D-63 into `main`; prompts frozen again (D-64)
+
+**Branch:** `main`.
+
+- Committed the augments in the view (D-62, `4964956`) and merged `feature/play-fixes` (D-63, `7cd1f00`). The only conflicts were the decision and log entries, kept in order.
+- Froze the prompts again (D-64): local tag `prompts-frozen-v3` on the commit that records it, `prompts_sha` `fd486bc6475eccf6e6cce44d59342ef516f0b9b3879b3979c2d76ab61a854c0d`. D-60 is superseded; its `v2` tag was never created.
+- Still to do before the held-out runs: the 20-seed check (arms A, S and S2) on these prompts, and telling Dev 1 (D-64).
+
+**Tests:** `pytest -m 'not slow'`: all pass. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+---
+
+## 2026-11-29: Phase 6, five more D-63 games, and a plan-wait follow-up
+
+**Branch:** `feature/play-fixes`. Not committed.
+
+**Runs:** arm A on the tuning seeds 1000 to 1004 (`runs/fixes/arm_a/100{0..4}`, 2 workers), before the follow-up below.
+
+| Seed | Place | Rounds | Wrong row | Sold | Bench mean | Rerolls with 8+ on bench | Late plans | Cost |
+|---|---|---|---|---|---|---|---|---|
+| 1000 | 4th | 30 | 0% | 19 | 4.2 | 0 of 43 | 0 of 16 | $0.26 |
+| 1001 | 2nd | 41 | 0% | 28 | 3.9 | 9 of 124 | 1 of 16 | $0.32 |
+| 1002 | 1st | 32 | 0% | 29 | 3.6 | 2 of 55 | 0 of 11 | $0.22 |
+| 1003 | 2nd | 37 | 0% | 29 | 3.8 | 11 of 132 | 2 of 17 | $0.33 |
+| 1004 | 1st | 39 | 0% | 30 | 5.3 | 3 of 83 | 4 of 19 | $0.37 |
+
+- Mean placement 2.0, every game top 4. With 148295 and 88888 from the previous entry: mean 2.6 over 7 games (1, 7, 4, 2, 1, 2, 1).
+- For context only, since the system differed: the Phase 6 tuning rounds on the same seeds placed 7.8 (`runs/tune1`), 8.0 (`tune2`), 6.2 (`tune3`) and 5.2 (`tune4`), before D-56 to D-59.
+- Every game had no game failure, no unit on the wrong row at round end, and a mean bench under 5.5.
+- 7 plans were still recorded 1 to 4 rounds late, on carousel and augment rounds. In 1003 at 5-4, the round's plan landed on time, then Jev flagged a replan; the wait counted the plan already in for 5-4 as the answer, and Jev played 5-5 to 5-7 in 3 s before the replan landed.
+
+**Follow-up:** `_PlanWait` now records the ledger's plan count with each request and counts only plans written since (D-63, bug #12). Test added. These five games ran before it.
+
+**Tests:** `pytest -m 'not slow'`: all pass. `ruff check`: clean.
+
+---
+
+## 2026-11-28: Phase 6, fixes from seeds 148295 and 88888 (D-63)
+
+**Branch:** `feature/play-fixes` (worktree `.claude/worktrees/play-fixes`), from `main` `5350765`. Not committed.
+
+**Done:** D-63. The plan wait waits for a plan based on the round that asked and carries into later rounds; open board slots are filled and misplaced units moved without a model call; sell and full-bench notes plus an `executor.md` sell rule; each replan_if condition flagged at most once a stage, and `planner.md` asks for conditions the executor can check now. Bugs #9 to #13 in `BUGS.md`; #14 is new.
+
+**Runs** (arm A, 2 workers). Before: `runs/play/a/arm_a/{148295,88888}` on `main`. After: `runs/fixes/arm_a/{148295,88888}`.
+
+| | 148295 before | 148295 after | 88888 before | 88888 after |
+|---|---|---|---|---|
+| Placement | 8th | **1st** | 4th | 7th |
+| Rounds | 25 | 36 | 31 | 26 |
+| Fielded units on the wrong row | 40% | 0% | 26% | 0% |
+| Units sold | 1 | 27 | 5 | 23 |
+| Bench, mean units | 7.6 | 4.6 | 7.5 | 2.5 |
+| Rerolls with 8 or 9 on the bench | 56 of 78 | 17 of 111 | 17 of 30 | 0 of 56 |
+| Plans recorded a round or more late | 2 of 12 | 0 of 14 | 6 of 16 | 3 of 13 |
+| Replan flags / triggers skipped | 21 / 17 | 4 / 2 | 35 / 29 | 10 / 6 |
+| Forced steps (AUTO_PLACE, Select + Move) | none | 14, 3 + 3 | none | 9, 3 + 3 |
+| Cost | $0.27 | $0.28 | $0.29 | $0.26 |
+
+- Every problem D-63 targets moved the right way in both games.
+- 88888 after placed worse, and the loss isn't one D-63 targets: the games diverge under the wall clock, and in this one Sol held level 6 and a 50g roll floor through stage 3 while HP fell from 66 to 35, then rolled down at 4-1 with 26 HP. Its replan_if ("HP below 50 in stage 4 or later") didn't fire in stage 3. It also fielded duplicate 2-stars (bug #14).
+- Two games per side can't show whether placements improved; they show the fixes work as built.
+- The `prompts/` edits change `prompts_sha`, which D-60 froze. Merging needs the freeze redone (D-63's last point).
+
+**Tests:** `pytest -m 'not slow'`: all pass, 7 new. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+---
+
+## 2026-11-28: Augments in the game view (D-62)
+
+**Branch:** `main`.
+
+**Done:** both planners record an `offer` event before each pick, and `summarize` accepts it. `scripts/view_game.py` names Sol's picks from it, and arm S picks from their decision labels, and the page has an **Augments** card. The `board` and `offer` kinds are listed in `systft/tracing.py`'s docstring.
+
+**Checked:** an arm S game (seed 3, scratch folder) shows Latent Forge (2-1), Backup Dancers (3-2) and Final Ascension (4-2). Not yet seen on an agent game, which needs an arm A run.
+
+**Tests:** `pytest -m 'not slow'`: 231 passed. `ruff check`: clean.
+
+---
+
+## 2026-11-28: Merged the live view into `main` (D-61)
+
+**Branch:** `main`. Merged `feature/live-view`.
+
+- The live view's decision is D-61; its references in `scripts/view_game.py` and `systft/agents.py` were renumbered. D-56 on `main` is the plan hold.
+- `systft/agents.py`: both executors keep D-56's `_start_round()` and plan wait, and call `snapshot()` right after `_start_round()`. `snapshot()` writes the round's `start` board, so the separate start emit in `DecisionExecutor._step` was dropped.
+- Step snapshots only write to the trace, so the D-60 freeze (`prompts/`, `[agents]`) is unchanged.
+
+---
+
+## 2026-11-28: Phase 6, live view of a game (D-61)
+
+**Branch:** `feature/live-view`, from `main` at `7267ff1`.
+
+**Done:**
+- Step snapshots from both executors.
+- `scripts/view_game.py`: `game_data()` for a game still being played, a **Now** phase, a `live_server()` on 127.0.0.1 with `/data?v=`, and a page that polls, follows the newest round and shows a live badge.
+- `systft play ... --watch` and `systft view ... --live [--port]`. README and D-61.
+
+**Checked:** an arm S game (seed 149905, played into a scratch folder) was watched through the live server in headless Chrome. The page went from "Waiting for the first round's board" to following round 3-1 with units on real engine hexes, then to "finished · placement 7". `play s 7 --watch` played to the end and wrote `view.html`. Not checked yet: an arm A game under `--watch`, where the Now board should change within a round (about $0.15).
+
+**Tests:** `pytest` (including slow): all passed after Step 1. `pytest -m 'not slow'`: 177 passed after Step 4. `ruff check`: clean.
+
+**Merged `main` (`1d56b42`):** `scripts/run.py` takes `main`'s version. Dev 1's `run_scripted` already records arm S boards and action labels, so this branch's `play_scripted` snapshots were dropped. The live-view decision was D-56 there; it is D-61 on `main`, after D-56 to D-60.
+
+---
+
+## 2026-11-28: Merged Dev 1's `main`; prompts frozen again (D-60)
+
+**Branch:** `main`. Merged `origin/main` (`1d56b42`, Dev 1's scripted seat, multi-seat lobby, replay export, arm S2 and the D-54 freeze) into the local `main` that had D-55 to D-58.
+
+- **Renumbered:** the local D-55 to D-58 are now D-56 to D-59, because Dev 1's D-54 and D-55 were already on `origin/main`. Every reference in code, configs, `prompts/strategy_primer.md`, `BUGS.md` and the docs was renumbered with them. Lines that came from `origin/main` keep D-55 for arm S2.
+- **Freeze:** D-54 froze the prompts before D-56 to D-59. The user chose the improved prompts as the frozen version: D-60, `prompts_sha` `6d17937b…`. The arm A re-check behind D-54 used the old prompts, so the 20-seed check should be re-run before the held-out runs.
+
+---
+
+## 2026-11-28: Phase 6, executor rules and cheaper calls (D-59)
+
+**Branch:** `feature/agent-improvement` (worktree `.claude/worktrees/hold-for-plan`).
+
+**Done:** D-59: spending and item rules for Jev (notes and `executor.md`), an inferred item holder, arm B's executor on the D-56 plan wait, Jev's sheet cut to what's in play, one-option second calls skipped, plan notes capped at 40 words. A 4-call live test showed the ledger breakpoint doesn't change billing, so it stays.
+
+**Runs** (arm A, seeds 1013 and 149905, 2 workers each). `runs/before`: D-56 to D-58. `runs/after`: plus D-59.
+
+| | 1013 before | 1013 after | 149905 before | 149905 after |
+|---|---|---|---|---|
+| Placement | 6th | 2nd | 6th | failed at 6-2 (top 3 by then) |
+| Rounds | 26 | 39 | 27 | 33 |
+| Mean / max gold, stages 3 to 5 | 60 / 89 | 41 / 81 | 48 / 63 | 33 / 68 |
+| Components in bag, mean | 6.2 | 1.7 | 2.4 | 0.6 |
+| Gold held at HP below 30 | 43 to 78 | none | 18 to 61 | none |
+| Jev tokens per call | 13.9K | 7.3K | 11.8K | 6.3K |
+| Sol note words, median | 116 | 38 | 90 | 38 |
+| Sol cache misses | 1 | 0 | 0 | 0 |
+| Cost per round | $0.0113 | $0.0098 | $0.0131 | $0.0079 |
+| Cost per game | $0.30 | $0.38 | $0.35 | $0.26 |
+
+- The before runs (same prompts as `runs/primer`) placed 6th and 6th, where `runs/primer` placed 3rd and 2nd. Two-seed placements are noise; the per-round measures are the signal.
+- Jev now spends: no game held gold at low HP, and components no longer sit in the bag. It used Item Removers to move items (on a benched unit, which the END note's board-only count doesn't see).
+- Cost per round fell 13 to 40%. Cost per game can still rise when games last longer.
+- No one-option skips happened: no step had more than 255 legal actions.
+- **Engine failure (needs Dev 1):** seed 149905 crashed at 6-2 with `ValueError: native artifact occurrence inventory is not a bijection` (`engine/native_artifact_ownership.py:238`). In 6-1 Jev used an Item Remover on benched Rengar** and moved its items, and in 6-2 it bought another Rengar before END_PLANNING. Removers went unused before D-59, which may be why this path never ran. It's an engine bug (`engine/` must match tft_rl), and Phase 6 needs no failed games before the freeze.
+
+**Tests:** `pytest -m 'not slow'`: 191 passed. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+---
+
+## 2026-11-28: Phase 6, plan hold, strategy primer and pick cache (D-56, D-57, D-58)
+
+**Branch:** `feature/agent-improvement` (worktree `.claude/worktrees/hold-for-plan`, from `main` at `7267ff1`), kept apart from the live-view work in the main checkout.
+
+**Done:**
+- D-56: trigger rounds hold Jev's END_PLANNING until Sol's plan lands; `hold_for_plan = true` in arms A, B and C.
+- D-57: "Gold and HP rules", "Strategy primer" (from `prompts/strategy_primer.md`) and "Utility items" in Sol's sheet; `planner.md` points at them.
+- D-58: one fixed pick schema, so picks share the prompt cache.
+
+**Runs** (arm A, seeds 1013 and 149905, 2 workers; `runs/hold` used the old prompts, `runs/primer` the new ones, both before D-58):
+
+| Seed | Before (check) | 10 s hold (D-51) | Plan hold (D-56) | Plan hold + primer (D-57) |
+|---|---|---|---|---|
+| 1013 | 8th, 6/6 plans late, $0.15 | 8th, 8/10 late, $0.22 | 5th, 5/16 late, $0.40 | 3rd, 3/15 late, $0.44 |
+| 149905 | 8th, 4/4 late, $0.11 | 8th, 7/7 late, $0.19 | 5th, 2/14 late, $0.35 | 2nd, 5/17 late, $0.38 |
+
+- Every game's first plan now lands in its own round. Skipped triggers rose (up to 28) because Jev repeats a replan while Sol already works on one; the runner ignores those, so they cost nothing.
+- Cost per game roughly doubled: games last longer (29 to 37 rounds) and Sol is called 21 to 24 times instead of about 11.
+- With the primer, Sol switched carries and wrote more HP triggers, but mostly set a 50g roll floor, and Jev still averaged 70g in stages 3 to 5 on seed 1013. The hoarding is in the executor rules.
+- Two seeds can't show whether placement improves.
+
+**Tests:** `pytest -m 'not slow'`: 183 passed. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+**Next:** executor rules for spending and equipping; a trimmed Jev sheet (cost); check D-58's cache misses and pick fallbacks on the next dev run.
+
+---
+
 ## 2026-11-28: Baseline candidates and arm S2 (Dev 1)
 
 **Branch:** `eval/arm-s2`. No model calls. Every game played the agent seat through the adapter's scripted-seat mode under `sim`.

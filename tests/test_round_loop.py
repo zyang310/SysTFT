@@ -341,7 +341,7 @@ class _RecordingExecutor:
 
 
 def test_hold_for_plan_keeps_round_open_until_its_plan_lands():
-    """D-63: Jev's END_PLANNING waits for a plan aimed at this round."""
+    """D-72: Jev's END_PLANNING waits for a plan aimed at this round."""
     trace = _Trace()
     executor = _RecordingExecutor()
     run_game(
@@ -387,6 +387,116 @@ def test_hold_for_plan_gives_up_near_the_deadline():
     assert len(executor.seen["1-1"]) == 1
     holds = [(e.round, e.payload["plan_arrived"]) for e in trace.events if e.kind == "hold"]
     assert holds == [("1-1", False), ("2-1", True)]
+
+
+def test_hold_plays_a_batch_before_its_end_planning_waits():
+    """Arm B batches: actions before END_PLANNING go first, then END waits."""
+    trace = _Trace()
+    env = MockEnvironment()
+
+    class Planner(ScriptedPlanner):
+        def plan(self, state, ledger_text):
+            if state["round"] == "2-2":
+                sleep(0.2)
+            return _plan(state["round"])
+
+    class Executor(_RecordingExecutor):
+        def step(self, state, legal, ledger_text):
+            super().step(state, legal, ledger_text)
+            if state["round"] == "2-2" and len(self.seen["2-2"]) == 1:
+                return StepDecision([3, 0], "Lost the carry.")  # Buy, END_PLANNING
+            return StepDecision([0])
+
+    executor = Executor()
+    run_game(env, Planner(_plan(), 1), executor, Ledger(), trace, 5, hold_for_plan=True)
+    actions = [e.payload for e in trace.events if e.kind == "action" and e.round == "2-2"]
+    assert actions[0]["indices"] == [3]
+    holds = [(e.round, e.payload["plan_arrived"]) for e in trace.events if e.kind == "hold"]
+    assert ("2-2", True) in holds
+    assert len(executor.seen["2-2"]) == 3
+
+
+def test_a_replan_with_end_planning_waits_for_the_replan():
+    """The runner asks Sol before acting, so the same END waits for the answer."""
+    trace = _Trace()
+
+    class Planner(ScriptedPlanner):
+        def plan(self, state, ledger_text):
+            if state["round"] == "2-2":
+                sleep(0.2)
+                return _plan("2-2", notes="Answer to the replan.")
+            return _plan(state["round"])
+
+    class Executor(_RecordingExecutor):
+        def step(self, state, legal, ledger_text):
+            super().step(state, legal, ledger_text)
+            if state["round"] == "2-2" and len(self.seen["2-2"]) == 1:
+                return StepDecision([0], "Lost the carry.")
+            return StepDecision([0])
+
+    executor = Executor()
+    run_game(
+        MockEnvironment(), Planner(_plan(), 1), executor, Ledger(), trace, 5,
+        hold_for_plan=True,
+    )
+    assert len(executor.seen["2-2"]) == 2
+    assert "Answer to the replan." in executor.seen["2-2"][1]
+
+
+def test_an_older_plan_landing_ends_the_hold_then_the_newer_one_is_awaited():
+    """1-1's plan runs past its round while 2-1's request waits behind it. In
+    2-1 the old plan lands first and Jev re-decides with it; the next END then
+    waits for the plan aimed at 2-1."""
+    env = MockEnvironment()
+    trace = _Trace()
+    release_opening = Event()
+
+    class Planner(ScriptedPlanner):
+        def plan(self, state, ledger_text):
+            if state["round"] == "1-1":
+                assert release_opening.wait(5)
+                return _plan("1-1", notes="Old plan.")
+            sleep(0.1)
+            return _plan(state["round"], notes=f"Plan for {state['round']}.")
+
+    executor = _RecordingExecutor()
+    # 1-1's hold gives up at the deadline margin; the old plan lands in 2-1.
+    timers = [
+        Timer(0.1, env.advance, [30.0 - HOLD_MARGIN_S + 0.5]),
+        Timer(0.5, release_opening.set),
+    ]
+    for timer in timers:
+        timer.start()
+    try:
+        run_game(env, Planner(_plan(), 1), executor, Ledger(), trace, 5, hold_for_plan=True)
+    finally:
+        release_opening.set()
+        for timer in timers:
+            timer.cancel()
+    holds = [(e.round, e.payload["plan_arrived"]) for e in trace.events if e.kind == "hold"]
+    assert holds[:3] == [("1-1", False), ("2-1", True), ("2-1", True)]
+    assert "Old plan." in executor.seen["2-1"][1]
+    assert "Plan for 2-1." in executor.seen["2-1"][2]
+
+
+def test_a_failed_plan_request_ends_the_hold():
+    trace = _Trace()
+
+    class Planner(ScriptedPlanner):
+        def plan(self, state, ledger_text):
+            if state["round"] == "1-1":
+                sleep(0.1)
+                raise ValueError("bad plan")
+            return _plan(state["round"])
+
+    executor = _RecordingExecutor()
+    run_game(
+        MockEnvironment(), Planner(_plan(), 1), executor, Ledger(), trace, 5,
+        hold_for_plan=True,
+    )
+    assert len(executor.seen["1-1"]) == 1  # END went through once the call failed
+    first = next(e for e in trace.events if e.kind == "hold")
+    assert (first.round, first.payload["plan_arrived"]) == ("1-1", False)
 
 
 def test_rounds_are_not_held_by_default():

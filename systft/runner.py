@@ -11,9 +11,9 @@ from systft.agents import (
     Executor,
     Planner,
     StepDecision,
+    _end_index,
     _round_key,
     board_snapshot,
-    end_planning,
 )
 from systft.env.base import ActResult, Environment, GameState, Offer
 from systft.ledger import Ledger, Plan
@@ -25,7 +25,7 @@ MAX_SCRIPTED_ACTIONS = 5000
 _POLL_SECONDS = 0.02
 _REPLAN_REPEAT_ROUNDS = 3
 # A held round ends this many seconds before its deadline, leaving the
-# executor time to act on a plan that lands at the last moment (D-63).
+# executor time to act on a plan that lands at the last moment (D-72).
 HOLD_MARGIN_S = 3.0
 
 
@@ -56,7 +56,7 @@ def run_game(
     """Reset the environment, play its planning phases, and return a placement.
 
     With ``hold_for_plan``, an END_PLANNING waits while a plan aimed at this
-    round or an earlier one is still being written (D-63).
+    round or an earlier one is still being written (D-72).
     """
     game = _Game(
         env,
@@ -382,12 +382,19 @@ class _Game:
                     {"status": "empty", "indices": [], "applied": 0, "dropped": []},
                 )
                 continue
+            end = _end_index(legal)
             if (
                 self.hold_for_plan
-                and decision.actions == [end_planning(legal)]
-                and self.hold_until_plan()
+                and end in decision.actions
+                and self.awaiting_plan(self.env.state())
             ):
-                continue  # ask again with the new plan
+                before = decision.actions[: decision.actions.index(end)]
+                if before:
+                    # A batch (arm B): play its other actions now; END comes
+                    # back on a later step and waits then.
+                    decision = StepDecision(before, decision.replan)
+                elif self.hold_until_plan():
+                    continue  # ask again with the new plan
 
             result = self.env.act(decision.actions)
             self.emit(
@@ -595,7 +602,7 @@ class _Game:
             )
 
     def awaiting_plan(self, state: GameState) -> bool:
-        """A plan is being written for this round or an earlier one (D-63).
+        """A plan is being written for this round or an earlier one (D-72).
 
         Requests aimed at a later round, such as a stage plan started during
         the previous fight, do not hold the current round.
@@ -607,7 +614,7 @@ class _Game:
         return any(r is not None and _round_key(r.target_round) <= now for r in requests)
 
     def hold_until_plan(self) -> bool:
-        """Hold END_PLANNING while a plan for this round is on its way (D-63).
+        """Hold END_PLANNING while a plan for this round is on its way (D-72).
 
         True when a plan was written during the hold. The hold stops
         HOLD_MARGIN_S before the deadline, or when the request fails.

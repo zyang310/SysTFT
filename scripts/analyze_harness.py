@@ -23,7 +23,7 @@ def placement_counts(events: list[dict]) -> tuple[int, int, int]:
     """Executor decisions, manual Select/Move decisions, and immediate reversals.
 
     A reversal is Move X to board, then AUTO_PLACE, then Select X, all in one
-    round (D-61, D-62).
+    round (D-70, D-71).
     """
     decisions = [
         (event["round"], event["payload"].get("label") or "")

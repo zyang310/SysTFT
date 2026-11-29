@@ -32,7 +32,7 @@ def test_seed_files_parse_and_are_disjoint():
     assert heldout == list(range(100000, 100050))
 
 
-@pytest.mark.parametrize(("config", "held"), [("arm_a.toml", False), ("arm_a_hold.toml", True)])
+@pytest.mark.parametrize(("config", "held"), [("arm_a.toml", True), ("arm_a_min10.toml", False)])
 def test_play_agents_passes_hold_for_plan_to_the_round_loop(
     config, held, tmp_path, monkeypatch
 ):
@@ -209,18 +209,18 @@ def test_report_counts_failures_pairs_by_seed_and_flags_unfrozen_prompts(tmp_pat
 def test_cli_resolves_arms_and_games_and_sets_old_games_aside(tmp_path, monkeypatch):
     from systft import cli
 
-    assert cli.config_for("a10") == REPO_ROOT / "configs" / "arm_a_min10.toml"
-    assert cli.config_for("ah") == REPO_ROOT / "configs" / "arm_a_hold.toml"
+    assert cli.config_for("a") == REPO_ROOT / "configs" / "arm_a.toml"
+    assert "a10" not in cli.ARMS  # D-56 replaced the 10 s hold (D-51)
     with pytest.raises(SystemExit, match="unknown arm"):
         cli.config_for("z")
     monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
-    game = tmp_path / "a10" / "arm_a" / "7"
+    game = tmp_path / "a" / "arm_a" / "7"
     game.mkdir(parents=True)
     (game / "trace.jsonl").write_text("")
-    assert cli.game_dir("a10", "7") == game
+    assert cli.game_dir("a", "7") == game
     assert cli.game_dir(str(game), None) == game
     with pytest.raises(SystemExit, match="no game"):
-        cli.game_dir("a", "7")
+        cli.game_dir("b", "7")
     assert cli.set_aside(game).name == "7.1" and not game.exists()
 
 
@@ -230,6 +230,13 @@ def test_cli_plays_a_scripted_game_end_to_end(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
     assert cli.main(["play", "s", "7"]) == 0
+    trace = (tmp_path / "s" / "arm_s" / "7" / "trace.jsonl").read_text()
+    phases = [
+        e["payload"]["phase"]
+        for e in map(json.loads, trace.splitlines())
+        if e["kind"] == "board"
+    ]
+    assert phases[:2] == ["start", "end"] and phases.count("start") > 10
     assert cli.main(["play", "s", "7", "--again"]) == 0
     assert cli.main(["list"]) == 0
     out = capsys.readouterr().out

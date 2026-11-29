@@ -78,13 +78,14 @@ One command plays games and reads them back. Run `uv sync --extra dev` once firs
 
 ```bash
 uv run systft play s 149905           # scripted baseline: free, about 1.5 minutes
-uv run systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
-uv run systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
-uv run systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
+uv run systft play a 149905           # Sol plans, Jev acts: about $0.40, 6 to 7 minutes
+uv run systft play a 149905,1013 --workers 2   # several seeds, 2 at a time
 
 uv run systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
 uv run systft show a 149905 --rounds 3-1 3-2
 uv run systft view a 149905 --open    # browser replay: the board on its hexes, bench, shop, lobby HP
+uv run systft play s 149905 --watch   # play and follow the game live in the browser
+uv run systft view a 149905 --live --open   # follow a game being played in another terminal
 uv run systft inspect a 149905        # timing, cost, model latency, how rounds ended
 uv run systft list                    # every game played, with placement and cost
 ```
@@ -92,9 +93,7 @@ uv run systft list                    # every game played, with placement and co
 | Arm | Config | What plays the seat |
 |---|---|---|
 | `s` | `configs/arm_s.toml` | the scripted STANDARD strategy, no model calls |
-| `a` | `configs/arm_a.toml` | Sol plans, Jev acts |
-| `a10` | `configs/arm_a_min10.toml` | arm A, with each planning phase held open at least 10 seconds |
-| `ah` | `configs/arm_a_hold.toml` | arm A, holding a round open only while its plan is being written (D-63) |
+| `a` | `configs/arm_a.toml` | Sol plans, Jev acts; a round waits while a plan aimed at it is being written (D-72) |
 | `b`, `c` | `configs/arm_b.toml`, `configs/arm_c.toml` | Sol in both roles; Jev in both roles |
 
 - **Seeds:** any number works, and the same seed gives the same shops and opponents. Pass several separated by commas, or a seed file such as `seeds/dev.txt`. Held-out seeds are refused for agent arms without `--final`.
@@ -106,7 +105,9 @@ uv run systft list                    # every game played, with placement and co
 
 Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER`, `scripts/view_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
 
-`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round and the board that fought, a card with each unit's items when you hover or tap it, and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games played before the scripted seat recorded boards can't be drawn.
+`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round, the board after Jev's latest step (Now) and the board that fought, a card with each unit's items when you hover or tap it, the augments taken so far (hover for the description), and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games played before the scripted seat recorded boards can't be drawn. Arm S records a board only at the start and end of each round, so it has no Now.
+
+**Live view.** `play --watch` serves the page on `127.0.0.1` while the game plays, and opens it in the browser. The page re-reads the trace every second, follows the newest round, and shows a badge with the round and the seconds left. Moving to another round stops following, and **Jump to live** resumes it. When the game ends, the badge shows the placement, and `view.html` is written for the replay. Only the first seed is watched. To watch from a second terminal, use `view ARM SEED --live`; it waits for the game's folder if the game hasn't started yet. A seed that already has a finished game isn't played again without `--again`, so `--watch` says so and doesn't open the page.
 
 ## Round timer
 
@@ -233,7 +234,7 @@ SysTFT/
 ├── scripts/
 │   ├── run.py              # run an arm: config file plus seed list
 │   ├── show_game.py        # one game round by round
-│   ├── view_game.py        # one game as a browser replay (view.html)
+│   ├── view_game.py        # one game in the browser: a replay (view.html) or live
 │   ├── inspect_game.py     # one game's timing, cost and round endings
 │   ├── build_cheat_sheet.py
 │   └── analyze.py          # placement, tokens, time and effect size per arm
@@ -249,6 +250,7 @@ SysTFT/
 - **Arms are config, not code.** An arm file sets each role's model and prompt, which seats are agents, and the clock. A new arm is a new file.
 - **Every run is kept.** Each game writes `runs/<arm>/<seed>/` with `trace.jsonl`, `ledger.md` and `result.json`, failed games included. `runs/` is gitignored because traces get large, so `scripts/analyze.py` writes its summary tables into `docs/`, which is committed.
 - **Held-out seeds are fixed first.** `seeds/heldout.txt` is written before any prompt tuning and used only for final runs.
+- **Prompts are not frozen right now.** D-64 froze them as tagged `prompts-frozen-v3` (`prompts_sha` `fd486bc6…`), but the D-74 merge changed `prompts/`. Freeze again, recorded in `docs/dev2/decisions.md`, after the 20-seed check on the merged `main`. Every `result.json` records its `prompts_sha`, and `scripts/analyze.py --frozen-prompts-sha` flags games that don't match a freeze.
 
 ## Docs
 

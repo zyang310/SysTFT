@@ -4,8 +4,10 @@
     python scripts/build_cheat_sheet.py --check  # fail if prompts/ is stale
 
 Writes, deterministically:
-- prompts/cheat_sheet_sol.md   the planner's sheet, with augments by tier and
-                               the live-game meta snapshot (meta_comps.toml)
+- prompts/cheat_sheet_sol.md   the planner's sheet, with augments by tier,
+                               the gold and HP rules, the strategy primer
+                               (strategy_primer.md), the utility items and the
+                               live-game meta snapshot (meta_comps.toml)
 - prompts/cheat_sheet_jev.json the same facts minus augments, as JSON for Jev
 - prompts/plan_menus.toml      the menus DecisionPlanner chooses from
 
@@ -69,6 +71,93 @@ def engine_status() -> dict[str, str]:
     TftEnvironment(clock_mode="sim").reset(0)
     data = load_all(DATA)
     return {tid: trait_capability(data, tid).mode for tid in sorted(data.traits)}
+
+
+# Utility items the primer explains (D-57), by display name in
+# data/native_items183.json. What each does comes from its InstantUse there.
+UTILITY_ITEMS = (
+    "Item Remover",
+    "Golden Item Remover",
+    "Reforger",
+    "Champion Duplicator",
+    "Lesser Champion Duplicator",
+    "Tiny Champion Duplicator",
+)
+_UTILITY_EFFECTS = {
+    "remove_items": "returns every removable item on the unit to the bag, "
+    "so it can go on another unit",
+    "reforge_items": "swaps each item on the unit for a random item of the same "
+    "kind (component for component, completed for completed)",
+    "duplicate_champion": "adds a copy of that champion from the shared pool",
+}
+
+
+def gold_hp_rules() -> list[str]:
+    """The economy and damage rules behind the primer, from config.json (D-57)."""
+    c = load("config")
+    interest_every, cap = c["interest_per_gold"], c["interest_cap"]
+    breakpoints = ", ".join(str(interest_every * n) for n in range(1, cap + 1))
+    ramp = ", ".join(f"{r}: {g}" for r, g in c["income_ramp"].items())
+    streak = ", ".join(f"{n} in a row +{g}" for n, g in c["streak_bonus"])
+    damage = ", ".join(
+        f"stage {s}: {d}" for s, d in c["stage_base_damage"].items() if 2 <= int(s) <= 7
+    )
+    augments = ", ".join(f"{s}-{r}" for s, r in c["augments"]["rounds"])
+    rounds = c["round_structure"]
+    return [
+        "",
+        "## Gold and HP rules",
+        "",
+        f"- Base income: {c['base_income']} gold a round, except {ramp}.",
+        f"- Interest: +1 gold per {interest_every} held when planning ends, up to "
+        f"+{cap}, so the breakpoints are {breakpoints}. It's paid before the "
+        f"round's income, and gold above {interest_every * cap} earns nothing.",
+        f"- Streaks: {streak} gold. Win streaks and loss streaks pay the same. "
+        f"A PvP win also pays +{c['pvp_win_gold']}.",
+        f"- Losing a fight costs the stage's base damage plus "
+        f"{c['damage_per_surviving_unit']} per enemy unit still standing, at "
+        f"least {c['minimum_round_damage']}. Base damage: {damage}. Everyone "
+        f"starts at {c['starting_hp']} HP.",
+        f"- Rounds: stage 1 has {rounds['stage_one_rounds']}, later stages "
+        f"{rounds['rounds_per_stage']}. Augments are offered at {augments}; a "
+        "carousel is offered at x-4 from 2-4 on.",
+        f"- XP: +{c['passive_xp_per_round']} a round. Board slots equal your level; "
+        f"the bench holds {c['bench_size']}; a unit holds up to "
+        f"{c['max_items_per_unit']} items.",
+    ]
+
+
+def utility_section() -> list[str]:
+    """What the utility items do in this simulator (D-57)."""
+    native = load("native_items183")["items"]
+    by_name = {
+        i["display_name"]: i
+        for i in (native.values() if isinstance(native, dict) else native)
+    }
+    lines = ["", "## Utility items", ""]
+    for name in UTILITY_ITEMS:
+        if name not in by_name:
+            raise ValueError(f"utility item {name!r} is not in native_items183.json")
+        params = by_name[name]["params"]
+        effect = _UTILITY_EFFECTS[params["InstantUse"]]
+        if "ChampionCosts" in params:
+            costs = params["ChampionCosts"]
+            effect += (
+                " (any cost)"
+                if len(costs) == 5
+                else f" (costs {', '.join(map(str, costs))} only)"
+            )
+        reuse = " Reusable." if params.get("Reusable") else ""
+        lines.append(f"- {name}: equip it on a unit; it {effect}.{reuse}")
+    return lines
+
+
+def strategy_primer() -> list[str]:
+    """The hand-kept primer (prompts/strategy_primer.md) minus its header (D-57)."""
+    text = (PROMPTS / "strategy_primer.md").read_text(encoding="utf-8")
+    if text.startswith("<!--"):
+        text = text.split("-->", 1)[1]
+    return ["", "## Strategy primer", "", *text.strip().splitlines()]
 
 
 def facts() -> dict:
@@ -256,6 +345,9 @@ def sol_sheet(f: dict) -> str:
     lines.extend(f"- {k.replace('_', ' ')}: {v}" for k, v in f["economy"].items())
     lines += ["", "## Mechanics the agent can act on", ""]
     lines.extend(f"- {m}" for m in f["mechanics"])
+    lines += gold_hp_rules()
+    lines += strategy_primer()
+    lines += utility_section()
     lines += meta_section()
     lines += ["", "## Augments by tier", ""]
     for tier, names in augments_by_tier().items():

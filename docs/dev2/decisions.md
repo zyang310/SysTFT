@@ -592,7 +592,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Cost:** no model calls; about 10 bytes of trace per board unit.
 
 ### D-54 Prompts frozen for the held-out runs
-**Status:** decided by the user, 2026-11-28 (recorded by Dev 1)
+**Status:** decided by the user, 2026-11-28 (recorded by Dev 1). **Superseded by D-60**, which freezes the prompts again after D-56 to D-59.
 
 - **Choice:** freeze `prompts/` and the shared `[agents]` settings as they are on `main` at `7267ff1`. The local tag `prompts-frozen-v1` marks that commit, and the frozen `prompts_sha` is `37e47a24c1a140e0ecd9b20d950a77a33a5b9ae2f649295659eeecfc6489db7e`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
 - **Why:** the re-check on the resynced engine (log, 2026-11-28) kept arm A's lead over arm S: A - S -3.25 (95% CI -4.40 to -2.10) on 20 check seeds, against -2.90 before the resync, with no fallbacks or failed games.
@@ -608,25 +608,147 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Result on the 20 check seeds (sim):** S2 4.60 (95% CI 3.75 to 5.50), SD 2.04, top 4 in 9 games, one win, no 8th. **A - S2 = 0.00 (95% CI -1.35 to 1.35)**: arm A was better on 9 seeds, the same on 3, worse on 8. Arm A ties the stronger baseline; its lead over arm S is about arm S being weak.
 - **Cost:** `greedy_action_policy` hit the engine's `native artifact occurrence inventory is not a bijection` error (as in `dev1-differences.md` item 11) in 5 of 100 dev-seed games, all presets counted, and in none of the 20 check games. `scripts/run.py` records such a game as failed. Report S2's failure count beside its placement.
 
-### D-56 Structured directives for the next board and economy
+### D-56 Trigger rounds wait for Sol's plan; other rounds end when Jev is done
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** in the 20-seed check run, 129 of 143 plans arrived after the round they were asked for, and 101 triggers were skipped because Sol was still busy. Jev ends planning early (median executor round 3.4 s) while Sol takes 9.0 s median, 20.4 s p95 and 23.1 s at most (272 calls). The D-51 experiment held every round open 10 s: plans then lagged one round instead of 3 to 6, but 10 s is shorter than about half of Sol's calls.
+- **Choice (user):** hold only the rounds that ask Sol for a plan, and hold them until the plan lands instead of for a fixed time. `[agents] hold_for_plan = true` in arms A, B and C.
+  - A trigger round is one `TriggerSchedule.reasons()` names (stage start, augment, carousel), or one where Jev raises a replan.
+  - On such a round, Jev's END_PLANNING waits until the ledger holds a plan it didn't have when the wait began. Then Jev decides again with the new plan. The wait never runs past 1 s before the round timer, and lasts at most 30 s with no timer.
+  - A replan that comes with END_PLANNING returns an empty step first, because the runner asks Sol only after the step returns. A replan raised again while the round already waits doesn't restart the wait.
+  - Other rounds end when Jev chooses to, as before. `min_round_s` (D-51) stays for the experiment config but is off in the arm configs.
+- **Why:** the 30 s timer is the game's own, so nothing gets more time than a real player would, and the rule is the same in every arm. It holds about 12 to 15 rounds a game instead of every round.
+- **Limits:**
+  - `LlmExecutor` (arm B's executor) has no hold, as with D-51. Arm B is paused (D-47); add the same rule there before it runs.
+  - If a trigger is skipped because Sol is busy and the in-flight plan lands before Jev's first step, the round waits for a plan that isn't coming, up to the timer. Rare once plans land in their own round.
+  - A Sol call longer than about 29 s still misses its round.
+- **Dev 1 difference:** none in `runner.py`; the wait is inside `DecisionExecutor`.
+
+### D-57 A strategy primer and the gold and HP rules in Sol's sheet
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** Sol's sheet was all data (units, traits, items, odds) with no strategy, and left out rules in `data/config.json` that decide gold and HP. Observed play hoarded gold to the end, held components unused, and kept one carry all game (D-52 game, seed 149905).
+- **What:** three new sections in `prompts/cheat_sheet_sol.md`, all from `scripts/build_cheat_sheet.py`:
+  - **Gold and HP rules**, generated from `config.json`: income and its stage 1 ramp, interest breakpoints and when interest is paid, streak gold (win and loss pay the same, `engine/economy.py`), the PvP win bonus, player damage (stage base plus 1 per surviving enemy unit), round structure, augment and carousel rounds, passive XP, bench and item slots.
+  - **Strategy primer**, hand-kept in `prompts/strategy_primer.md` and copied in: gold (interest floors, rolldowns, a standard leveling curve, slow-rolling for reroll comps), HP triggers (below 50 in stage 4 roll down; below 30 all in), tempo and items (strongest early board, finish items early, a fielded item holder as the carry until the real carry is fielded), flexing by 3-2, and augment and carousel picks. It names no champion or item, and says it's rules of thumb, not simulator facts.
+  - **Utility items**, generated from `data/native_items183.json`: what Item Remover, Golden Item Remover, Reforger and the three Champion Duplicators do in this engine (their `InstantUse`, cost limits and reuse). The build fails if one is missing.
+  - `prompts/planner.md` points Sol at the two new sections and asks it to write them into the plan's fields.
+- **Why:** the numbers can't drift from the engine, and the judgement part is in one file that's easy to review and freezes with the prompts (D-21).
+- **Not changed:** Jev's sheet (`cheat_sheet_jev.json`), to keep its input size and latency as measured (D-15). Jev still doesn't know what an Item Remover does; that belongs with the executor-rule changes.
+- **Cost:** about 4,400 more characters (18.0K to 22.4K) in Sol's cached prefix, so little extra per call after the first.
+
+### D-58 One fixed schema for Sol's picks, so picks hit the prompt cache
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** the pick schema listed the offer's own indices (`"enum": sorted(choices)`). OpenAI caches the response schema ahead of the instructions, so an offer whose indices differed from earlier picks missed the cache and wrote the whole 7-10K-token prefix again at $2.50/M instead of reading it at $0.10/M. In four arm A games (`runs/hold`, `runs/primer` on seeds 1013 and 149905), 8 of the 11 cache misses were picks, mostly carousels, costing $0.04 to $0.08 a game, 15 to 25% of Sol's spend.
+- **Choice:** `PICK_SCHEMA` is the same for every pick: `{"index": integer}` with no enum. The message lists the choices and asks for an index. `pick()` already falls back to the first choice and logs a fallback on an index not in the offer.
+- **Why:** no change to what Sol sees about the offer, and the validity check was already in code.
+- **Cost:** Sol can now return an index outside the offer; that shows up as a pick fallback (Phase 6 tracks fallbacks). Check the fallback count and cache misses on the next dev run.
+
+### D-59 Executor rules for spending and items, and cheaper agent calls
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** with the primer (D-57), Jev still held 70g on average in stages 3 to 5 (seed 1013) and left components in the bag. Separately, Jev's sheet was 43 to 73% of every Jev request.
+- **Spending** (`prompts/executor.md` rule 5, `annotations()`):
+  - Spend gold above the plan's roll floor; before the first floor, roll only gold above 50; below 30 HP (`LOW_HP`, as in the primer), roll down whatever the floor says.
+  - A reroll's note says how much gold is above the floor, or that low HP overrides it. The END_PLANNING note lists gold above the floor, or unspent gold at low HP.
+- **Items** (rule 6, `item_holder()`, `_equip_note()`):
+  - The item holder is the carry if it's on the board, else the first target unit on the board, else the fielded unit with the most stars, then items. This stands in for a plan field, so the Plan contract shared with Dev 1 is unchanged.
+  - An Equip note says "on the carry" or "on the item holder", and "completes <item>" (and whether it's a priority) when the unit already holds the matching component. Utility items get what they do; a Duplicator notes a third copy. Other Equip options get no note: naming the holder on each of up to 144 options cost more than the cut sheet saved.
+  - The END_PLANNING note counts ways to equip a component on the board and names the item holder once.
+- **Arm B** (D-56's open point): `LlmExecutor` uses the same plan wait through `_PlanWait`. A batch keeps its actions before END_PLANNING; the END waits. The wait now looks for the END_PLANNING label itself, so a pending choice (which hides END) is never held.
+- **Cost:**
+  - `rules_in_play()`: Jev's sheet is cut to the champions on the board, bench, shop or in the plan, their traits, items held or planned (with recipes), and the shop odds for this level and the next. The Equip notes say when an equip completes an item, so the full recipe list isn't needed. A first version kept every item buildable from held components: 54 items at 4-2 in seed 1013.
+  - Two-stage steps (D-29) ask the replan questions with the category, and skip the second call when the category has one action.
+  - `planner.md`: notes at most 40 words. They ran 90 to 120.
+  - Tested and not changed: without the ledger breakpoint, the gateway still writes the whole new prompt to the cache (4 calls, 2026-11-28), so removing it saves nothing. A saving is possible by putting the append-only round log before the current plan in `Ledger.render()`, which is Dev 1's file.
+- **Not changed:** arm C's `DecisionPlanner` still gets the full sheet.
+
+### D-60 Prompts frozen again, after D-56 to D-59
+**Status:** decided by the user, 2026-11-28 (Phase 6). Replaces D-54's freeze. **Superseded by D-64**, which freezes the prompts again after D-63. The `prompts-frozen-v2` tag was never created.
+
+- **Choice:** the held-out runs use the improved agents: the plan hold (D-56), the strategy primer and Sol's sheet (D-57), the fixed pick schema (D-58) and the executor rules (D-59). Freeze `prompts/`, the shared `[agents]` settings and `configs/arm_*.toml` as they are on `main` at the commit that merges this decision. Tag it `prompts-frozen-v2`. The frozen `prompts_sha` is `6d17937b1f97aaa3b326950397a6b777ca22e76d45ba889fc51246b70425c61f`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
+- **Why:** D-56 to D-59 were built on dev seeds after D-54's freeze and change how arms A, B and C play. Freezing the earlier prompts would test a system we no longer mean to report.
+- **How this came about:** D-56 to D-59 were numbered D-55 to D-58 on a local branch while Dev 1 recorded D-54 and D-55 on `main`. They were renumbered when the branches were merged, along with every reference in code, configs, prompts and `BUGS.md`.
+- **Still to do before the held-out runs:** D-54's justification, the arm A re-check, used the old prompts. Re-run the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) with these prompts, and record the result here. Tell Dev 1, who recorded D-54.
+- **Not frozen by this:** harness fixes outside `prompts/` and `configs/`, as in D-54.
+
+### D-61 A live view of a game while it plays
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Why:** to watch a game as it happens instead of only after it ends (D-53 left room for this).
+- **Board after every step:** both executors (`DecisionExecutor`, `LlmExecutor`) call `_Agent.snapshot()` when a step begins. It writes a `start` snapshot on a round's first step and a `step` snapshot on later steps. It writes nothing when the board hasn't changed since the last snapshot. The page shows the latest `step` as **Now**.
+- **Arm S:** Dev 1's `run_scripted` (`systft/runner.py`, from `eval/scripted-seat-events`) records `start` and `end` snapshots for each round, so a free arm S game can test the live view. It has no `step` snapshots, so it has no **Now** board. This branch's own arm S change to `scripts/run.py` was dropped in the merge with `main`.
+- **Server:** `scripts/view_game.py` `live_server()` is a stdlib `ThreadingHTTPServer` bound to `127.0.0.1` only. `GET /` returns the page. `GET /data?v=V` returns 204 when nothing has changed, and otherwise the game data with a new version. The version is the trace's size plus whether `result.json` exists, and the data is cached by version. A half-written last trace line is left for the next read. A game without `result.json` has status `running`.
+- **Page:** it polls every second (every 5 seconds after an error). It follows the newest round until you move away, and **Jump to live** resumes. The badge shows the round and the seconds left, then the placement once the game ends. The final **Fought** board of an eliminated player is empty, because the engine clears it, and the page says so.
+- **CLI:** `systft play ARM SEED --watch` serves the first seed's folder and opens the browser. When the game ends, it waits 2.5 seconds for the page's last poll, then writes `view.html`. `systft view ARM SEED --live [--port N]` watches from another terminal, naming the folder as `play` will.
+- **Cost:** no model calls. Trace grows by about 1 KB per step that changes the board. Each poll costs one `stat`, plus a re-read of the trace when it has grown.
+- **Prompt freeze (D-60):** `prompts/` and `[agents]` are unchanged. Step snapshots only write to the trace, and what Jev and Sol are sent is the same.
+- **Dev 1 difference:** none; `systft/runner.py` and `systft/env/` are untouched.
+
+### D-62 The view names the augments taken
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Why:** the live view and replay didn't show which augments the seat held. Game state has no augment list, and the runner's `pick` event records only the applied action index.
+- **What:** both planners (`LlmPlanner`, `DecisionPlanner`) emit an `offer` event before each pick: the kind and every choice's index, name and description. `scripts/view_game.py` names the runner's `pick` from it, using the applied `choice`, so a defaulted pick is named correctly. Arm S's picks are named from the scripted seat's `Pick augment ...` decision labels. The page has an **Augments** card listing each augment taken so far, with the round it was taken in; hovering shows the description.
+- **Not changed:** game state and every model request are the same, so the D-60 freeze holds. Augments aren't added to `env.state()`, because Jev's payload sends the whole state. `summarize` ignores `offer`, so counts and costs don't change.
+- **Older games:** agent games played before this have no `offer` events. Their picks show as "augment pick" without a name, and the card stays empty. Arm S games with action labels are named.
+- **For Dev 1:** `systft/replay.py` could name Sol's picks from `offer` events the same way, if the blinded replays should show them.
+
+### D-63 Fixes from seeds 148295 and 88888: plan wait, board housekeeping, selling, fewer replan flags
+**Status:** decided by the user; built on `feature/play-fixes` 2026-11-28 and merged into `main` 2026-11-29 (`7cd1f00`, Phase 6). Numbered D-63 because D-62 was taken by the augments in the view. It changes `prompts/`, so the prompts are frozen again in D-64.
+
+- **Why:** two free arm A games on `main` (`runs/play/a/arm_a/148295`, 8th, and `.../88888`, 4th) showed six problems, logged as bugs #9 to #13 in `BUGS.md`:
+  - The plan wait (D-56) let Jev play three rounds on an old plan: the 5-4 replan in 88888 ("Cancel level nine; roll now") was recorded at 6-1, after Jev spent 52g on XP at 38 HP.
+  - Jev ended rounds at level 9 with 8 units fielded.
+  - AUTO_PLACE's swap path left tanks in the back and ranged units in front (40% and 26% of fielded units on the wrong row).
+  - Jev almost never sold, so the bench stayed full, and rerolled into shops it couldn't buy from (56 of 78 rerolls in 148295 were with 8 or 9 units on the bench).
+  - Jev flagged the same replan_if condition on every step (27 flags skipped as `planner_busy` in 88888), keeping Sol busy with plans that called the flag premature.
+- **Plan wait (`_PlanWait`):**
+  - A plan is due from the round it was asked for until a plan written since the request has a `based_on_round` of that round or later. The old test was "the plan count moved", so an older plan landing ended the wait. Counting only plans written since the request (added 2026-11-29) also keeps a replan flagged after the round's own plan landed from being answered by that plan.
+  - When an older plan lands during a hold, Sol was busy when the newer request came and the runner skipped it, so the executor asks again through the replan flag: "A plan was asked for at R while you were busy; plan for the current state."
+  - The wait carries into later rounds while the plan is due, so every round's END_PLANNING waits, not only the trigger round's.
+  - Per round, holds share one deadline (`MAX_HOLD_S` from the first hold, capped by the round timer). A due plan stops holding after `DUE_TTL_S = 60` s (Sol's timeout), so a failed or never-started request doesn't hold every later round.
+- **Housekeeping steps (`_Housekeeping`, both executors, no model call):**
+  - AUTO_PLACE is taken whenever the board has fewer units than the level and the bench has units, once per board size per round (in case nothing fits).
+  - Before a decision that ends the round, a misplaced unit is moved: melee (attack range 1, from `data/champions.json`) on rows 6 or 7, or ranged on rows 4 or 5 (the seat's own frame, `engine/hexgrid.py`). A melee and a ranged unit on the wrong rows swap hexes; a lone one moves to a free hex in its rows, nearest column first. It's a Select then a Move, at most 6 per round, only with 3 or more actions left. The trace marks these decisions `"forced": true`.
+  - Done in `systft/agents.py` rather than the adapter or `rl/opponents.py`, which are Dev 1's and tft_rl's.
+- **Selling and the bench (notes):** a bench unit that isn't a target or the carry, is a 1-star, and isn't one of a pair is "not in the plan: sell" (", the bench is full" when it is). With a full bench, the reroll note says a new shop can only merge copies and to sell first, and the END_PLANNING note lists the units to sell when the bench has at most one free slot.
+- **Replan flags:** `DecisionExecutor` asks each replan_if condition at most once a stage. After Jev flags it, the noul question for it is dropped until the next stage. Arm B's executor returns free text, so this doesn't apply to it.
+- **Prompts:**
+  - `executor.md`: rule 7 sells units the notes mark, or the plan's notes name, most of all with a full bench. The manual-move line now says the harness fixes rows.
+  - `planner.md`: replan_if conditions name facts the executor can check now, not future steps, and are flagged at most once a stage; notes name the units to sell.
+- **Freeze:** the prompt edits change `prompts_sha` from D-60's `6d17937b…` to `fd486bc6…`. D-64 freezes them. The code changes alone would count as harness fixes under D-60's last point, but they change how the agents play just as much.
+
+### D-64 Prompts frozen again, after D-63
+**Status:** decided by the user, 2026-11-29 (Phase 6). Replaces D-60's freeze.
+
+- **Choice:** the held-out runs use the agents with D-63's fixes. Freeze `prompts/`, the shared `[agents]` settings and `configs/arm_*.toml` as they are on `main` at the commit that records this decision. The local tag `prompts-frozen-v3` marks that commit. The frozen `prompts_sha` is `fd486bc6475eccf6e6cce44d59342ef516f0b9b3879b3979c2d76ab61a854c0d`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
+- **What changed since D-60:** only `prompts/executor.md` (the sell rule, and the harness moving units) and `prompts/planner.md` (checkable replan_if conditions, flagged once a stage; notes name the units to sell). `[agents]` and `configs/` are unchanged. The tag is `v3`, not `v2`, because D-60's `v2` was never created.
+- **Why:** D-63 fixed bugs that decided games (the plan wait, open board slots, unit rows, a full bench). On 7 dev games with the fixes, arm A placed 1, 7, 4, 2, 1, 2, 1 (log, 2026-11-28 and 2026-11-29). Freezing D-60's prompts would test a system we no longer mean to report.
+- **Still to do before the held-out runs** (carried over from D-60): re-run the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) with these prompts, and record the result here. Tell Dev 1, who recorded D-54. Rerunning a few dev seeds would also confirm D-63's plan-wait follow-up, which the five games on 1000 to 1004 predate.
+- **Not frozen by this:** harness fixes outside `prompts/` and `configs/`, as in D-54 and D-60. D-63's code changes are part of this system; later code changes that alter how the agents play should be recorded and judged the same way as a prompt change.
+- **Open with it:** bug #14 (AUTO_PLACE fields duplicate copies) is a harness fix, so it can land after this freeze; it changes play, so record it as above.
+
+### D-65 Structured directives for the next board and economy
 
 Sol writes sales, spend mode and roll-down target, completed items by holder, the next board and HP overrides as plan fields. Arm C uses empty directives and save mode with its existing economy schedule. Old plans receive the same defaults.
 
 Both executors can read the same directives. The lowest matching HP threshold overrides the mode and floor, so advice can still apply when the plan arrives several rounds later.
 
-### D-57 Legal actions carry plan-specific notes
+### D-66 Legal actions carry plan-specific notes
 
 Both executors see the active spend target, sale and board priorities, and recipes that finish on the chosen holder. When both components for an assigned item are in the bag, the note also identifies the first equip. Notes explain the effect of consumables and warn when AUTO_PLACE could undo board_now. At most one option receives a recommendation based on the shared executor priorities.
 
 Options stay available through Jev's category and action group menus even when a category exceeds the provider's option limit.
 
-### D-58 Full plans run on their own schedule
+### D-67 Full plans run on their own schedule
 
 Request a full plan at the opening, at each stage change and on executor replans. The single-seat adapter starts stage requests as the previous fight begins. Augment and carousel picks run independently. A busy planner keeps one pending request, using fresh state when it starts. The same replan reason can trigger once every three planning phases.
 
 Trace the target round alongside the state round and recorded round. The analysis reports both the original late definition, which measures the age of the snapshot, and whether a plan missed its intended round.
 
-### D-59 Benchmark meta lineups in the Set 18 simulator
+### D-68 Benchmark meta lineups in the Set 18 simulator
 
 Compare the live-meta lineups on dev seeds against the default scripted field. Use the opponents' GreedyPolicy with STANDARD economy throughout. From 3-2, prioritize the lineup when buying, keeping bench units and breaking ties within each star tier when fielding. Use normal bot item choices. Report completed games and failures by comp alongside the simulator base git SHA.
 
@@ -634,13 +756,13 @@ D-55 and the standalone evaluation in dev1-differences.md item 10 reproduce the 
 
 By 3-2, the planner should choose the direction from upgraded units and current items. The live lineups and scripted results serve as guides.
 
-### D-60 Opponent scouting and contested targets
+### D-69 Opponent scouting and contested targets
 
 Planners get active traits, up to four main units with star levels, and each living opponent's overlap with the current targets. Executors get a count per targeted champion and a contest note on relevant Buy options.
 
 A living opponent counts once per target champion held on board or bench. The replan condition holds when at least two opponents hold the same target. Main units are ranked by completed items, stars and cost.
 
-### D-61 Manual placement keeps its board notes
+### D-70 Manual placement keeps its board notes
 
 Manual Select and Move options keep their board_now notes and stay available to both executors. They are ineligible for the recommended tag. The funded Arm A run spent 128 of 817 executor decisions on manual placement and recorded 12 sequences where AUTO_PLACE immediately benched the unit Jev had just fielded.
 
@@ -648,32 +770,46 @@ Compare this change with the funded run on seeds 1010–1013 using the same prom
 
 The four-game rerun placed 5th, 7th, 2nd and 3rd, for a mean of 4.25 versus 6.50 in the funded control. Manual placement fell from 128 of 817 decisions to 83 of 961. Immediate reversals rose from 12 to 34, with 33 in seed 1010. Sol timed out once on seed 1012. The executor had zero fallbacks in both runs.
 
-### D-62 AUTO_PLACE previews its first move
+### D-71 AUTO_PLACE previews its first move
 
 The AUTO_PLACE label identifies the unit it would field, its hex, and any unit it would bench on the first move. The label flags when that move would undo the last successful manual placement of this planning phase. The preview uses the same simulator choice as execution and leaves all action indices available.
 
-Compare the preview with the D-61 run on seeds 1010–1013. Count immediate reversals and manual placement decisions, then compare placement.
+Compare the preview with the D-70 run on seeds 1010–1013. Count immediate reversals and manual placement decisions, then compare placement.
 
-The preview run recorded zero immediate reversals, down from 34. Manual placement fell from 83 of 961 decisions to 24 of 902. Placements were 2nd, 5th, 3rd and 5th, for a mean of 3.75 versus 4.25 in D-61. Both runs had two top-four finishes. All 32 plans written in the preview run missed their intended round. The preview run had zero model fallbacks.
+The preview run recorded zero immediate reversals, down from 34. Manual placement fell from 83 of 961 decisions to 24 of 902. Placements were 2nd, 5th, 3rd and 5th, for a mean of 3.75 versus 4.25 in D-70. Both runs had two top-four finishes. All 32 plans written in the preview run missed their intended round. The preview run had zero model fallbacks.
 
-### D-63 Hold a round open only while its plan is on its way
+### D-72 Hold a round open only while its plan is on its way
 
-In the D-62 run, rounds lasted about 8 s of wall time (median), and full plans took 23 s (median), up from 15 s on main. The D-56 fields raised Sol's output from about 700 to 1,100 tokens, and latency grows by about 20 ms per token. A plan therefore always landed two or three rounds after its snapshot, and all 32 plans missed their target round. D-58's early stage requests save one round, about 8 s.
+In the D-71 run, rounds lasted about 8 s of wall time (median), and full plans took 23 s (median), up from 15 s on main. The D-65 fields raised Sol's output from about 700 to 1,100 tokens, and latency grows by about 20 ms per token. A plan therefore always landed two or three rounds after its snapshot, and all 32 plans missed their target round. D-67's early stage requests save one round, about 8 s.
 
 With `[agents] hold_for_plan = true`, the runner holds Jev's END_PLANNING while a plan request aimed at this round or an earlier one is in flight. When the plan lands, Jev decides again with it. The hold stops 3 s before the phase deadline (`HOLD_MARGIN_S`) or when the request fails. Requests aimed at a later round never hold the current one. Rounds without a pending plan stay fast. Each hold writes a `hold` trace event (seconds, plan_arrived), and the result summary counts holds, answered holds and seconds held.
 
 - **Why not `min_round_s` (D-51):** a fixed hold slows every round, and 10 s no longer covers a 23 s plan. The plan-aware hold costs time only in rounds that wait for Sol.
 - **Why this is fair:** a real planning phase lasts 30 s and combat adds more, so Sol never gets more time than in a live game. The simulator stays stricter than the live game because its combat takes no wall time.
-- **Config:** `configs/arm_a_hold.toml` (`uv run systft play ah SEED`). It is an experiment config like `arm_a_min10.toml`. If adopted, the setting belongs in every LLM arm's shared `[agents]` table (D-08).
+- **Config:** built and measured as `configs/arm_a_hold.toml` on a branch that predated D-56. In the merge (D-74) it replaced D-56's wait in the executors, under the same `[agents] hold_for_plan = true` that D-56 set in arms A, B and C, and the experiment config was removed.
 - **Measure:** missed-target fraction, plan lag, holds and seconds held, game wall time, cost, then placement.
-- **Result, seeds 1010–1013 against D-62** (`runs/harness-improvements/comparison-hold.json`): plans that missed their target round fell from 32 of 32 to 1 of 33. Plan lag went from 1–6 rounds to 0 rounds for 12 plans and 1 round for 21; a 1-round lag is a combat-phase request landing in its target round. 29 of 30 holds ended with a plan, and holds averaged 98 s per game. Games took 8.0 minutes instead of 5.0, and cost stayed at $0.37. Placements were 3rd, 1st, 3rd and 1st (mean 2.00 against 3.75). Arm A's own run-to-run swing on these seeds is 1.75 places, so the placement change needs the 20 check seeds. An earlier attempt lost the network about 21 s into every game and is kept in `after-hold-network-outage/`; it isn't evidence either way.
-- **Result on the 20 check seeds** (`seeds/check-dev.txt` and `seeds/check-random.txt`; `runs/harness-improvements/check-hold/`, `comparison-check-hold.json`). This was the branch as a whole (D-56 to D-64) under `arm_a_hold.toml`, against main's arm A and S2 from `runs/check-resync/`. Mean placement was 3.80 against 4.60 and 4.60, with 11 top-four finishes (against 9 and 9), 7 wins and one 8th. Hold - main A = -0.80 (95% bootstrap CI -2.15 to +0.55), better/same/worse on 9/6/5 seeds. Hold - S2 = -0.80 (95% CI -1.85 to +0.30), 12/3/5. On the 16 seeds not used to tune this branch (all but 1010–1013), the means were 3.75 against 4.69 and 4.38. Both intervals include zero, so the gain is likely but not established. Mechanical changes against main's arm A: missed-target plans fell from 82% to 5%, rounds ending stage 3+ with 55+ gold from 88% to 30%, loose components from 5.7 to 2.8 per round, and Item Remover equips from 57 to 34. Games took 6.4 minutes instead of 5.2. There were no failed games and no model fallbacks, and the 20 games cost $5.89. Five games interrupted when the run was stopped for a laptop close are kept in `check-hold-interrupted/` and excluded.
+- **Result, seeds 1010–1013 against D-71** (`runs/harness-improvements/comparison-hold.json`): plans that missed their target round fell from 32 of 32 to 1 of 33. Plan lag went from 1–6 rounds to 0 rounds for 12 plans and 1 round for 21; a 1-round lag is a combat-phase request landing in its target round. 29 of 30 holds ended with a plan, and holds averaged 98 s per game. Games took 8.0 minutes instead of 5.0, and cost stayed at $0.37. Placements were 3rd, 1st, 3rd and 1st (mean 2.00 against 3.75). Arm A's own run-to-run swing on these seeds is 1.75 places, so the placement change needs the 20 check seeds. An earlier attempt lost the network about 21 s into every game and is kept in `after-hold-network-outage/`; it isn't evidence either way.
+- **Result on the 20 check seeds** (`seeds/check-dev.txt` and `seeds/check-random.txt`; `runs/harness-improvements/check-hold/`, `comparison-check-hold.json`). This was the branch as a whole (D-65 to D-73) under `arm_a_hold.toml`, against main's arm A and S2 from `runs/check-resync/`. Mean placement was 3.80 against 4.60 and 4.60, with 11 top-four finishes (against 9 and 9), 7 wins and one 8th. Hold - main A = -0.80 (95% bootstrap CI -2.15 to +0.55), better/same/worse on 9/6/5 seeds. Hold - S2 = -0.80 (95% CI -1.85 to +0.30), 12/3/5. On the 16 seeds not used to tune this branch (all but 1010–1013), the means were 3.75 against 4.69 and 4.38. Both intervals include zero, so the gain is likely but not established. Mechanical changes against main's arm A: missed-target plans fell from 82% to 5%, rounds ending stage 3+ with 55+ gold from 88% to 30%, loose components from 5.7 to 2.8 per round, and Item Remover equips from 57 to 34. Games took 6.4 minutes instead of 5.2. There were no failed games and no model fallbacks, and the 20 games cost $5.89. Five games interrupted when the run was stopped for a laptop close are kept in `check-hold-interrupted/` and excluded.
 
-### D-64 Keep completed items on their holders
+### D-73 Keep completed items on their holders
 
-In the D-62 run, Sol's plans moved Sterak's Gage from Scuttlecrab (v4) to Brambleback, then on the bench (v5), and back to Scuttlecrab (v6). Jev followed each plan with an Item Remover. Item Remover equips rose from 3 on main to 16.
+In the D-71 run, Sol's plans moved Sterak's Gage from Scuttlecrab (v4) to Brambleback, then on the bench (v5), and back to Scuttlecrab (v6). Jev followed each plan with an Item Remover. Item Remover equips rose from 3 on main to 16.
 
 - The planner prompt now says to leave a completed item on its holder unless that unit is being sold or the new holder will be fielded next fight.
 - The Item Remover note on a fielded unit says when every recipient is unfielded ("X is not fielded"), and that option is not recommended. The transfer stays legal.
 - **Measure:** Item Remover equips, and transfers from fielded to unfielded units.
-- **Result (same run as D-63):** Item Remover equips fell from 16 to 5. Both changes shipped in one run, so this drop can't be credited to D-64 alone. Faster plans also mean fewer stale assignments.
+- **Result (same run as D-72):** Item Remover equips fell from 16 to 5. Both changes shipped in one run, so this drop can't be credited to D-73 alone. Faster plans also mean fewer stale assignments.
+
+### D-74 Merging the harness branch with main: one plan hold, one set of notes
+**Status:** decided by the user, 2026-11-29 (Phase 6). Merges `harness/actionable-plans` (D-65 to D-73) with `main` at `45fee00` (D-55 to D-64). `feature/live-view` was already in `main`.
+
+- **Numbering:** the branch recorded its decisions as D-56 to D-64 while `main` used the same numbers. They were renumbered D-65 to D-73, along with the references in code and tests. Main's numbers are unchanged.
+- **Plan hold:** main had D-56's wait in both executors (`_PlanWait`, revised in D-63), and the branch had D-72's in the runner, both under `[agents] hold_for_plan`. Running both would hold twice. The user kept D-72's: the runner knows which request is in flight and its target round, and D-67's queue keeps one pending request, so the skipped-trigger case D-63 worked around doesn't arise. On the 20 check seeds, D-72 cut plans that missed their round from 82% to 5%; D-56 has no comparable count.
+  - `_PlanWait` keeps only round bookkeeping and D-51's `min_round_s` hold. `MAX_HOLD_S`, `DUE_TTL_S`, the re-ask on an older plan, and the executors' `triggers` field are gone. Their tests were replaced by runner tests: a replan that comes with END_PLANNING, an older plan landing first, a failed request, and an arm B batch.
+  - The runner now also holds arm B: a batch's actions before END_PLANNING are played, and the END waits on a later step. It finds END_PLANNING by label (`_end_index`, with or without the underscore), so a pending choice is never held.
+- **Notes (`annotations`):** one function. The plan's directives (D-65) drive the notes when the plan has them. Main's rules fill in where it doesn't: the item holder and utility-item notes when there are no `item_assignments` (D-59), "not in the plan: sell" for clutter (D-63), the full-bench reroll warning, and the low-HP override (D-59). At most one option is recommended (D-66). Where both sides noted the same thing, main's wording was kept: the Reforger note, and selling a 1-star single instead of the branch's "bench full, not a target: safe to sell", which also fired on pairs.
+- **Executor steps:** main's structure is kept (housekeeping, replan questions on the first call, the single-option shortcut, once-a-stage flags). The branch adds groups past 255 options (D-66) instead of truncating, and the recommended tag on the category or group that holds it.
+- **Fix found in the merge:** D-63's housekeeping looked up the exact label `AUTO_PLACE`. D-71's adapter labels it `AUTO_PLACE — first move …`, so the forced AUTO_PLACE would never have fired. Both now use `_is_auto_place()`.
+- **Prompts:** `planner.md` keeps the branch's directive fields and the item-holder rule (D-73) with main's replan_if and notes rules and its pointers to the primer and rules sections. `executor.md` keeps main's "don't move by hand" rule but allows hand placement to field a board_now unit that AUTO_PLACE leaves on the bench; the harness still fixes rows before the round ends.
+- **Freeze:** the merged prompts change `prompts_sha`, so D-64's freeze no longer holds. Don't freeze again until the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) has run on the merged `main`. The branch's 3.80 on those seeds (D-72) predates main's D-56 to D-63 and doesn't carry over.
+- **For Dev 2:** `rl/env.py` (a `before_combat` hook for D-67) and `rl/opponents.py` (an overridable `_field_board` for D-68) changed in tft_rl's copied code. Both are small and are listed in `dev1-differences.md`.

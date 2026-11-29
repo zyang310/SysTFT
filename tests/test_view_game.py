@@ -70,3 +70,91 @@ def test_a_game_without_board_snapshots_is_refused(tmp_path):
     write_game(tmp_path, [event("1-2", "action", {"action": 1})])
     with pytest.raises(SystemExit, match="no board snapshots"):
         view_game.render(tmp_path)
+
+
+def test_the_latest_step_snapshot_is_the_rounds_now_board(tmp_path):
+    write_game(
+        tmp_path,
+        [
+            event("1-2", "board", snapshot("start", 100)),
+            event("1-2", "board", {**snapshot("step", 100), "gold": 2}),
+            event("1-2", "board", {**snapshot("step", 100), "gold": 0}),
+        ],
+    )
+    (round_,) = view_game.game_data(tmp_path)["rounds"]
+    assert round_["now"]["gold"] == 0 and round_["end"] is None
+
+
+def test_augments_taken_are_named_and_carried_forward(tmp_path):
+    offer = {
+        "kind": "augment",
+        "choices": [
+            {"index": 7, "name": "Latent Forge", "description": "forge"},
+            {"index": 8, "name": "Cybernetic", "description": "cyber"},
+        ],
+    }
+    write_game(
+        tmp_path,
+        [
+            event("2-1", "board", snapshot("start", 100)),
+            event("2-1", "offer", offer),
+            event("2-1", "pick", {"offer_kind": "augment", "choice": 8}),
+            event("2-2", "board", snapshot("start", 90)),
+            # The scripted seat (arm S) names its pick in the decision label.
+            event("3-2", "board", snapshot("start", 80)),
+            event("3-2", "decision", {"action": 4, "label": "Pick augment Ascension"}),
+        ],
+    )
+    rounds = view_game.game_data(tmp_path)["rounds"]
+    names = [[a["name"] for a in r["augments"]] for r in rounds]
+    assert names == [["Cybernetic"], ["Cybernetic"], ["Cybernetic", "Ascension"]]
+    assert rounds[0]["augments"][0]["description"] == "cyber"
+    assert rounds[0]["log"][0]["text"] == "picked augment Cybernetic"
+
+
+def test_a_game_still_being_played_reads_as_running(tmp_path):
+    (tmp_path / "trace.jsonl").write_text(
+        event("1-2", "board", snapshot("start", 100)) + "\n" + '{"game_id": "a-1", "ro'
+    )
+    data = view_game.game_data(tmp_path)
+    assert data["result"]["status"] == "running" and data["title"] == "a-1"
+    assert len(data["rounds"]) == 1  # the half-written line waits for the next read
+    assert view_game.game_data(tmp_path / "not-started")["rounds"] == []
+    assert "const LIVE = true;" in view_game.page(data, live=True)
+    assert "const LIVE = false;" in view_game.page(data)
+
+
+def test_the_live_server_sends_only_what_changed(tmp_path):
+    from urllib.request import urlopen
+
+    folder = tmp_path / "game"  # not created yet: the game hasn't started
+    server, url = view_game.watch(folder)
+    try:
+
+        def get(path):
+            with urlopen(url + path) as res:
+                return res.status, res.read().decode()
+
+        status, body = get("data?v=")
+        first = json.loads(body)
+        assert status == 200 and first["rounds"] == []
+        assert first["result"]["status"] == "running"
+        assert get(f"data?v={first['v']}") == (204, "")
+
+        folder.mkdir()
+        trace = folder / "trace.jsonl"
+        trace.write_text(event("1-2", "board", snapshot("start", 100)) + "\n")
+        status, body = get(f"data?v={first['v']}")
+        second = json.loads(body)
+        assert status == 200 and [r["round"] for r in second["rounds"]] == ["1-2"]
+
+        (folder / "result.json").write_text(
+            json.dumps({"game_id": "a-1", "status": "ok", "placement": 2})
+        )
+        third = json.loads(get(f"data?v={second['v']}")[1])
+        assert third["result"]["status"] == "ok" and third["result"]["placement"] == 2
+
+        status, body = get("")
+        assert status == 200 and "const LIVE = true;" in body
+    finally:
+        server.shutdown()

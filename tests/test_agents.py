@@ -175,13 +175,34 @@ def test_decision_executor_takes_two_stages_over_255_actions():
     def answer(questions):
         if "category" in questions:
             assert set(questions["category"]["criteria"]) == {"end", "items", "reroll"}
-            return {"category": choice("reroll")}
-        assert list(questions["action"]["criteria"]) == ["300"]
-        return {"action": choice("300"), "replan_0": noul(0), "replan_1": noul(0)}
+            # The replan questions ride on the first call (D-59); a condition
+            # already flagged this stage isn't asked again (D-63).
+            first = len(client.calls) == 1
+            expected = {"replan_0", "replan_1"} if first else {"replan_0"}
+            assert expected == {k for k in questions if k.startswith("replan_")}
+            pick = "reroll" if first else "items"
+            return {
+                "category": choice(pick),
+                "replan_0": noul(0),
+                "replan_1": noul(0.9),
+            }
+        assert "replan_0" not in questions
+        if "group" in questions:
+            # 299 equips: a group of at most 255 first (D-66).
+            assert set(questions["group"]["criteria"]) == {"0", "255"}
+            return {"group": choice("0")}
+        assert len(questions["action"]["criteria"]) == 255  # MAX_CHOICES
+        return {"action": choice("5")}
 
     executor, client = _executor(answer)
-    assert executor.step(STATE, legal, "ledger").actions == [300]
-    assert len(client.calls) == 2
+    # One reroll action: it's taken without a second call.
+    decision = executor.step(STATE, legal, "ledger")
+    assert decision.actions == [300] and decision.replan == PLAN.replan_if[1]
+    assert len(client.calls) == 1
+    # Many equip actions: a group, then an action, with no replan questions.
+    decision = executor.step({**STATE, "round": "3-3"}, legal, "ledger")
+    assert decision.actions == [5] and decision.replan is None
+    assert len(client.calls) == 4
 
 
 def test_action_groups_keep_options_past_the_choice_limit_available():
@@ -191,12 +212,13 @@ def test_action_groups_keep_options_past_the_choice_limit_available():
 
     def answer(questions):
         if "category" in questions:
-            return {"category": choice("items")}
+            # The replan questions ride on the first call (D-59).
+            return {"category": choice("items"), "replan_0": noul(0), "replan_1": noul(0)}
         if "group" in questions:
             assert set(questions["group"]["criteria"]) == {"0", "255"}
             return {"group": choice("255")}
         assert "299" in questions["action"]["criteria"]
-        return {"action": choice("299"), "replan_0": noul(0), "replan_1": noul(0)}
+        return {"action": choice("299")}
 
     executor, _ = _executor(answer)
     assert executor.step(STATE, legal, "ledger").actions == [299]
@@ -429,6 +451,45 @@ def test_llm_planner_pick_falls_back_on_an_invalid_index():
     assert planner.pick(offer, STATE, "ledger") == 2
 
 
+@pytest.mark.parametrize("backend", ["llm", "decision"])
+def test_both_planners_record_the_offer_before_picking(backend):
+    offer = Offer("augment", [OfferChoice(1, "A", "a"), OfferChoice(2, "B", "b")])
+    tracer = Recorder()
+    planner = (
+        LlmPlanner(FakeLlm([{"index": 2}]), "planner", tracer, "Plan.", "")
+        if backend == "llm"
+        else DecisionPlanner(
+            FakeDecision(lambda q: {"pick": choice("2")}), "planner", tracer
+        )
+    )
+    assert planner.pick(offer, STATE, "ledger") == 2
+    (event,) = [e for e in tracer.events if e.kind == "offer"]
+    assert event.payload == {
+        "kind": "augment",
+        "choices": [
+            {"index": 1, "name": "A", "description": "a"},
+            {"index": 2, "name": "B", "description": "b"},
+        ],
+    }
+
+
+def test_every_pick_sends_the_same_schema():
+    """So picks share one cache entry, whatever the offer (D-58)."""
+    schemas = []
+
+    class Client(FakeLlm):
+        def call(self, instructions, input, schema=None, *args, **kwargs):
+            schemas.append(json.dumps(schema, sort_keys=True))
+            return super().call(instructions, input, schema, *args, **kwargs)
+
+    planner = LlmPlanner(Client([{"index": 1}, {"index": 7}]), "p", None, "Plan.", "")
+    augment = Offer("augment", [OfferChoice(1, "A", "a"), OfferChoice(2, "B", "b")])
+    carousel = Offer("carousel", [OfferChoice(7, "C", "c"), OfferChoice(9, "D", "d")])
+    assert planner.pick(augment, STATE, "ledger") == 1
+    assert planner.pick(carousel, STATE, "ledger") == 7
+    assert len(set(schemas)) == 1 and "enum" not in schemas[0]
+
+
 def test_round_line_is_a_template():
     state = {**STATE, "streak": -3, "active_traits": [{"name": "Fae", "count": 3}]}
     assert (
@@ -563,7 +624,8 @@ def _fake_api(request: httpx2.Request) -> httpx2.Response:
     if schema["name"] == "plan":
         data = _sol_plan(target_units=["Ashe"], carry="Ashe", item_priorities=[])
     elif schema["name"] == "pick":
-        data = {"index": schema["schema"]["properties"]["index"]["enum"][0]}
+        listing = json.dumps(body["messages"]).split("its index:")[1]
+        data = {"index": int(re.search(r"(\d+): ", listing.replace("\\n", " "))[1])}
     else:
         text = json.dumps(body["messages"])
         listing = text.split("# Legal actions")[1].split('"')[0]
@@ -707,7 +769,7 @@ def test_sell_notes_protect_board_now_and_prefer_sell_list():
         plan,
     )
     assert notes[0] == "on sell_list: sell; recommended"
-    assert notes[1] == "bench full, not a target: safe to sell"
+    assert notes[1] == "not in the plan: sell, the bench is full"
     assert notes[2] == "on board_now: keep it"
 
 
@@ -820,7 +882,9 @@ def test_equip_notes_recommend_starting_an_assigned_recipe_from_the_bag():
 def test_reforger_explains_its_effect():
     legal = [(1, "Equip Reforger on Leona* at bench 0")]
     note = agents.annotations(legal, STATE, PLAN)[1]
-    assert note == "replaces eligible items with random items of the same category in the bag"
+    assert note == "swaps this unit's items for random ones of the same kind"
+    with_plan = dataclasses.replace(PLAN, item_assignments={"Ashe": ["Deathblade"]})
+    assert agents.annotations(legal, STATE, with_plan)[1] == note
 
 
 def test_only_one_option_is_recommended_and_pending_choice_comes_first():
@@ -892,6 +956,10 @@ def test_jev_sees_the_notes_in_its_criteria():
     executor, client = _executor(
         lambda q: {"action": choice("7"), "replan_0": noul(0), "replan_1": noul(0)}
     )
+    # The board has open slots, so the first step is a forced AUTO_PLACE
+    # (D-63); the second, on the same board, asks Jev.
+    assert executor.step(NOTE_STATE, NOTE_LEGAL, "ledger").actions == [6]
+    assert not client.calls
     executor.step(NOTE_STATE, NOTE_LEGAL, "ledger")
     criteria = client.calls[0][1]["action"]["criteria"]
     assert criteria["0"].startswith("Buy Ashe (1g) from shop slot 0 (target unit")
@@ -939,6 +1007,48 @@ def test_meta_snapshot_uses_only_simulator_names_and_reaches_sols_sheet():
     assert f"snapshot {meta['snapshot_date']}" in sol
     assert all(f"- {comp['name']} (" in sol for comp in meta["comp"])
     assert "Meta comps" not in (PROMPTS / "cheat_sheet_jev.json").read_text()
+
+
+def test_the_primer_is_in_sols_sheet_only():
+    sol = (PROMPTS / "cheat_sheet_sol.md").read_text()
+    jev = (PROMPTS / "cheat_sheet_jev.json").read_text()
+    for heading in ("## Gold and HP rules", "## Strategy primer", "## Utility items"):
+        assert heading in sol and heading.removeprefix("## ") not in jev
+    # The source file's header comment stays out of the sheet.
+    assert "<!--" not in sol and "Hand-kept strategy primer" not in sol
+
+
+def test_gold_and_hp_rules_come_from_config(monkeypatch):
+    build = _build_script()
+    real = build.load
+
+    def patched(name):
+        data = real(name)
+        if name == "config":
+            data = {**data, "interest_cap": 4, "stage_base_damage": {"2": 3, "3": 9}}
+        return data
+
+    monkeypatch.setattr(build, "load", patched)
+    text = "\n".join(build.gold_hp_rules())
+    assert "breakpoints are 10, 20, 30, 40." in text and "above 40 earns" in text
+    assert "Base damage: stage 2: 3, stage 3: 9." in text
+
+
+def test_utility_items_come_from_the_native_item_table(monkeypatch):
+    build = _build_script()
+    lines = build.utility_section()
+    assert any(
+        line.startswith("- Lesser Champion Duplicator:")
+        and "costs 1, 2, 3 only" in line
+        for line in lines
+    )
+    assert any(
+        line.startswith("- Golden Item Remover:") and "Reusable" in line
+        for line in lines
+    )
+    monkeypatch.setattr(build, "UTILITY_ITEMS", ("Item Remover", "Item Vanisher"))
+    with pytest.raises(ValueError, match="Item Vanisher"):
+        build.utility_section()
 
 
 def test_meta_snapshot_rejects_names_the_simulator_lacks(tmp_path, monkeypatch):
@@ -1019,6 +1129,32 @@ def test_no_hold_by_default_or_for_other_actions():
     assert time.monotonic() - began < 0.5
 
 
+# --- the plan wait moved to the runner (D-72) ------------------------------
+
+ORDINARY = {**STATE, "round": "3-3"}  # no stage start, augment or carousel
+
+
+def test_executors_end_planning_at_once_even_with_hold_for_plan():
+    """The runner holds END_PLANNING (D-72); the executor never waits."""
+    executor, _ = _executor(_end_now)
+    executor.settings = AgentSettings(hold_for_plan=True)
+    began = time.monotonic()
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([0], None)
+    assert time.monotonic() - began < 0.2
+
+
+@pytest.mark.parametrize(
+    ("legal", "index"),
+    [
+        ([(3, "Reroll shop (2g)"), (0, "End planning")], 0),
+        ([(7, "END_PLANNING")], 7),
+        ([(0, "Take Infinity Edge from the Lucky Item Chest")], None),
+    ],
+)
+def test_end_index_finds_end_planning_and_never_a_pending_choice(legal, index):
+    assert agents._end_index(legal) == index
+
+
 # --- board snapshots (D-52) ------------------------------------------------
 
 FULL_STATE = {
@@ -1052,8 +1188,29 @@ def test_the_executor_records_the_board_at_the_start_and_end_of_a_round():
     assert start["shop"] == ["Ashe (1)", None]
     assert start["traits"] == ["Juggernaut 2/2"] and start["streak"] == -3
     assert start["opponents"] == [{"seat": 1, "hp": 80, "level": 6}]
-    (decision, _) = [e for e in tracer.events if e.kind == "decision"]
-    assert decision.payload["label"] == "Buy Ashe (1g) from shop slot 0"
+    # One unit fielded at level 5 with Vi on the bench: AUTO_PLACE is forced
+    # first (D-63), then Jev buys.
+    forced, bought = [e.payload for e in tracer.events if e.kind == "decision"]
+    assert forced["label"] == "AUTO_PLACE" and forced["forced"]
+    assert bought["label"] == "Buy Ashe (1g) from shop slot 0"
+
+
+def test_later_steps_record_the_board_only_when_it_changed():
+    tracer = Recorder()
+    executor, _ = _executor(
+        lambda q: {**_end_now(q), "action": choice("3")}, tracer=tracer
+    )
+    executor.step(FULL_STATE, LEGAL, "ledger")
+    executor.step(FULL_STATE, LEGAL, "ledger")  # same board: nothing new
+    executor.step({**FULL_STATE, "gold": 3}, LEGAL, "ledger")
+    executor.step({**FULL_STATE, "round": "3-3"}, LEGAL, "ledger")
+    boards = [(e.round, e.payload) for e in tracer.events if e.kind == "board"]
+    assert [(r, b["phase"]) for r, b in boards] == [
+        ("3-2", "start"),
+        ("3-2", "step"),
+        ("3-3", "start"),
+    ]
+    assert boards[1][1]["gold"] == 3
 
 
 def test_board_events_are_valid_trace_events(tmp_path):
@@ -1065,3 +1222,199 @@ def test_board_events_are_valid_trace_events(tmp_path):
     kinds = [json.loads(line)["kind"] for line in (tmp_path / "trace.jsonl").open()]
     assert kinds.count("board") == 2
     assert "error" not in summarize(tmp_path / "trace.jsonl")
+
+
+# --- spending, items and Jev's trimmed sheet (D-59) ------------------------
+
+ITEM_STATE = {
+    "round": "4-2",
+    "gold": 64,
+    "hp": 60,
+    "level": 7,
+    "bench": [None],
+    "board": [
+        {"name": "Kayle", "star_level": 2, "items": ["B.F. Sword"]},
+        {"name": "Yorick", "star_level": 2, "items": []},
+        {"name": "Vi", "star_level": 1, "items": []},
+    ],
+    "item_bag": ["B.F. Sword", "Recurve Bow", "Item Remover"],
+    "shop": [{"name": "Ashe", "cost": 1, "traits": []}, None],
+}
+ITEM_PLAN = dataclasses.replace(
+    PLAN,
+    roll_floors={"4-1": 30},
+    target_units=["Aphelios", "Kayle"],
+    carry="Aphelios",
+    item_priorities=["Deathblade"],
+)
+ITEM_LEGAL = [
+    (0, "End planning"),
+    (1, "Reroll shop (2g)"),
+    (2, "Equip B.F. Sword on Kayle** at board (0,7)"),
+    (3, "Equip Recurve Bow on Yorick** at board (1,4)"),
+    (4, "Equip Item Remover on Kayle** at board (0,7)"),
+    (5, "Equip Tiny Champion Duplicator on Vi* at board (2,4)"),
+]
+
+
+def test_gold_above_the_roll_floor_is_marked_for_spending():
+    notes = agents.annotations(ITEM_LEGAL, ITEM_STATE, ITEM_PLAN)
+    assert notes[1].startswith("34g above the plan's 30g floor: roll")
+    assert "34g above the plan's 30g roll floor" in notes[0]
+    assert "2 way(s) to equip an item on the board" in notes[0]  # not utility items
+
+
+def test_low_hp_overrides_the_roll_floor():
+    low = {**ITEM_STATE, "hp": 22, "gold": 31}
+    notes = agents.annotations(ITEM_LEGAL, low, ITEM_PLAN)
+    assert notes[1].startswith("HP 22, below 30: roll down")
+    assert "HP 22, below 30, with 31g unspent" in notes[0]
+
+
+def test_spare_gold_above_fifty_may_roll_before_the_floor_starts():
+    early = {**ITEM_STATE, "round": "3-2"}
+    assert agents.annotations(ITEM_LEGAL, early, ITEM_PLAN)[1].startswith(
+        "no roll floor yet, but gold above 50 is spare"
+    )
+    poorer = {**early, "gold": 40}
+    assert agents.annotations(ITEM_LEGAL, poorer, ITEM_PLAN)[1].startswith(
+        "plan says save gold"
+    )
+
+
+def test_equip_notes_name_the_holder_completed_items_and_utility_items():
+    notes = agents.annotations(ITEM_LEGAL, ITEM_STATE, ITEM_PLAN)
+    # Aphelios isn't fielded, so the first fielded target unit holds items.
+    assert agents.item_holder(ITEM_STATE, ITEM_PLAN) == "Kayle"
+    # The equip that finishes a priority item is the recommended option (D-66).
+    assert notes[2] == (
+        "on the item holder; completes Deathblade (a priority item); recommended"
+    )
+    assert 3 not in notes  # nothing specific to say; the holder is named once
+    assert "equip an item on the board (item holder: Kayle)" in notes[0]
+    assert notes[4].startswith("returns this unit's items to the bag")
+    assert "without a planned transfer" in notes[4]  # executor rule 6
+    assert notes[5] == "adds a copy of Vi"
+
+
+def test_the_holder_falls_back_to_the_strongest_fielded_unit():
+    plan = dataclasses.replace(ITEM_PLAN, target_units=["Aphelios"])
+    assert agents.item_holder(ITEM_STATE, plan) == "Kayle"  # 2-star with an item
+    assert agents.item_holder({**ITEM_STATE, "board": []}, plan) is None
+
+
+def test_jev_gets_only_the_rules_in_play():
+    rules = json.loads((PROMPTS / "cheat_sheet_jev.json").read_text())
+    trimmed = agents.rules_in_play(rules, ITEM_STATE, ITEM_PLAN)
+    names = {c["name"] for c in trimmed["champions"]}
+    assert names == {"Kayle", "Yorick", "Vi", "Ashe", "Aphelios"}
+    traits = {t for c in trimmed["champions"] for t in c["traits"]}
+    assert {t["name"] for t in trimmed["traits"]} == traits
+    assert "Deathblade" in {i["name"] for i in trimmed["items"]}
+    assert {i["name"] for i in trimmed["items"]} == {
+        "B.F. Sword",
+        "Recurve Bow",
+        "Deathblade",
+    }
+    assert set(trimmed["shop_odds"]) == {"7", "8"} and "version" not in trimmed
+    assert trimmed["economy"] == rules["economy"]
+    assert len(json.dumps(trimmed)) < len(json.dumps(rules)) / 2
+
+
+# --- D-63: plan wait, housekeeping steps, selling and flag de-duplication ---
+
+
+def test_open_board_slots_are_filled_without_asking_jev():
+    executor, client = _executor(lambda q: {**_end_now(q), "action": choice("3")})
+    state = {**STATE, "board": [{"name": "Ashe"}], "bench": [{"name": "Vi"}, None]}
+    assert executor.step(state, LEGAL, "ledger") == StepDecision([7])
+    assert not client.calls
+    # Same board size again (nothing fitted): Jev decides.
+    assert executor.step(state, LEGAL, "ledger").actions == [3]
+    assert len(client.calls) == 1
+
+
+def _unit(name, q, r):
+    return {"name": name, "star_level": 1, "items": [], "hex": [q, r]}
+
+
+def test_melee_and_ranged_units_swap_rows_before_the_round_ends():
+    # Krug is melee (range 1) in the back; Varus is ranged (range 4) in front.
+    state = {
+        **ORDINARY,
+        "level": 2,
+        "actions_left": 10,
+        "board": [_unit("Krug", -3, 7), _unit("Varus", -1, 4)],
+        "bench": [],
+    }
+    selects = [
+        (0, "End planning"),
+        (20, "Select Krug* on board (-3,7) to move it"),
+        (21, "Select Varus* on board (-1,4) to move it"),
+    ]
+    executor, client = _executor(_end_now)
+    assert agents.misplaced(state) == ([(-3, 7)], [(-1, 4)])
+    assert executor.step(state, selects, "ledger") == StepDecision([20], None)
+    moves = [
+        (0, "End planning"),
+        (30, "Move Krug* to board (0,4)"),
+        (31, "Move Krug* to board (-1,4), swapping with Varus*"),
+    ]
+    assert executor.step(state, moves, "ledger") == StepDecision([31])
+    assert len(client.calls) == 1  # the move itself needs no model call
+    fixed = {**state, "board": [_unit("Krug", -1, 4), _unit("Varus", -3, 7)]}
+    assert agents.misplaced(fixed) == ([], [])
+    assert executor.step(fixed, selects, "ledger") == StepDecision([0], None)
+
+
+def test_a_lone_misplaced_unit_moves_to_a_free_hex_in_its_rows():
+    state = {
+        **ORDINARY,
+        "level": 1,
+        "actions_left": 10,
+        "board": [_unit("Krug", -3, 7)],
+        "bench": [],
+    }
+    executor, _ = _executor(_end_now)
+    select = [(0, "End planning"), (20, "Select Krug* on board (-3,7) to move it")]
+    assert executor.step(state, select, "ledger") == StepDecision([20], None)
+    moves = [
+        (0, "End planning"),
+        (30, "Move Krug* to board (-3,6)"),
+        (31, "Move Krug* to board (-1,5)"),
+        (32, "Move Krug* to board (-2,4)"),
+    ]
+    assert executor.step(state, moves, "ledger") == StepDecision([32])
+
+
+BENCH_PLAN = dataclasses.replace(PLAN, target_units=["Ashe"], carry="Ashe")
+FULL_BENCH = {
+    **NOTE_STATE,
+    "bench": [{"name": "Karma"}, {"name": "Vi"}, {"name": "Vi"}, {"name": "Shen"}],
+    "board": [{"name": "Ashe"}] * 5,
+}
+BENCH_LEGAL = [
+    (3, "Reroll shop (2g)"),
+    (4, "Sell Karma* from bench 0"),
+    (5, "Sell Vi* from bench 1"),
+    (6, "Sell Shen** from bench 3"),
+    (7, "End planning"),
+]
+
+
+def test_units_the_plan_has_no_use_for_are_marked_for_selling():
+    notes = agents.annotations(BENCH_LEGAL, FULL_BENCH, BENCH_PLAN)
+    # With a full bench, selling clutter is the recommended option (D-66).
+    assert notes[4] == "not in the plan: sell, the bench is full; recommended"
+    assert notes[5] == "not in the plan"  # a pair: a third Vi makes a 2-star
+    assert notes[6] == "not in the plan"  # already a 2-star
+    assert notes[3].startswith(
+        "bench full: a new shop can only merge copies; sell 1 unit(s) not in the plan first"
+    )
+    assert "bench full: 1 unit(s) not in the plan to sell" in notes[7]
+    roomy = {**FULL_BENCH, "bench": [*FULL_BENCH["bench"], None, None]}
+    notes = agents.annotations(BENCH_LEGAL, roomy, BENCH_PLAN)
+    assert notes[4] == "not in the plan: sell"
+    assert "bench" not in notes[3] and "to sell" not in notes[7]
+
+
