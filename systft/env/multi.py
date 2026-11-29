@@ -338,7 +338,7 @@ class SeatEnvironment(TftEnvironment):
 
     def _new_game(self) -> None:
         self._clock_epoch += 1
-        self._model_calls = 0
+        self._clock_holds = 0
 
     def reset(self, seed: int) -> GameState:
         """The lobby resets the match; a seat only checks it is the same game."""
