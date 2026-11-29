@@ -199,3 +199,53 @@ def test_scripted_seat_uses_standard_policy(monkeypatch):
     index = env.scripted_action()
     assert chosen == [2]
     assert env.act([index]).phase_ended
+
+
+def _slow_engine(env, now, seconds):
+    """Make the simulator's act and legal-action calls take ``seconds``."""
+    raw = env._env
+    step_batch, legal = raw.step_batch, raw.legal_actions
+
+    def slow_step_batch(*args, **kwargs):
+        now[0] += seconds
+        return step_batch(*args, **kwargs)
+
+    def slow_legal():
+        now[0] += seconds
+        return legal()
+
+    raw.step_batch, raw.legal_actions = slow_step_batch, slow_legal
+
+
+@pytest.mark.parametrize("mode", ["wall", "wall-paused"])
+def test_simulator_compute_time_is_not_charged_to_the_wall_clock(data, mode):
+    now = [0.0]
+    clock = WallClock(now=lambda: now[0])
+    env = TftEnvironment(clock_mode=mode, clock=clock, data=data)
+    env.reset(5)
+    env.act([_action(env, "End planning")])
+    _slow_engine(env, now, 5.0)
+    assert env.state()["seconds_left"] == 30
+    buy = _action(env, "Buy ")  # legal_actions: 5 s of simulator time
+    env.act([buy])  # act: another 5 s
+    assert env.state()["seconds_left"] == 30
+    assert not clock.paused
+    now[0] += 2  # time outside the simulator still counts
+    assert env.state()["seconds_left"] == 28
+    with env.pause_for_model():
+        now[0] += 3  # a model call counts only under wall
+    assert env.state()["seconds_left"] == (28 if mode == "wall-paused" else 25)
+
+
+def test_an_action_after_the_deadline_is_still_late_with_a_slow_simulator(data):
+    now = [0.0]
+    clock = WallClock(now=lambda: now[0])
+    env = TftEnvironment(clock_mode="wall", clock=clock, data=data)
+    env.reset(5)
+    env.act([_action(env, "End planning")])
+    _slow_engine(env, now, 5.0)
+    buy = _action(env, "Buy ")
+    now[0] += 31
+    result = env.act([buy])
+    assert result.late and result.phase_ended
+    assert env.state()["seconds_left"] == 30  # the next round's clock is fresh
