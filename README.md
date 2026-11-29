@@ -101,11 +101,11 @@ uv run systft list                    # every game played, with placement and co
 - **Replaying a seed:** a seed that already has a game is skipped. Add `--again` to play it anyway; the earlier game is kept as `<seed>.1`, `<seed>.2`, and so on.
 - **Repeatability:** agent games vary from run to run even on one seed, because the models' answers vary. Arm S games don't.
 - **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`; copy `.env.example` to `.env` to start. Arm S needs none.
-- **Arm S games:** `show` has little to display for them, because the scripted seat records no decisions or board snapshots.
+- **Arm S games:** the scripted seat records a board snapshot each round and a label for every action, like Jev's executor, so `show` and `view` work for it too. It has no plans or confidences. Arm S games played before this change have neither.
 
 Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER`, `scripts/view_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
 
-`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round and the board that fought, a card with each unit's items when you hover or tap it, and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games record no board snapshots, so they can't be drawn.
+`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round and the board that fought, a card with each unit's items when you hover or tap it, and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games played before the scripted seat recorded boards can't be drawn.
 
 ## Round timer
 

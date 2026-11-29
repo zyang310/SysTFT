@@ -315,6 +315,17 @@ class TftEnvironment:
             actions.append((self._auto_place_index, "AUTO_PLACE"))
         return actions
 
+    def action_label(self, index: int) -> str:
+        """The label ``legal_actions`` gives ``index`` now, without listing every action."""
+        if index == self._auto_place_index:
+            return "AUTO_PLACE"
+        label = self._env.describe_action(index)
+        try:
+            return self._mechanic_label(index, label)
+        except (IndexError, KeyError, AttributeError):
+            # Only an index that isn't legal now lacks the state these read.
+            return label
+
     def _mechanic_label(self, index: int, label: str) -> str:
         env = self._env
         space = env.action_space_helper

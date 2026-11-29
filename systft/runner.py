@@ -7,7 +7,7 @@ from dataclasses import asdict, dataclass, replace
 from time import time
 from typing import Protocol
 
-from systft.agents import Executor, Planner, StepDecision
+from systft.agents import Executor, Planner, StepDecision, board_snapshot
 from systft.env.base import ActResult, Environment, GameState, Offer
 from systft.ledger import Ledger, Plan
 from systft.tracing import TraceEvent
@@ -60,6 +60,8 @@ def run_game(
 class ScriptedEnvironment(Environment, Protocol):
     def scripted_action(self) -> int: ...
 
+    def action_label(self, index: int) -> str: ...
+
 
 def run_scripted(
     env: ScriptedEnvironment,
@@ -73,21 +75,49 @@ def run_scripted(
 
     Each scripted action goes through ``env.act`` and gets its own ``action``
     event, in the same payload shape as ``run_game``, so steps per round count
-    real actions.
+    real actions. Like Jev's executor, the seat also records a ``board`` event
+    at the start of each planning phase and after each fight, and a
+    ``decision`` event with each action's label (D-52), so show, view and the
+    replay export read arm S games the same way.
     """
     game_id = game_id or str(seed)
     state = env.reset(seed)
     phases = 0
     result = None
+    started = None
+
+    def emit(state: GameState, kind: str, payload: dict, round_id: str) -> None:
+        tracer.emit(
+            TraceEvent(
+                game_id,
+                round_id,
+                kind,
+                "executor",
+                time(),
+                state["seconds_left"],
+                payload,
+            )
+        )
+
     for _ in range(max_actions):
         if env.done:
             break
+        round_id = state["round"]
+        if started != round_id:
+            started = round_id
+            emit(state, "board", board_snapshot(state, "start"), round_id)
         index = env.scripted_action()
+        emit(
+            state,
+            "decision",
+            {"action": index, "label": env.action_label(index)},
+            round_id,
+        )
         result = env.act([index])
         tracer.emit(
             TraceEvent(
                 game_id,
-                state["round"],
+                round_id,
                 "action",
                 "executor",
                 time(),
@@ -105,6 +135,9 @@ def run_scripted(
         )
         phases += result.phase_ended
         state = env.state()
+        if result.phase_ended:
+            # The state after the fight, filed under the round that fought.
+            emit(state, "board", board_snapshot(state, "end"), round_id)
     else:
         if not env.done:
             raise RuntimeError(
@@ -112,8 +145,9 @@ def run_scripted(
             )
     if result is None or result.placement is None:
         raise RuntimeError("the environment ended without a placement")
-    rounds = getattr(env, "rounds_played", phases)
-    return GameResult(game_id, seed, result.placement, rounds)
+    # Planning phases, as run_game counts rounds. The match's own count also
+    # includes the 1-1 opening, which has no planning phase.
+    return GameResult(game_id, seed, result.placement, phases)
 
 
 @dataclass(frozen=True)
