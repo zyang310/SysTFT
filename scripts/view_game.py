@@ -1,20 +1,29 @@
-"""A browser replay of one game (D-53): board, bench, shop and HP per round.
+"""A browser view of one game (D-53, D-61): board, bench, shop and HP per round.
 
     python scripts/view_game.py runs/play/a/arm_a/149905
     python scripts/view_game.py runs/play/a/arm_a/149905 --open
+    python scripts/view_game.py runs/play/a/arm_a/149905 --live
 
 Reads the folder's trace.jsonl and result.json and writes view.html next to
 them: one self-contained page (no network) with a round slider. Board units
 are drawn on their hexes in games run after D-53, and listed in older ones.
-Games without board snapshots (arm S, games before D-52) can't be drawn.
+Games without board snapshots (games before D-52, arm S games before the scripted
+seat recorded boards) can't be drawn.
+
+--live serves the page on 127.0.0.1 instead, for a game being played: the
+page reads the trace again every second and follows the newest round. The
+folder may not exist yet; the page waits for the game's first round.
 """
 
 import argparse
 import json
 import sys
+import threading
 import webbrowser
 from collections import defaultdict
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHAMPIONS = REPO_ROOT / "data" / "champions.json"
@@ -41,11 +50,12 @@ def rounds_from(events: list[dict]) -> list[dict]:
         by_round[key].append(e)
     out = []
     for round_id in order:
-        entry = {"round": round_id, "start": None, "end": None, "log": []}
+        entry = {"round": round_id, "start": None, "now": None, "end": None, "log": []}
         for e in by_round[round_id]:
             p = e["payload"]
             if e["kind"] == "board":
-                entry["start" if p["phase"] == "start" else "end"] = p
+                # "step" snapshots (D-61) keep only the latest, as "now".
+                entry[{"start": "start", "end": "end"}.get(p["phase"], "now")] = p
             elif e["kind"] == "decision":
                 entry["log"].append(
                     {
@@ -90,52 +100,167 @@ def rounds_from(events: list[dict]) -> list[dict]:
                         "note": "",
                     }
                 )
-        if entry["start"] or entry["end"]:
+        if entry["start"] or entry["now"] or entry["end"]:
             out.append(entry)
     return out
 
 
-def render(folder: Path) -> Path:
-    """Write folder/view.html and return its path."""
-    events = [json.loads(line) for line in (folder / "trace.jsonl").open()]
+def read_events(trace: Path) -> list[dict]:
+    """The trace's events. A game still being played may have a half-written
+    last line; that line is left for the next read."""
+    if not trace.is_file():
+        return []
+    events = []
+    for line in trace.read_text(encoding="utf-8").splitlines():
+        try:
+            events.append(json.loads(line))
+        except json.JSONDecodeError:
+            break
+    return events
+
+
+def game_data(folder: Path) -> dict:
+    """What the page draws, for a finished game or one still being played.
+
+    Without result.json the game is still running: status "running". "latest"
+    is the newest event's round and seconds left, for the live badge.
+    """
+    events = read_events(folder / "trace.jsonl")
     result_file = folder / "result.json"
     result = json.loads(result_file.read_text()) if result_file.is_file() else {}
-    rounds = rounds_from(events)
-    if not rounds:
-        raise SystemExit(
-            f"{folder}: no board snapshots in this game, so there is nothing to draw "
-            "(arm S seats and games before D-52 don't record them)"
-        )
-    data = {
-        "title": str(result.get("game_id") or folder.name),
+    last = events[-1] if events else {}
+    keys = ("arm", "seed", "status", "placement", "rounds_played")
+    return {
+        "title": str(
+            result.get("game_id")
+            or (events[0].get("game_id") if events else None)
+            or folder.name
+        ),
         "result": {
-            k: result.get(k)
-            for k in (
-                "arm",
-                "seed",
-                "status",
-                "placement",
-                "rounds_played",
-                "planner_model",
-                "executor_model",
-            )
+            # Before result.json, the folder (<out>/arm_<x>/<seed>) names both.
+            "arm": folder.parent.name.removeprefix("arm_"),
+            "seed": folder.name,
+            **{k: result[k] for k in keys if result.get(k) is not None},
+            "planner_model": result.get("planner_model"),
+            "executor_model": result.get("executor_model"),
+            "status": result.get("status") or "running",
+        },
+        "latest": {
+            "round": last.get("round"),
+            "seconds_left": last.get("seconds_left"),
         },
         "costs": costs(),
-        "rounds": rounds,
+        "rounds": rounds_from(events),
     }
+
+
+def page(data: dict, live: bool = False) -> str:
+    """The HTML page with data embedded; live pages poll /data (D-61)."""
     # "</" inside the JSON would end the <script> block early.
     blob = json.dumps(data).replace("</", "<\\/")
-    page = PAGE.replace("__TITLE__", data["title"]).replace("__DATA__", blob)
+    return (
+        PAGE.replace("__TITLE__", data["title"])
+        .replace("__LIVE__", "true" if live else "false")
+        .replace("__DATA__", blob)
+    )
+
+
+def render(folder: Path) -> Path:
+    """Write folder/view.html and return its path."""
+    data = game_data(folder)
+    if not data["rounds"]:
+        raise SystemExit(
+            f"{folder}: no board snapshots in this game, so there is nothing to draw "
+            "(games before D-52, and arm S games before the scripted seat recorded boards, don't have them)"
+        )
     out = folder / "view.html"
-    out.write_text(page, encoding="utf-8")
+    out.write_text(page(data), encoding="utf-8")
     return out
+
+
+def version(folder: Path) -> str:
+    """Changes whenever the trace grows or result.json appears."""
+    trace = folder / "trace.jsonl"
+    size = trace.stat().st_size if trace.is_file() else 0
+    return f"{size}.{int((folder / 'result.json').is_file())}"
+
+
+def live_server(folder: Path, port: int = 0) -> ThreadingHTTPServer:
+    """A server for the live page of the game in folder, bound to 127.0.0.1
+    only (D-61). Call serve_forever() on it; server_address has the port.
+
+    GET /           the page, with the data so far
+    GET /data?v=V   204 if the game hasn't changed since version V, else the
+                    data as JSON with its new version in "v"
+    """
+    cache = {"v": None, "data": None}
+    lock = threading.Lock()
+
+    def current() -> dict:
+        v = version(folder)
+        with lock:
+            if cache["v"] != v:
+                cache["v"], cache["data"] = v, {**game_data(folder), "v": v}
+            return cache["data"]
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            url = urlparse(self.path)
+            if url.path in ("/", "/index.html"):
+                self.send(200, page(current(), live=True), "text/html; charset=utf-8")
+            elif url.path == "/data":
+                asked = parse_qs(url.query).get("v", [""])[0]
+                if asked == version(folder):
+                    self.send(204)
+                else:
+                    self.send(200, json.dumps(current()), "application/json")
+            else:
+                self.send(404, "not found", "text/plain")
+
+        def send(self, code: int, body: str = "", kind: str = "") -> None:
+            data = body.encode()
+            self.send_response(code)
+            self.send_header("Cache-Control", "no-store")
+            if body:
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            if body:
+                self.wfile.write(data)
+
+        def log_message(self, *args) -> None:  # one line a second is noise
+            pass
+
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def watch(folder: Path, port: int = 0, open_browser: bool = False):
+    """Start the live server on a background thread; return it and its URL."""
+    server = live_server(folder, port)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_address[1]}/"
+    if open_browser:
+        webbrowser.open(url)
+    return server, url
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--open", action="store_true", help="open it in a browser")
+    parser.add_argument(
+        "--live", action="store_true", help="serve a live page for a game in play"
+    )
+    parser.add_argument("--port", type=int, default=0, help="live page port")
     args = parser.parse_args(argv)
+    if args.live:
+        server, url = watch(args.folder, args.port, args.open)
+        print(f"live view of {args.folder} at {url} (Ctrl-C to stop)", flush=True)
+        try:
+            threading.Event().wait()
+        except KeyboardInterrupt:
+            server.shutdown()
+        return 0
     out = render(args.folder)
     print(f"wrote {out}")
     if args.open:
@@ -172,6 +297,7 @@ h1 { font-size: 18px; margin: 0 0 4px; }
 .round { font-weight: 600; font-size: 16px; min-width: 48px; }
 button { font: inherit; color: var(--ink); background: var(--hex);
   border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+button:disabled { opacity: .4; cursor: default; }
 button[aria-pressed=true] { background: var(--accent); color: #fff; border-color: var(--accent); }
 .grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
 @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
@@ -213,6 +339,11 @@ g.unit:hover polygon { stroke-width: 5; }
 .tip b { display: block; margin-bottom: 4px; }
 .tip ul { margin: 0; padding-left: 16px; }
 .tip .list { font-size: 12px; }
+.badge { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px;
+  border: 1px solid var(--line); }
+.badge.on { color: var(--low); border-color: var(--low); }
+.badge.done { color: var(--hp); border-color: var(--hp); }
+.badge.off { color: var(--muted); }
 </style>
 </head>
 <body>
@@ -224,9 +355,14 @@ g.unit:hover polygon { stroke-width: 5; }
     <span class="round" id="round"></span>
     <input type="range" id="slider" min="0" value="0" aria-label="round">
     <button id="next" title="next round (→)">→</button>
-    <button id="phase-start" aria-pressed="true" title="planning starts (s)">Start of round</button>
-    <button id="phase-end" aria-pressed="false" title="board that fought (f)">Board that fought</button>
+    <button id="phase-start" aria-pressed="true" title="planning starts (s)">Start</button>
+    <button id="phase-now" aria-pressed="false" title="latest step in the round (n)">Now</button>
+    <button id="phase-end" aria-pressed="false" title="board that fought (f)">Fought</button>
+    <span class="badge" id="live" hidden></span>
+    <button id="follow" hidden>Jump to live</button>
   </div>
+  <div class="card list" id="waiting" hidden>Waiting for the first round's board…</div>
+  <div id="main">
   <div class="grid">
     <div>
       <div class="card"><h2>Board</h2><div id="board"></div></div>
@@ -241,11 +377,13 @@ g.unit:hover polygon { stroke-width: 5; }
     </div>
   </div>
   <div class="card"><h2>This round</h2><ul class="log" id="log"></ul></div>
+  </div>
 </main>
 <div class="tip" id="tip" hidden></div>
 <script type="application/json" id="game">__DATA__</script>
 <script>
-const GAME = JSON.parse(document.getElementById("game").textContent);
+const LIVE = __LIVE__;
+let GAME = JSON.parse(document.getElementById("game").textContent);
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const costVar = (name) => `var(--c${GAME.costs[name] || 1})`;
@@ -307,22 +445,33 @@ function drawBench(units) {
   return `<svg viewBox="0 0 ${(W * 9 + 4).toFixed(0)} ${2 * R + 4}" role="img" aria-label="bench">${cells}</svg>`;
 }
 
+const PHASES = ["start", "now", "end"];
 function render() {
   UNITS.length = 0;
   $("tip").hidden = true;
+  $("main").hidden = !GAME.rounds.length;
+  $("waiting").hidden = !!GAME.rounds.length;
+  if (!GAME.rounds.length) return;
+  index = Math.min(index, GAME.rounds.length - 1);
   const rd = GAME.rounds[index];
-  const snap = (phase === "start" ? rd.start : rd.end) || rd.start || rd.end;
-  const shown = snap === rd.start ? "start" : "end";
+  const shown = [phase, "now", "start", "end"].find((p) => rd[p]);
+  const snap = rd[shown];
   $("round").textContent = rd.round;
-  history.replaceState(null, "", `#${rd.round}/${shown}`);
+  if (!(LIVE && follow)) history.replaceState(null, "", `#${rd.round}/${shown}`);
+  $("slider").max = GAME.rounds.length - 1;
   $("slider").value = index;
-  $("phase-start").setAttribute("aria-pressed", shown === "start");
-  $("phase-end").setAttribute("aria-pressed", shown === "end");
-  $("phase-start").disabled = !rd.start;
-  $("phase-end").disabled = !rd.end;
-  $("board").innerHTML = drawBoard(snap.board);
+  for (const p of PHASES) {
+    $(`phase-${p}`).setAttribute("aria-pressed", shown === p);
+    $(`phase-${p}`).disabled = !rd[p];
+  }
+  // The engine clears an eliminated player's board and bench.
+  const out = shown === "end" && snap.hp <= 0 && !snap.board.length;
+  $("board").innerHTML = out
+    ? `<div class="list">Eliminated this round, and the engine clears the board of an eliminated player. ${
+      rd.now || rd.start ? "Now or Start shows the board before the fight." : ""}</div>`
+    : drawBoard(snap.board);
   $("bench").innerHTML = drawBench(snap.bench);
-  $("shop-card").style.display = shown === "start" ? "" : "none";
+  $("shop-card").style.display = shown === "end" ? "none" : "";
   $("shop").innerHTML = (snap.shop || []).map((s) => {
     if (!s) return `<div class="shopcard list">empty</div>`;
     const name = s.replace(/ \(\d\)$/, "");
@@ -348,25 +497,76 @@ function render() {
     : `<li class="list">no recorded actions</li>`;
 }
 
-const r = GAME.result;
-$("title").textContent = `${GAME.title} · placement ${r.placement ?? "?"}`;
-$("sub").textContent = [`arm ${r.arm ?? "?"}`, `seed ${r.seed ?? "?"}`, `${r.rounds_played ?? "?"} rounds`,
-  `status ${r.status ?? "?"}`, r.planner_model && `Sol ${r.planner_model}`, r.executor_model && `Jev ${r.executor_model}`]
-  .filter(Boolean).join(" · ");
-$("slider").max = GAME.rounds.length - 1;
-$("slider").oninput = (e) => { index = +e.target.value; render(); };
-const step = (d) => { index = Math.max(0, Math.min(GAME.rounds.length - 1, index + d)); render(); };
+function header() {
+  const r = GAME.result, running = r.status === "running";
+  $("title").textContent = running ? `${GAME.title} · in progress` : `${GAME.title} · placement ${r.placement ?? "?"}`;
+  $("sub").textContent = [`arm ${r.arm ?? "?"}`, `seed ${r.seed ?? "?"}`,
+    `${r.rounds_played ?? GAME.rounds.length} rounds`, `status ${r.status ?? "?"}`,
+    r.planner_model && `Sol ${r.planner_model}`, r.executor_model && `Jev ${r.executor_model}`]
+    .filter(Boolean).join(" · ");
+}
+// Any manual move stops following the newest round (live pages only).
+const manual = (fn) => () => { follow = false; fn(); badge(); render(); };
+$("slider").oninput = (e) => { follow = false; index = +e.target.value; badge(); render(); };
+const step = (d) => manual(() => { index = Math.max(0, Math.min(GAME.rounds.length - 1, index + d)); })();
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
-$("phase-start").onclick = () => { phase = "start"; render(); };
-$("phase-end").onclick = () => { phase = "end"; render(); };
+for (const p of PHASES) $(`phase-${p}`).onclick = manual(() => { phase = p; });
 document.addEventListener("keydown", (e) => {
   if (e.target === $("slider")) return;  // the slider moves itself on arrow keys
   if (e.key === "ArrowLeft") step(-1);
   else if (e.key === "ArrowRight") step(1);
-  else if (e.key === "s") { phase = "start"; render(); }
-  else if (e.key === "f") { phase = "end"; render(); }
+  else if (e.key === "s") manual(() => { phase = "start"; })();
+  else if (e.key === "n") manual(() => { phase = "now"; })();
+  else if (e.key === "f") manual(() => { phase = "end"; })();
 });
+
+// --- live (D-61): poll the server's /data and follow the newest round -----
+let follow = LIVE, ver = GAME.v || "", state = "live";
+function toLatest() {
+  index = GAME.rounds.length - 1;
+  const rd = GAME.rounds[index];
+  if (rd) phase = rd.end ? "end" : rd.now ? "now" : "start";
+}
+function badge() {
+  const el = $("live");
+  el.hidden = !LIVE;
+  $("follow").hidden = !LIVE || follow || state !== "live";
+  if (!LIVE) return;
+  const r = GAME.result, l = GAME.latest || {};
+  if (r.status !== "running") {
+    el.textContent = `finished · placement ${r.placement ?? "?"}`;
+    el.className = "badge done";
+  } else if (state === "disconnected") {
+    el.textContent = "disconnected · retrying";
+    el.className = "badge off";
+  } else {
+    const secs = l.seconds_left == null ? "" : ` · ${Math.max(0, Math.round(l.seconds_left))} s left`;
+    el.textContent = `● live${l.round ? " · " + l.round : ""}${secs}`;
+    el.className = "badge on";
+  }
+}
+$("follow").onclick = () => { follow = true; toLatest(); badge(); render(); };
+async function poll() {
+  let wait = 1000;
+  try {
+    const res = await fetch(`data?v=${encodeURIComponent(ver)}`, {cache: "no-store"});
+    if (!res.ok) throw new Error(res.status);
+    state = "live";
+    if (res.status === 200) {
+      GAME = await res.json();
+      ver = GAME.v;
+      if (follow) toLatest();
+      header();
+      render();
+    }
+  } catch (err) {
+    state = "disconnected";
+    wait = 5000;
+  }
+  badge();
+  if (GAME.result.status === "running") setTimeout(poll, wait);
+}
 // Hovering (or tapping) a unit shows its name, stars, cost and items.
 function showTip(e) {
   const g = e.target.closest && e.target.closest("g.unit");
@@ -387,11 +587,19 @@ document.addEventListener("pointermove", showTip);
 document.addEventListener("pointerdown", showTip);
 document.addEventListener("scroll", () => { $("tip").hidden = true; }, true);
 
-// view.html#4-1/end opens round 4-1 on the board that fought.
+// view.html#4-1/end opens round 4-1 on the board that fought. A live page
+// without one follows the newest round.
 const [hashRound, hashPhase] = decodeURIComponent(location.hash.slice(1)).split("/");
-index = Math.max(0, GAME.rounds.findIndex((rd) => rd.round === hashRound));
-if (hashPhase === "end") phase = "end";
+const hashIndex = GAME.rounds.findIndex((rd) => rd.round === hashRound);
+if (hashIndex >= 0) {
+  follow = false;
+  index = hashIndex;
+  if (PHASES.includes(hashPhase)) phase = hashPhase;
+} else if (follow) toLatest();
+header();
+badge();
 render();
+if (LIVE && GAME.result.status === "running") setTimeout(poll, 1000);
 </script>
 </body>
 </html>

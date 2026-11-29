@@ -4,6 +4,33 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Merged the live view into `main` (D-61)
+
+**Branch:** `main`. Merged `feature/live-view`.
+
+- The live view's decision is D-61; its references in `scripts/view_game.py` and `systft/agents.py` were renumbered. D-56 on `main` is the plan hold.
+- `systft/agents.py`: both executors keep D-56's `_start_round()` and plan wait, and call `snapshot()` right after `_start_round()`. `snapshot()` writes the round's `start` board, so the separate start emit in `DecisionExecutor._step` was dropped.
+- Step snapshots only write to the trace, so the D-60 freeze (`prompts/`, `[agents]`) is unchanged.
+
+---
+
+## 2026-11-28: Phase 6, live view of a game (D-61)
+
+**Branch:** `feature/live-view`, from `main` at `7267ff1`.
+
+**Done:**
+- Step snapshots from both executors.
+- `scripts/view_game.py`: `game_data()` for a game still being played, a **Now** phase, a `live_server()` on 127.0.0.1 with `/data?v=`, and a page that polls, follows the newest round and shows a live badge.
+- `systft play ... --watch` and `systft view ... --live [--port]`. README and D-61.
+
+**Checked:** an arm S game (seed 149905, played into a scratch folder) was watched through the live server in headless Chrome. The page went from "Waiting for the first round's board" to following round 3-1 with units on real engine hexes, then to "finished · placement 7". `play s 7 --watch` played to the end and wrote `view.html`. Not checked yet: an arm A game under `--watch`, where the Now board should change within a round (about $0.15).
+
+**Tests:** `pytest` (including slow): all passed after Step 1. `pytest -m 'not slow'`: 177 passed after Step 4. `ruff check`: clean.
+
+**Merged `main` (`1d56b42`):** `scripts/run.py` takes `main`'s version. Dev 1's `run_scripted` already records arm S boards and action labels, so this branch's `play_scripted` snapshots were dropped. The live-view decision was D-56 there; it is D-61 on `main`, after D-56 to D-60.
+
+---
+
 ## 2026-11-28: Merged Dev 1's `main`; prompts frozen again (D-60)
 
 **Branch:** `main`. Merged `origin/main` (`1d56b42`, Dev 1's scripted seat, multi-seat lobby, replay export, arm S2 and the D-54 freeze) into the local `main` that had D-55 to D-58.

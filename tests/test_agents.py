@@ -917,6 +917,24 @@ def test_the_executor_records_the_board_at_the_start_and_end_of_a_round():
     assert decision.payload["label"] == "Buy Ashe (1g) from shop slot 0"
 
 
+def test_later_steps_record_the_board_only_when_it_changed():
+    tracer = Recorder()
+    executor, _ = _executor(
+        lambda q: {**_end_now(q), "action": choice("3")}, tracer=tracer
+    )
+    executor.step(FULL_STATE, LEGAL, "ledger")
+    executor.step(FULL_STATE, LEGAL, "ledger")  # same board: nothing new
+    executor.step({**FULL_STATE, "gold": 3}, LEGAL, "ledger")
+    executor.step({**FULL_STATE, "round": "3-3"}, LEGAL, "ledger")
+    boards = [(e.round, e.payload) for e in tracer.events if e.kind == "board"]
+    assert [(r, b["phase"]) for r, b in boards] == [
+        ("3-2", "start"),
+        ("3-2", "step"),
+        ("3-3", "start"),
+    ]
+    assert boards[1][1]["gold"] == 3
+
+
 def test_board_events_are_valid_trace_events(tmp_path):
     with Tracer(tmp_path, "g") as tracer:
         executor, _ = _executor(_end_now, tracer=tracer)

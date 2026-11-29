@@ -693,6 +693,19 @@ class _Agent:
             )
         )
 
+    def snapshot(self, state: GameState) -> None:
+        """Record the board as a step begins: "start" on a round's first step
+        (D-52), "step" on later ones (D-61), for the live view. A step whose
+        board hasn't changed since the last snapshot records nothing."""
+        seen = self.__dict__.setdefault("_snapshot_last", {})
+        payload = board_snapshot(state, "step")
+        if state["round"] not in seen:
+            payload["phase"] = "start"
+        elif seen[state["round"]] == payload:
+            return
+        seen[state["round"]] = {**payload, "phase": "step"}
+        self.emit(state, "board", payload)
+
     def fallback(self, state: GameState, reason: str) -> None:
         self.emit(
             state,
@@ -879,6 +892,7 @@ class LlmExecutor(_PlanWait, _Agent):
         self, state: GameState, legal: list[LegalAction], ledger_text: str
     ) -> StepDecision:
         self._start_round(state)
+        self.snapshot(state)
         decision = self._batch(state, legal, ledger_text)
         return self._apply_holds(state, legal, decision)
 
@@ -976,8 +990,8 @@ class DecisionExecutor(_PlanWait, _Agent):
         return self._apply_holds(state, legal, self._step(state, legal))
 
     def _step(self, state: GameState, legal: list[LegalAction]) -> StepDecision:
-        if self._start_round(state):
-            self.emit(state, "board", board_snapshot(state, "start"))
+        self._start_round(state)
+        self.snapshot(state)  # "start" on the round's first step, then "step"
         plan = current_plan(self.ledger)
         conditions = list(plan.replan_if) if plan else []
         replans = {

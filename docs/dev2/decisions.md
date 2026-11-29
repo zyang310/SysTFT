@@ -672,3 +672,16 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **How this came about:** D-56 to D-59 were numbered D-55 to D-58 on a local branch while Dev 1 recorded D-54 and D-55 on `main`. They were renumbered when the branches were merged, along with every reference in code, configs, prompts and `BUGS.md`.
 - **Still to do before the held-out runs:** D-54's justification, the arm A re-check, used the old prompts. Re-run the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) with these prompts, and record the result here. Tell Dev 1, who recorded D-54.
 - **Not frozen by this:** harness fixes outside `prompts/` and `configs/`, as in D-54.
+
+### D-61 A live view of a game while it plays
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Why:** to watch a game as it happens instead of only after it ends (D-53 left room for this).
+- **Board after every step:** both executors (`DecisionExecutor`, `LlmExecutor`) call `_Agent.snapshot()` when a step begins. It writes a `start` snapshot on a round's first step and a `step` snapshot on later steps. It writes nothing when the board hasn't changed since the last snapshot. The page shows the latest `step` as **Now**.
+- **Arm S:** Dev 1's `run_scripted` (`systft/runner.py`, from `eval/scripted-seat-events`) records `start` and `end` snapshots for each round, so a free arm S game can test the live view. It has no `step` snapshots, so it has no **Now** board. This branch's own arm S change to `scripts/run.py` was dropped in the merge with `main`.
+- **Server:** `scripts/view_game.py` `live_server()` is a stdlib `ThreadingHTTPServer` bound to `127.0.0.1` only. `GET /` returns the page. `GET /data?v=V` returns 204 when nothing has changed, and otherwise the game data with a new version. The version is the trace's size plus whether `result.json` exists, and the data is cached by version. A half-written last trace line is left for the next read. A game without `result.json` has status `running`.
+- **Page:** it polls every second (every 5 seconds after an error). It follows the newest round until you move away, and **Jump to live** resumes. The badge shows the round and the seconds left, then the placement once the game ends. The final **Fought** board of an eliminated player is empty, because the engine clears it, and the page says so.
+- **CLI:** `systft play ARM SEED --watch` serves the first seed's folder and opens the browser. When the game ends, it waits 2.5 seconds for the page's last poll, then writes `view.html`. `systft view ARM SEED --live [--port N]` watches from another terminal, naming the folder as `play` will.
+- **Cost:** no model calls. Trace grows by about 1 KB per step that changes the board. Each poll costs one `stat`, plus a re-read of the trace when it has grown.
+- **Prompt freeze (D-60):** `prompts/` and `[agents]` are unchanged. Step snapshots only write to the trace, and what Jev and Sol are sent is the same.
+- **Dev 1 difference:** none; `systft/runner.py` and `systft/env/` are untouched.
