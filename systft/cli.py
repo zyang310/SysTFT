@@ -4,9 +4,11 @@
     uv run systft play a 149905          # Sol plans, Jev acts
     uv run systft play a10 149905,1013   # arm A with 10-second rounds
     uv run systft play a 149905 --again  # play a seed that already has a game
+    uv run systft play s 149905 --watch  # and follow it live in the browser
     uv run systft show a 149905          # round by round
     uv run systft show a 149905 --rounds 3-1 3-2
     uv run systft view a 149905 --open   # browser replay: board, bench, shop, HP
+    uv run systft view a 149905 --live --open  # follow a game another terminal plays
     uv run systft inspect a 149905       # timing, cost, round endings
     uv run systft list                   # every game played this way
 
@@ -19,6 +21,7 @@ import argparse
 import importlib.util
 import json
 import sys
+import time
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -100,8 +103,37 @@ def play(args) -> int:
             folder = run.run_dir(out, {"arm": arm}, seed)
             if folder.exists():
                 print(f"earlier game moved to {set_aside(folder)}")
+    viewer = None
+    watched = run.run_dir(out, run.load_config(config), seeds[0])
+    if args.watch and run.already_done(watched):
+        # play would skip this seed, so there's nothing to follow live.
+        print(
+            f"seed {seeds[0]} already has a finished game, so there's nothing to "
+            f"watch live. Add --again to play it again"
+            + (
+                f", or replay it with `{prog()} view {args.arm} {seeds[0]} --open`."
+                if '"kind": "board"' in (watched / "trace.jsonl").read_text()
+                else " (that game has no board snapshots to replay)."
+            ),
+            flush=True,
+        )
+    elif args.watch:
+        # The first seed's folder; the page waits until the game creates it.
+        viewer = _script("view_game")
+        server, url = viewer.watch(watched, open_browser=True)
+        print(f"watching seed {seeds[0]} at {url}", flush=True)
+        if len(seeds) > 1:
+            print(f"  (only the first seed; view the others with `{prog()} view`)")
     argv = [str(config), args.seeds, "--workers", str(args.workers), "--out", str(out)]
     code = run.main(argv + (["--final"] if args.final else []))
+    if viewer is not None:
+        time.sleep(2.5)  # let the page's next poll see the finished game
+        server.shutdown()
+        if (watched / "trace.jsonl").is_file():
+            try:
+                print(f"replay: {viewer.render(watched)}")
+            except SystemExit as error:
+                print(error)
     if not args.out:
         for seed in seeds:
             print(f"  read it: {prog()} show {args.arm} {seed}")
@@ -116,8 +148,17 @@ def show(args) -> int:
 
 
 def view(args) -> int:
-    argv = [str(game_dir(args.arm, args.seed))]
-    return _script("view_game").main(argv + (["--open"] if args.open else []))
+    if args.live and args.seed is not None:
+        # The game may not have started yet, so name its folder as play will.
+        run = _script("run")
+        arm = run.load_config(config_for(args.arm))["arm"]
+        folder = run.run_dir(PLAY_ROOT / arm_name(args.arm), {"arm": arm}, args.seed)
+    else:
+        folder = game_dir(args.arm, args.seed)
+    argv = [str(folder)] + (["--open"] if args.open else [])
+    if args.live:
+        argv += ["--live", "--port", str(args.port)]
+    return _script("view_game").main(argv)
 
 
 def inspect(args) -> int:
@@ -171,6 +212,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--again", action="store_true", help="replay seeds already played")
     p.add_argument("--out", help="output folder (default runs/play/ARM)")
     p.add_argument("--final", action="store_true", help="allow held-out seeds")
+    p.add_argument(
+        "--watch", action="store_true", help="open a live view of the first seed"
+    )
     p.set_defaults(fn=play)
 
     for name, fn, text in (
@@ -187,6 +231,12 @@ def main(argv: list[str] | None = None) -> int:
             )
         if name == "view":
             p.add_argument("--open", action="store_true", help="open it in a browser")
+            p.add_argument(
+                "--live",
+                action="store_true",
+                help="serve a page that follows a game while it plays",
+            )
+            p.add_argument("--port", type=int, default=0, help="port for --live")
         p.set_defaults(fn=fn)
 
     sub.add_parser("list", help="every game under runs/play").set_defaults(

@@ -432,6 +432,19 @@ class _Agent:
             )
         )
 
+    def snapshot(self, state: GameState) -> None:
+        """Record the board as a step begins: "start" on a round's first step
+        (D-52), "step" on later ones (D-54), for the live view. A step whose
+        board hasn't changed since the last snapshot records nothing."""
+        seen = self.__dict__.setdefault("_snapshot_last", {})
+        payload = board_snapshot(state, "step")
+        if state["round"] not in seen:
+            payload["phase"] = "start"
+        elif seen[state["round"]] == payload:
+            return
+        seen[state["round"]] = {**payload, "phase": "step"}
+        self.emit(state, "board", payload)
+
     def fallback(self, state: GameState, reason: str) -> None:
         self.emit(
             state,
@@ -608,6 +621,7 @@ class LlmExecutor(_Agent):
     def step(
         self, state: GameState, legal: list[LegalAction], ledger_text: str
     ) -> StepDecision:
+        self.snapshot(state)
         messages = [
             {
                 "role": "user",
@@ -717,7 +731,7 @@ class DecisionExecutor(_Agent):
     def _step(self, state: GameState, legal: list[LegalAction]) -> StepDecision:
         if state["round"] not in self._round_started:
             self._round_started[state["round"]] = time.monotonic()
-            self.emit(state, "board", board_snapshot(state, "start"))
+        self.snapshot(state)
         plan = current_plan(self.ledger)
         conditions = list(plan.replan_if) if plan else []
         options = legal

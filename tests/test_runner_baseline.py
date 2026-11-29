@@ -208,6 +208,13 @@ def test_cli_plays_a_scripted_game_end_to_end(tmp_path, monkeypatch, capsys):
 
     monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
     assert cli.main(["play", "s", "7"]) == 0
+    trace = (tmp_path / "s" / "arm_s" / "7" / "trace.jsonl").read_text()
+    phases = [
+        e["payload"]["phase"]
+        for e in map(json.loads, trace.splitlines())
+        if e["kind"] == "board"
+    ]
+    assert phases[:2] == ["start", "end"] and phases.count("start") > 10
     assert cli.main(["play", "s", "7", "--again"]) == 0
     assert cli.main(["list"]) == 0
     out = capsys.readouterr().out
