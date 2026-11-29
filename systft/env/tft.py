@@ -28,6 +28,27 @@ ClockMode = Literal["wall", "wall-paused", "sim"]
 MAX_ACTIONS_PER_ROUND = DEFAULT_MAX_ACTIONS_PER_ROUND
 
 
+def make_clock(
+    clock_mode: ClockMode,
+    clock: PlanningClock | None = None,
+    *,
+    default_cost: float = 0.5,
+    action_costs: Mapping[str, float] | None = None,
+) -> PlanningClock:
+    """The planning clock for a clock mode, unless one is given."""
+    if clock_mode not in ("wall", "wall-paused", "sim"):
+        raise ValueError(f"unknown clock mode {clock_mode!r}")
+    if clock is None:
+        if clock_mode == "sim":
+            costs = {"END_PLANNING": 0.0, **(action_costs or {})}
+            clock = SimulatedClock(costs, default_cost=default_cost)
+        else:
+            clock = WallClock()
+    if clock_mode == "wall-paused" and not isinstance(clock, WallClock):
+        raise ValueError("wall-paused requires a WallClock")
+    return clock
+
+
 class TftEnvironment:
     """Expose scalar game state and action indices for one external seat."""
 
@@ -42,16 +63,9 @@ class TftEnvironment:
         agent_seat: int = 0,
         agent_strategy: str | None = None,
     ) -> None:
-        if clock_mode not in ("wall", "wall-paused", "sim"):
-            raise ValueError(f"unknown clock mode {clock_mode!r}")
-        if clock is None:
-            if clock_mode == "sim":
-                costs = {"END_PLANNING": 0.0, **(action_costs or {})}
-                clock = SimulatedClock(costs, default_cost=default_cost)
-            else:
-                clock = WallClock()
-        if clock_mode == "wall-paused" and not isinstance(clock, WallClock):
-            raise ValueError("wall-paused requires a WallClock")
+        clock = make_clock(
+            clock_mode, clock, default_cost=default_cost, action_costs=action_costs
+        )
         econ = None
         if agent_strategy is not None:
             econ = STRATEGIES.get(agent_strategy.lower())
@@ -60,15 +74,19 @@ class TftEnvironment:
                     f"unknown scripted seat strategy {agent_strategy!r}; "
                     f"expected one of {sorted(STRATEGIES)}"
                 )
-        self.clock = clock
-        self.clock_mode = clock_mode
-        self._env = TFTEnv(data, agent_seat=agent_seat, clock=clock)
-        self._scripted_policy = None
+        self._attach(TFTEnv(data, agent_seat=agent_seat, clock=clock), clock_mode)
         if econ is not None:
             self._scripted_policy = scripted_policy(self._env, econ=econ)
             self._env.register_external_policy(self._scripted_policy)
-        self._auto_place_index = self._env.action_space_helper.n
-        self._clock_lock = RLock()
+
+    def _attach(self, env: TFTEnv, clock_mode: ClockMode, lock=None) -> None:
+        """Bind to one seat's TFTEnv; a lobby passes its shared lock."""
+        self.clock = env.clock
+        self.clock_mode = clock_mode
+        self._env = env
+        self._scripted_policy = None
+        self._auto_place_index = env.action_space_helper.n
+        self._clock_lock = lock or RLock()
         self._clock_epoch = 0
         self._model_calls = 0
 

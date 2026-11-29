@@ -135,6 +135,26 @@ The harness has to handle three things:
 - **A pick still pending when time runs out takes the first option.** That applies to augments and carousel offerings, so on augment rounds Sol picks first and replans after.
 - **`SimulatedClock` costs set the action budget.** At the default of 1 second per action and a 30-second round, a round allows about 30 actions, below the engine's cap of 50. Set per-action costs on purpose.
 
+## Multi-seat lobby
+
+`systft/env/multi.py` puts up to eight agent seats in one game, and `systft/runner.py: run_lobby` plays them. Scripted seats fill the rest.
+
+```python
+from systft.env.multi import Lobby
+from systft.runner import SeatAgents, run_lobby
+
+lobby = Lobby([0, 4], clock_mode="sim")       # or Lobby.from_arm_config(config)
+results = run_lobby(lobby, {0: SeatAgents(planner, executor, ledger, tracer), 4: ...}, seed)
+results[4].placement
+```
+
+- **Clocks:** every agent seat has its own planning clock. All agent seats' planning phases open together, and the round's fight runs once the last of them ends planning, whether by `END_PLANNING`, the action cap or the timer.
+- **Concurrency:** each seat plays `run_game` in its own thread against its own `SeatEnvironment`, so seats think at the same time. One lock serialises every read and action on the shared match, so actions land one batch at a time.
+- **Planning order:** shops are rolled in seat order. Scripted seats before the last agent seat plan before the agents act, and the rest plan after them. With one agent seat, this is the single-seat order, so the game is the same.
+- **Carousel:** the draft stays sequential in HP order. A seat waits for its turn, picks with an action, then waits until the draft is over and its shop is rolled. A seat whose phase has already closed when its turn comes takes the first legal offering.
+- **Failures:** if one seat raises, `run_lobby` aborts the lobby so the other seats stop waiting, then raises the first error.
+- **Cost:** a full eight-agent lobby costs about eight times the tokens of a one-seat game. Under `sim`, a scripted eight-seat game takes about an hour, mostly in the engine's per-action checks.
+
 ## Action interface
 
 These are the env calls the tool server's `legal_actions` and `act` tools use.
@@ -192,6 +212,7 @@ SysTFT/
 │   └── env/
 │       ├── base.py         # the interface every environment implements
 │       ├── tft.py          # adapter around TFTEnv and its clock
+│       ├── multi.py        # several agent seats in one game, each with its own clock
 │       └── mock.py         # fake environment for tests
 ├── prompts/
 │   ├── planner.md          # the planner's task, for Sol or Jev
@@ -223,7 +244,7 @@ SysTFT/
     └── slides/             # the talk
 ```
 
-- **The simulator and the harness stay apart.** `engine/`, `rl/` and `data/` are the simulator, and only `systft/env/tft.py` imports them. To pick up tft_rl fixes, copy those folders again and update the commit noted above.
+- **The simulator and the harness stay apart.** `engine/`, `rl/` and `data/` are the simulator, and only `systft/env/tft.py` and `systft/env/multi.py` import them. To pick up tft_rl fixes, copy those folders again and update the commit noted above.
 - **Arms are config, not code.** An arm file sets each role's model and prompt, which seats are agents, and the clock. A new arm is a new file.
 - **Every run is kept.** Each game writes `runs/<arm>/<seed>/` with `trace.jsonl`, `ledger.md` and `result.json`, failed games included. `runs/` is gitignored because traces get large, so `scripts/analyze.py` writes its summary tables into `docs/`, which is committed.
 - **Held-out seeds are fixed first.** `seeds/heldout.txt` is written before any prompt tuning and used only for final runs.

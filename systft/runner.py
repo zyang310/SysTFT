@@ -1,7 +1,7 @@
 """Play one game with a background planner and a deadline-aware executor."""
 
-from collections.abc import Callable
-from concurrent.futures import Future, ThreadPoolExecutor, wait
+from collections.abc import Callable, Mapping
+from concurrent.futures import FIRST_EXCEPTION, Future, ThreadPoolExecutor, wait
 from contextlib import nullcontext
 from dataclasses import asdict, dataclass, replace
 from time import time
@@ -116,6 +116,71 @@ def run_scripted(
     return GameResult(game_id, seed, result.placement, rounds)
 
 
+@dataclass(frozen=True)
+class SeatAgents:
+    """What plays one external seat of a lobby, and where it records."""
+
+    planner: Planner
+    executor: Executor
+    ledger: Ledger
+    tracer: TraceSink
+
+
+class LobbyLike(Protocol):
+    views: Mapping[int, Environment]
+
+    def reset(self, seed: int) -> None: ...
+
+    def abort(self, error: BaseException) -> None: ...
+
+
+def run_lobby(
+    lobby: LobbyLike,
+    seats: Mapping[int, SeatAgents],
+    seed: int,
+    *,
+    game_id: str | None = None,
+    triggers: TriggerSchedule | None = None,
+) -> dict[int, GameResult]:
+    """Play one game with several agent seats, each planning on its own clock.
+
+    Every seat runs ``run_game`` in its own thread against its own view of
+    the lobby, with its own planner, executor, ledger and tracer. If one seat
+    fails, the lobby is aborted so the others stop waiting for it, and the
+    first error is raised.
+    """
+    if set(seats) != set(lobby.views):
+        raise ValueError(
+            f"agents for seats {sorted(seats)}, lobby has {sorted(lobby.views)}"
+        )
+    lobby.reset(seed)
+    game_id = game_id or str(seed)
+    triggers = triggers or TriggerSchedule.load()
+    with ThreadPoolExecutor(len(seats), thread_name_prefix="systft-seat") as pool:
+        futures = {
+            pool.submit(
+                run_game,
+                lobby.views[seat],
+                agents.planner,
+                agents.executor,
+                agents.ledger,
+                agents.tracer,
+                seed,
+                game_id=f"{game_id}-seat{seat}",
+                triggers=triggers,
+            ): seat
+            for seat, agents in seats.items()
+        }
+        done, _ = wait(futures, return_when=FIRST_EXCEPTION)
+        failed = [future for future in done if future.exception() is not None]
+        if failed:
+            lobby.abort(failed[0].exception())
+        wait(futures)
+    if failed:
+        raise failed[0].exception()
+    return {futures[future]: future.result() for future in futures}
+
+
 class _Game:
     def __init__(
         self,
@@ -142,10 +207,13 @@ class _Game:
         state = self.env.reset(seed)
         rounds = 0
         placement = None
-        while not self.env.done:
+        while not self.wait_ready():
+            state = self.env.state()
             result = self.play_round(state)
             rounds += 1
             placement = result.placement
+            # In a lobby the fight runs once every seat ends planning.
+            self.wait_ready()
             state = self.env.state()
             self.collect_plan(state)
             self.complete_round(state, finished_round=self.round_id)
@@ -161,8 +229,18 @@ class _Game:
                 payload = {"status": "abandoned"}
             self.emit(state, "plan", "planner", payload, round_id=round_id)
         if placement is None:
+            # A lobby seat's game can end on another seat's action.
+            placement = getattr(self.env, "placement", None)
+        if placement is None:
             raise RuntimeError("the environment ended without a placement")
         return GameResult(self.game_id, seed, placement, rounds)
+
+    def wait_ready(self) -> bool:
+        """Wait until the seat may act (a lobby seat); True once the game is over."""
+        wait = getattr(self.env, "wait_ready", None)
+        if wait is not None:
+            wait()
+        return self.env.done
 
     def play_round(self, state: GameState) -> ActResult:
         self.round_id = state["round"]
