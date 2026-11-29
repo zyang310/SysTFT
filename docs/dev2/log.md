@@ -23,7 +23,7 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 Per seed (after):
 - Dev 1010 to 1019: arm A 6, 4, 2, 5, 5, 8, 6, 5, 1, 8 (mean 5.0); arm S 8, 8, 8, 7, 7, 8, 8, 8, 8, 8 (mean 7.8).
 - Random seeds (file order): arm A 8, 7, 1, 1, 7, 4, 1, 8, 4, 1 (mean 4.2); arm S 8, 7, 8, 8, 8, 8, 8, 8, 8, 8 (mean 7.9).
-- Rounds survived: arm A 28.8, arm S 22.1.
+- Rounds survived: arm A 28.8, arm S 21.1. `result.json` says 22.1 for arm S, because the scripted seat counted the 1-1 opening, which has no planning phase, and agent arms don't. That is exactly one round in every arm S game; `eval/scripted-seat-events` counts it the agent arms' way.
 
 - **The arm A advantage survived the resync.** The CI for A - S overlaps the earlier one and still excludes 0. Arm A was never worse than arm S on any seed, and every tie was at 8th.
 - Arm A's 8th places fell from 7 to 4, and arm S is still 8th in 17 of 20.
