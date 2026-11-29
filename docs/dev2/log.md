@@ -4,6 +4,61 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-29: Phase 6, five more D-63 games, and a plan-wait follow-up
+
+**Branch:** `feature/play-fixes`. Not committed.
+
+**Runs:** arm A on the tuning seeds 1000 to 1004 (`runs/fixes/arm_a/100{0..4}`, 2 workers), before the follow-up below.
+
+| Seed | Place | Rounds | Wrong row | Sold | Bench mean | Rerolls with 8+ on bench | Late plans | Cost |
+|---|---|---|---|---|---|---|---|---|
+| 1000 | 4th | 30 | 0% | 19 | 4.2 | 0 of 43 | 0 of 16 | $0.26 |
+| 1001 | 2nd | 41 | 0% | 28 | 3.9 | 9 of 124 | 1 of 16 | $0.32 |
+| 1002 | 1st | 32 | 0% | 29 | 3.6 | 2 of 55 | 0 of 11 | $0.22 |
+| 1003 | 2nd | 37 | 0% | 29 | 3.8 | 11 of 132 | 2 of 17 | $0.33 |
+| 1004 | 1st | 39 | 0% | 30 | 5.3 | 3 of 83 | 4 of 19 | $0.37 |
+
+- Mean placement 2.0, every game top 4. With 148295 and 88888 from the previous entry: mean 2.6 over 7 games (1, 7, 4, 2, 1, 2, 1).
+- For context only, since the system differed: the Phase 6 tuning rounds on the same seeds placed 7.8 (`runs/tune1`), 8.0 (`tune2`), 6.2 (`tune3`) and 5.2 (`tune4`), before D-56 to D-59.
+- Every game had no game failure, no unit on the wrong row at round end, and a mean bench under 5.5.
+- 7 plans were still recorded 1 to 4 rounds late, on carousel and augment rounds. In 1003 at 5-4, the round's plan landed on time, then Jev flagged a replan; the wait counted the plan already in for 5-4 as the answer, and Jev played 5-5 to 5-7 in 3 s before the replan landed.
+
+**Follow-up:** `_PlanWait` now records the ledger's plan count with each request and counts only plans written since (D-63, bug #12). Test added. These five games ran before it.
+
+**Tests:** `pytest -m 'not slow'`: all pass. `ruff check`: clean.
+
+---
+
+## 2026-11-28: Phase 6, fixes from seeds 148295 and 88888 (D-63)
+
+**Branch:** `feature/play-fixes` (worktree `.claude/worktrees/play-fixes`), from `main` `5350765`. Not committed.
+
+**Done:** D-63. The plan wait waits for a plan based on the round that asked and carries into later rounds; open board slots are filled and misplaced units moved without a model call; sell and full-bench notes plus an `executor.md` sell rule; each replan_if condition flagged at most once a stage, and `planner.md` asks for conditions the executor can check now. Bugs #9 to #13 in `BUGS.md`; #14 is new.
+
+**Runs** (arm A, 2 workers). Before: `runs/play/a/arm_a/{148295,88888}` on `main`. After: `runs/fixes/arm_a/{148295,88888}`.
+
+| | 148295 before | 148295 after | 88888 before | 88888 after |
+|---|---|---|---|---|
+| Placement | 8th | **1st** | 4th | 7th |
+| Rounds | 25 | 36 | 31 | 26 |
+| Fielded units on the wrong row | 40% | 0% | 26% | 0% |
+| Units sold | 1 | 27 | 5 | 23 |
+| Bench, mean units | 7.6 | 4.6 | 7.5 | 2.5 |
+| Rerolls with 8 or 9 on the bench | 56 of 78 | 17 of 111 | 17 of 30 | 0 of 56 |
+| Plans recorded a round or more late | 2 of 12 | 0 of 14 | 6 of 16 | 3 of 13 |
+| Replan flags / triggers skipped | 21 / 17 | 4 / 2 | 35 / 29 | 10 / 6 |
+| Forced steps (AUTO_PLACE, Select + Move) | none | 14, 3 + 3 | none | 9, 3 + 3 |
+| Cost | $0.27 | $0.28 | $0.29 | $0.26 |
+
+- Every problem D-63 targets moved the right way in both games.
+- 88888 after placed worse, and the loss isn't one D-63 targets: the games diverge under the wall clock, and in this one Sol held level 6 and a 50g roll floor through stage 3 while HP fell from 66 to 35, then rolled down at 4-1 with 26 HP. Its replan_if ("HP below 50 in stage 4 or later") didn't fire in stage 3. It also fielded duplicate 2-stars (bug #14).
+- Two games per side can't show whether placements improved; they show the fixes work as built.
+- The `prompts/` edits change `prompts_sha`, which D-60 froze. Merging needs the freeze redone (D-63's last point).
+
+**Tests:** `pytest -m 'not slow'`: all pass, 7 new. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+---
+
 ## 2026-11-28: Merged the live view into `main` (D-61)
 
 **Branch:** `main`. Merged `feature/live-view`.

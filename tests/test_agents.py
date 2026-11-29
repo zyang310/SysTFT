@@ -175,9 +175,12 @@ def test_decision_executor_takes_two_stages_over_255_actions():
     def answer(questions):
         if "category" in questions:
             assert set(questions["category"]["criteria"]) == {"end", "items", "reroll"}
-            # The replan questions ride on the first call (D-59).
-            assert {"replan_0", "replan_1"} <= set(questions)
-            pick = "reroll" if len(client.calls) == 1 else "items"
+            # The replan questions ride on the first call (D-59); a condition
+            # already flagged this stage isn't asked again (D-63).
+            first = len(client.calls) == 1
+            expected = {"replan_0", "replan_1"} if first else {"replan_0"}
+            assert expected == {k for k in questions if k.startswith("replan_")}
+            pick = "reroll" if first else "items"
             return {
                 "category": choice(pick),
                 "replan_0": noul(0),
@@ -194,7 +197,7 @@ def test_decision_executor_takes_two_stages_over_255_actions():
     assert len(client.calls) == 1
     # Many equip actions: a second call picks one, with no replan questions.
     decision = executor.step({**STATE, "round": "3-3"}, legal, "ledger")
-    assert decision.actions == [5] and decision.replan == PLAN.replan_if[1]
+    assert decision.actions == [5] and decision.replan is None
     assert len(client.calls) == 3
 
 
@@ -647,6 +650,10 @@ def test_jev_sees_the_notes_in_its_criteria():
     executor, client = _executor(
         lambda q: {"action": choice("7"), "replan_0": noul(0), "replan_1": noul(0)}
     )
+    # The board has open slots, so the first step is a forced AUTO_PLACE
+    # (D-63); the second, on the same board, asks Jev.
+    assert executor.step(NOTE_STATE, NOTE_LEGAL, "ledger").actions == [6]
+    assert not client.calls
     executor.step(NOTE_STATE, NOTE_LEGAL, "ledger")
     criteria = client.calls[0][1]["action"]["criteria"]
     assert criteria["0"].startswith("Buy Ashe (1g) from shop slot 0 (target unit")
@@ -817,7 +824,15 @@ def _land_plan(executor, after_s, round_id="3-2"):
 
 
 def _end_and_replan(q):
-    return {**_end_now(q), "replan_0": noul(0.95)}
+    """END_PLANNING, flagging the plan's first replan_if condition."""
+    return {
+        **_end_now(q),
+        **{
+            key: noul(0.95 if PLAN.replan_if[0] in question["instructions"] else 0)
+            for key, question in q.items()
+            if key.startswith("replan_")
+        },
+    }
 
 
 def test_a_trigger_round_holds_end_planning_until_the_plan_lands():
@@ -857,11 +872,11 @@ def test_a_replan_with_end_planning_lets_the_runner_ask_sol_first():
     # Ending now would close the round before Sol is asked.
     first = executor.step(ORDINARY, LEGAL, "ledger")
     assert first == StepDecision([], condition)
-    # The next END_PLANNING waits for the plan the replan asked for, and the
-    # repeated flag doesn't return early again while it waits.
+    # The next END_PLANNING waits for the plan the replan asked for. The
+    # condition isn't asked again this stage (D-63).
     _land_plan(executor, 0.3, "3-3")
     began = time.monotonic()
-    assert executor.step(ORDINARY, LEGAL, "ledger") == StepDecision([], condition)
+    assert executor.step(ORDINARY, LEGAL, "ledger") == StepDecision([], None)
     assert 0.25 <= time.monotonic() - began < 2.0
 
 
@@ -870,7 +885,7 @@ def test_a_replan_alongside_another_action_passes_it_through():
     executor.settings = HOLD
     condition = PLAN.replan_if[0]
     assert executor.step(ORDINARY, LEGAL, "ledger") == StepDecision([3], condition)
-    assert executor._waiting("3-3")
+    assert executor._waiting()
 
 
 def test_the_plan_wait_is_off_by_default():
@@ -913,8 +928,11 @@ def test_the_executor_records_the_board_at_the_start_and_end_of_a_round():
     assert start["shop"] == ["Ashe (1)", None]
     assert start["traits"] == ["Juggernaut 2/2"] and start["streak"] == -3
     assert start["opponents"] == [{"seat": 1, "hp": 80, "level": 6}]
-    (decision, _) = [e for e in tracer.events if e.kind == "decision"]
-    assert decision.payload["label"] == "Buy Ashe (1g) from shop slot 0"
+    # One unit fielded at level 5 with Vi on the bench: AUTO_PLACE is forced
+    # first (D-63), then Jev buys.
+    forced, bought = [e.payload for e in tracer.events if e.kind == "decision"]
+    assert forced["label"] == "AUTO_PLACE" and forced["forced"]
+    assert bought["label"] == "Buy Ashe (1g) from shop slot 0"
 
 
 def test_later_steps_record_the_board_only_when_it_changed():
@@ -1060,3 +1078,152 @@ def test_sols_executor_batch_waits_for_the_plan_too():
     began = time.monotonic()
     assert executor.step(STATE, LEGAL, "ledger") == StepDecision([], None)
     assert 0.25 <= time.monotonic() - began < 2.0
+
+
+# --- D-63: plan wait, housekeeping steps, selling and flag de-duplication ---
+
+
+def test_an_older_plan_landing_asks_again_instead_of_ending_the_wait():
+    executor, _ = _executor(_end_now)
+    executor.settings = HOLD
+    # STATE (3-2) is a trigger round, but Sol is still on a 3-1 request.
+    _land_plan(executor, 0.2, "3-1")
+    decision = executor.step(STATE, LEGAL, "ledger")
+    assert decision.actions == [] and "asked for at 3-2" in decision.replan
+    assert executor._waiting()
+    # The plan for 3-2 ends the wait.
+    _land_plan(executor, 0.2, "3-2")
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([], None)
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([0], None)
+
+
+def test_the_plan_wait_carries_into_the_next_round():
+    executor, _ = _executor(_end_now)
+    executor.settings = HOLD
+    timer = _land_plan(executor, 5.0, "3-2")
+    executor.step({**STATE, "seconds_left": 1.2}, LEGAL, "ledger")  # timer runs out
+    timer.cancel()
+    # 3-3 isn't a trigger round, but the 3-2 plan still hasn't landed.
+    _land_plan(executor, 0.3, "3-2")
+    began = time.monotonic()
+    assert executor.step(ORDINARY, LEGAL, "ledger") == StepDecision([], None)
+    assert 0.25 <= time.monotonic() - began < 2.0
+
+
+def test_a_due_plan_stops_holding_after_its_time_to_live(monkeypatch):
+    monkeypatch.setattr(agents, "DUE_TTL_S", 0.3)
+    executor, _ = _executor(_end_now)
+    executor.settings = HOLD
+    began = time.monotonic()
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([0], None)
+    assert 0.25 <= time.monotonic() - began < 1.5
+
+
+def test_open_board_slots_are_filled_without_asking_jev():
+    executor, client = _executor(lambda q: {**_end_now(q), "action": choice("3")})
+    state = {**STATE, "board": [{"name": "Ashe"}], "bench": [{"name": "Vi"}, None]}
+    assert executor.step(state, LEGAL, "ledger") == StepDecision([7])
+    assert not client.calls
+    # Same board size again (nothing fitted): Jev decides.
+    assert executor.step(state, LEGAL, "ledger").actions == [3]
+    assert len(client.calls) == 1
+
+
+def _unit(name, q, r):
+    return {"name": name, "star_level": 1, "items": [], "hex": [q, r]}
+
+
+def test_melee_and_ranged_units_swap_rows_before_the_round_ends():
+    # Krug is melee (range 1) in the back; Varus is ranged (range 4) in front.
+    state = {
+        **ORDINARY,
+        "level": 2,
+        "actions_left": 10,
+        "board": [_unit("Krug", -3, 7), _unit("Varus", -1, 4)],
+        "bench": [],
+    }
+    selects = [
+        (0, "End planning"),
+        (20, "Select Krug* on board (-3,7) to move it"),
+        (21, "Select Varus* on board (-1,4) to move it"),
+    ]
+    executor, client = _executor(_end_now)
+    assert agents.misplaced(state) == ([(-3, 7)], [(-1, 4)])
+    assert executor.step(state, selects, "ledger") == StepDecision([20], None)
+    moves = [
+        (0, "End planning"),
+        (30, "Move Krug* to board (0,4)"),
+        (31, "Move Krug* to board (-1,4), swapping with Varus*"),
+    ]
+    assert executor.step(state, moves, "ledger") == StepDecision([31])
+    assert len(client.calls) == 1  # the move itself needs no model call
+    fixed = {**state, "board": [_unit("Krug", -1, 4), _unit("Varus", -3, 7)]}
+    assert agents.misplaced(fixed) == ([], [])
+    assert executor.step(fixed, selects, "ledger") == StepDecision([0], None)
+
+
+def test_a_lone_misplaced_unit_moves_to_a_free_hex_in_its_rows():
+    state = {
+        **ORDINARY,
+        "level": 1,
+        "actions_left": 10,
+        "board": [_unit("Krug", -3, 7)],
+        "bench": [],
+    }
+    executor, _ = _executor(_end_now)
+    select = [(0, "End planning"), (20, "Select Krug* on board (-3,7) to move it")]
+    assert executor.step(state, select, "ledger") == StepDecision([20], None)
+    moves = [
+        (0, "End planning"),
+        (30, "Move Krug* to board (-3,6)"),
+        (31, "Move Krug* to board (-1,5)"),
+        (32, "Move Krug* to board (-2,4)"),
+    ]
+    assert executor.step(state, moves, "ledger") == StepDecision([32])
+
+
+BENCH_PLAN = dataclasses.replace(PLAN, target_units=["Ashe"], carry="Ashe")
+FULL_BENCH = {
+    **NOTE_STATE,
+    "bench": [{"name": "Karma"}, {"name": "Vi"}, {"name": "Vi"}, {"name": "Shen"}],
+    "board": [{"name": "Ashe"}] * 5,
+}
+BENCH_LEGAL = [
+    (3, "Reroll shop (2g)"),
+    (4, "Sell Karma* from bench 0"),
+    (5, "Sell Vi* from bench 1"),
+    (6, "Sell Shen** from bench 3"),
+    (7, "End planning"),
+]
+
+
+def test_units_the_plan_has_no_use_for_are_marked_for_selling():
+    notes = agents.annotations(BENCH_LEGAL, FULL_BENCH, BENCH_PLAN)
+    assert notes[4] == "not in the plan: sell, the bench is full"
+    assert notes[5] == "not in the plan"  # a pair: a third Vi makes a 2-star
+    assert notes[6] == "not in the plan"  # already a 2-star
+    assert notes[3].startswith(
+        "bench full: a new shop can only merge copies; sell 1 unit(s) not in the plan first"
+    )
+    assert "bench full: 1 unit(s) not in the plan to sell" in notes[7]
+    roomy = {**FULL_BENCH, "bench": [*FULL_BENCH["bench"], None, None]}
+    notes = agents.annotations(BENCH_LEGAL, roomy, BENCH_PLAN)
+    assert notes[4] == "not in the plan: sell"
+    assert "bench" not in notes[3] and "to sell" not in notes[7]
+
+
+def test_a_replan_after_this_rounds_plan_landed_waits_for_the_next_one():
+    executor, _ = _executor(_end_now)
+    executor.settings = HOLD
+    # The 3-2 plan lands while Jev plays the trigger round...
+    _land_plan(executor, 0.2, "3-2")
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([], None)
+    # ...then Jev flags a replan in the same round. The plan already in for
+    # 3-2 doesn't answer it (seed 1003, 5-4); the next one does.
+    executor._ask("3-2")
+    assert executor._waiting()
+    _land_plan(executor, 0.3, "3-2")
+    began = time.monotonic()
+    assert executor.step(STATE, LEGAL, "ledger") == StepDecision([], None)
+    assert 0.25 <= time.monotonic() - began < 2.0
+    assert not executor._waiting()

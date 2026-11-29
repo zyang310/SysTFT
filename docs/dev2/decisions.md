@@ -685,3 +685,28 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Cost:** no model calls. Trace grows by about 1 KB per step that changes the board. Each poll costs one `stat`, plus a re-read of the trace when it has grown.
 - **Prompt freeze (D-60):** `prompts/` and `[agents]` are unchanged. Step snapshots only write to the trace, and what Jev and Sol are sent is the same.
 - **Dev 1 difference:** none; `systft/runner.py` and `systft/env/` are untouched.
+
+### D-63 Fixes from seeds 148295 and 88888: plan wait, board housekeeping, selling, fewer replan flags
+**Status:** built on `feature/play-fixes`, 2026-11-28 (Phase 6). Numbered D-63 because D-62 is taken by the offer logging on `main`'s working copy. Changes `prompts/`, so merging it reopens D-60's freeze (see the end).
+
+- **Why:** two free arm A games on `main` (`runs/play/a/arm_a/148295`, 8th, and `.../88888`, 4th) showed six problems, logged as bugs #9 to #13 in `BUGS.md`:
+  - The plan wait (D-56) let Jev play three rounds on an old plan: the 5-4 replan in 88888 ("Cancel level nine; roll now") was recorded at 6-1, after Jev spent 52g on XP at 38 HP.
+  - Jev ended rounds at level 9 with 8 units fielded.
+  - AUTO_PLACE's swap path left tanks in the back and ranged units in front (40% and 26% of fielded units on the wrong row).
+  - Jev almost never sold, so the bench stayed full, and rerolled into shops it couldn't buy from (56 of 78 rerolls in 148295 were with 8 or 9 units on the bench).
+  - Jev flagged the same replan_if condition on every step (27 flags skipped as `planner_busy` in 88888), keeping Sol busy with plans that called the flag premature.
+- **Plan wait (`_PlanWait`):**
+  - A plan is due from the round it was asked for until a plan written since the request has a `based_on_round` of that round or later. The old test was "the plan count moved", so an older plan landing ended the wait. Counting only plans written since the request (added 2026-11-29) also keeps a replan flagged after the round's own plan landed from being answered by that plan.
+  - When an older plan lands during a hold, Sol was busy when the newer request came and the runner skipped it, so the executor asks again through the replan flag: "A plan was asked for at R while you were busy; plan for the current state."
+  - The wait carries into later rounds while the plan is due, so every round's END_PLANNING waits, not only the trigger round's.
+  - Per round, holds share one deadline (`MAX_HOLD_S` from the first hold, capped by the round timer). A due plan stops holding after `DUE_TTL_S = 60` s (Sol's timeout), so a failed or never-started request doesn't hold every later round.
+- **Housekeeping steps (`_Housekeeping`, both executors, no model call):**
+  - AUTO_PLACE is taken whenever the board has fewer units than the level and the bench has units, once per board size per round (in case nothing fits).
+  - Before a decision that ends the round, a misplaced unit is moved: melee (attack range 1, from `data/champions.json`) on rows 6 or 7, or ranged on rows 4 or 5 (the seat's own frame, `engine/hexgrid.py`). A melee and a ranged unit on the wrong rows swap hexes; a lone one moves to a free hex in its rows, nearest column first. It's a Select then a Move, at most 6 per round, only with 3 or more actions left. The trace marks these decisions `"forced": true`.
+  - Done in `systft/agents.py` rather than the adapter or `rl/opponents.py`, which are Dev 1's and tft_rl's.
+- **Selling and the bench (notes):** a bench unit that isn't a target or the carry, is a 1-star, and isn't one of a pair is "not in the plan: sell" (", the bench is full" when it is). With a full bench, the reroll note says a new shop can only merge copies and to sell first, and the END_PLANNING note lists the units to sell when the bench has at most one free slot.
+- **Replan flags:** `DecisionExecutor` asks each replan_if condition at most once a stage. After Jev flags it, the noul question for it is dropped until the next stage. Arm B's executor returns free text, so this doesn't apply to it.
+- **Prompts:**
+  - `executor.md`: rule 7 sells units the notes mark, or the plan's notes name, most of all with a full bench. The manual-move line now says the harness fixes rows.
+  - `planner.md`: replan_if conditions name facts the executor can check now, not future steps, and are flagged at most once a stage; notes name the units to sell.
+- **Freeze (D-60):** the prompt edits change `prompts_sha` from `6d17937b…`. If this merges, D-60's freeze has to be redone (a `prompts-frozen-v3` tag and the new sha), and the 20-seed check D-60 still lists should run on the new prompts. The code changes alone would count as harness fixes under D-60's last point, but they change how the agents play just as much.

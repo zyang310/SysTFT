@@ -84,6 +84,16 @@ END_PLANNING_LABEL = "end planning"
 # Longest a plan wait lasts when the state has no round timer (D-56); with a
 # timer, the wait ends 1 s before it runs out, whichever comes first.
 MAX_HOLD_S = 30.0
+# A plan asked for stops being due this long after the request (D-63): Sol's
+# timeout is 60 s, and a request that failed or was never started shouldn't
+# hold every later round.
+DUE_TTL_S = 60.0
+# A seat's half of the board, in its own frame (engine/hexgrid.py): rows 4 and
+# 5 face the enemy, rows 6 and 7 are the back; each row has 7 hexes.
+FRONT_ROWS = (4, 5)
+BACK_ROWS = (7, 6)
+BOARD_COLS = 7
+MAX_MOVES = 6  # position fixes per round (D-63)
 CATEGORIES = {
     "buy": "Buy a champion from the shop",
     "xp": "Buy XP",
@@ -289,6 +299,26 @@ def _equip_note(
 
 _BUY = re.compile(r"^Buy (.+?) \((\d+)g\) from shop slot")
 _SELL = re.compile(r"^Sell (.+?) from ")
+_SELL_BENCH = re.compile(r"^Sell (.+?) from bench \d+$")
+
+
+def _sellable(
+    label: str, state: GameState, plan: Plan | None, owned: dict[str, int]
+) -> bool:
+    """A bench unit the plan has no use for (D-63): not a target or the
+    carry, a 1-star, and not one of a pair that a third copy would upgrade.
+    Jev sold one unit in a game whose bench stayed full from 3-2, while
+    Sol's plans asked for the clutter to go."""
+    match = _SELL_BENCH.match(label)
+    if match is None or plan is None:
+        return False
+    marked = match.group(1)
+    name = _base(marked)
+    stars = len(marked) - len(name)
+    keep = set(plan.target_units) | ({plan.carry} if plan.carry else set())
+    return name not in keep and stars <= 1 and owned.get(name, 0) < 2
+
+
 _EQUIP = re.compile(r"^Equip (.+?) on (.+?) at ")
 
 
@@ -306,6 +336,10 @@ def annotations(
     now = _round_key(state.get("round", "0-0"))
     owned = _owned(state)
     board = len(state.get("board", []))
+    bench_slots = state.get("bench", []) or []
+    bench_free = sum(1 for unit in bench_slots if not unit)
+    bench_full = bool(bench_slots) and bench_free == 0
+    sellable = [label for _, label in legal if _sellable(label, state, plan, owned)]
     targets = set(plan.target_units) if plan else set()
     carry = plan.carry if plan else None
 
@@ -355,6 +389,15 @@ def annotations(
                 level_note = level_note.replace("not needed", "not required", 1)
             parts += [level_note, excess, _interest_note(gold, 4)]
         elif text.startswith("reroll"):
+            if bench_full:
+                parts.append(
+                    "bench full: a new shop can only merge copies"
+                    + (
+                        f"; sell {len(sellable)} unit(s) not in the plan first"
+                        if sellable
+                        else ""
+                    )
+                )
             if hp < LOW_HP:
                 parts.append(
                     f"HP {hp}, below {LOW_HP}: roll down, the floor no longer applies"
@@ -373,6 +416,11 @@ def annotations(
             name = match.group(1).rstrip("*")
             if name in targets or name == carry:
                 parts.append("target unit: keep it")
+            elif label in sellable:
+                parts.append(
+                    "not in the plan: sell"
+                    + (", the bench is full" if bench_full else "")
+                )
             elif plan:
                 parts.append("not in the plan")
         elif text.startswith("select") and "to move it" in text:
@@ -400,6 +448,11 @@ def annotations(
             bench = sum(1 for unit in state.get("bench", []) if unit)
             if board < level and bench:
                 todo.append(f"{level - board} open board slot(s)")
+            if sellable and bench_free <= 1:
+                todo.append(
+                    f"bench {'full' if bench_full else 'nearly full'}: "
+                    f"{len(sellable)} unit(s) not in the plan to sell"
+                )
             if level_note and level_note.startswith("needed"):
                 todo.append("behind the level plan")
             components = sum(
@@ -522,10 +575,17 @@ def _end_index(legal: list[LegalAction]) -> int | None:
 
 
 class _PlanWait:
-    """Hold END_PLANNING while a plan is due (D-51, D-56), for both executors.
+    """Hold END_PLANNING while a plan is due (D-51, D-56, D-63), for both executors.
 
-    Needs ``settings``, ``ledger``, ``triggers``, ``_round_started`` and
-    ``_awaiting`` on the class that uses it.
+    A plan is due from the round it was asked for (a trigger round, or a
+    replan Jev flagged) until the ledger holds one based on that round or a
+    later one. Counting plans isn't enough: when Sol is still busy with an
+    older request, the runner skips the new one, and the older plan landing
+    would end the wait (D-63). The wait carries over into later rounds, so
+    Jev can't play several fast rounds on the old plan.
+
+    Needs ``settings``, ``ledger``, ``triggers``, ``_round_started``,
+    ``_due`` and ``_hold_until`` on the class that uses it.
     """
 
     def _start_round(self, state: GameState) -> bool:
@@ -538,19 +598,46 @@ class _PlanWait:
             self.settings.hold_for_plan
             and self.ledger is not None
             and self.triggers.reasons(round_id)
+            and not any(p.based_on_round == round_id for p in self.ledger.plans)
         ):
             # The runner asked Sol before this first step (D-56).
-            self._awaiting[round_id] = len(self.ledger.plans)
+            self._ask(round_id)
         return True
 
-    def _waiting(self, round_id: str) -> bool:
-        """True while this round waits for a plan that hasn't landed (D-56)."""
-        baseline = self._awaiting.get(round_id)
-        return (
-            baseline is not None
-            and self.ledger is not None
-            and len(self.ledger.plans) == baseline
+    def _ask(self, round_id: str) -> None:
+        """A plan was asked for in this round: it's due until one lands.
+
+        While an earlier request is still due, a newer one moves the round
+        forward but keeps the earlier count, so the plan Sol is already
+        writing doesn't end the wait unless it's new enough.
+        """
+        if self._waiting():
+            if _round_key(round_id) > _round_key(self._due[0]):
+                self._due = (round_id, time.monotonic(), self._due[2])
+            return
+        count = len(self.ledger.plans) if self.ledger is not None else 0
+        self._due = (round_id, time.monotonic(), count)
+
+    def _waiting(self) -> bool:
+        """True while a plan that was asked for hasn't landed (D-56, D-63).
+
+        Only plans written since the request count, and only one based on
+        the request's round or later: an older plan landing doesn't end the
+        wait, and neither does a plan for this round that landed before a
+        replan Jev flagged later in the round.
+        """
+        if self._due is None or self.ledger is None:
+            return False
+        round_id, since, count = self._due
+        answered = any(
+            _round_key(plan.based_on_round) >= _round_key(round_id)
+            for plan in self.ledger.plans[count:]
         )
+        if answered or time.monotonic() - since > DUE_TTL_S:
+            # A request that failed or was never started stops blocking.
+            self._due = None
+            return False
+        return True
 
     def _apply_holds(
         self, state: GameState, legal: list[LegalAction], decision: StepDecision
@@ -565,38 +652,234 @@ class _PlanWait:
         cut = decision.actions.index(end) if end in decision.actions else None
         before = decision.actions[:cut] if cut is not None else decision.actions
         if self.settings.hold_for_plan and self.ledger is not None:
-            if decision.replan and not self._waiting(round_id):
-                self._awaiting[round_id] = len(self.ledger.plans)
-                if cut is not None:
+            if decision.replan:
+                fresh = not self._waiting()
+                self._ask(round_id)
+                if fresh and cut is not None:
                     # The runner asks Sol only after this step returns, so
                     # don't end yet; the next END_PLANNING waits for the plan.
                     return StepDecision(before, decision.replan)
-            if cut is not None and self._waiting(round_id):
+            if cut is not None and self._waiting():
                 if before:
                     return StepDecision(before, decision.replan)
-                return self._hold(state, decision, time.monotonic() + MAX_HOLD_S)
+                until = self._hold_until.setdefault(
+                    round_id, time.monotonic() + MAX_HOLD_S
+                )
+                return self._hold(state, decision, until, for_plan=True)
         if decision.actions == [end] and self.settings.min_round_s > 0:
             started = self._round_started[round_id]
             return self._hold(state, decision, started + self.settings.min_round_s)
         return decision
 
     def _hold(
-        self, state: GameState, decision: StepDecision, until: float
+        self,
+        state: GameState,
+        decision: StepDecision,
+        until: float,
+        for_plan: bool = False,
     ) -> StepDecision:
         """Keep the round open until ``until`` (D-51, D-56).
 
         Returns an empty decision when a new plan arrives, so the runner asks
         again with fresh state; otherwise END_PLANNING once the time is up.
-        Never runs past the round timer.
+        If the plan that arrived is older than the one due, Sol was busy when
+        the newer one was asked for and the runner skipped it, so this asks
+        again (D-63). Never runs past the round timer.
         """
         if state.get("seconds_left") is not None:
             until = min(until, time.monotonic() + state["seconds_left"] - 1.0)
         versions = len(self.ledger.plans) if self.ledger is not None else 0
         while time.monotonic() < until:
             if self.ledger is not None and len(self.ledger.plans) != versions:
+                if self._due is not None and self._waiting():
+                    asked = self._due[0]
+                    self._ask(state["round"])
+                    return StepDecision(
+                        [],
+                        decision.replan
+                        or f"A plan was asked for at {asked} while you were busy; "
+                        "plan for the current state.",
+                    )
                 return StepDecision([], decision.replan)
+            if for_plan and not self._waiting():
+                break  # the due plan timed out (DUE_TTL_S)
             time.sleep(0.1)
         return decision
+
+
+def _range_of() -> dict[str, int]:
+    """Attack range by champion name, from data/champions.json (D-63)."""
+    global _RANGES
+    if _RANGES is None:
+        path = REPO_ROOT / "data" / "champions.json"
+        rows = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+        _RANGES = {
+            c["display_name"]: int(c.get("stats", {}).get("attack_range", 0) or 0)
+            for c in rows
+            if c.get("display_name")
+        }
+    return _RANGES
+
+
+_RANGES: dict[str, int] | None = None
+_SELECT_BOARD = re.compile(r"^Select (.+?) on board \((-?\d+),(-?\d+)\) to move it$")
+_MOVE_TO_BOARD = re.compile(
+    r"^Move (.+?) to board \((-?\d+),(-?\d+)\)(?:, swapping with (.+))?$"
+)
+
+
+def misplaced(state: GameState) -> tuple[list[tuple], list[tuple]]:
+    """Board units on the wrong rows (D-63): (melee in back, ranged in front).
+
+    Each entry is ``(q, r)``. Rows 4 and 5 are the front of a seat's half of
+    the board, 6 and 7 the back. Melee means attack range 1; units without
+    a known range or hex are left alone.
+    """
+    ranges = _range_of()
+    melee_back, ranged_front = [], []
+    for unit in state.get("board", []) or []:
+        if not unit or not unit.get("hex"):
+            continue
+        reach = ranges.get(_base(unit["name"]))
+        if not reach:
+            continue
+        q, r = unit["hex"]
+        if reach <= 1 and r in BACK_ROWS:
+            melee_back.append((q, r))
+        elif reach > 1 and r in FRONT_ROWS:
+            ranged_front.append((q, r))
+    return melee_back, ranged_front
+
+
+class _Housekeeping:
+    """Steps the code takes without asking the model (D-63).
+
+    - AUTO_PLACE whenever the board has open slots and the bench has units:
+      Jev sometimes ended a level-9 round with 8 units fielded.
+    - Before the round ends, melee units move to the front rows and ranged
+      units to the back. AUTO_PLACE swaps a stronger unit onto the weaker
+      unit's hex whatever their roles, and nothing moved them back.
+
+    Needs ``_forced_at``, ``_move`` and ``_moves`` on the class that uses it.
+    """
+
+    def _forced(
+        self, state: GameState, legal: list[LegalAction]
+    ) -> StepDecision | None:
+        """A step to take without a model call, or None."""
+        labels = {label: index for index, label in legal}
+        if self._move is not None:
+            move, self._move = self._move, None
+            if move[0] == state["round"]:
+                index = self._target(legal, move)
+                if index is not None:
+                    return self._emit_forced(state, index, dict(legal)[index])
+        board = len([u for u in state.get("board", []) or [] if u])
+        bench = len([u for u in state.get("bench", []) or [] if u])
+        auto = labels.get("AUTO_PLACE")
+        key = (state["round"], board)
+        if (
+            auto is not None
+            and board < state.get("level", 0)
+            and bench
+            and self._forced_at != key
+        ):
+            self._forced_at = key  # once per board size, in case nothing fits
+            return self._emit_forced(state, auto, "AUTO_PLACE")
+        return None
+
+    def _tidy(self, state: GameState, legal: list[LegalAction]) -> int | None:
+        """The Select action that starts fixing a misplaced unit, or None."""
+        round_id = state["round"]
+        if (
+            self._moves.get(round_id, 0) >= MAX_MOVES
+            or state.get("actions_left", 3) < 3
+        ):
+            return None
+        melee_back, ranged_front = misplaced(state)
+        if not melee_back and not ranged_front:
+            return None
+        board = state.get("board", []) or []
+        taken = {tuple(u["hex"]) for u in board if u and u.get("hex")}
+        selects = {
+            (int(m.group(2)), int(m.group(3))): index
+            for index, label in legal
+            if (m := _SELECT_BOARD.match(label)) is not None
+        }
+        plan = None
+        if melee_back and ranged_front:
+            # One swap fixes both.
+            source = max(melee_back, key=lambda h: h[1])
+            plan = (round_id, source, min(ranged_front, key=lambda h: h[1]), None)
+        else:
+            sources, rows = (
+                (melee_back, FRONT_ROWS) if melee_back else (ranged_front, BACK_ROWS)
+            )
+            free = {r: BOARD_COLS - sum(1 for h in taken if h[1] == r) for r in rows}
+            if not any(free.values()):
+                return None
+            source = sources[0]
+            plan = (round_id, source, None, rows)
+        index = selects.get(plan[1])
+        if index is None:
+            return None
+        self._move = plan
+        self._moves[round_id] = self._moves.get(round_id, 0) + 1
+        self._emit_forced(state, index, dict(legal)[index])
+        return index
+
+    @staticmethod
+    def _target(legal: list[LegalAction], move: tuple) -> int | None:
+        _, source, swap, rows = move
+        options = []
+        for index, label in legal:
+            m = _MOVE_TO_BOARD.match(label)
+            if m is None:
+                continue
+            hex_ = (int(m.group(2)), int(m.group(3)))
+            if swap is not None:
+                if hex_ == tuple(swap):
+                    return index
+            elif m.group(4) is None and hex_[1] in rows:
+                # Prefer the row listed first, then the column nearest the unit.
+                options.append(((rows.index(hex_[1]), abs(hex_[0] - source[0])), index))
+        return min(options)[1] if options else None
+
+    def _emit_forced(self, state: GameState, index: int, label: str) -> StepDecision:
+        self.emit(
+            state,
+            "decision",
+            {
+                "action": index,
+                "label": label,
+                "confidence": None,
+                "top3": {},
+                "replan_probabilities": {},
+                "forced": True,
+            },
+        )
+        return StepDecision([index])
+
+    def _before_end(
+        self, state: GameState, legal: list[LegalAction], decision: StepDecision
+    ) -> StepDecision | None:
+        """Fix positions before a decision that ends the round (D-63)."""
+        end = _end_index(legal)
+        if end is None or end not in decision.actions:
+            return None
+        before = decision.actions[: decision.actions.index(end)]
+        if before:
+            # A batch: its other actions go first, and END comes back later.
+            melee_back, ranged_front = misplaced(state)
+            if melee_back or ranged_front:
+                return StepDecision(before, decision.replan)
+            return None
+        index = self._tidy(state, legal)
+        if index is None:
+            return None
+        if decision.replan and self.settings.hold_for_plan and self.ledger is not None:
+            self._ask(state["round"])
+        return StepDecision([index], decision.replan)
 
 
 def current_plan(ledger: Ledger | None) -> Plan | None:
@@ -857,7 +1140,7 @@ class LlmPlanner(_Agent):
 
 
 @dataclass
-class LlmExecutor(_PlanWait, _Agent):
+class LlmExecutor(_Housekeeping, _PlanWait, _Agent):
     """Sol as executor (arm B): a short batch of actions per call (D-30)."""
 
     task: str = ""
@@ -866,7 +1149,13 @@ class LlmExecutor(_PlanWait, _Agent):
     ledger: Ledger | None = None
     triggers: TriggerSchedule = field(default_factory=TriggerSchedule.load)
     _round_started: dict = field(default_factory=dict, init=False, repr=False)
-    _awaiting: dict = field(default_factory=dict, init=False, repr=False)
+    # (round, when, plans in the ledger then) of the plan asked for (D-56, D-63)
+    _due: tuple | None = field(default=None, init=False, repr=False)
+    _hold_until: dict = field(default_factory=dict, init=False, repr=False)
+    # D-63 housekeeping: last forced AUTO_PLACE, a pending move, moves per round
+    _forced_at: tuple | None = field(default=None, init=False, repr=False)
+    _move: tuple | None = field(default=None, init=False, repr=False)
+    _moves: dict = field(default_factory=dict, init=False, repr=False)
 
     @property
     def instructions(self) -> str:
@@ -893,8 +1182,13 @@ class LlmExecutor(_PlanWait, _Agent):
     ) -> StepDecision:
         self._start_round(state)
         self.snapshot(state)
+        forced = self._forced(state, legal)
+        if forced is not None:
+            return forced
         decision = self._batch(state, legal, ledger_text)
-        return self._apply_holds(state, legal, decision)
+        return self._before_end(state, legal, decision) or self._apply_holds(
+            state, legal, decision
+        )
 
     def _batch(
         self, state: GameState, legal: list[LegalAction], ledger_text: str
@@ -963,7 +1257,7 @@ class LlmExecutor(_PlanWait, _Agent):
 
 
 @dataclass
-class DecisionExecutor(_PlanWait, _Agent):
+class DecisionExecutor(_Housekeeping, _PlanWait, _Agent):
     """Jev as executor: one typed choice per step, plus a noul per replan_if (D-28)."""
 
     instructions: str = ""
@@ -972,9 +1266,16 @@ class DecisionExecutor(_PlanWait, _Agent):
     settings: AgentSettings = field(default_factory=AgentSettings)
     triggers: TriggerSchedule = field(default_factory=TriggerSchedule.load)
     _round_started: dict = field(default_factory=dict, init=False, repr=False)
-    # round -> how many plans the ledger held when that round began waiting
-    # for one (D-56). The wait is over once the count moves past it.
-    _awaiting: dict = field(default_factory=dict, init=False, repr=False)
+    # (round, when, plans in the ledger then) of the plan asked for (D-56, D-63)
+    _due: tuple | None = field(default=None, init=False, repr=False)
+    _hold_until: dict = field(default_factory=dict, init=False, repr=False)
+    # D-63 housekeeping: last forced AUTO_PLACE, a pending move, moves per round
+    _forced_at: tuple | None = field(default=None, init=False, repr=False)
+    _move: tuple | None = field(default=None, init=False, repr=False)
+    _moves: dict = field(default_factory=dict, init=False, repr=False)
+    # replan_if condition -> (plans in the ledger, stage) when Jev flagged it
+    # (D-63): asked once a stage, not on every step
+    _flagged: dict = field(default_factory=dict, init=False, repr=False)
 
     def payload(self, state: GameState) -> dict:
         plan = current_plan(self.ledger)
@@ -987,13 +1288,37 @@ class DecisionExecutor(_PlanWait, _Agent):
     def step(
         self, state: GameState, legal: list[LegalAction], ledger_text: str
     ) -> StepDecision:
-        return self._apply_holds(state, legal, self._step(state, legal))
-
-    def _step(self, state: GameState, legal: list[LegalAction]) -> StepDecision:
         self._start_round(state)
         self.snapshot(state)  # "start" on the round's first step, then "step"
+        forced = self._forced(state, legal)
+        if forced is not None:
+            return forced
+        decision = self._step(state, legal)
+        if decision.replan:
+            self._flagged[decision.replan] = (
+                len(self.ledger.plans) if self.ledger is not None else 0,
+                _round_key(state["round"])[0],
+            )
+        return self._before_end(state, legal, decision) or self._apply_holds(
+            state, legal, decision
+        )
+
+    def _open_conditions(self, plan: Plan | None, state: GameState) -> list[str]:
+        """The plan's replan_if conditions Jev hasn't flagged this stage (D-63).
+
+        Jev flagged the same condition on every step, up to 27 times a game,
+        and Sol answered several of them by calling the flag premature.
+        """
+        stage = _round_key(state["round"])[0]
+        return [
+            c
+            for c in (plan.replan_if if plan else [])
+            if self._flagged.get(c, (0, None))[1] != stage
+        ]
+
+    def _step(self, state: GameState, legal: list[LegalAction]) -> StepDecision:
         plan = current_plan(self.ledger)
-        conditions = list(plan.replan_if) if plan else []
+        conditions = self._open_conditions(plan, state)
         replans = {
             f"replan_{i}": {
                 "type": "noul",
