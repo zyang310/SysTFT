@@ -366,6 +366,28 @@ def test_llm_planner_pick_falls_back_on_an_invalid_index():
     assert planner.pick(offer, STATE, "ledger") == 2
 
 
+@pytest.mark.parametrize("backend", ["llm", "decision"])
+def test_both_planners_record_the_offer_before_picking(backend):
+    offer = Offer("augment", [OfferChoice(1, "A", "a"), OfferChoice(2, "B", "b")])
+    tracer = Recorder()
+    planner = (
+        LlmPlanner(FakeLlm([{"index": 2}]), "planner", tracer, "Plan.", "")
+        if backend == "llm"
+        else DecisionPlanner(
+            FakeDecision(lambda q: {"pick": choice("2")}), "planner", tracer
+        )
+    )
+    assert planner.pick(offer, STATE, "ledger") == 2
+    (event,) = [e for e in tracer.events if e.kind == "offer"]
+    assert event.payload == {
+        "kind": "augment",
+        "choices": [
+            {"index": 1, "name": "A", "description": "a"},
+            {"index": 2, "name": "B", "description": "b"},
+        ],
+    }
+
+
 def test_every_pick_sends_the_same_schema():
     """So picks share one cache entry, whatever the offer (D-58)."""
     schemas = []

@@ -685,3 +685,12 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Cost:** no model calls. Trace grows by about 1 KB per step that changes the board. Each poll costs one `stat`, plus a re-read of the trace when it has grown.
 - **Prompt freeze (D-60):** `prompts/` and `[agents]` are unchanged. Step snapshots only write to the trace, and what Jev and Sol are sent is the same.
 - **Dev 1 difference:** none; `systft/runner.py` and `systft/env/` are untouched.
+
+### D-62 The view names the augments taken
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Why:** the live view and replay didn't show which augments the seat held. Game state has no augment list, and the runner's `pick` event records only the applied action index.
+- **What:** both planners (`LlmPlanner`, `DecisionPlanner`) emit an `offer` event before each pick: the kind and every choice's index, name and description. `scripts/view_game.py` names the runner's `pick` from it, using the applied `choice`, so a defaulted pick is named correctly. Arm S's picks are named from the scripted seat's `Pick augment ...` decision labels. The page has an **Augments** card listing each augment taken so far, with the round it was taken in; hovering shows the description.
+- **Not changed:** game state and every model request are the same, so the D-60 freeze holds. Augments aren't added to `env.state()`, because Jev's payload sends the whole state. `summarize` ignores `offer`, so counts and costs don't change.
+- **Older games:** agent games played before this have no `offer` events. Their picks show as "augment pick" without a name, and the card stays empty. Arm S games with action labels are named.
+- **For Dev 1:** `systft/replay.py` could name Sol's picks from `offer` events the same way, if the blinded replays should show them.

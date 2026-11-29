@@ -39,7 +39,13 @@ def rounds_from(events: list[dict]) -> list[dict]:
 
     A plan is listed under the round it reached the ledger (recorded_round),
     not the round Sol was asked in, so the page shows when Jev had it.
+
+    "augments" is every augment taken up to and including the round (D-62):
+    Sol's picks are named from the planner's "offer" event, and the scripted
+    seat's from its "Pick augment ..." decision labels.
     """
+    offers: dict[str, dict] = {}  # offer kind -> {action index: choice}
+    augments: list[dict] = []
     order, by_round = [], defaultdict(list)
     for e in events:
         key = e["round"]
@@ -57,6 +63,15 @@ def rounds_from(events: list[dict]) -> list[dict]:
                 # "step" snapshots (D-61) keep only the latest, as "now".
                 entry[{"start": "start", "end": "end"}.get(p["phase"], "now")] = p
             elif e["kind"] == "decision":
+                label = p.get("label") or ""
+                if label.startswith("Pick augment "):
+                    augments.append(
+                        {
+                            "name": label.removeprefix("Pick augment "),
+                            "description": "",
+                            "round": round_id,
+                        }
+                    )
                 entry["log"].append(
                     {
                         "who": "jev",
@@ -79,11 +94,29 @@ def rounds_from(events: list[dict]) -> list[dict]:
                         "detail": p.get("reason"),
                     }
                 )
+            elif e["kind"] == "offer":
+                offers[p["kind"]] = {c["index"]: c for c in p["choices"]}
             elif e["kind"] == "pick":
+                # runner.py names the applied index "choice"; older traces
+                # used "kind" and "index".
+                kind = p.get("offer_kind") or p.get("kind")
+                chosen = offers.pop(kind, {}).get(p.get("choice", p.get("index")))
+                if kind == "augment" and chosen:
+                    augments.append(
+                        {
+                            "name": chosen["name"],
+                            "description": chosen.get("description") or "",
+                            "round": round_id,
+                        }
+                    )
                 entry["log"].append(
                     {
                         "who": "sol",
-                        "text": f"{p.get('kind')} pick"
+                        "text": (
+                            f"picked {kind} {chosen['name']}"
+                            if chosen
+                            else f"{kind} pick"
+                        )
                         + (
                             " (defaulted to the first option)"
                             if p.get("defaulted")
@@ -100,6 +133,7 @@ def rounds_from(events: list[dict]) -> list[dict]:
                         "note": "",
                     }
                 )
+        entry["augments"] = list(augments)
         if entry["start"] or entry["now"] or entry["end"]:
             out.append(entry)
     return out
@@ -339,6 +373,8 @@ g.unit:hover polygon { stroke-width: 5; }
 .tip b { display: block; margin-bottom: 4px; }
 .tip ul { margin: 0; padding-left: 16px; }
 .tip .list { font-size: 12px; }
+.chip.aug { border-color: var(--c4); cursor: help; }
+.chip .list { font-size: 11px; }
 .badge { font-size: 12px; font-weight: 600; border-radius: 999px; padding: 3px 10px;
   border: 1px solid var(--line); }
 .badge.on { color: var(--low); border-color: var(--low); }
@@ -371,6 +407,7 @@ g.unit:hover polygon { stroke-width: 5; }
     </div>
     <div>
       <div class="card"><div class="stats" id="stats"></div></div>
+      <div class="card"><h2>Augments</h2><div class="chips" id="augments"></div></div>
       <div class="card"><h2>Traits</h2><div class="chips" id="traits"></div></div>
       <div class="card"><h2>Item bag</h2><div class="chips" id="items"></div></div>
       <div class="card"><h2>Lobby HP</h2><div id="lobby"></div></div>
@@ -481,7 +518,11 @@ function render() {
   $("stats").innerHTML = stat(snap.hp, "HP") + stat(snap.gold, "gold") + stat(snap.level, "level")
     + stat(snap.xp_to_next_level ?? "-", "XP to next") + stat(snap.streak > 0 ? `+${snap.streak}` : snap.streak, "streak")
     + stat(snap.board.length, "on board");
-  $("traits").innerHTML = snap.traits.length ? snap.traits.map((t) => `<span class="chip">${esc(t)}</span>`).join("") : `<span class="list">none</span>`;
+  const augs = rd.augments || [];
+  $("augments").innerHTML = augs.length
+    ? augs.map((a) => `<span class="chip aug" title="${esc(a.description || a.name)}">${esc(a.name)}<span class="list"> · ${esc(a.round)}</span></span>`).join("")
+    : `<span class="list">none yet</span>`;
+  $("traits").innerHTML =snap.traits.length ? snap.traits.map((t) => `<span class="chip">${esc(t)}</span>`).join("") : `<span class="list">none</span>`;
   $("items").innerHTML = snap.item_bag.length ? snap.item_bag.map((t) => `<span class="chip">${esc(t)}</span>`).join("") : `<span class="list">empty</span>`;
   const lobby = [{seat: "you", hp: snap.hp, level: snap.level, you: true}, ...snap.opponents]
     .sort((a, b) => b.hp - a.hp);

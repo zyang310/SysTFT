@@ -4,6 +4,18 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Augments in the game view (D-62)
+
+**Branch:** `main`.
+
+**Done:** both planners record an `offer` event before each pick, and `summarize` accepts it. `scripts/view_game.py` names Sol's picks from it, and arm S picks from their decision labels, and the page has an **Augments** card. The `board` and `offer` kinds are listed in `systft/tracing.py`'s docstring.
+
+**Checked:** an arm S game (seed 3, scratch folder) shows Latent Forge (2-1), Backup Dancers (3-2) and Final Ascension (4-2). Not yet seen on an agent game, which needs an arm A run.
+
+**Tests:** `pytest -m 'not slow'`: 231 passed. `ruff check`: clean.
+
+---
+
 ## 2026-11-28: Merged the live view into `main` (D-61)
 
 **Branch:** `main`. Merged `feature/live-view`.

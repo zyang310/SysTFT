@@ -26,6 +26,10 @@ trigger     reason, skipped (runner.py also gives reasons and replan)
 timeout     closed_by_harness (D-24) or source (runner.py)
 decision    DecisionExecutor, after each answered step (D-42): action, label,
     confidence, top3 probabilities, replan_probabilities. Not counted.
+board       the seat's board, bench, shop, gold, traits and opponents' HP
+    (D-52); phase "start", "step" (D-61) or "end". Not counted.
+offer       the planner, before each pick (D-62): kind and choices (index,
+    name, description), to name the "pick" event's choice. Not counted.
 
 result.json has every key in RESULT_FIELDS (D-04, D-25).
 """
@@ -242,8 +246,8 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
                     counts[f"plans_{status}"] += 1
                 else:
                     raise ValueError(f"unknown plan status: {status!r}")
-            elif kind in ("decision", "board"):
-                pass  # executor records (D-42, D-52); not counted
+            elif kind in ("decision", "board", "offer"):
+                pass  # executor and planner records (D-42, D-52, D-62); not counted
             elif kind == "trigger":
                 counts["planner_calls_skipped"] += bool(payload["skipped"])
             else:

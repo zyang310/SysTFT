@@ -85,6 +85,33 @@ def test_the_latest_step_snapshot_is_the_rounds_now_board(tmp_path):
     assert round_["now"]["gold"] == 0 and round_["end"] is None
 
 
+def test_augments_taken_are_named_and_carried_forward(tmp_path):
+    offer = {
+        "kind": "augment",
+        "choices": [
+            {"index": 7, "name": "Latent Forge", "description": "forge"},
+            {"index": 8, "name": "Cybernetic", "description": "cyber"},
+        ],
+    }
+    write_game(
+        tmp_path,
+        [
+            event("2-1", "board", snapshot("start", 100)),
+            event("2-1", "offer", offer),
+            event("2-1", "pick", {"offer_kind": "augment", "choice": 8}),
+            event("2-2", "board", snapshot("start", 90)),
+            # The scripted seat (arm S) names its pick in the decision label.
+            event("3-2", "board", snapshot("start", 80)),
+            event("3-2", "decision", {"action": 4, "label": "Pick augment Ascension"}),
+        ],
+    )
+    rounds = view_game.game_data(tmp_path)["rounds"]
+    names = [[a["name"] for a in r["augments"]] for r in rounds]
+    assert names == [["Cybernetic"], ["Cybernetic"], ["Cybernetic", "Ascension"]]
+    assert rounds[0]["augments"][0]["description"] == "cyber"
+    assert rounds[0]["log"][0]["text"] == "picked augment Cybernetic"
+
+
 def test_a_game_still_being_played_reads_as_running(tmp_path):
     (tmp_path / "trace.jsonl").write_text(
         event("1-2", "board", snapshot("start", 100)) + "\n" + '{"game_id": "a-1", "ro'

@@ -706,6 +706,22 @@ class _Agent:
         seen[state["round"]] = {**payload, "phase": "step"}
         self.emit(state, "board", payload)
 
+    def record_offer(self, state: GameState, offer: Offer) -> None:
+        """Record what an augment or carousel offer held (D-62), so the
+        runner's "pick" event, which has only the applied action index, can
+        be named. Trace only: the model's request is unchanged."""
+        self.emit(
+            state,
+            "offer",
+            {
+                "kind": offer.kind,
+                "choices": [
+                    {"index": c.index, "name": c.name, "description": c.description}
+                    for c in offer.choices
+                ],
+            },
+        )
+
     def fallback(self, state: GameState, reason: str) -> None:
         self.emit(
             state,
@@ -824,6 +840,7 @@ class LlmPlanner(_Agent):
         return plan_from_reply(reply.data, state["round"])
 
     def pick(self, offer: Offer, state: GameState, ledger_text: str) -> int:
+        self.record_offer(state, offer)
         choices = {c.index: c for c in offer.choices}
         listing = "\n".join(
             f"{c.index}: {c.name} - {c.description}" for c in offer.choices
@@ -1209,6 +1226,7 @@ class DecisionPlanner(_Agent):
         )
 
     def pick(self, offer: Offer, state: GameState, ledger_text: str) -> int:
+        self.record_offer(state, offer)
         payload = {"state": state, "plan": None, "rules": self.rules or {}}
         question = {
             "pick": {
