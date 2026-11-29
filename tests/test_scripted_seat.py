@@ -25,6 +25,9 @@ class _ScriptedMock(MockEnvironment):
         legal = dict(self.legal_actions())
         return 3 if 3 in legal else min(legal)
 
+    def action_label(self, index: int) -> str:
+        return dict(self.legal_actions()).get(index, f"illegal {index}")
+
 
 def test_run_scripted_emits_one_action_event_per_action():
     trace = _Trace()
@@ -38,6 +41,22 @@ def test_run_scripted_emits_one_action_event_per_action():
     # 1-1 has no shop buy; later rounds buy, then end planning.
     assert per_round["1-1"] == 1 and per_round["2-2"] == 2
     assert result.rounds == 3  # the mock has no rounds_played, so phases count
+
+
+def test_run_scripted_records_boards_and_labels_like_jevs_executor():
+    trace = _Trace()
+    run_scripted(_ScriptedMock(), trace, seed=4)
+    kinds = [(e.round, e.kind, e.payload.get("phase")) for e in trace.events]
+    for round_id in ("1-1", "2-1", "2-2"):
+        mine = [k for k in kinds if k[0] == round_id]
+        assert mine[0] == (round_id, "board", "start")
+        assert mine[-1] == (round_id, "board", "end")
+    decisions = [e for e in trace.events if e.kind == "decision"]
+    actions = [e for e in trace.events if e.kind == "action"]
+    assert [d.payload["action"] for d in decisions] == [
+        a.payload["indices"][0] for a in actions
+    ]
+    assert {d.payload["label"] for d in decisions} >= {"END_PLANNING"}
 
 
 def test_run_scripted_refuses_a_game_that_never_ends():
@@ -80,6 +99,15 @@ def test_arm_s_config_names_its_strategy_under_seat(monkeypatch):
     assert not TftEnvironment.from_arm_config({"clock": {"mode": "sim"}}).scripted
 
 
+def test_action_label_matches_legal_actions():
+    env = TftEnvironment(clock_mode="sim")
+    env.reset(5)
+    env.act([env._env.action_space_helper.end_index])
+    legal = env.legal_actions()
+    assert any(label == "AUTO_PLACE" for _, label in legal)
+    assert all(env.action_label(index) == label for index, label in legal)
+
+
 @pytest.mark.slow
 def test_scripted_tft_game_reaches_a_placement_with_real_steps():
     """A short real game: every scripted action is its own trace event."""
@@ -91,3 +119,6 @@ def test_scripted_tft_game_reaches_a_placement_with_real_steps():
     assert result.rounds == env.rounds_played > 0
     assert len(actions) > result.rounds  # more than one action per round
     assert all(e.seconds_left is not None for e in actions)
+    boards = [e for e in trace.events if e.kind == "board"]
+    assert {e.payload["phase"] for e in boards} == {"start", "end"}
+    assert sum(e.kind == "decision" for e in trace.events) == len(actions)
