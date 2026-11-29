@@ -78,9 +78,8 @@ One command plays games and reads them back. Run `uv sync --extra dev` once firs
 
 ```bash
 uv run systft play s 149905           # scripted baseline: free, about 1.5 minutes
-uv run systft play a 149905           # Sol plans, Jev acts: about $0.15, 2 to 4 minutes
-uv run systft play a10 149905         # arm A with 10-second rounds: about $0.20, 5 minutes
-uv run systft play a10 149905,1013 --workers 2   # several seeds, 2 at a time
+uv run systft play a 149905           # Sol plans, Jev acts: about $0.40, 6 to 7 minutes
+uv run systft play a 149905,1013 --workers 2   # several seeds, 2 at a time
 
 uv run systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
 uv run systft show a 149905 --rounds 3-1 3-2
@@ -92,8 +91,7 @@ uv run systft list                    # every game played, with placement and co
 | Arm | Config | What plays the seat |
 |---|---|---|
 | `s` | `configs/arm_s.toml` | the scripted STANDARD strategy, no model calls |
-| `a` | `configs/arm_a.toml` | Sol plans, Jev acts |
-| `a10` | `configs/arm_a_min10.toml` | arm A, with each planning phase held open at least 10 seconds |
+| `a` | `configs/arm_a.toml` | Sol plans, Jev acts; a round that asks Sol for a plan waits for it (D-55) |
 | `b`, `c` | `configs/arm_b.toml`, `configs/arm_c.toml` | Sol in both roles; Jev in both roles |
 
 - **Seeds:** any number works, and the same seed gives the same shops and opponents. Pass several separated by commas, or a seed file such as `seeds/dev.txt`. Held-out seeds are refused for agent arms without `--final`.

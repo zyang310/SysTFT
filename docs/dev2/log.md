@@ -4,6 +4,64 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-28: Phase 6, executor rules and cheaper calls (D-58)
+
+**Branch:** `feature/agent-improvement` (worktree `.claude/worktrees/hold-for-plan`).
+
+**Done:** D-58: spending and item rules for Jev (notes and `executor.md`), an inferred item holder, arm B's executor on the D-55 plan wait, Jev's sheet cut to what's in play, one-option second calls skipped, plan notes capped at 40 words. A 4-call live test showed the ledger breakpoint doesn't change billing, so it stays.
+
+**Runs** (arm A, seeds 1013 and 149905, 2 workers each). `runs/before`: D-55 to D-57. `runs/after`: plus D-58.
+
+| | 1013 before | 1013 after | 149905 before | 149905 after |
+|---|---|---|---|---|
+| Placement | 6th | 2nd | 6th | failed at 6-2 (top 3 by then) |
+| Rounds | 26 | 39 | 27 | 33 |
+| Mean / max gold, stages 3 to 5 | 60 / 89 | 41 / 81 | 48 / 63 | 33 / 68 |
+| Components in bag, mean | 6.2 | 1.7 | 2.4 | 0.6 |
+| Gold held at HP below 30 | 43 to 78 | none | 18 to 61 | none |
+| Jev tokens per call | 13.9K | 7.3K | 11.8K | 6.3K |
+| Sol note words, median | 116 | 38 | 90 | 38 |
+| Sol cache misses | 1 | 0 | 0 | 0 |
+| Cost per round | $0.0113 | $0.0098 | $0.0131 | $0.0079 |
+| Cost per game | $0.30 | $0.38 | $0.35 | $0.26 |
+
+- The before runs (same prompts as `runs/primer`) placed 6th and 6th, where `runs/primer` placed 3rd and 2nd. Two-seed placements are noise; the per-round measures are the signal.
+- Jev now spends: no game held gold at low HP, and components no longer sit in the bag. It used Item Removers to move items (on a benched unit, which the END note's board-only count doesn't see).
+- Cost per round fell 13 to 40%. Cost per game can still rise when games last longer.
+- No one-option skips happened: no step had more than 255 legal actions.
+- **Engine failure (needs Dev 1):** seed 149905 crashed at 6-2 with `ValueError: native artifact occurrence inventory is not a bijection` (`engine/native_artifact_ownership.py:238`). In 6-1 Jev used an Item Remover on benched Rengar** and moved its items, and in 6-2 it bought another Rengar before END_PLANNING. Removers went unused before D-58, which may be why this path never ran. It's an engine bug (`engine/` must match tft_rl), and Phase 6 needs no failed games before the freeze.
+
+**Tests:** `pytest -m 'not slow'`: 191 passed. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+---
+
+## 2026-11-28: Phase 6, plan hold, strategy primer and pick cache (D-55, D-56, D-57)
+
+**Branch:** `feature/agent-improvement` (worktree `.claude/worktrees/hold-for-plan`, from `main` at `7267ff1`), kept apart from the live-view work in the main checkout.
+
+**Done:**
+- D-55: trigger rounds hold Jev's END_PLANNING until Sol's plan lands; `hold_for_plan = true` in arms A, B and C.
+- D-56: "Gold and HP rules", "Strategy primer" (from `prompts/strategy_primer.md`) and "Utility items" in Sol's sheet; `planner.md` points at them.
+- D-57: one fixed pick schema, so picks share the prompt cache.
+
+**Runs** (arm A, seeds 1013 and 149905, 2 workers; `runs/hold` used the old prompts, `runs/primer` the new ones, both before D-57):
+
+| Seed | Before (check) | 10 s hold (D-51) | Plan hold (D-55) | Plan hold + primer (D-56) |
+|---|---|---|---|---|
+| 1013 | 8th, 6/6 plans late, $0.15 | 8th, 8/10 late, $0.22 | 5th, 5/16 late, $0.40 | 3rd, 3/15 late, $0.44 |
+| 149905 | 8th, 4/4 late, $0.11 | 8th, 7/7 late, $0.19 | 5th, 2/14 late, $0.35 | 2nd, 5/17 late, $0.38 |
+
+- Every game's first plan now lands in its own round. Skipped triggers rose (up to 28) because Jev repeats a replan while Sol already works on one; the runner ignores those, so they cost nothing.
+- Cost per game roughly doubled: games last longer (29 to 37 rounds) and Sol is called 21 to 24 times instead of about 11.
+- With the primer, Sol switched carries and wrote more HP triggers, but mostly set a 50g roll floor, and Jev still averaged 70g in stages 3 to 5 on seed 1013. The hoarding is in the executor rules.
+- Two seeds can't show whether placement improves.
+
+**Tests:** `pytest -m 'not slow'`: 183 passed. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+**Next:** executor rules for spending and equipping; a trimmed Jev sheet (cost); check D-57's cache misses and pick fallbacks on the next dev run.
+
+---
+
 ## 2026-11-28: Phase 6, browser replay of a game (D-53)
 
 **Branch:** `feature/agents-and-evals`

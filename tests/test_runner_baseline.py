@@ -188,17 +188,18 @@ def test_report_counts_failures_pairs_by_seed_and_flags_unfrozen_prompts(tmp_pat
 def test_cli_resolves_arms_and_games_and_sets_old_games_aside(tmp_path, monkeypatch):
     from systft import cli
 
-    assert cli.config_for("a10") == REPO_ROOT / "configs" / "arm_a_min10.toml"
+    assert cli.config_for("a") == REPO_ROOT / "configs" / "arm_a.toml"
+    assert "a10" not in cli.ARMS  # D-55 replaced the 10 s hold (D-51)
     with pytest.raises(SystemExit, match="unknown arm"):
         cli.config_for("z")
     monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)
-    game = tmp_path / "a10" / "arm_a" / "7"
+    game = tmp_path / "a" / "arm_a" / "7"
     game.mkdir(parents=True)
     (game / "trace.jsonl").write_text("")
-    assert cli.game_dir("a10", "7") == game
+    assert cli.game_dir("a", "7") == game
     assert cli.game_dir(str(game), None) == game
     with pytest.raises(SystemExit, match="no game"):
-        cli.game_dir("a", "7")
+        cli.game_dir("b", "7")
     assert cli.set_aside(game).name == "7.1" and not game.exists()
 
 

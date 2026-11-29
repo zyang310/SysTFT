@@ -590,3 +590,59 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Not drawn:** games from before D-53 list board units instead of placing them; arm S and games from before D-52 have no snapshots, so the command refuses them.
 - **Live view later:** the trace is flushed per event (D-05), so a `--live` mode could serve the folder and re-read `trace.jsonl` every few seconds. The page's `render()` already redraws from the round list.
 - **Cost:** no model calls; about 10 bytes of trace per board unit.
+
+### D-55 Trigger rounds wait for Sol's plan; other rounds end when Jev is done
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** in the 20-seed check run, 129 of 143 plans arrived after the round they were asked for, and 101 triggers were skipped because Sol was still busy. Jev ends planning early (median executor round 3.4 s) while Sol takes 9.0 s median, 20.4 s p95 and 23.1 s at most (272 calls). The D-51 experiment held every round open 10 s: plans then lagged one round instead of 3 to 6, but 10 s is shorter than about half of Sol's calls.
+- **Choice (user):** hold only the rounds that ask Sol for a plan, and hold them until the plan lands instead of for a fixed time. `[agents] hold_for_plan = true` in arms A, B and C.
+  - A trigger round is one `TriggerSchedule.reasons()` names (stage start, augment, carousel), or one where Jev raises a replan.
+  - On such a round, Jev's END_PLANNING waits until the ledger holds a plan it didn't have when the wait began. Then Jev decides again with the new plan. The wait never runs past 1 s before the round timer, and lasts at most 30 s with no timer.
+  - A replan that comes with END_PLANNING returns an empty step first, because the runner asks Sol only after the step returns. A replan raised again while the round already waits doesn't restart the wait.
+  - Other rounds end when Jev chooses to, as before. `min_round_s` (D-51) stays for the experiment config but is off in the arm configs.
+- **Why:** the 30 s timer is the game's own, so nothing gets more time than a real player would, and the rule is the same in every arm. It holds about 12 to 15 rounds a game instead of every round.
+- **Limits:**
+  - `LlmExecutor` (arm B's executor) has no hold, as with D-51. Arm B is paused (D-47); add the same rule there before it runs.
+  - If a trigger is skipped because Sol is busy and the in-flight plan lands before Jev's first step, the round waits for a plan that isn't coming, up to the timer. Rare once plans land in their own round.
+  - A Sol call longer than about 29 s still misses its round.
+- **Dev 1 difference:** none in `runner.py`; the wait is inside `DecisionExecutor`.
+
+### D-56 A strategy primer and the gold and HP rules in Sol's sheet
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** Sol's sheet was all data (units, traits, items, odds) with no strategy, and left out rules in `data/config.json` that decide gold and HP. Observed play hoarded gold to the end, held components unused, and kept one carry all game (D-52 game, seed 149905).
+- **What:** three new sections in `prompts/cheat_sheet_sol.md`, all from `scripts/build_cheat_sheet.py`:
+  - **Gold and HP rules**, generated from `config.json`: income and its stage 1 ramp, interest breakpoints and when interest is paid, streak gold (win and loss pay the same, `engine/economy.py`), the PvP win bonus, player damage (stage base plus 1 per surviving enemy unit), round structure, augment and carousel rounds, passive XP, bench and item slots.
+  - **Strategy primer**, hand-kept in `prompts/strategy_primer.md` and copied in: gold (interest floors, rolldowns, a standard leveling curve, slow-rolling for reroll comps), HP triggers (below 50 in stage 4 roll down; below 30 all in), tempo and items (strongest early board, finish items early, a fielded item holder as the carry until the real carry is fielded), flexing by 3-2, and augment and carousel picks. It names no champion or item, and says it's rules of thumb, not simulator facts.
+  - **Utility items**, generated from `data/native_items183.json`: what Item Remover, Golden Item Remover, Reforger and the three Champion Duplicators do in this engine (their `InstantUse`, cost limits and reuse). The build fails if one is missing.
+  - `prompts/planner.md` points Sol at the two new sections and asks it to write them into the plan's fields.
+- **Why:** the numbers can't drift from the engine, and the judgement part is in one file that's easy to review and freezes with the prompts (D-21).
+- **Not changed:** Jev's sheet (`cheat_sheet_jev.json`), to keep its input size and latency as measured (D-15). Jev still doesn't know what an Item Remover does; that belongs with the executor-rule changes.
+- **Cost:** about 4,400 more characters (18.0K to 22.4K) in Sol's cached prefix, so little extra per call after the first.
+
+### D-57 One fixed schema for Sol's picks, so picks hit the prompt cache
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** the pick schema listed the offer's own indices (`"enum": sorted(choices)`). OpenAI caches the response schema ahead of the instructions, so an offer whose indices differed from earlier picks missed the cache and wrote the whole 7-10K-token prefix again at $2.50/M instead of reading it at $0.10/M. In four arm A games (`runs/hold`, `runs/primer` on seeds 1013 and 149905), 8 of the 11 cache misses were picks, mostly carousels, costing $0.04 to $0.08 a game, 15 to 25% of Sol's spend.
+- **Choice:** `PICK_SCHEMA` is the same for every pick: `{"index": integer}` with no enum. The message lists the choices and asks for an index. `pick()` already falls back to the first choice and logs a fallback on an index not in the offer.
+- **Why:** no change to what Sol sees about the offer, and the validity check was already in code.
+- **Cost:** Sol can now return an index outside the offer; that shows up as a pick fallback (Phase 6 tracks fallbacks). Check the fallback count and cache misses on the next dev run.
+
+### D-58 Executor rules for spending and items, and cheaper agent calls
+**Status:** decided by the user, 2026-11-28 (Phase 6)
+
+- **Problem:** with the primer (D-56), Jev still held 70g on average in stages 3 to 5 (seed 1013) and left components in the bag. Separately, Jev's sheet was 43 to 73% of every Jev request.
+- **Spending** (`prompts/executor.md` rule 5, `annotations()`):
+  - Spend gold above the plan's roll floor; before the first floor, roll only gold above 50; below 30 HP (`LOW_HP`, as in the primer), roll down whatever the floor says.
+  - A reroll's note says how much gold is above the floor, or that low HP overrides it. The END_PLANNING note lists gold above the floor, or unspent gold at low HP.
+- **Items** (rule 6, `item_holder()`, `_equip_note()`):
+  - The item holder is the carry if it's on the board, else the first target unit on the board, else the fielded unit with the most stars, then items. This stands in for a plan field, so the Plan contract shared with Dev 1 is unchanged.
+  - An Equip note says "on the carry" or "on the item holder", and "completes <item>" (and whether it's a priority) when the unit already holds the matching component. Utility items get what they do; a Duplicator notes a third copy. Other Equip options get no note: naming the holder on each of up to 144 options cost more than the cut sheet saved.
+  - The END_PLANNING note counts ways to equip a component on the board and names the item holder once.
+- **Arm B** (D-55's open point): `LlmExecutor` uses the same plan wait through `_PlanWait`. A batch keeps its actions before END_PLANNING; the END waits. The wait now looks for the END_PLANNING label itself, so a pending choice (which hides END) is never held.
+- **Cost:**
+  - `rules_in_play()`: Jev's sheet is cut to the champions on the board, bench, shop or in the plan, their traits, items held or planned (with recipes), and the shop odds for this level and the next. The Equip notes say when an equip completes an item, so the full recipe list isn't needed. A first version kept every item buildable from held components: 54 items at 4-2 in seed 1013.
+  - Two-stage steps (D-29) ask the replan questions with the category, and skip the second call when the category has one action.
+  - `planner.md`: notes at most 40 words. They ran 90 to 120.
+  - Tested and not changed: without the ledger breakpoint, the gateway still writes the whole new prompt to the cache (4 calls, 2026-11-28), so removing it saves nothing. A saving is possible by putting the append-only round log before the current plan in `Ledger.render()`, which is Dev 1's file.
+- **Not changed:** arm C's `DecisionPlanner` still gets the full sheet.
