@@ -1,0 +1,28 @@
+{
+ "game_id": "a-1010",
+ "arm": "a",
+ "seed": 1010,
+ "status": "ok",
+ "error": null,
+ "placement": 6,
+ "rounds_played": 3,
+ "git_sha": "7267ff1bddcd6c157f7a02deaf832d18a44332d0",
+ "prompts_sha": "37e47a24c1a140e0ecd9b20d950a77a33a5b9ae2f649295659eeecfc6489db7e",
+ "config_sha": "7ef31495971d77853364083e31b0edac0f54d4a05c2431d786e596064a1f1be2",
+ "planner_model": "gpt-6.1-sol",
+ "executor_model": "jev-1.14.0",
+ "clock": "wall",
+ "started_at": "2026-11-28T21:57:35.606+00:00",
+ "ended_at": "2026-11-28T22:02:43.107+00:00",
+ "summary": {
+  "cost_usd": {
+   "executor": 0.0966,
+   "planner": 0.1733
+  },
+  "tokens": {
+   "planner": {
+    "tokens_in": 20000
+   }
+  }
+ }
+}

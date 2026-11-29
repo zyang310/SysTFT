@@ -591,14 +591,32 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Live view later:** the trace is flushed per event (D-05), so a `--live` mode could serve the folder and re-read `trace.jsonl` every few seconds. The page's `render()` already redraws from the round list.
 - **Cost:** no model calls; about 10 bytes of trace per board unit.
 
-### D-54 A live view of a game while it plays
+### D-54 Prompts frozen for the held-out runs
+**Status:** decided by the user, 2026-11-28 (recorded by Dev 1)
+
+- **Choice:** freeze `prompts/` and the shared `[agents]` settings as they are on `main` at `7267ff1`. The local tag `prompts-frozen-v1` marks that commit, and the frozen `prompts_sha` is `37e47a24c1a140e0ecd9b20d950a77a33a5b9ae2f649295659eeecfc6489db7e`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
+- **Why:** the re-check on the resynced engine (log, 2026-11-28) kept arm A's lead over arm S: A - S -3.25 (95% CI -4.40 to -2.10) on 20 check seeds, against -2.90 before the resync, with no fallbacks or failed games.
+- **Not frozen by this:** harness fixes outside `prompts/` and `configs/`. Two land after the re-check and change arm A's conditions, so held-out arm A games should run with both: the wall clock no longer counts the simulator's compute time (`env/engine-time-off-clock`), and arm S counts rounds as planning phases (`eval/scripted-seat-events`).
+- **Still open:** whether arms B and C come back (D-47). The arm S2 baseline is D-55.
+
+### D-55 Arm S2: the opponents' greedy policy as a stronger scripted baseline
+**Status:** decided by the user, 2026-11-28 (recorded by Dev 1)
+
+- **Choice:** add arm S2 (`configs/arm_s2.toml`): tft_rl's `greedy_action_policy`, the action-space form of the `GreedyPolicy` the opponents use, with the same `STANDARD` economy plan as arm S. Keep arm S, and add the A - S2 contrast to `scripts/analyze.py`.
+- **Why:** arm S (`scripted_policy`) is close to the floor. On the 20 dev seeds every `STRATEGIES` preset placed 7.70 to 7.90 with it, so A - S mostly measures how often an agent avoids 8th. With `greedy_action_policy` the presets placed 4.05 (FAST8) to 6.33 (SLOWROLL7), and STANDARD placed 5.32.
+- **Why STANDARD and not FAST8:** FAST8 was best on the same dev seeds, so choosing it would be choosing on noise. STANDARD is the plan arm S already uses, so S and S2 differ only in the policy.
+- **Result on the 20 check seeds (sim):** S2 4.60 (95% CI 3.75 to 5.50), SD 2.04, top 4 in 9 games, one win, no 8th. **A - S2 = 0.00 (95% CI -1.35 to 1.35)**: arm A was better on 9 seeds, the same on 3, worse on 8. Arm A ties the stronger baseline; its lead over arm S is about arm S being weak.
+- **Cost:** `greedy_action_policy` hit the engine's `native artifact occurrence inventory is not a bijection` error (as in `dev1-differences.md` item 11) in 5 of 100 dev-seed games, all presets counted, and in none of the 20 check games. `scripts/run.py` records such a game as failed. Report S2's failure count beside its placement.
+
+### D-56 A live view of a game while it plays
 **Status:** decided by the user, 2026-11-28 (Phase 6)
 
 - **Why:** to watch a game as it happens instead of only after it ends (D-53 left room for this).
 - **Board after every step:** both executors (`DecisionExecutor`, `LlmExecutor`) call `_Agent.snapshot()` when a step begins. It writes a `start` snapshot on a round's first step and a `step` snapshot on later steps. It writes nothing when the board hasn't changed since the last snapshot. The page shows the latest `step` as **Now**.
-- **Arm S snapshots:** `play_scripted` in `scripts/run.py` records `start` and `end` snapshots for each round (not each step) from `env.state()`, so scripted games can be viewed, and a free game can test the view. Placements are unchanged.
+- **Arm S:** Dev 1's `run_scripted` (`systft/runner.py`, from `eval/scripted-seat-events`) records `start` and `end` snapshots for each round, so a free arm S game can test the live view. It has no `step` snapshots, so it has no **Now** board. This branch's own arm S change to `scripts/run.py` was dropped in the merge with `main`.
 - **Server:** `scripts/view_game.py` `live_server()` is a stdlib `ThreadingHTTPServer` bound to `127.0.0.1` only. `GET /` returns the page. `GET /data?v=V` returns 204 when nothing has changed, and otherwise the game data with a new version. The version is the trace's size plus whether `result.json` exists, and the data is cached by version. A half-written last trace line is left for the next read. A game without `result.json` has status `running`.
 - **Page:** it polls every second (every 5 seconds after an error). It follows the newest round until you move away, and **Jump to live** resumes. The badge shows the round and the seconds left, then the placement once the game ends. The final **Fought** board of an eliminated player is empty, because the engine clears it, and the page says so.
 - **CLI:** `systft play ARM SEED --watch` serves the first seed's folder and opens the browser. When the game ends, it waits 2.5 seconds for the page's last poll, then writes `view.html`. `systft view ARM SEED --live [--port N]` watches from another terminal, naming the folder as `play` will.
 - **Cost:** no model calls. Trace grows by about 1 KB per step that changes the board. Each poll costs one `stat`, plus a re-read of the trace when it has grown.
+- **Prompt freeze (D-54):** `prompts/` and `[agents]` are unchanged. Step snapshots only write to the trace, and what Jev and Sol are sent is the same.
 - **Dev 1 difference:** none; `systft/runner.py` and `systft/env/` are untouched.

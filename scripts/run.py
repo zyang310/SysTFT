@@ -70,72 +70,12 @@ def already_done(path: Path) -> bool:
         return False
 
 
-def play_scripted(env, seed: int, strategy: str, tracer: Tracer) -> tuple[int, int]:
-    """TEMPORARY (D-17): play the agent seat with tft_rl's scripted policy.
+def play_scripted(env, seed: int, tracer: Tracer) -> tuple[int, int]:
+    """Play the seat with the adapter's scripted strategy (D-17)."""
+    from systft.runner import run_scripted
 
-    Dev 1's adapter has no scripted-seat mode yet, so this reaches into the
-    adapter's TFTEnv. Remove it once TftEnvironment offers one
-    (dev1-differences.md, item 2).
-    """
-    from rl.evaluate import scripted_policy
-    from rl.opponents import STRATEGIES
-    from systft.agents import board_snapshot
-    from systft.tracing import TraceEvent
-
-    def board(round_id: str, phase: str) -> None:
-        # Start and end of each round (D-54), so arm S games can be viewed.
-        state = env.state()
-        tracer.emit(
-            TraceEvent(
-                tracer.game_id,
-                round_id,
-                "board",
-                "executor",
-                time.time(),
-                None,
-                board_snapshot(state, phase),
-            )
-        )
-
-    raw = env._env
-    obs, info = raw.reset(seed=seed)
-    policy = scripted_policy(raw, econ=STRATEGIES[strategy.lower()])
-    terminated = False
-    steps = 0
-    round_id, actions = str(raw.match.round_id), 0
-    board(round_id, "start")
-    while not terminated:
-        obs, _, terminated, _, info = raw.step(policy(obs, raw.action_mask()))
-        steps += 1
-        actions += 1
-        now = str(raw.match.round_id) if raw.match else round_id
-        if now != round_id or terminated:
-            # One event per planning phase: the scripted seat's whole "batch".
-            tracer.emit(
-                TraceEvent(
-                    tracer.game_id,
-                    round_id,
-                    "action",
-                    "executor",
-                    time.time(),
-                    None,
-                    {
-                        "status": "applied",
-                        "indices": [],
-                        "applied": actions,
-                        "dropped": [],
-                    },
-                )
-            )
-            # The state after the fight: the board that fought, HP after.
-            board(round_id, "end")
-            round_id, actions = now, 0
-            if not terminated:
-                board(round_id, "start")
-        if steps > 5000:
-            raise RuntimeError(f"seed {seed}: scripted game exceeded 5000 steps")
-    placement = info.get("placement") or raw.n_players
-    return placement, raw.match.rounds_played
+    result = run_scripted(env, tracer, seed, game_id=tracer.game_id)
+    return result.placement, result.rounds
 
 
 def play_agents(
@@ -177,9 +117,7 @@ def play_one(job: tuple[str, int, str]) -> dict:
         with Tracer(path, f"{config['arm']}-{seed}", meta) as tracer:
             env = TftEnvironment.from_arm_config(config)
             if is_scripted(config):
-                placement, rounds = play_scripted(
-                    env, seed, config["seat"]["strategy"], tracer
-                )
+                placement, rounds = play_scripted(env, seed, tracer)
             else:
                 placement, rounds = play_agents(env, config, seed, tracer, path)
             tracer.write_result(

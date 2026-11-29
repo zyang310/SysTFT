@@ -434,7 +434,7 @@ class _Agent:
 
     def snapshot(self, state: GameState) -> None:
         """Record the board as a step begins: "start" on a round's first step
-        (D-52), "step" on later ones (D-54), for the live view. A step whose
+        (D-52), "step" on later ones (D-56), for the live view. A step whose
         board hasn't changed since the last snapshot records nothing."""
         seen = self.__dict__.setdefault("_snapshot_last", {})
         payload = board_snapshot(state, "step")

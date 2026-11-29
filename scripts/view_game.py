@@ -1,4 +1,4 @@
-"""A browser view of one game (D-53, D-54): board, bench, shop and HP per round.
+"""A browser view of one game (D-53, D-56): board, bench, shop and HP per round.
 
     python scripts/view_game.py runs/play/a/arm_a/149905
     python scripts/view_game.py runs/play/a/arm_a/149905 --open
@@ -7,8 +7,8 @@
 Reads the folder's trace.jsonl and result.json and writes view.html next to
 them: one self-contained page (no network) with a round slider. Board units
 are drawn on their hexes in games run after D-53, and listed in older ones.
-Games without board snapshots (games before D-52, arm S before D-54) can't
-be drawn.
+Games without board snapshots (games before D-52, arm S games before the scripted
+seat recorded boards) can't be drawn.
 
 --live serves the page on 127.0.0.1 instead, for a game being played: the
 page reads the trace again every second and follows the newest round. The
@@ -54,14 +54,17 @@ def rounds_from(events: list[dict]) -> list[dict]:
         for e in by_round[round_id]:
             p = e["payload"]
             if e["kind"] == "board":
-                # "step" snapshots (D-54) keep only the latest, as "now".
+                # "step" snapshots (D-56) keep only the latest, as "now".
                 entry[{"start": "start", "end": "end"}.get(p["phase"], "now")] = p
             elif e["kind"] == "decision":
                 entry["log"].append(
                     {
                         "who": "jev",
                         "text": p.get("label") or f"action {p['action']}",
-                        "note": f"{p['confidence']:.2f}",
+                        # Arm S decisions carry no confidence.
+                        "note": ""
+                        if p.get("confidence") is None
+                        else f"{p['confidence']:.2f}",
                     }
                 )
             elif e["kind"] == "plan" and p.get("status") == "written":
@@ -152,7 +155,7 @@ def game_data(folder: Path) -> dict:
 
 
 def page(data: dict, live: bool = False) -> str:
-    """The HTML page with data embedded; live pages poll /data (D-54)."""
+    """The HTML page with data embedded; live pages poll /data (D-56)."""
     # "</" inside the JSON would end the <script> block early.
     blob = json.dumps(data).replace("</", "<\\/")
     return (
@@ -168,7 +171,7 @@ def render(folder: Path) -> Path:
     if not data["rounds"]:
         raise SystemExit(
             f"{folder}: no board snapshots in this game, so there is nothing to draw "
-            "(games before D-52, and arm S games before D-54, don't record them)"
+            "(games before D-52, and arm S games before the scripted seat recorded boards, don't have them)"
         )
     out = folder / "view.html"
     out.write_text(page(data), encoding="utf-8")
@@ -184,7 +187,7 @@ def version(folder: Path) -> str:
 
 def live_server(folder: Path, port: int = 0) -> ThreadingHTTPServer:
     """A server for the live page of the game in folder, bound to 127.0.0.1
-    only (D-54). Call serve_forever() on it; server_address has the port.
+    only (D-56). Call serve_forever() on it; server_address has the port.
 
     GET /           the page, with the data so far
     GET /data?v=V   204 if the game hasn't changed since version V, else the
@@ -518,7 +521,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "f") manual(() => { phase = "end"; })();
 });
 
-// --- live (D-54): poll the server's /data and follow the newest round -----
+// --- live (D-56): poll the server's /data and follow the newest round -----
 let follow = LIVE, ver = GAME.v || "", state = "live";
 function toLatest() {
   index = GAME.rounds.length - 1;

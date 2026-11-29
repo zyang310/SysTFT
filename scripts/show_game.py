@@ -69,7 +69,13 @@ def show(folder: Path, only: set[str] | None) -> None:
             p = e["payload"]
             if e["kind"] == "decision":
                 label = p.get("label", f"action {p['action']}")
-                print(f"  jev    {label}  (confidence {p['confidence']:.2f})")
+                # The scripted seat (arm S) records labels with no confidence.
+                note = (
+                    f"  (confidence {p['confidence']:.2f})"
+                    if p.get("confidence") is not None
+                    else ""
+                )
+                print(f"  jev    {label}{note}")
             elif e["kind"] == "pick":
                 print(
                     f"  pick   {p.get('kind')} -> {p.get('index')}"

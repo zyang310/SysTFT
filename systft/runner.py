@@ -1,19 +1,20 @@
 """Play one game with a background planner and a deadline-aware executor."""
 
-from collections.abc import Callable
-from concurrent.futures import Future, ThreadPoolExecutor, wait
+from collections.abc import Callable, Mapping
+from concurrent.futures import FIRST_EXCEPTION, Future, ThreadPoolExecutor, wait
 from contextlib import nullcontext
 from dataclasses import asdict, dataclass, replace
 from time import time
 from typing import Protocol
 
-from systft.agents import Executor, Planner, StepDecision
+from systft.agents import Executor, Planner, StepDecision, board_snapshot
 from systft.env.base import ActResult, Environment, GameState, Offer
 from systft.ledger import Ledger, Plan
 from systft.tracing import TraceEvent
 from systft.triggers import TriggerSchedule
 
 MAX_EXECUTOR_STEPS = 50
+MAX_SCRIPTED_ACTIONS = 5000
 _POLL_SECONDS = 0.02
 
 
@@ -56,6 +57,164 @@ def run_game(
         game.pool.shutdown(wait=True, cancel_futures=True)
 
 
+class ScriptedEnvironment(Environment, Protocol):
+    def scripted_action(self) -> int: ...
+
+    def action_label(self, index: int) -> str: ...
+
+
+def run_scripted(
+    env: ScriptedEnvironment,
+    tracer: TraceSink,
+    seed: int,
+    *,
+    game_id: str | None = None,
+    max_actions: int = MAX_SCRIPTED_ACTIONS,
+) -> GameResult:
+    """Play a game whose seat is scripted by the environment (D-17).
+
+    Each scripted action goes through ``env.act`` and gets its own ``action``
+    event, in the same payload shape as ``run_game``, so steps per round count
+    real actions. Like Jev's executor, the seat also records a ``board`` event
+    at the start of each planning phase and after each fight, and a
+    ``decision`` event with each action's label (D-52), so show, view and the
+    replay export read arm S games the same way.
+    """
+    game_id = game_id or str(seed)
+    state = env.reset(seed)
+    phases = 0
+    result = None
+    started = None
+
+    def emit(state: GameState, kind: str, payload: dict, round_id: str) -> None:
+        tracer.emit(
+            TraceEvent(
+                game_id,
+                round_id,
+                kind,
+                "executor",
+                time(),
+                state["seconds_left"],
+                payload,
+            )
+        )
+
+    for _ in range(max_actions):
+        if env.done:
+            break
+        round_id = state["round"]
+        if started != round_id:
+            started = round_id
+            emit(state, "board", board_snapshot(state, "start"), round_id)
+        index = env.scripted_action()
+        emit(
+            state,
+            "decision",
+            {"action": index, "label": env.action_label(index)},
+            round_id,
+        )
+        result = env.act([index])
+        tracer.emit(
+            TraceEvent(
+                game_id,
+                round_id,
+                "action",
+                "executor",
+                time(),
+                state["seconds_left"],
+                {
+                    "indices": [index],
+                    "status": "late"
+                    if result.late
+                    else "denied"
+                    if result.illegal
+                    else "applied",
+                    **asdict(result),
+                },
+            )
+        )
+        phases += result.phase_ended
+        state = env.state()
+        if result.phase_ended:
+            # The state after the fight, filed under the round that fought.
+            emit(state, "board", board_snapshot(state, "end"), round_id)
+    else:
+        if not env.done:
+            raise RuntimeError(
+                f"seed {seed}: scripted game exceeded {max_actions} actions"
+            )
+    if result is None or result.placement is None:
+        raise RuntimeError("the environment ended without a placement")
+    # Planning phases, as run_game counts rounds. The match's own count also
+    # includes the 1-1 opening, which has no planning phase.
+    return GameResult(game_id, seed, result.placement, phases)
+
+
+@dataclass(frozen=True)
+class SeatAgents:
+    """What plays one external seat of a lobby, and where it records."""
+
+    planner: Planner
+    executor: Executor
+    ledger: Ledger
+    tracer: TraceSink
+
+
+class LobbyLike(Protocol):
+    views: Mapping[int, Environment]
+
+    def reset(self, seed: int) -> None: ...
+
+    def abort(self, error: BaseException) -> None: ...
+
+
+def run_lobby(
+    lobby: LobbyLike,
+    seats: Mapping[int, SeatAgents],
+    seed: int,
+    *,
+    game_id: str | None = None,
+    triggers: TriggerSchedule | None = None,
+) -> dict[int, GameResult]:
+    """Play one game with several agent seats, each planning on its own clock.
+
+    Every seat runs ``run_game`` in its own thread against its own view of
+    the lobby, with its own planner, executor, ledger and tracer. If one seat
+    fails, the lobby is aborted so the others stop waiting for it, and the
+    first error is raised.
+    """
+    if set(seats) != set(lobby.views):
+        raise ValueError(
+            f"agents for seats {sorted(seats)}, lobby has {sorted(lobby.views)}"
+        )
+    lobby.reset(seed)
+    game_id = game_id or str(seed)
+    triggers = triggers or TriggerSchedule.load()
+    with ThreadPoolExecutor(len(seats), thread_name_prefix="systft-seat") as pool:
+        futures = {
+            pool.submit(
+                run_game,
+                lobby.views[seat],
+                agents.planner,
+                agents.executor,
+                agents.ledger,
+                agents.tracer,
+                seed,
+                game_id=f"{game_id}-seat{seat}",
+                triggers=triggers,
+            ): seat
+            for seat, agents in seats.items()
+        }
+        done, _ = wait(futures, return_when=FIRST_EXCEPTION)
+        failed = [future for future in done if future.exception() is not None]
+        if failed:
+            lobby.abort(failed[0].exception())
+        wait(futures)
+    if failed:
+        raise failed[0].exception()
+    return {futures[future]: future.result() for future in futures}
+
+
 class _Game:
     def __init__(
         self,
@@ -82,10 +241,13 @@ class _Game:
         state = self.env.reset(seed)
         rounds = 0
         placement = None
-        while not self.env.done:
+        while not self.wait_ready():
+            state = self.env.state()
             result = self.play_round(state)
             rounds += 1
             placement = result.placement
+            # In a lobby the fight runs once every seat ends planning.
+            self.wait_ready()
             state = self.env.state()
             self.collect_plan(state)
             self.complete_round(state, finished_round=self.round_id)
@@ -101,8 +263,18 @@ class _Game:
                 payload = {"status": "abandoned"}
             self.emit(state, "plan", "planner", payload, round_id=round_id)
         if placement is None:
+            # A lobby seat's game can end on another seat's action.
+            placement = getattr(self.env, "placement", None)
+        if placement is None:
             raise RuntimeError("the environment ended without a placement")
         return GameResult(self.game_id, seed, placement, rounds)
+
+    def wait_ready(self) -> bool:
+        """Wait until the seat may act (a lobby seat); True once the game is over."""
+        wait = getattr(self.env, "wait_ready", None)
+        if wait is not None:
+            wait()
+        return self.env.done
 
     def play_round(self, state: GameState) -> ActResult:
         self.round_id = state["round"]

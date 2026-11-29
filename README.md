@@ -103,13 +103,13 @@ uv run systft list                    # every game played, with placement and co
 - **Replaying a seed:** a seed that already has a game is skipped. Add `--again` to play it anyway; the earlier game is kept as `<seed>.1`, `<seed>.2`, and so on.
 - **Repeatability:** agent games vary from run to run even on one seed, because the models' answers vary. Arm S games don't.
 - **Keys:** agent arms read `OPENAI_API_KEY`, `OPENAI_ENDPOINT` (the UNC gateway, not api.openai.com) and `TYPESAFE_API_KEY` from the environment or `.env`; copy `.env.example` to `.env` to start. Arm S needs none.
-- **Arm S games:** `show` and `view` show each round's start and the board that fought, but no decisions, because the scripted seat records none.
+- **Arm S games:** the scripted seat records a board snapshot each round and a label for every action, like Jev's executor, so `show` and `view` work for it too. It has no plans or confidences. Arm S games played before this change have neither.
 
 Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER`, `scripts/view_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
 
-`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round, the board after Jev's latest step (Now) and the board that fought, a card with each unit's items when you hover or tap it, and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games from before D-54 have no board snapshots, so they can't be drawn.
+`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round, the board after Jev's latest step (Now) and the board that fought, a card with each unit's items when you hover or tap it, and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games played before the scripted seat recorded boards can't be drawn. Arm S records a board only at the start and end of each round, so it has no Now.
 
-**Live view.** `play --watch` serves the page on `127.0.0.1` while the game plays, and opens it in the browser. The page re-reads the trace every second, follows the newest round, and shows a badge with the round and the seconds left. Moving to another round stops following, and **Jump to live** resumes it. When the game ends, the badge shows the placement, and `view.html` is written for the replay. Only the first seed is watched. To watch from a second terminal, use `view ARM SEED --live`; it waits for the game's folder if the game hasn't started yet.
+**Live view.** `play --watch` serves the page on `127.0.0.1` while the game plays, and opens it in the browser. The page re-reads the trace every second, follows the newest round, and shows a badge with the round and the seconds left. Moving to another round stops following, and **Jump to live** resumes it. When the game ends, the badge shows the placement, and `view.html` is written for the replay. Only the first seed is watched. To watch from a second terminal, use `view ARM SEED --live`; it waits for the game's folder if the game hasn't started yet. A seed that already has a finished game isn't played again without `--again`, so `--watch` says so and doesn't open the page.
 
 ## Round timer
 
@@ -138,6 +138,26 @@ The harness has to handle three things:
 - **The timer is checked only when an action arrives.** If both agents are still thinking at the deadline, nothing happens until the next action, which is dropped as late and closes the round. So after the deadline the harness sends one action to end the round.
 - **A pick still pending when time runs out takes the first option.** That applies to augments and carousel offerings, so on augment rounds Sol picks first and replans after.
 - **`SimulatedClock` costs set the action budget.** At the default of 1 second per action and a 30-second round, a round allows about 30 actions, below the engine's cap of 50. Set per-action costs on purpose.
+
+## Multi-seat lobby
+
+`systft/env/multi.py` puts up to eight agent seats in one game, and `systft/runner.py: run_lobby` plays them. Scripted seats fill the rest.
+
+```python
+from systft.env.multi import Lobby
+from systft.runner import SeatAgents, run_lobby
+
+lobby = Lobby([0, 4], clock_mode="sim")       # or Lobby.from_arm_config(config)
+results = run_lobby(lobby, {0: SeatAgents(planner, executor, ledger, tracer), 4: ...}, seed)
+results[4].placement
+```
+
+- **Clocks:** every agent seat has its own planning clock. All agent seats' planning phases open together, and the round's fight runs once the last of them ends planning, whether by `END_PLANNING`, the action cap or the timer.
+- **Concurrency:** each seat plays `run_game` in its own thread against its own `SeatEnvironment`, so seats think at the same time. One lock serialises every read and action on the shared match, so actions land one batch at a time.
+- **Planning order:** shops are rolled in seat order. Scripted seats before the last agent seat plan before the agents act, and the rest plan after them. With one agent seat, this is the single-seat order, so the game is the same.
+- **Carousel:** the draft stays sequential in HP order. A seat waits for its turn, picks with an action, then waits until the draft is over and its shop is rolled. A seat whose phase has already closed when its turn comes takes the first legal offering.
+- **Failures:** if one seat raises, `run_lobby` aborts the lobby so the other seats stop waiting, then raises the first error.
+- **Cost:** a full eight-agent lobby costs about eight times the tokens of a one-seat game. Under `sim`, a scripted eight-seat game takes about an hour, mostly in the engine's per-action checks.
 
 ## Action interface
 
@@ -196,6 +216,7 @@ SysTFT/
 │   └── env/
 │       ├── base.py         # the interface every environment implements
 │       ├── tft.py          # adapter around TFTEnv and its clock
+│       ├── multi.py        # several agent seats in one game, each with its own clock
 │       └── mock.py         # fake environment for tests
 ├── prompts/
 │   ├── planner.md          # the planner's task, for Sol or Jev
@@ -227,7 +248,7 @@ SysTFT/
     └── slides/             # the talk
 ```
 
-- **The simulator and the harness stay apart.** `engine/`, `rl/` and `data/` are the simulator, and only `systft/env/tft.py` imports them. To pick up tft_rl fixes, copy those folders again and update the commit noted above.
+- **The simulator and the harness stay apart.** `engine/`, `rl/` and `data/` are the simulator, and only `systft/env/tft.py` and `systft/env/multi.py` import them. To pick up tft_rl fixes, copy those folders again and update the commit noted above.
 - **Arms are config, not code.** An arm file sets each role's model and prompt, which seats are agents, and the clock. A new arm is a new file.
 - **Every run is kept.** Each game writes `runs/<arm>/<seed>/` with `trace.jsonl`, `ledger.md` and `result.json`, failed games included. `runs/` is gitignored because traces get large, so `scripts/analyze.py` writes its summary tables into `docs/`, which is committed.
 - **Held-out seeds are fixed first.** `seeds/heldout.txt` is written before any prompt tuning and used only for final runs.
