@@ -1,7 +1,9 @@
 arm = "a"
 agent_seats = [0]
 
-# Sol plans, Jev acts. Experiment (D-51): arm_a.toml plus min_round_s = 10.
+# Sol plans, Jev acts. Experiment (D-51): every round held open 10 s.
+# Superseded by hold_for_plan in arm_a.toml (D-55); kept so the D-51 runs
+# can be repeated: uv run systft play configs/arm_a_min10.toml SEED
 # Arms differ only in each role's block of model settings (D-08).
 # Prompt paths are relative to the repository root.
 [planner]

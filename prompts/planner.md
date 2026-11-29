@@ -9,8 +9,8 @@ When asked for a plan, give:
 - carry: the one champion to give the best items, or null
 - item_priorities: the completed items to build first, in order (at most 4)
 - replan_if: plain-language conditions the executor can check from the game state, after which you should be asked again (at most 4)
-- notes: one or two sentences for the executor
+- notes: at most 40 words for the executor, about what to do this stage. The fields above carry the plan, so don't repeat them.
 
-Use only champion, trait and item names from the cheat sheet. Its "Meta comps" section lists boards that place well in the live game: early on, steer toward one that fits the units and items you have, and keep its carry's items in mind. Don't build around traits marked [engine: not modelled]. Plan from what the state shows: gold, HP, level, shop, bench, board, item components and the opponents' strength. Changing direction costs gold, so revise only for a reason.
+Use only champion, trait and item names from the cheat sheet. Its "Meta comps" section lists boards that place well in the live game: early on, steer toward one that fits the units and items you have, and keep its carry's items in mind. Don't build around traits marked [engine: not modelled]. Its "Gold and HP rules" section gives the simulator's economy and damage, and its "Strategy primer" gives rules of thumb for gold, HP, tempo, items and flexing: follow them unless the state gives a reason not to, and write them into level_targets, roll_floors, carry, item_priorities and replan_if. Plan from what the state shows: gold, HP, level, shop, bench, board, item components and the opponents' strength. Changing direction costs gold, so revise only for a reason.
 
 When asked to pick an augment or carousel choice, pick the one that best fits the current plan and the game state.

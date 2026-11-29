@@ -2,7 +2,7 @@
 
     python scripts/run.py configs/arm_s.toml seeds/dev.txt --games 20 --workers 4
     python scripts/run.py configs/arm_a.toml configs/arm_b.toml seeds/dev.txt
-    python scripts/run.py configs/arm_a_min10.toml 149905 --out runs/mine
+    python scripts/run.py configs/arm_a.toml 149905,1013 --workers 2 --out runs/mine
 
 The last argument is a seed file, or seed numbers separated by commas.
 

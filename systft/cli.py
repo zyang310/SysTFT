@@ -2,7 +2,7 @@
 
     uv run systft play s 149905          # scripted baseline, free
     uv run systft play a 149905          # Sol plans, Jev acts
-    uv run systft play a10 149905,1013   # arm A with 10-second rounds
+    uv run systft play a 149905,1013 --workers 2   # several seeds, 2 at a time
     uv run systft play a 149905 --again  # play a seed that already has a game
     uv run systft show a 149905          # round by round
     uv run systft show a 149905 --rounds 3-1 3-2
@@ -26,7 +26,6 @@ PLAY_ROOT = REPO_ROOT / "runs" / "play"
 ARMS = {
     "s": "configs/arm_s.toml",
     "a": "configs/arm_a.toml",
-    "a10": "configs/arm_a_min10.toml",
     "b": "configs/arm_b.toml",
     "c": "configs/arm_c.toml",
 }
