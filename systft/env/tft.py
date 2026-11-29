@@ -64,7 +64,7 @@ class TftEnvironment:
         self._auto_place_index = self._env.action_space_helper.n
         self._clock_lock = RLock()
         self._clock_epoch = 0
-        self._model_calls = 0
+        self._clock_holds = 0
 
     @classmethod
     def from_arm_config(
@@ -98,26 +98,47 @@ class TftEnvironment:
         if self.clock_mode != "wall-paused":
             yield
             return
+        with self._hold_clock():
+            yield
+
+    @contextmanager
+    def _simulator_time(self) -> Iterator[None]:
+        """Keep the simulator's own compute time off a wall clock.
+
+        Live TFT applies an action instantly, but the simulator takes about a
+        second per act or legal-action call by stage 4, which would otherwise
+        cut rounds short. The deadline is still checked when the action
+        arrives, because the pause freezes the clock at that moment.
+        """
+        if not isinstance(self.clock, WallClock):
+            yield
+            return
+        with self._hold_clock():
+            yield
+
+    @contextmanager
+    def _hold_clock(self) -> Iterator[None]:
+        """Pause the wall clock until the last overlapping holder returns."""
         clock = self.clock
         assert isinstance(clock, WallClock)
         with self._clock_lock:
             epoch = self._clock_epoch
-            if not self._model_calls:
+            if not self._clock_holds:
                 clock.pause()
-            self._model_calls += 1
+            self._clock_holds += 1
         try:
             yield
         finally:
             with self._clock_lock:
                 if epoch == self._clock_epoch:
-                    self._model_calls -= 1
-                    if not self._model_calls:
+                    self._clock_holds -= 1
+                    if not self._clock_holds:
                         clock.resume()
 
     def reset(self, seed: int) -> GameState:
         with self._clock_lock:
             self._clock_epoch += 1
-            self._model_calls = 0
+            self._clock_holds = 0
             self._env.reset(seed=seed)
         return self.state()
 
@@ -242,10 +263,11 @@ class TftEnvironment:
         env = self._env
         if env.match is None or self.done:
             return []
-        actions = [
-            (index, self._mechanic_label(index, label))
-            for index, label in env.legal_actions()
-        ]
+        with self._simulator_time():
+            actions = [
+                (index, self._mechanic_label(index, label))
+                for index, label in env.legal_actions()
+            ]
         if self._auto_place_choice() is not None:
             actions.append((self._auto_place_index, "AUTO_PLACE"))
         return actions
@@ -342,7 +364,7 @@ class TftEnvironment:
             raise ValueError("a batch needs at least one action")
         if self.done:
             raise RuntimeError("the TFT game is over")
-        with self._clock_lock:
+        with self._clock_lock, self._simulator_time():
             applied = 0
             for raw, group in groupby(
                 indices, key=lambda index: 0 <= index < self._auto_place_index
@@ -387,7 +409,7 @@ class TftEnvironment:
     def _restore_pause(self) -> None:
         # TFTEnv starts a new planning clock when a phase ends.
         if (
-            self._model_calls
+            self._clock_holds
             and isinstance(self.clock, WallClock)
             and not self.clock.paused
         ):
