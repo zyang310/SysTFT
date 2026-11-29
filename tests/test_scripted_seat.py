@@ -104,7 +104,7 @@ def test_action_label_matches_legal_actions():
     env.reset(5)
     env.act([env._env.action_space_helper.end_index])
     legal = env.legal_actions()
-    assert any(label == "AUTO_PLACE" for _, label in legal)
+    assert any(label.startswith("AUTO_PLACE — first move") for _, label in legal)
     assert all(env.action_label(index) == label for index, label in legal)
 
 

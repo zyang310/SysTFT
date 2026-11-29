@@ -28,7 +28,7 @@ from systft.agents import (
 )
 from systft.env.base import Offer, OfferChoice
 from systft.env.mock import MockEnvironment
-from systft.ledger import Ledger, Plan
+from systft.ledger import HpRule, Ledger, Plan
 from systft.runner import run_game
 from systft.tracing import Tracer, summarize
 
@@ -184,6 +184,24 @@ def test_decision_executor_takes_two_stages_over_255_actions():
     assert len(client.calls) == 2
 
 
+def test_action_groups_keep_options_past_the_choice_limit_available():
+    legal = [(0, "End planning")] + [
+        (i, f"Equip Sword on Ashe at board ({i},0)") for i in range(1, 300)
+    ]
+
+    def answer(questions):
+        if "category" in questions:
+            return {"category": choice("items")}
+        if "group" in questions:
+            assert set(questions["group"]["criteria"]) == {"0", "255"}
+            return {"group": choice("255")}
+        assert "299" in questions["action"]["criteria"]
+        return {"action": choice("299"), "replan_0": noul(0), "replan_1": noul(0)}
+
+    executor, _ = _executor(answer)
+    assert executor.step(STATE, legal, "ledger").actions == [299]
+
+
 def test_decision_executor_falls_back_to_end_planning_on_an_api_error():
     tracer = Recorder()
     executor, _ = _executor(lambda q: models.ModelTimeout("slow"), tracer=tracer)
@@ -269,6 +287,9 @@ def test_decision_planner_builds_a_valid_plan_from_its_answers():
     assert sorted(plan.target_units) == ["Rakan", "Xayah"] and plan.carry == "Xayah"
     assert len(plan.item_priorities) == 4
     assert plan.replan_if == [menus["replan_conditions"][0]]
+    assert plan.sell_list == plan.board_now == plan.hp_rules == []
+    assert plan.item_assignments == {}
+    assert (plan.spend_mode, plan.rolldown_to) == ("save", None)
     agents._PLAN_ADAPTER.validate_json(
         json.dumps(dataclasses.asdict(plan)), strict=True
     )
@@ -300,6 +321,62 @@ def _sol_plan(**changes):
         "notes": "Roll at 4-1.",
     }
     return plan | changes
+
+
+def test_actionable_plan_fields_round_trip_through_the_model_schema_and_ledger():
+    fields = {
+        "sell_list": ["Rakan"],
+        "spend_mode": "rolldown",
+        "rolldown_to": 12,
+        "item_assignments": [{"unit": "Leona", "items": ["Gargoyle Stoneplate"]}],
+        "board_now": ["Leona", "Xayah"],
+        "hp_rules": [{"hp_below": 40, "roll_floor": 0, "spend_mode": "rolldown"}],
+    }
+    reply = _sol_plan(**fields)
+    schema = agents._plan_schema()
+    assert set(reply) == set(schema["required"]) == set(schema["properties"])
+    plan = agents.plan_from_reply(reply, "3-2")
+    assert dataclasses.asdict(plan) == {
+        "version": 0,
+        "based_on_round": "3-2",
+        **reply,
+        "level_targets": {"3-2": 6},
+        "roll_floors": {"4-1": 30},
+        "item_assignments": {"Leona": ["Gargoyle Stoneplate"]},
+    }
+    ledger = _ledger_with(plan)
+    for text in (
+        "Rakan",
+        "rolldown to 12g",
+        "Leona → Gargoyle Stoneplate",
+        "Leona, Xayah",
+        "HP < 40 → rolldown, 0g floor",
+    ):
+        assert text in ledger.render()
+
+
+def test_old_plans_get_safe_defaults():
+    plan = agents.plan_from_reply(_sol_plan(), "3-2")
+    assert plan.sell_list == plan.board_now == plan.hp_rules == []
+    assert plan.item_assignments == {}
+    assert (plan.spend_mode, plan.rolldown_to) == ("save", None)
+
+
+def test_hp_rules_strictly_override_the_scheduled_floor():
+    plan = agents.plan_from_reply(
+        _sol_plan(
+            spend_mode="rolldown",
+            rolldown_to=12,
+            hp_rules=[
+                {"hp_below": 20, "roll_floor": 0, "spend_mode": "rolldown"},
+                {"hp_below": 40, "roll_floor": 10, "spend_mode": "rolldown"},
+            ],
+        ),
+        "3-2",
+    )
+    assert plan.spending("4-1", 40) == ("rolldown", 12)
+    assert plan.spending("4-1", 20) == ("rolldown", 10)
+    assert plan.spending("4-1", 19) == ("rolldown", 0)
 
 
 def test_llm_planner_writes_a_plan_and_puts_the_sheet_in_the_instructions():
@@ -368,6 +445,7 @@ def test_round_line_is_a_template():
         ("Equip Sword on Ashe at bench 0", "items"),
         ("Take Sword from the Lucky Item Chest", "items"),
         ("AUTO_PLACE", "auto_place"),
+        ("AUTO_PLACE — first move fields Rakan*", "auto_place"),
         ("End planning", "end"),
         ("Pick augment Extra Gold", "other"),
     ],
@@ -580,7 +658,7 @@ def test_option_notes_come_from_the_plan_and_state():
         PLAN, level_targets={"3-2": 6, "4-1": 7}, roll_floors={"3-2": 30}
     )
     notes = agents.annotations(NOTE_LEGAL, NOTE_STATE, plan)
-    assert notes[0] == "target unit; you own 2: a third makes a 2-star"
+    assert notes[0] == "target unit; you own 2: a third makes a 2-star; recommended"
     assert notes[1] == "drops below 30g, losing 1 interest"
     assert notes[2].startswith("needed: behind plan, level 6 wanted by now")
     assert (
@@ -597,6 +675,205 @@ def test_option_notes_come_from_the_plan_and_state():
     assert notes[8] == "on the carry"
 
 
+@pytest.mark.parametrize(
+    "mode,target,spend",
+    [("save", None, None), ("spend_excess", None, 21), ("rolldown", 10, 61)],
+)
+def test_end_planning_calls_out_unspent_gold(mode, target, spend):
+    plan = dataclasses.replace(PLAN, spend_mode=mode, rolldown_to=target)
+    note = agents.annotations([(4, "End planning")], {**STATE, "gold": 71}, plan)[4]
+    assert "ending now wastes 21g above the cap" in note
+    if spend is not None:
+        assert f"plan says spend: {spend} gold to spend first" in note
+
+
+def test_reroll_reads_the_hp_override():
+    plan = dataclasses.replace(PLAN, hp_rules=[HpRule(40, 0, "rolldown")])
+    notes = agents.annotations([(3, "Reroll shop (2g)")], {**STATE, "hp": 39}, plan)
+    assert notes[3].startswith("plan says roll down to 0g")
+    assert notes[3].endswith("recommended")
+
+
+def test_sell_notes_protect_board_now_and_prefer_sell_list():
+    plan = dataclasses.replace(PLAN, sell_list=["Rakan"], board_now=["Ornn"])
+    state = {**STATE, "bench": [{"name": "Rakan"}, {"name": "Lux"}, {"name": "Ornn"}]}
+    notes = agents.annotations(
+        [
+            (0, "Sell Rakan* from bench 0"),
+            (1, "Sell Lux* from bench 1"),
+            (2, "Sell Ornn* from bench 2"),
+        ],
+        state,
+        plan,
+    )
+    assert notes[0] == "on sell_list: sell; recommended"
+    assert notes[1] == "bench full, not a target: safe to sell"
+    assert notes[2] == "on board_now: keep it"
+
+
+@pytest.mark.parametrize(
+    ("label", "board_note"),
+    [
+        ("Select Ashe* on bench 0 to move it", "board_now: select to field this unit"),
+        ("Move Ashe* to board (1,1), swapping with Rakan*", "fields a board_now unit"),
+    ],
+)
+def test_manual_placement_keeps_board_note_without_recommendation(label, board_note):
+    plan = dataclasses.replace(PLAN, board_now=["Ashe"])
+    state = {**STATE, "board": [{"name": "Rakan"}], "bench": [{"name": "Ashe"}]}
+    legal = [(0, label), (1, "End planning")]
+    assert agents.annotations(legal, state, plan)[0] == board_note
+    assert f"0: {label} ({board_note})" in agents.render_legal(legal, state, plan)
+
+
+@pytest.mark.parametrize("label", ["AUTO_PLACE", "AUTO_PLACE — first move fields Rakan*"])
+def test_auto_place_warns_when_it_can_undo_board_now(label):
+    plan = dataclasses.replace(PLAN, board_now=["Ashe"])
+    state = {**STATE, "level": 1, "board": [{"name": "Ashe"}], "bench": [{"name": "Rakan"}]}
+    notes = agents.annotations([(0, label), (1, "End planning")], state, plan)
+    assert "board_now is already fielded" in notes[0]
+    assert "may swap out a board_now unit" in notes[0]
+    assert "recommended" not in notes[0]
+
+
+def test_equip_notes_show_completion_and_assignment():
+    plan = dataclasses.replace(
+        PLAN, item_assignments={"Leona": ["Gargoyle Stoneplate"]}
+    )
+    state = {
+        **STATE,
+        "bench": [
+            {
+                "name": "Leona",
+                "item_completions": {"Chain Vest": "Gargoyle Stoneplate"},
+            },
+            {
+                "name": "Rakan",
+                "item_completions": {"Chain Vest": "Gargoyle Stoneplate"},
+            },
+        ],
+    }
+    notes = agents.annotations(
+        [
+            (0, "Equip Chain Vest on Leona* at bench 0"),
+            (1, "Equip Chain Vest on Rakan* at bench 1"),
+        ],
+        state,
+        plan,
+    )
+    assert (
+        notes[0]
+        == "→ completes Gargoyle Stoneplate; matches item_assignments; recommended"
+    )
+    assert notes[1] == "→ completes Gargoyle Stoneplate; assigned to Leona"
+
+
+def test_item_remover_needs_a_planned_transfer():
+    state = {**STATE, "bench": [{"name": "Leona", "items": ["Gargoyle Stoneplate"]}]}
+    legal = [(0, "Equip Item Remover on Leona* at bench 0")]
+    notes = agents.annotations(legal, state, PLAN)
+    assert "avoid removing items without a planned transfer" in notes[0]
+    plan = dataclasses.replace(
+        PLAN, item_assignments={"Rakan": ["Gargoyle Stoneplate"]}
+    )
+    assert "planned transfer to Rakan" in agents.annotations(legal, state, plan)[0]
+
+
+def test_item_remover_warns_when_transfer_strips_a_fielded_unit_for_the_bench():
+    """Seed 1013 moved Sterak's Gage from a fielded unit to a benched carry."""
+    plan = dataclasses.replace(PLAN, item_assignments={"Brambleback": ["Sterak's Gage"]})
+    state = {
+        **STATE,
+        "board": [{"name": "Scuttlecrab", "hex": [-3, 7], "items": ["Sterak's Gage"]}],
+        "bench": [{"name": "Brambleback"}],
+    }
+    legal = [
+        (0, "Equip Item Remover on Scuttlecrab** at board (-3,7)"),
+        (1, "End planning"),
+    ]
+    note = agents.annotations(legal, state, plan)[0]
+    assert "planned transfer to Brambleback" in note
+    assert "Brambleback is not fielded" in note
+    assert "recommended" not in note
+
+    fielded = {**state, "board": [*state["board"], {"name": "Brambleback", "hex": [1, 4]}]}
+    fielded["bench"] = []
+    note = agents.annotations(legal, fielded, plan)[0]
+    assert "not fielded" not in note
+    assert note.endswith("recommended")
+
+
+def test_equip_notes_recommend_starting_an_assigned_recipe_from_the_bag():
+    plan = dataclasses.replace(PLAN, item_assignments={"Leona": ["Gargoyle Stoneplate"]})
+    state = {
+        **STATE,
+        "bench": [{"name": "Leona"}],
+        "item_bag_recipes": {"Chain Vest": {"Gargoyle Stoneplate": "Negatron Cloak"}},
+    }
+    notes = agents.annotations([(0, "Equip Chain Vest on Leona* at bench 0")], state, plan)
+    assert notes[0] == (
+        "starts Gargoyle Stoneplate with Negatron Cloak in the bag; "
+        "matches item_assignments; recommended"
+    )
+
+
+def test_reforger_explains_its_effect():
+    legal = [(1, "Equip Reforger on Leona* at bench 0")]
+    note = agents.annotations(legal, STATE, PLAN)[1]
+    assert note == "replaces eligible items with random items of the same category in the bag"
+
+
+def test_only_one_option_is_recommended_and_pending_choice_comes_first():
+    legal = [
+        (1, "Buy Ashe (1g) from shop slot 0"),
+        (2, "Take Belt from the Lucky Item Chest"),
+        (3, "End planning"),
+    ]
+    notes = agents.annotations(legal, STATE, PLAN)
+    assert [index for index, note in notes.items() if "recommended" in note] == [2]
+    assert all(
+        f"{index}: {label}" in agents.render_legal(legal, STATE, PLAN)
+        for index, label in legal
+    )
+
+
+def test_planner_sees_scouting_and_executor_sees_contest_counts():
+    state = {
+        **STATE,
+        "opponents": [
+            {
+                "seat": 1,
+                "hp": 80,
+                "level": 6,
+                "active_traits": [{"name": "Inferno"}],
+                "main_units": [{"name": "Ashe", "star_level": 2}],
+                "unit_names": ["Ashe", "Lux"],
+            },
+            {
+                "seat": 2,
+                "hp": 70,
+                "level": 6,
+                "active_traits": [],
+                "main_units": [{"name": "Lux", "star_level": 2}],
+                "unit_names": ["Lux", "Ashe"],
+            },
+            {"seat": 3, "hp": 0, "level": 6, "unit_names": ["Ashe"]},
+        ],
+    }
+    detailed = agents.render_state(state, PLAN)
+    assert '"main_units":[{"name":"Ashe","star_level":2}]' in detailed
+    assert '"active_traits":[{"name":"Inferno"}]' in detailed
+    assert '"contesting":["Ashe"]' in detailed
+    assert "unit_names" not in detailed
+    executor, _ = _executor(lambda q: {})
+    compact = executor.payload(state)["state"]
+    assert compact["opponents"][0] == {"seat": 1, "hp": 80, "level": 6}
+    assert compact["contested_targets"] == {"Ashe": 2}
+    assert agents.annotations(LEGAL, state, PLAN)[3].startswith(
+        "target unit; contested by 2 opponents"
+    )
+
+
 def test_option_notes_before_rolling_starts_and_without_a_plan():
     plan = dataclasses.replace(PLAN, roll_floors={"4-1": 30}, level_targets={"4-1": 7})
     notes = agents.annotations(NOTE_LEGAL, NOTE_STATE, plan)
@@ -607,7 +884,7 @@ def test_option_notes_before_rolling_starts_and_without_a_plan():
     )
     assert nothing[7] == "nothing left in the plan; 31g saved"
     bare = agents.annotations(NOTE_LEGAL, NOTE_STATE, None)
-    assert bare[0] == "you own 2: a third makes a 2-star"
+    assert bare[0] == "you own 2: a third makes a 2-star; recommended"
     assert 4 not in bare
 
 
@@ -630,10 +907,7 @@ def test_gold_above_the_interest_cap_is_called_out():
         "92g held: 42g above the 50g interest cap earns nothing"
     )
     assert notes[3].endswith("42g above the 50g interest cap earns nothing")
-    assert notes[7] == (
-        "still to do: 1 affordable buy(s) of target or owned units, "
-        "42g above the 50g interest cap earns nothing"
-    )
+    assert "ending now wastes 42g above the cap" in notes[7]
     poor = agents.annotations([(2, "Buy 4 XP (4g)")], {**rich, "gold": 52}, plan)
     assert "interest cap" not in poor[2]
 
@@ -678,6 +952,24 @@ def test_meta_snapshot_rejects_names_the_simulator_lacks(tmp_path, monkeypatch):
     monkeypatch.setattr(build, "PROMPTS", tmp_path)
     with pytest.raises(ValueError, match="Rengar Prime"):
         build.meta_section()
+
+
+def test_sim_meta_shows_the_sample_size_and_revision():
+    lines = _build_script().sim_meta_section(
+        [{"name": "Comp A"}],
+        {
+            "policy": "Test policy",
+            "seeds": [1010, 1011, 1012],
+            "git_sha": "abc123",
+            "comps": {
+                "Comp A": {"avg_place": 3.5, "top4": 0.5, "games": 2, "failed": 1}
+            },
+        },
+    )
+    assert any(
+        "Dev seeds 1010, 1011, 1012" in line and "`abc123`" in line for line in lines
+    )
+    assert "| Comp A | 3.50 | 50% | 2 | 1 |" in lines
 
 
 # --- minimum round time (D-51) ---------------------------------------------

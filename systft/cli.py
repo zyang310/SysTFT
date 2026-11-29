@@ -27,6 +27,7 @@ ARMS = {
     "s": "configs/arm_s.toml",
     "a": "configs/arm_a.toml",
     "a10": "configs/arm_a_min10.toml",
+    "ah": "configs/arm_a_hold.toml",
     "b": "configs/arm_b.toml",
     "c": "configs/arm_c.toml",
 }

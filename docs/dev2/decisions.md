@@ -607,3 +607,73 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Why STANDARD and not FAST8:** FAST8 was best on the same dev seeds, so choosing it would be choosing on noise. STANDARD is the plan arm S already uses, so S and S2 differ only in the policy.
 - **Result on the 20 check seeds (sim):** S2 4.60 (95% CI 3.75 to 5.50), SD 2.04, top 4 in 9 games, one win, no 8th. **A - S2 = 0.00 (95% CI -1.35 to 1.35)**: arm A was better on 9 seeds, the same on 3, worse on 8. Arm A ties the stronger baseline; its lead over arm S is about arm S being weak.
 - **Cost:** `greedy_action_policy` hit the engine's `native artifact occurrence inventory is not a bijection` error (as in `dev1-differences.md` item 11) in 5 of 100 dev-seed games, all presets counted, and in none of the 20 check games. `scripts/run.py` records such a game as failed. Report S2's failure count beside its placement.
+
+### D-56 Structured directives for the next board and economy
+
+Sol writes sales, spend mode and roll-down target, completed items by holder, the next board and HP overrides as plan fields. Arm C uses empty directives and save mode with its existing economy schedule. Old plans receive the same defaults.
+
+Both executors can read the same directives. The lowest matching HP threshold overrides the mode and floor, so advice can still apply when the plan arrives several rounds later.
+
+### D-57 Legal actions carry plan-specific notes
+
+Both executors see the active spend target, sale and board priorities, and recipes that finish on the chosen holder. When both components for an assigned item are in the bag, the note also identifies the first equip. Notes explain the effect of consumables and warn when AUTO_PLACE could undo board_now. At most one option receives a recommendation based on the shared executor priorities.
+
+Options stay available through Jev's category and action group menus even when a category exceeds the provider's option limit.
+
+### D-58 Full plans run on their own schedule
+
+Request a full plan at the opening, at each stage change and on executor replans. The single-seat adapter starts stage requests as the previous fight begins. Augment and carousel picks run independently. A busy planner keeps one pending request, using fresh state when it starts. The same replan reason can trigger once every three planning phases.
+
+Trace the target round alongside the state round and recorded round. The analysis reports both the original late definition, which measures the age of the snapshot, and whether a plan missed its intended round.
+
+### D-59 Benchmark meta lineups in the Set 18 simulator
+
+Compare the live-meta lineups on dev seeds against the default scripted field. Use the opponents' GreedyPolicy with STANDARD economy throughout. From 3-2, prioritize the lineup when buying, keeping bench units and breaking ties within each star tier when fielding. Use normal bot item choices. Report completed games and failures by comp alongside the simulator base git SHA.
+
+D-55 and the standalone evaluation in dev1-differences.md item 10 reproduce the weak original policy without the SysTFT adapter. Keep Arm S for historical comparisons and base this sweep on the stronger opponent policy.
+
+By 3-2, the planner should choose the direction from upgraded units and current items. The live lineups and scripted results serve as guides.
+
+### D-60 Opponent scouting and contested targets
+
+Planners get active traits, up to four main units with star levels, and each living opponent's overlap with the current targets. Executors get a count per targeted champion and a contest note on relevant Buy options.
+
+A living opponent counts once per target champion held on board or bench. The replan condition holds when at least two opponents hold the same target. Main units are ranked by completed items, stars and cost.
+
+### D-61 Manual placement keeps its board notes
+
+Manual Select and Move options keep their board_now notes and stay available to both executors. They are ineligible for the recommended tag. The funded Arm A run spent 128 of 817 executor decisions on manual placement and recorded 12 sequences where AUTO_PLACE immediately benched the unit Jev had just fielded.
+
+Compare this change with the funded run on seeds 1010–1013 using the same prompts and arm config. Measure manual steps, immediate reversals and placement.
+
+The four-game rerun placed 5th, 7th, 2nd and 3rd, for a mean of 4.25 versus 6.50 in the funded control. Manual placement fell from 128 of 817 decisions to 83 of 961. Immediate reversals rose from 12 to 34, with 33 in seed 1010. Sol timed out once on seed 1012. The executor had zero fallbacks in both runs.
+
+### D-62 AUTO_PLACE previews its first move
+
+The AUTO_PLACE label identifies the unit it would field, its hex, and any unit it would bench on the first move. The label flags when that move would undo the last successful manual placement of this planning phase. The preview uses the same simulator choice as execution and leaves all action indices available.
+
+Compare the preview with the D-61 run on seeds 1010–1013. Count immediate reversals and manual placement decisions, then compare placement.
+
+The preview run recorded zero immediate reversals, down from 34. Manual placement fell from 83 of 961 decisions to 24 of 902. Placements were 2nd, 5th, 3rd and 5th, for a mean of 3.75 versus 4.25 in D-61. Both runs had two top-four finishes. All 32 plans written in the preview run missed their intended round. The preview run had zero model fallbacks.
+
+### D-63 Hold a round open only while its plan is on its way
+
+In the D-62 run, rounds lasted about 8 s of wall time (median), and full plans took 23 s (median), up from 15 s on main. The D-56 fields raised Sol's output from about 700 to 1,100 tokens, and latency grows by about 20 ms per token. A plan therefore always landed two or three rounds after its snapshot, and all 32 plans missed their target round. D-58's early stage requests save one round, about 8 s.
+
+With `[agents] hold_for_plan = true`, the runner holds Jev's END_PLANNING while a plan request aimed at this round or an earlier one is in flight. When the plan lands, Jev decides again with it. The hold stops 3 s before the phase deadline (`HOLD_MARGIN_S`) or when the request fails. Requests aimed at a later round never hold the current one. Rounds without a pending plan stay fast. Each hold writes a `hold` trace event (seconds, plan_arrived), and the result summary counts holds, answered holds and seconds held.
+
+- **Why not `min_round_s` (D-51):** a fixed hold slows every round, and 10 s no longer covers a 23 s plan. The plan-aware hold costs time only in rounds that wait for Sol.
+- **Why this is fair:** a real planning phase lasts 30 s and combat adds more, so Sol never gets more time than in a live game. The simulator stays stricter than the live game because its combat takes no wall time.
+- **Config:** `configs/arm_a_hold.toml` (`uv run systft play ah SEED`). It is an experiment config like `arm_a_min10.toml`. If adopted, the setting belongs in every LLM arm's shared `[agents]` table (D-08).
+- **Measure:** missed-target fraction, plan lag, holds and seconds held, game wall time, cost, then placement.
+- **Result, seeds 1010–1013 against D-62** (`runs/harness-improvements/comparison-hold.json`): plans that missed their target round fell from 32 of 32 to 1 of 33. Plan lag went from 1–6 rounds to 0 rounds for 12 plans and 1 round for 21; a 1-round lag is a combat-phase request landing in its target round. 29 of 30 holds ended with a plan, and holds averaged 98 s per game. Games took 8.0 minutes instead of 5.0, and cost stayed at $0.37. Placements were 3rd, 1st, 3rd and 1st (mean 2.00 against 3.75). Arm A's own run-to-run swing on these seeds is 1.75 places, so the placement change needs the 20 check seeds. An earlier attempt lost the network about 21 s into every game and is kept in `after-hold-network-outage/`; it isn't evidence either way.
+- **Result on the 20 check seeds** (`seeds/check-dev.txt` and `seeds/check-random.txt`; `runs/harness-improvements/check-hold/`, `comparison-check-hold.json`). This was the branch as a whole (D-56 to D-64) under `arm_a_hold.toml`, against main's arm A and S2 from `runs/check-resync/`. Mean placement was 3.80 against 4.60 and 4.60, with 11 top-four finishes (against 9 and 9), 7 wins and one 8th. Hold - main A = -0.80 (95% bootstrap CI -2.15 to +0.55), better/same/worse on 9/6/5 seeds. Hold - S2 = -0.80 (95% CI -1.85 to +0.30), 12/3/5. On the 16 seeds not used to tune this branch (all but 1010–1013), the means were 3.75 against 4.69 and 4.38. Both intervals include zero, so the gain is likely but not established. Mechanical changes against main's arm A: missed-target plans fell from 82% to 5%, rounds ending stage 3+ with 55+ gold from 88% to 30%, loose components from 5.7 to 2.8 per round, and Item Remover equips from 57 to 34. Games took 6.4 minutes instead of 5.2. There were no failed games and no model fallbacks, and the 20 games cost $5.89. Five games interrupted when the run was stopped for a laptop close are kept in `check-hold-interrupted/` and excluded.
+
+### D-64 Keep completed items on their holders
+
+In the D-62 run, Sol's plans moved Sterak's Gage from Scuttlecrab (v4) to Brambleback, then on the bench (v5), and back to Scuttlecrab (v6). Jev followed each plan with an Item Remover. Item Remover equips rose from 3 on main to 16.
+
+- The planner prompt now says to leave a completed item on its holder unless that unit is being sold or the new holder will be fielded next fight.
+- The Item Remover note on a fielded unit says when every recipient is unfielded ("X is not fielded"), and that option is not recommended. The transfer stays legal.
+- **Measure:** Item Remover equips, and transfers from fielded to unfielded units.
+- **Result (same run as D-63):** Item Remover equips fell from 16 to 5. Both changes shipped in one run, so this drop can't be credited to D-64 alone. Faster plans also mean fewer stale assignments.

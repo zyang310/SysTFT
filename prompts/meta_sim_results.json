@@ -1,0 +1,82 @@
+{
+  "git_sha": "1d56b42328ab66d90d70fb0428d791b94e132131",
+  "seeds": [
+    1010,
+    1011
+  ],
+  "policy": "GreedyPolicy, STANDARD economy, comp priority from 3-2",
+  "comps": {
+    "Brawler Rengar": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 4.5,
+      "top4": 0.5
+    },
+    "Inferno Ashe": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 5,
+      "top4": 0
+    },
+    "Rapidfire Mama Beak": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 6,
+      "top4": 0
+    },
+    "Vanguard Alune": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 4,
+      "top4": 0.5
+    },
+    "Juggernaut Ashe": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 5.5,
+      "top4": 0
+    },
+    "Lunar Aphelios": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 6,
+      "top4": 0.5
+    },
+    "Juggernaut Maokai & Draven": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 4.5,
+      "top4": 0.5
+    },
+    "Executioner Zyra": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 6.5,
+      "top4": 0
+    },
+    "Riftbeast Ahri": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 5.5,
+      "top4": 0
+    },
+    "Riftbeast Brambleback": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 3.5,
+      "top4": 1
+    },
+    "Sprykin Morgana": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 6.5,
+      "top4": 0
+    },
+    "Rapidfire Aphelios & Varus": {
+      "games": 2,
+      "failed": 0,
+      "avg_place": 6,
+      "top4": 0
+    }
+  }
+}

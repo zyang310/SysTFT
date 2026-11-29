@@ -132,6 +132,7 @@ class TFTEnv(gym.Env):
         # None keeps tft_rl's turn-based behaviour. With a clock, the agent's
         # planning phase also ends when config.planning_timer's seconds run out.
         self.clock = clock
+        self.before_combat: Callable[[], None] | None = None
         self.data = data or load_all(DEFAULT_DATA_DIR)
         self.config = self.data.config
         self.registry = ItemRegistry(self.data.items, self.config.max_items_per_unit)
@@ -533,6 +534,8 @@ class TFTEnv(gym.Env):
         match.close_wisp_planning(self.player, reason="external_complete")
         match._planning_phase(self._pending_pve, start_after_player_id=self.agent_seat)
 
+        if self.before_combat is not None:
+            self.before_combat()
         reports = match._combat_phase(self._pending_pve)
         match._resolution_phase(reports)
         match.expire_wisp_rewards(match.round_id, reason="round_complete")

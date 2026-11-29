@@ -1,10 +1,11 @@
 """Adapt the single-seat TFT simulator to the harness contracts."""
 
 import re
-from collections.abc import Iterator, Mapping
+from collections import Counter
+from collections.abc import Callable, Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import asdict
-from itertools import groupby
+from itertools import combinations_with_replacement, groupby
 from threading import RLock
 from typing import Literal
 
@@ -101,6 +102,7 @@ class TftEnvironment:
         self._clock_lock = lock or RLock()
         self._clock_epoch = 0
         self._clock_holds = 0
+        self._last_manual_placement: tuple[UnitInstance, bool] | None = None
 
     @classmethod
     def from_arm_config(
@@ -149,6 +151,26 @@ class TftEnvironment:
         return int(self._scripted_policy(None, self._env.action_mask()))
 
     @contextmanager
+    def observe_combat(
+        self, callback: Callable[[GameState, str], None]
+    ) -> Iterator[None]:
+        """Provide a planner snapshot once boards lock, before combat runs."""
+        env = self._env
+        previous = env.before_combat
+
+        def notify() -> None:
+            match = env.match
+            round_id = match.round_id
+            next_round = round_id.next(match.structure.rounds_in_stage(round_id.stage))
+            callback({**self.state(), "seconds_left": 0.0}, str(next_round))
+
+        env.before_combat = notify
+        try:
+            yield
+        finally:
+            env.before_combat = previous
+
+    @contextmanager
     def pause_for_model(self) -> Iterator[None]:
         """Pause the wall-paused clock until the last overlapping call returns."""
         if self.clock_mode != "wall-paused":
@@ -195,6 +217,7 @@ class TftEnvironment:
         with self._clock_lock:
             self._clock_epoch += 1
             self._clock_holds = 0
+            self._last_manual_placement = None
             self._env.reset(seed=seed)
         return self.state()
 
@@ -215,6 +238,38 @@ class TftEnvironment:
         )
         with self._clock_lock:
             seconds_left = 0.0 if self.done else self.clock.remaining()
+        components = [item for item in player.item_bag if item.is_component]
+        component_counts = Counter(item.id for item in components)
+        bag_components = {item.id: item for item in components}
+        bag_recipes: dict[str, dict[str, str]] = {}
+        for first, second in combinations_with_replacement(bag_components.values(), 2):
+            if first.id == second.id and component_counts[first.id] < 2:
+                continue
+            if item := player.registry.combine(first.id, second.id):
+                completed = player.registry.get(item).display_name
+                bag_recipes.setdefault(first.display_name, {})[completed] = (
+                    second.display_name
+                )
+                bag_recipes.setdefault(second.display_name, {})[completed] = (
+                    first.display_name
+                )
+
+        def unit_state(unit: UnitInstance, cell: Hex | None = None) -> dict:
+            state = _unit_state(unit, cell)
+            completions = {}
+            for incoming in bag_components.values():
+                for held in unit.owned_items:
+                    if held.is_component and (
+                        item := player.registry.combine(held.id, incoming.id)
+                    ):
+                        completions[incoming.display_name] = player.registry.get(
+                            item
+                        ).display_name
+                        break
+            if completions:
+                state["item_completions"] = completions
+            return state
+
         return {
             "round": str(match.round_id),
             "seconds_left": seconds_left,
@@ -230,23 +285,44 @@ class TftEnvironment:
             if player.streak_type == "loss"
             else player.streak_count,
             "shop": [self._shop_unit(champion_id) for champion_id in player.shop.slots],
-            "bench": [_unit_state(unit) if unit else None for unit in player.bench],
+            "bench": [unit_state(unit) if unit else None for unit in player.bench],
+            "bench_free": len(player.free_bench_slots),
             "board": [
-                _unit_state(unit, cell) for cell, unit in sorted(player.board.items())
+                unit_state(unit, cell) for cell, unit in sorted(player.board.items())
             ],
             "item_bag": [item.display_name for item in player.item_bag],
+            "item_bag_recipes": bag_recipes,
             "active_traits": self._active_traits(player),
             "opponents": [
-                {
-                    "seat": other.player_id,
-                    "hp": other.hp,
-                    "level": other.level,
-                    "top_traits": self._active_traits(other)[:3],
-                }
+                self._opponent_state(other)
                 for other in match.players
                 if other is not player
             ],
             "pending_offer": asdict(offer) if offer else None,
+        }
+
+    def _opponent_state(self, player: PlayerState) -> dict:
+        main = sorted(
+            player.board_units,
+            key=lambda unit: (
+                -sum(not item.is_component for item in unit.owned_items),
+                -unit.star_level,
+                -unit.champion.cost,
+                unit.champion.display_name,
+            ),
+        )[:4]
+        return {
+            "seat": player.player_id,
+            "hp": player.hp,
+            "level": player.level,
+            "active_traits": self._active_traits(player),
+            "main_units": [
+                {"name": unit.champion.display_name, "star_level": unit.star_level}
+                for unit in main
+            ],
+            "unit_names": sorted(
+                {unit.champion.display_name for unit in player.all_units}
+            ),
         }
 
     def _shop_unit(self, champion_id: str | None) -> dict | None:
@@ -324,13 +400,16 @@ class TftEnvironment:
                 (index, self._mechanic_label(index, label))
                 for index, label in env.legal_actions()
             ]
-        if self._auto_place_choice() is not None:
-            actions.append((self._auto_place_index, "AUTO_PLACE"))
+        if (choice := self._auto_place_choice()) is not None:
+            actions.append((self._auto_place_index, self._auto_place_label(choice)))
         return actions
 
     def action_label(self, index: int) -> str:
         """The label ``legal_actions`` gives ``index`` now, without listing every action."""
         if index == self._auto_place_index:
+            if self._env.match is not None and not self.done:
+                if (choice := self._auto_place_choice()) is not None:
+                    return self._auto_place_label(choice)
             return "AUTO_PLACE"
         label = self._env.describe_action(index)
         try:
@@ -406,6 +485,31 @@ class TftEnvironment:
         # SELECT/PLACE actions here so the clock and action cap both apply.
         return _field_choice(player, key=_strength)
 
+    def _auto_place_label(self, choice: tuple[int, Hex]) -> str:
+        player = self._env.player
+        bench, cell = choice
+        incoming, outgoing = player.bench[bench], player.board.get(cell)
+        assert incoming is not None
+        label = f"AUTO_PLACE — first move fields {incoming.name} at ({cell.q},{cell.r})"
+        if outgoing is not None:
+            label += f" and benches {outgoing.name}"
+        if self._last_manual_placement is not None:
+            unit, fielded = self._last_manual_placement
+            if (fielded and outgoing is unit) or (not fielded and incoming is unit):
+                label += " — would undo the last manual placement"
+        return label
+
+    def _place_manually(self, index: int) -> tuple[bool, bool, bool, int | None]:
+        env = self._env
+        space = env.action_space_helper
+        source = env.executor.selected
+        target = index - space.place_offset
+        mover = None if source is None else env.executor.unit_at(env.player, source)
+        _, illegal, late, ended, placement = self._step_batch([index])
+        if not (illegal or late or ended) and mover is not None and source != target:
+            self._last_manual_placement = (mover, space.hex_for_slot(target) is not None)
+        return illegal, late, ended, placement
+
     def _auto_place(self) -> tuple[bool, bool, bool, int | None]:
         env = self._env
         space = env.action_space_helper
@@ -431,12 +535,17 @@ class TftEnvironment:
             raise ValueError("a batch needs at least one action")
         if self.done:
             raise RuntimeError("the TFT game is over")
+        space = self._env.action_space_helper
+
+        def batch_kind(index: int) -> str:
+            if space.place_offset <= index < space.equip_offset:
+                return "place"
+            return "raw" if 0 <= index < self._auto_place_index else "adapter"
+
         with self._clock_lock, self._simulator_time():
             applied = 0
-            for raw, group in groupby(
-                indices, key=lambda index: 0 <= index < self._auto_place_index
-            ):
-                if raw:
+            for kind, group in groupby(indices, key=batch_kind):
+                if kind == "raw":
                     count, illegal, late, ended, placement = self._step_batch(
                         list(group)
                     )
@@ -444,7 +553,9 @@ class TftEnvironment:
                 else:
                     for index in group:
                         applied += 1
-                        if index == self._auto_place_index:
+                        if kind == "place":
+                            illegal, late, ended, placement = self._place_manually(index)
+                        elif index == self._auto_place_index:
                             illegal, late, ended, placement = self._auto_place()
                         else:
                             illegal, late, ended, placement = True, False, False, None
@@ -464,6 +575,7 @@ class TftEnvironment:
         _, _, terminated, truncated, info = env.step_batch(indices)
         ended = terminated or truncated or env._planning_phases != phase
         if ended:
+            self._last_manual_placement = None
             self._restore_pause()
         return (
             info["applied"],

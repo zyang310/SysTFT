@@ -50,7 +50,7 @@ The simulator owns the game rules, the round timer, which actions are legal, the
 
 ### How a round runs
 
-1. Planning starts. On a trigger round, the harness calls Sol, which works in the background. Trigger rounds are augment rounds (2-1, 3-2, 4-2), carousel rounds (2-4 and every later x-4), stage starts, and any round after Jev raises the replan flag. The augment and carousel rounds come from the engine's config. On an augment round, Sol makes the pick before it replans.
+1. The harness requests a background plan at the opening, at stage changes, and when Jev flags a reason to replan. In single-seat games it can start a stage request during the preceding fight. Sol handles augment and carousel offers separately.
 2. Jev takes a step using the newest state, including the time left.
 3. Jev repeats until it ends planning or time runs out. If Sol writes a new plan in the meantime, the next step uses it.
 4. The fight plays. Jev adds a line for the round to the ledger and raises the replan flag if the plan calls for it.
@@ -94,6 +94,7 @@ uv run systft list                    # every game played, with placement and co
 | `s` | `configs/arm_s.toml` | the scripted STANDARD strategy, no model calls |
 | `a` | `configs/arm_a.toml` | Sol plans, Jev acts |
 | `a10` | `configs/arm_a_min10.toml` | arm A, with each planning phase held open at least 10 seconds |
+| `ah` | `configs/arm_a_hold.toml` | arm A, holding a round open only while its plan is being written (D-63) |
 | `b`, `c` | `configs/arm_b.toml`, `configs/arm_c.toml` | Sol in both roles; Jev in both roles |
 
 - **Seeds:** any number works, and the same seed gives the same shops and opponents. Pass several separated by commas, or a seed file such as `seeds/dev.txt`. Held-out seeds are refused for agent arms without `--final`.
@@ -132,7 +133,7 @@ When time runs out, the round ends. An action sent after the deadline is dropped
 The harness has to handle three things:
 
 - **The timer is checked only when an action arrives.** If both agents are still thinking at the deadline, nothing happens until the next action, which is dropped as late and closes the round. So after the deadline the harness sends one action to end the round.
-- **A pick still pending when time runs out takes the first option.** That applies to augments and carousel offerings, so on augment rounds Sol picks first and replans after.
+- **A pick still pending when time runs out takes the first option.** That applies to augments and carousel offerings. A background plan request can run during the pick.
 - **`SimulatedClock` costs set the action budget.** At the default of 1 second per action and a 30-second round, a round allows about 30 actions, below the engine's cap of 50. Set per-action costs on purpose.
 
 ## Multi-seat lobby

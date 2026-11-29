@@ -26,6 +26,8 @@ trigger     reason, skipped (runner.py also gives reasons and replan)
 timeout     closed_by_harness (D-24) or source (runner.py)
 decision    DecisionExecutor, after each answered step (D-42): action, label,
     confidence, top3 probabilities, replan_probabilities. Not counted.
+hold        runner.py, when END_PLANNING waited for a plan (D-63): seconds,
+    plan_arrived.
 
 result.json has every key in RESULT_FIELDS (D-04, D-25).
 """
@@ -196,6 +198,7 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
     cutoff_rounds: set[str] = set()
     plan_versions: set[int] = set()
     counts: Counter = Counter()
+    hold_seconds = 0.0
 
     with Path(trace_path).open(encoding="utf-8") as trace:
         for line in trace:
@@ -246,6 +249,10 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
                 pass  # executor records (D-42, D-52); not counted
             elif kind == "trigger":
                 counts["planner_calls_skipped"] += bool(payload["skipped"])
+            elif kind == "hold":
+                counts["plan_holds"] += 1
+                counts["plan_holds_answered"] += bool(payload["plan_arrived"])
+                hold_seconds += payload["seconds"]
             else:
                 raise ValueError(f"unknown trace event kind: {kind!r}")
 
@@ -270,6 +277,9 @@ def summarize(trace_path: str | Path, pricing_path: Path = PRICING_FILE) -> dict
         "pick_errors": counts["pick_errors"],
         "plans_abandoned": counts["plans_abandoned"],
         "plans_error": counts["plans_error"],
+        "plan_holds": counts["plan_holds"],
+        "plan_holds_answered": counts["plan_holds_answered"],
+        "plan_hold_seconds": round(hold_seconds, 3),
     }
 
 

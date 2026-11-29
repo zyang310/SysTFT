@@ -8,6 +8,8 @@ from engine.loader import load_all
 from engine.set18_elderwood import TRAIT_ID
 from engine.set18_lucky_chests import LuckyChestOffer, choices_for
 from engine.unit import UnitInstance
+from rl.action import Action, ActionKind
+from systft.agents import annotations
 from systft.env.mock import MockEnvironment
 from systft.env.tft import TftEnvironment
 
@@ -43,6 +45,64 @@ def test_state_and_pass_through_action(env):
     assert buy not in dict(env.legal_actions())
 
 
+def test_combat_observer_gets_the_closed_planning_state_before_combat(env, monkeypatch):
+    match = env._env.match
+    events = []
+    combat = match._combat_phase
+
+    def run_combat(is_pve):
+        events.append(("combat", str(match.round_id)))
+        return combat(is_pve)
+
+    monkeypatch.setattr(match, "_combat_phase", run_combat)
+    with env.observe_combat(
+        lambda state, next_round: events.append(
+            (state["round"], state["seconds_left"], next_round)
+        )
+    ):
+        env.act([_action(env, "End planning")])
+    assert events == [("1-2", 0.0, "1-3"), ("combat", "1-2")]
+    assert env._env.before_combat is None
+
+
+def test_opponent_state_has_active_traits_and_four_main_units(env, data):
+    opponent = env._env.match.players[1]
+    trait = data.traits[TRAIT_ID]
+    lineup = [
+        champion for champion in data.champions.values() if TRAIT_ID in champion.traits
+    ][: trait.breakpoints[0].count]
+    lineup += [c for c in data.champions.values() if c not in lineup][: 5 - len(lineup)]
+    cells = sorted(opponent.free_board_hexes)[: len(lineup)]
+    for i, (cell, champion) in enumerate(zip(cells, lineup, strict=True)):
+        opponent.board[cell] = UnitInstance(
+            champion, team=0, position=cell, star_level=2 if i == 0 else 1
+        )
+    summary = env.state()["opponents"][0]
+    assert trait.display_name in {trait["name"] for trait in summary["active_traits"]}
+    assert len(summary["main_units"]) == 4
+    assert summary["main_units"][0] == {"name": lineup[0].display_name, "star_level": 2}
+    assert {champion.display_name for champion in lineup} <= set(summary["unit_names"])
+
+
+def test_legal_equip_notes_use_the_simulator_recipe(env):
+    player = env._env.player
+    slot, unit = next((i, unit) for i, unit in enumerate(player.bench) if unit)
+    player.add_item("DA_Component_NegatronCloak")
+    player.add_item("DA_Component_ChainVest")
+    assert env.state()["item_bag_recipes"]["Chain Vest"]["Gargoyle Stoneplate"] == "Negatron Cloak"
+    player.equip_from_bag("DA_Component_NegatronCloak", unit)
+    legal = env.legal_actions()
+    equip = next(
+        index
+        for index, label in legal
+        if label == f"Equip Chain Vest on {unit.name} at bench {slot}"
+    )
+    assert (
+        "→ completes Gargoyle Stoneplate"
+        in annotations(legal, env.state(), None)[equip]
+    )
+
+
 def test_auto_place_charges_raw_select_and_place_actions(env):
     env.act([_action(env, "End planning")])
     before = env.state()
@@ -58,6 +118,42 @@ def test_auto_place_charges_raw_select_and_place_actions(env):
     select = _action(env, "Select ")
     env.act([select])
     assert any(label.startswith("Move ") for _, label in env.legal_actions())
+
+
+@pytest.mark.parametrize("batched", [False, True])
+def test_auto_place_previews_the_swap_that_undoes_manual_placement(env, data, batched):
+    raw = env._env
+    player, space = raw.player, raw.action_space_helper
+    player.level = 1
+    weak = next(unit for unit in player.bench if unit)
+    champion = next(
+        c for c in data.champions.values() if c.cost == 1 and c.id != weak.champion.id
+    )
+    strong = player.grant_champion(champion.id, raw.match.pool, star_level=2)
+    cell = sorted(player.free_board_hexes)[0]
+    player.move_to_board(player.bench.index(strong), cell)
+    select = space.encode(
+        Action(ActionKind.SELECT, space.slot_for_bench(player.bench.index(weak)))
+    )
+    place = space.encode(Action(ActionKind.PLACE, space.slot_for_hex(cell)))
+    batches = [[select, place]] if batched else [[select], [place]]
+    for batch in batches:
+        result = env.act(batch)
+        assert result.applied == len(batch) and not result.illegal
+
+    before = env.state()
+    index = _action(env, "AUTO_PLACE")
+    preview = dict(env.legal_actions())[index]
+    assert preview == env.action_label(index)
+    assert (
+        f"first move fields {strong.name} at ({cell.q},{cell.r}) and benches {weak.name}"
+        in preview
+    )
+    assert "would undo the last manual placement" in preview
+    assert env.state() == before
+
+    assert not env.act([index]).illegal
+    assert player.board[cell] is strong and weak in player.bench
 
 
 def test_late_action_drops_rest_of_batch(env):

@@ -4,15 +4,16 @@ import json
 import re
 import time
 import tomllib
+from collections import Counter
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, get_args
 
 from pydantic import TypeAdapter, ValidationError
 
 from systft import models
 from systft.env.base import GameState, LegalAction, Offer
-from systft.ledger import Ledger, Plan
+from systft.ledger import Ledger, Plan, SpendMode
 from systft.tracing import TraceEvent
 
 
@@ -101,6 +102,14 @@ _PLAN_FIELDS = (
     "replan_if",
     "notes",
 )
+_ACTIONABLE_PLAN_FIELDS = (
+    "sell_list",
+    "spend_mode",
+    "rolldown_to",
+    "item_assignments",
+    "board_now",
+    "hp_rules",
+)
 
 
 @dataclass(frozen=True)
@@ -116,6 +125,9 @@ class AgentSettings:
     # planning sooner, the round is held until then; a plan that arrives in
     # the meantime gets a fresh decision. 0 turns it off.
     min_round_s: float = 0.0
+    # Hold END_PLANNING while a plan aimed at this round is being written,
+    # up to shortly before the deadline (D-63). Read by the runner.
+    hold_for_plan: bool = False
 
     @classmethod
     def from_config(cls, config: dict) -> "AgentSettings":
@@ -129,10 +141,57 @@ class AgentSettings:
 # --- inputs ----------------------------------------------------------------
 
 
-def render_state(state: GameState) -> str:
+def _opponent_targets(opponent: dict, targets: set[str]) -> list[str]:
+    if opponent.get("hp", 0) <= 0:
+        return []
+    return sorted(targets.intersection(opponent.get("unit_names", ())))
+
+
+def _contested_targets(state: GameState, plan: Plan | None) -> dict[str, int]:
+    targets = set(plan.target_units) if plan else set()
+    return dict(
+        Counter(
+            unit
+            for opponent in state.get("opponents", ())
+            for unit in _opponent_targets(opponent, targets)
+        )
+    )
+
+
+def _scouting_state(
+    state: GameState, plan: Plan | None, *, detailed: bool
+) -> GameState:
+    if not detailed and "item_bag_recipes" in state:
+        state = {key: value for key, value in state.items() if key != "item_bag_recipes"}
+    if "opponents" not in state:
+        return state
+    targets = set(plan.target_units) if plan else set()
+    opponents = []
+    for opponent in state["opponents"]:
+        summary = {
+            key: opponent[key] for key in ("seat", "hp", "level") if key in opponent
+        }
+        if detailed:
+            summary.update(
+                active_traits=opponent.get(
+                    "active_traits", opponent.get("top_traits", [])
+                ),
+                main_units=opponent.get("main_units", []),
+                contesting=_opponent_targets(opponent, targets),
+            )
+        opponents.append(summary)
+    compact = {**state, "opponents": opponents}
+    if counts := _contested_targets(state, plan):
+        compact["contested_targets"] = counts
+    return compact
+
+
+def render_state(
+    state: GameState, plan: Plan | None = None, *, detailed: bool = True
+) -> str:
     """Compact text of a game state for the LLM backend (D-12)."""
     lines = []
-    for key, value in state.items():
+    for key, value in _scouting_state(state, plan, detailed=detailed).items():
         if value is None or value == []:
             continue
         if isinstance(value, (dict, list)):
@@ -183,14 +242,79 @@ def _interest_note(gold: int, spend: int) -> str | None:
     after = gold - spend
     if after < 0:
         return None
-    if min(gold, 50) // 10 > min(after, 50) // 10:
-        return f"drops below {min(gold, 50) // 10 * 10}g, losing 1 interest"
+    before_interest = min(gold, INTEREST_CAP_GOLD) // 10
+    interest_lost = before_interest - min(after, INTEREST_CAP_GOLD) // 10
+    if interest_lost > 0:
+        return f"drops below {before_interest * 10}g, losing {interest_lost} interest"
     return None
 
 
 _BUY = re.compile(r"^Buy (.+?) \((\d+)g\) from shop slot")
 _SELL = re.compile(r"^Sell (.+?) from ")
-_EQUIP = re.compile(r"^Equip (.+?) on (.+?) at ")
+_EQUIP = re.compile(r"^Equip (.+?) on (.+?) at (.+)$")
+_SELECT = re.compile(r"^Select (.+?) on (.+?) to move it$")
+_MOVE = re.compile(r"^Move (.+?) to board \([^)]+\)(?:, swapping with (.+))?$")
+_COST = re.compile(r"\((\d+)g\)$")
+
+
+def _equip_notes(
+    item: str,
+    name: str,
+    holder: dict,
+    assignments: dict[str, list[str]],
+    carry: str | None,
+    bag_recipes: dict[str, str],
+    fielded: set[str] = frozenset(),
+) -> tuple[list[str], bool]:
+    if item.casefold().endswith("item remover"):
+        held = set(holder.get("items", [])) - set(assignments.get(name, []))
+        recipients = [
+            unit
+            for unit, items in assignments.items()
+            if unit != name and held.intersection(items)
+        ]
+        if recipients:
+            parts = [
+                f"planned transfer to {', '.join(recipients)}; returns held items to the bag"
+            ]
+            # Stripping a fighting unit for a benched one leaves the items idle
+            # (seed 1013 moved Sterak's Gage to a benched carry and back).
+            benched = [unit for unit in recipients if unit not in fielded]
+            if name in fielded and len(benched) == len(recipients):
+                verb = "is" if len(benched) == 1 else "are"
+                parts.append(f"{', '.join(benched)} {verb} not fielded")
+                return parts, False
+            return parts, True
+        return ["avoid removing items without a planned transfer"], False
+    if item.casefold() == "reforger":
+        return [
+            "replaces eligible items with random items of the same category in the bag"
+        ], False
+    completed = holder.get("item_completions", {}).get(item)
+    parts = [f"→ completes {completed}"] if completed else []
+    started = None
+    if not completed:
+        started = next(
+            (wanted for wanted in assignments.get(name, ()) if wanted in bag_recipes),
+            None,
+        )
+        if started:
+            parts.append(f"starts {started} with {bag_recipes[started]} in the bag")
+    recipients = [
+        unit for unit, items in assignments.items()
+        if (completed or started or item) in items
+    ]
+    if name in recipients:
+        parts.append("matches item_assignments")
+    elif recipients:
+        parts.append(f"assigned to {', '.join(recipients)}")
+    elif name in assignments:
+        parts.append("outside this unit's item_assignments")
+    elif name == carry:
+        parts.append("on the carry")
+    return parts, name in recipients or bool(
+        completed and not recipients and name not in assignments
+    )
 
 
 def annotations(
@@ -204,12 +328,27 @@ def annotations(
     gold, level = state.get("gold", 0), state.get("level", 0)
     now = _round_key(state.get("round", "0-0"))
     owned = _owned(state)
-    board = len(state.get("board", []))
+    board_units = state.get("board", [])
+    board = len(board_units)
+    board_names = {unit["name"] for unit in board_units}
+    bench = state.get("bench", [])
+    bench_full = state.get("bench_free", bench.count(None) if bench else 1) == 0
+    units_at = {f"bench {slot}": unit for slot, unit in enumerate(bench) if unit}
+    units_at.update(
+        (f"board ({unit['hex'][0]},{unit['hex'][1]})", unit)
+        for unit in board_units
+        if unit.get("hex")
+    )
     targets = set(plan.target_units) if plan else set()
     carry = plan.carry if plan else None
+    board_now = set(plan.board_now) if plan else set()
+    wanted_buys = targets | board_now
+    sell_list = set(plan.sell_list) if plan else set()
+    assignments = plan.item_assignments if plan else {}
+    contested = _contested_targets(state, plan)
 
     level_note = None
-    floor = None
+    mode, floor = "save", None
     if plan:
         due = [
             (r, lvl) for r, lvl in plan.level_targets.items() if _round_key(r) <= now
@@ -227,83 +366,150 @@ def annotations(
             level_note = f"not needed yet: plan wants level {lvl} by {r}"
         else:
             level_note = "not needed: level target met"
-        started = [
-            (_round_key(r), g)
-            for r, g in plan.roll_floors.items()
-            if _round_key(r) <= now
-        ]
-        floor = max(started)[1] if started else None
+        if now > (0, 0):
+            mode, floor = plan.spending(state["round"], state.get("hp"))
+    if mode == "spend_excess":
+        floor = max(INTEREST_CAP_GOLD, floor or 0)
+    behind_level = bool(level_note and level_note.startswith("needed"))
+    useful_buys = 0
+    end_actions = []
+    recommended: tuple[int, int] | None = None
 
     notes: dict[int, str] = {}
     for index, label in legal:
-        parts: list[str] = []
-        text = label.casefold()
-        if (match := _BUY.match(label)) is not None:
+        parts: list[str | None] = []
+        priority = None
+        text = label.replace("_", " ").casefold()
+        if text == END_PLANNING_LABEL:
+            end_actions.append(index)
+            continue
+        if text.startswith(("pick ", "open artifact armory key")) or (
+            text.startswith("take ") and text.endswith(("chest", "armory", "anvil"))
+        ):
+            priority = 1
+        elif (match := _BUY.match(label)) is not None:
             name, cost = match.group(1), int(match.group(2))
             if name in targets:
                 parts.append("target unit")
+            if count := contested.get(name):
+                parts.append(
+                    f"contested by {count} opponent{'s' if count != 1 else ''}"
+                )
+            if name in board_now and name not in board_names:
+                parts.append("wanted for board_now")
             count = owned.get(name, 0)
             if count == 2:
                 parts.append("you own 2: a third makes a 2-star")
             elif count:
                 parts.append(f"you own {count}")
+            if cost <= gold and (name in wanted_buys or count):
+                useful_buys += 1
+                priority = 2
             parts.append(_interest_note(gold, cost))
         elif text.startswith("buy") and "xp" in text:
-            excess = _excess_note(gold, 4)
-            if excess and level_note and level_note.startswith("not needed"):
-                level_note = level_note.replace("not needed", "not required", 1)
-            parts += [level_note, excess, _interest_note(gold, 4)]
+            cost = int(match[1]) if (match := _COST.search(label)) else 4
+            excess = _excess_note(gold, cost)
+            xp_note = level_note
+            if excess and xp_note and xp_note.startswith("not needed"):
+                xp_note = xp_note.replace("not needed", "not required", 1)
+            if gold >= cost and (behind_level or (mode != "rolldown" and excess)):
+                priority = 5
+            parts += [xp_note, excess, _interest_note(gold, cost)]
         elif text.startswith("reroll"):
+            cost = int(match[1]) if (match := _COST.search(label)) else 2
+            if mode == "rolldown":
+                parts.append(f"plan says roll down to {floor}g")
             if plan and floor is None:
                 parts.append("plan says save gold: no rolling yet")
-            elif floor is not None and gold - 2 < floor:
-                parts.append(f"breaks the plan's {floor}g roll floor")
-            parts += [_excess_note(gold, 2), _interest_note(gold, 2)]
+            elif floor is not None:
+                if gold - cost < floor:
+                    parts.append(f"breaks the plan's {floor}g roll floor")
+                else:
+                    priority = 7
+            elif gold - cost >= INTEREST_CAP_GOLD:
+                priority = 7
+            parts += [_excess_note(gold, cost), _interest_note(gold, cost)]
         elif (match := _SELL.match(label)) is not None:
             name = match.group(1).rstrip("*")
-            if name in targets or name == carry:
+            if name in board_now:
+                parts.append("on board_now: keep it")
+            elif name in targets or name == carry:
                 parts.append("target unit: keep it")
-            elif plan:
-                parts.append("not in the plan")
-        elif text.startswith("select") and "to move it" in text:
-            parts.append("manual move; AUTO_PLACE is usually better")
-        elif text == "auto_place":
+            elif name in sell_list:
+                parts.append("on sell_list: sell")
+                if (
+                    (bench_full and " from bench " in label)
+                    or gold < 4
+                    and behind_level
+                ):
+                    priority = 4
+            elif bench_full and " from bench " in label and not assignments.get(name):
+                parts.append("bench full, not a target: safe to sell")
+        elif (match := _SELECT.match(label)) is not None:
+            name, location = match.groups()
+            if name.rstrip("*") in board_now - board_names and location.startswith(
+                "bench "
+            ):
+                parts.append("board_now: select to field this unit")
+            else:
+                parts.append("manual move; AUTO_PLACE is usually better")
+        elif (match := _MOVE.match(label)) is not None:
+            name, swap = match.groups()
+            if name.rstrip("*") in board_now - board_names and (
+                not swap or swap.rstrip("*") not in board_now
+            ):
+                parts.append("fields a board_now unit")
+        elif label.partition(" — ")[0].casefold() == "auto_place":
             parts.append(
                 f"board has {board} units at level {level}"
                 + (": open slots" if board < level else "")
             )
-        elif (match := _EQUIP.match(label)) is not None and carry:
-            if match.group(2).rstrip("*") == carry:
-                parts.append("on the carry")
-        elif text == END_PLANNING_LABEL:
-            todo = []
-            useful_buys = sum(
-                1
-                for _, other in legal
-                if (m := _BUY.match(other)) is not None
-                and int(m.group(2)) <= gold
-                and (m.group(1) in targets or owned.get(m.group(1), 0))
+            if board_now & board_names:
+                parts.append("may swap out a board_now unit")
+                if board_now <= board_names:
+                    parts.append("board_now is already fielded")
+            if board < level or not board_now:
+                priority = 3
+        elif (match := _EQUIP.match(label)) is not None:
+            item, name, location = match.groups()
+            parts, useful = _equip_notes(
+                item,
+                name.rstrip("*"),
+                units_at.get(location, {}),
+                assignments,
+                carry,
+                state.get("item_bag_recipes", {}).get(item, {}),
+                {unit["name"] for unit in board_units if unit.get("hex")},
             )
-            if useful_buys:
-                todo.append(f"{useful_buys} affordable buy(s) of target or owned units")
-            bench = sum(1 for unit in state.get("bench", []) if unit)
-            if board < level and bench:
-                todo.append(f"{level - board} open board slot(s)")
-            if level_note and level_note.startswith("needed"):
-                todo.append("behind the level plan")
-            if gold - INTEREST_CAP_GOLD >= 2:
-                todo.append(
-                    f"{gold - INTEREST_CAP_GOLD}g above the {INTEREST_CAP_GOLD}g "
-                    "interest cap earns nothing"
-                )
-            parts.append(
-                "still to do: " + ", ".join(todo)
-                if todo
-                else f"nothing left in the plan; {gold}g saved"
-            )
+            if useful:
+                priority = 6
         note = "; ".join(p for p in parts if p)
         if note:
             notes[index] = note
+        if priority is not None and (recommended is None or priority < recommended[0]):
+            recommended = (priority, index)
+
+    todo = []
+    if useful_buys:
+        todo.append(f"{useful_buys} affordable buy(s) of target or owned units")
+    if board < level and any(bench):
+        todo.append(f"{level - board} open board slot(s)")
+    if behind_level:
+        todo.append("behind the level plan")
+    end_notes = ["still to do: " + ", ".join(todo)] if todo else []
+    if gold > INTEREST_CAP_GOLD:
+        end_notes.append(f"ending now wastes {gold - INTEREST_CAP_GOLD}g above the cap")
+    if mode in ("spend_excess", "rolldown") and floor is not None and gold > floor:
+        end_notes.append(f"plan says spend: {gold - floor} gold to spend first")
+    for index in end_actions:
+        notes[index] = (
+            "; ".join(end_notes) or f"nothing left in the plan; {gold}g saved"
+        )
+    if recommended is not None:
+        index = recommended[1]
+        notes[index] = (
+            f"{notes[index]}; recommended" if index in notes else "recommended"
+        )
     return notes
 
 
@@ -311,7 +517,7 @@ def category(label: str) -> str:
     text = label.casefold()
     if text == END_PLANNING_LABEL:
         return "end"
-    if text == "auto_place":
+    if text.partition(" — ")[0] == "auto_place":
         return "auto_place"
     if text.startswith("buy") and "xp" in text:
         return "xp"
@@ -445,7 +651,7 @@ class _Agent:
         )
 
 
-def _plan_schema(units: list[str] | None = None) -> dict:
+def _plan_schema() -> dict:
     """A strict JSON schema for Plan's model-written fields."""
     string_map = {
         "type": "array",
@@ -457,6 +663,7 @@ def _plan_schema(units: list[str] | None = None) -> dict:
         },
     }
     names = {"type": "array", "items": {"type": "string"}}
+    spend_mode = {"type": "string", "enum": list(get_args(SpendMode))}
     return {
         "type": "object",
         "properties": {
@@ -467,8 +674,34 @@ def _plan_schema(units: list[str] | None = None) -> dict:
             "item_priorities": names,
             "replan_if": names,
             "notes": {"type": "string"},
+            "sell_list": names,
+            "spend_mode": spend_mode,
+            "rolldown_to": {"type": ["integer", "null"]},
+            "item_assignments": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {"unit": {"type": "string"}, "items": names},
+                    "required": ["unit", "items"],
+                    "additionalProperties": False,
+                },
+            },
+            "board_now": names,
+            "hp_rules": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "hp_below": {"type": "integer"},
+                        "roll_floor": {"type": "integer"},
+                        "spend_mode": spend_mode,
+                    },
+                    "required": ["hp_below", "roll_floor", "spend_mode"],
+                    "additionalProperties": False,
+                },
+            },
         },
-        "required": list(_PLAN_FIELDS),
+        "required": [*_PLAN_FIELDS, *_ACTIONABLE_PLAN_FIELDS],
         "additionalProperties": False,
     }
 
@@ -482,12 +715,23 @@ def plan_from_reply(data: dict, round_id: str) -> Plan:
             "level_targets": {p["round"]: p["value"] for p in data["level_targets"]},
             "roll_floors": {p["round"]: p["value"] for p in data["roll_floors"]},
             **{k: data[k] for k in _PLAN_FIELDS[2:]},
+            **{k: data[k] for k in _ACTIONABLE_PLAN_FIELDS if k in data},
         }
+        if "item_assignments" in fields_:
+            assignments = fields_["item_assignments"]
+            fields_["item_assignments"] = {p["unit"]: p["items"] for p in assignments}
+            if len(fields_["item_assignments"]) != len(assignments):
+                raise ValueError("combine item assignments for the same unit")
     except (KeyError, TypeError) as error:
         raise ValueError(f"missing or malformed field: {error!r}") from None
     plan = {"version": 0, "based_on_round": round_id, **fields_}
     try:
-        return _PLAN_ADAPTER.validate_json(json.dumps(plan), strict=True)
+        result = _PLAN_ADAPTER.validate_json(
+            json.dumps(plan), strict=True, extra="forbid"
+        )
+        if result.spend_mode == "rolldown" and result.rolldown_to is None:
+            raise ValueError("rolldown requires a gold target in rolldown_to")
+        return result
     except ValidationError as error:
         raise ValueError(str(error)) from None
 
@@ -501,6 +745,7 @@ class LlmPlanner(_Agent):
 
     task: str = ""
     cheat_sheet: str = ""
+    ledger: Ledger | None = None
 
     @property
     def instructions(self) -> str:
@@ -508,12 +753,13 @@ class LlmPlanner(_Agent):
         return f"{self.task.rstrip()}\n\n# Cheat sheet\n\n{self.cheat_sheet}"
 
     def plan(self, state: GameState, ledger_text: str) -> Plan:
+        snapshot = render_state(state, current_plan(self.ledger))
         messages = [
             {
                 "role": "user",
                 "content": [
                     *models.ledger_blocks(ledger_text),
-                    {"type": "text", "text": "# Game state\n\n" + render_state(state)},
+                    {"type": "text", "text": "# Game state\n\n" + snapshot},
                     {
                         "type": "text",
                         "text": "Write the plan for the rest of the game.",
@@ -549,12 +795,13 @@ class LlmPlanner(_Agent):
         listing = "\n".join(
             f"{c.index}: {c.name} - {c.description}" for c in offer.choices
         )
+        snapshot = render_state(state, current_plan(self.ledger))
         messages = [
             {
                 "role": "user",
                 "content": [
                     *models.ledger_blocks(ledger_text),
-                    {"type": "text", "text": "# Game state\n\n" + render_state(state)},
+                    {"type": "text", "text": "# Game state\n\n" + snapshot},
                     {
                         "type": "text",
                         "text": f"Pick one {offer.kind} choice:\n{listing}",
@@ -608,16 +855,18 @@ class LlmExecutor(_Agent):
     def step(
         self, state: GameState, legal: list[LegalAction], ledger_text: str
     ) -> StepDecision:
+        plan = current_plan(self.ledger)
+        snapshot = render_state(state, plan, detailed=False)
         messages = [
             {
                 "role": "user",
                 "content": [
                     *models.ledger_blocks(ledger_text),
-                    {"type": "text", "text": "# Game state\n\n" + render_state(state)},
+                    {"type": "text", "text": "# Game state\n\n" + snapshot},
                     {
                         "type": "text",
                         "text": "# Legal actions\n\n"
-                        + render_legal(legal, state, current_plan(self.ledger)),
+                        + render_legal(legal, state, plan),
                     },
                 ],
             }
@@ -684,7 +933,7 @@ class DecisionExecutor(_Agent):
     def payload(self, state: GameState) -> dict:
         plan = current_plan(self.ledger)
         return {
-            "state": state,
+            "state": _scouting_state(state, plan, detailed=False),
             "plan": asdict(plan) if plan else None,
             "rules": self.rules or {},
         }
@@ -720,6 +969,11 @@ class DecisionExecutor(_Agent):
             self.emit(state, "board", board_snapshot(state, "start"))
         plan = current_plan(self.ledger)
         conditions = list(plan.replan_if) if plan else []
+        notes = annotations(legal, state, plan)
+        recommended = next(
+            (label for i, label in legal if notes.get(i, "").endswith("recommended")),
+            None,
+        )
         options = legal
         questions = {}
         if len(legal) > MAX_CHOICES:
@@ -733,7 +987,14 @@ class DecisionExecutor(_Agent):
                         "instructions": self.instructions
                         + "\n\nChoose the kind of action to take next.",
                         "criteria": {
-                            k: v for k, v in CATEGORIES.items() if k in present
+                            k: v
+                            + (
+                                f" (contains the recommended action: {recommended})"
+                                if recommended and category(recommended) == k
+                                else ""
+                            )
+                            for k, v in CATEGORIES.items()
+                            if k in present
                         },
                     }
                 },
@@ -742,8 +1003,38 @@ class DecisionExecutor(_Agent):
                 return StepDecision([end_planning(legal)])
             chosen = str(reply.answers["category"].value)
             options = [(i, label) for i, label in legal if category(label) == chosen]
-            options = options[:MAX_CHOICES] or legal[:MAX_CHOICES]
-        notes = annotations(options, state, plan)
+            if not options:
+                self.fallback(state, f"step: unknown action category {chosen!r}")
+                return StepDecision([end_planning(legal)])
+        if len(options) > MAX_CHOICES:
+            groups = {
+                str(start): options[start : start + MAX_CHOICES]
+                for start in range(0, len(options), MAX_CHOICES)
+            }
+            reply = self._decide(
+                state,
+                {
+                    "group": {
+                        "type": "choice",
+                        "instructions": "Choose which group of legal actions to inspect.",
+                        "criteria": {
+                            key: f"{group[0][1]} through {group[-1][1]}"
+                            + (
+                                " (contains the recommended action)"
+                                if any(label == recommended for _, label in group)
+                                else ""
+                            )
+                            for key, group in groups.items()
+                        },
+                    }
+                },
+            )
+            if reply is None:
+                return StepDecision([end_planning(legal)])
+            options = groups.get(str(reply.answers["group"].value), [])
+            if not options:
+                self.fallback(state, "step: unknown action group")
+                return StepDecision([end_planning(legal)])
         questions["action"] = {
             "type": "choice",
             "instructions": self.instructions
@@ -814,6 +1105,19 @@ class DecisionPlanner(_Agent):
     rules: dict | None = None
     menus: dict | None = None
     settings: AgentSettings = field(default_factory=AgentSettings)
+    ledger: Ledger | None = None
+    meta: dict = field(default_factory=dict)
+
+    def payload(self, state: GameState) -> dict:
+        plan = current_plan(self.ledger)
+        payload = {
+            "state": _scouting_state(state, plan, detailed=True),
+            "plan": asdict(plan) if plan else None,
+            "rules": self.rules or {},
+        }
+        if self.meta:
+            payload["meta"] = self.meta
+        return payload
 
     def _champions(self) -> list[str]:
         return [c["name"] for c in (self.rules or {}).get("champions", [])]
@@ -867,8 +1171,9 @@ class DecisionPlanner(_Agent):
         return questions
 
     def plan(self, state: GameState, ledger_text: str) -> Plan:
-        payload = {"state": state, "plan": None, "rules": self.rules or {}}
-        reply = self.client.decide(payload, self.questions(), self.context(state))
+        reply = self.client.decide(
+            self.payload(state), self.questions(), self.context(state)
+        )
         answers = reply.answers
         preset = (self.menus or {})["econ"][str(answers["econ"].value)]
 
@@ -883,6 +1188,8 @@ class DecisionPlanner(_Agent):
         carry = champions.get(str(answers["carry"].value))
         conditions = (self.menus or {}).get("replan_conditions", [])
         threshold = self.settings.unit_threshold
+        # The typed menu selects an economy schedule and final comp. The
+        # state-specific directives use Plan defaults until the menus ask for them.
         return Plan(
             version=0,
             based_on_round=state["round"],
@@ -903,7 +1210,6 @@ class DecisionPlanner(_Agent):
         )
 
     def pick(self, offer: Offer, state: GameState, ledger_text: str) -> int:
-        payload = {"state": state, "plan": None, "rules": self.rules or {}}
         question = {
             "pick": {
                 "type": "choice",
@@ -915,7 +1221,9 @@ class DecisionPlanner(_Agent):
             }
         }
         try:
-            reply = self.client.decide(payload, question, self.context(state))
+            reply = self.client.decide(
+                self.payload(state), question, self.context(state)
+            )
             index = int(reply.answers["pick"].value)
         except (models.ModelError, ValueError, KeyError) as error:
             self.fallback(state, f"pick: {error}")
@@ -963,10 +1271,28 @@ def build_agents(
     executor_task = _read(executor_table.get("prompt") or prompts_dir / "executor.md")
 
     if isinstance(planner_client, models.LlmClient):
-        planner = LlmPlanner(planner_client, "planner", tracer, planner_task, sol_sheet)
+        planner = LlmPlanner(
+            planner_client, "planner", tracer, planner_task, sol_sheet, ledger
+        )
     else:
+        live_meta = prompts_dir / "meta_comps.toml"
+        sim_meta = prompts_dir / "meta_sim_results.json"
+        meta = {}
+        if live_meta.is_file():
+            meta["live"] = tomllib.loads(live_meta.read_text(encoding="utf-8"))
+        if sim_meta.is_file():
+            sim = json.loads(sim_meta.read_text(encoding="utf-8"))
+            meta["sim"] = sim
         planner = DecisionPlanner(
-            planner_client, "planner", tracer, planner_task, jev_rules, menus, settings
+            planner_client,
+            "planner",
+            tracer,
+            planner_task,
+            jev_rules,
+            menus,
+            settings,
+            ledger,
+            meta,
         )
     if isinstance(executor_client, models.LlmClient):
         executor = LlmExecutor(

@@ -32,6 +32,27 @@ def test_seed_files_parse_and_are_disjoint():
     assert heldout == list(range(100000, 100050))
 
 
+@pytest.mark.parametrize(("config", "held"), [("arm_a.toml", False), ("arm_a_hold.toml", True)])
+def test_play_agents_passes_hold_for_plan_to_the_round_loop(
+    config, held, tmp_path, monkeypatch
+):
+    import systft.agents
+    import systft.runner
+
+    seen = {}
+
+    def fake_run_game(*args, **kwargs):
+        seen.update(kwargs)
+        return systft.runner.GameResult("g", 1, 4, 20)
+
+    monkeypatch.setattr(systft.runner, "run_game", fake_run_game)
+    monkeypatch.setattr(systft.agents, "build_agents", lambda *a, **k: (None, None))
+    tracer = type("T", (), {"game_id": "g"})()
+    cfg = run.load_config(REPO_ROOT / "configs" / config)
+    assert run.play_agents(None, cfg, 1, tracer, tmp_path) == (4, 20)
+    assert seen["hold_for_plan"] is held
+
+
 def test_jobs_interleave_arms_seed_by_seed():
     jobs = run.jobs_for(["a.toml", "b.toml"], [1, 2], "out")
     assert [(c, s) for c, s, _ in jobs] == [
@@ -189,6 +210,7 @@ def test_cli_resolves_arms_and_games_and_sets_old_games_aside(tmp_path, monkeypa
     from systft import cli
 
     assert cli.config_for("a10") == REPO_ROOT / "configs" / "arm_a_min10.toml"
+    assert cli.config_for("ah") == REPO_ROOT / "configs" / "arm_a_hold.toml"
     with pytest.raises(SystemExit, match="unknown arm"):
         cli.config_for("z")
     monkeypatch.setattr(cli, "PLAY_ROOT", tmp_path)

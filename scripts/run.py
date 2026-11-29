@@ -81,15 +81,22 @@ def play_scripted(env, seed: int, tracer: Tracer) -> tuple[int, int]:
 def play_agents(
     env, config: dict, seed: int, tracer: Tracer, path: Path
 ) -> tuple[int, int]:
-    from systft.agents import build_agents
+    from systft import agents, runner
     from systft.ledger import Ledger
-    from systft.runner import run_game
 
     ledger = Ledger(cheat_sheet="")  # each agent carries its own sheet (D-15)
-    planner, executor = build_agents(config, ledger=ledger, tracer=tracer)
+    planner, executor = agents.build_agents(config, ledger=ledger, tracer=tracer)
+    settings = agents.AgentSettings.from_config(config)
     try:
-        result = run_game(
-            env, planner, executor, ledger, tracer, seed, game_id=tracer.game_id
+        result = runner.run_game(
+            env,
+            planner,
+            executor,
+            ledger,
+            tracer,
+            seed,
+            game_id=tracer.game_id,
+            hold_for_plan=settings.hold_for_plan,
         )
     finally:
         ledger.save(path / "ledger.md")

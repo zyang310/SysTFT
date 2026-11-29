@@ -485,7 +485,7 @@ class GreedyPolicy:
         else:
             self._legacy_plan(player, context)
         self._sell_surplus(player, context)
-        _fill_board(player, self.rng, key=_strength)
+        self._field_board(player)
         # After the board is settled, so items land on units that are actually
         # fielded rather than on something about to be benched.
         _equip_phase(player, context.pool)
@@ -495,6 +495,9 @@ class GreedyPolicy:
         from engine.emerald_pairing import choose_for_teacher as choose_pair
 
         choose_pair(player)
+
+    def _field_board(self, player: PlayerState) -> None:
+        _fill_board(player, self.rng, key=_strength)
 
     def _legacy_plan(self, player: PlayerState, context: PlanningContext) -> None:
         """One XP purchase and one reroll per round (doc 99 entry 70.3).

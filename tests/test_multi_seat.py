@@ -82,6 +82,16 @@ def test_from_arm_config_reads_agent_seats_and_clock(data):
     assert lobby.views[0].clock is not lobby.views[5].clock
 
 
+def test_one_seat_lobby_observes_the_same_combat_boundary(data):
+    lobby = Lobby([2], clock_mode="sim", data=data)
+    lobby.reset(5)
+    view = lobby.views[2]
+    seen = []
+    with view.observe_combat(lambda state, upcoming: seen.append((state["round"], upcoming))):
+        view.act([_end(view)])
+    assert seen == [("1-2", "1-3")]
+
+
 def test_round_waits_for_every_seat_and_each_seat_has_its_own_clock(data):
     lobby = Lobby([0, 3], clock_mode="sim", data=data)
     lobby.reset(5)

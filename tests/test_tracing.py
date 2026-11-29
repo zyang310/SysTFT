@@ -197,7 +197,9 @@ HAND_WRITTEN = [
     ("2-2", "timeout", {"closed_by_harness": True}),
     ("2-3", *_call("executor", "fallback")),
     ("2-3", *_action("late")),
+    ("2-3", "hold", {"seconds": 4.5, "plan_arrived": True}),
     ("2-3", *_plan(2, True)),
+    ("2-4", "hold", {"seconds": 2.0, "plan_arrived": False}),
     ("2-4", *_pick(True)),
 ]
 
@@ -234,6 +236,9 @@ EXPECTED_SUMMARY = {
     "pick_errors": 0,
     "plans_abandoned": 0,
     "plans_error": 0,
+    "plan_holds": 2,
+    "plan_holds_answered": 1,
+    "plan_hold_seconds": 6.5,
 }
 
 

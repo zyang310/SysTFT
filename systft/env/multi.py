@@ -267,6 +267,9 @@ class Lobby:
             for player in match.living_players:
                 player.award_income(match.round_id)
         else:
+            # With one active external seat this runs on its own runner thread.
+            if len(seats) == 1 and seats[0].before_combat is not None:
+                seats[0].before_combat()
             reports = match._combat_phase(self._pve)
             match._resolution_phase(reports)
         match.expire_wisp_rewards(match.round_id, reason="round_complete")
@@ -339,6 +342,7 @@ class SeatEnvironment(TftEnvironment):
     def _new_game(self) -> None:
         self._clock_epoch += 1
         self._clock_holds = 0
+        self._last_manual_placement = None
 
     def reset(self, seed: int) -> GameState:
         """The lobby resets the match; a seat only checks it is the same game."""

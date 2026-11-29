@@ -19,6 +19,7 @@ import logging
 import sys
 import tomllib
 from collections import defaultdict
+from difflib import unified_diff
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -151,10 +152,9 @@ def meta_section() -> list[str]:
         f"## Meta comps from the live game (patch {meta['live_patch']}, "
         f"snapshot {meta['snapshot_date']})",
         "",
-        "These come from ranked games in the live game, not this simulator. The "
-        "simulator models an earlier Set 18 patch and its opponents are scripted "
-        "bots, so treat them as proven starting points, not rules. Adapt to the "
-        "shop, items and augments you actually get.",
+        "The live stats come from ranked games. The simulator uses earlier "
+        "Set 18 data and scripted opponents. Use these lineups as guides, "
+        "and adapt to the shop, items and augments you get.",
         "",
     ]
     for comp in sorted(meta["comp"], key=lambda c: c["avg_place"]):
@@ -165,6 +165,33 @@ def meta_section() -> list[str]:
         )
         for unit, built in comp.get("items", {}).items():
             lines.append(f"  - {unit}: {', '.join(built)}")
+    sim_path = PROMPTS / "meta_sim_results.json"
+    if sim_path.is_file():
+        sim = json.loads(sim_path.read_text(encoding="utf-8"))
+        lines.extend(sim_meta_section(meta["comp"], sim))
+    return lines
+
+
+def sim_meta_section(comps: list[dict], sim: dict) -> list[str]:
+    names = {comp["name"] for comp in comps}
+    if sim["comps"].keys() != names:
+        raise ValueError("sim results must cover every comp in meta_comps.toml")
+    lines = [
+        "",
+        "### Sim results",
+        "",
+        f"{sim['policy']}. Dev seeds {', '.join(map(str, sim['seeds']))}. "
+        f"Simulator base git SHA `{sim['git_sha']}`.",
+        "",
+        "| Comp | Avg place | Top 4 | Games | Failed |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for name, stats in sorted(sim["comps"].items()):
+        avg = f"{stats['avg_place']:.2f}" if stats["games"] else "—"
+        top4 = f"{stats['top4']:.0%}" if stats["games"] else "—"
+        lines.append(
+            f"| {name} | {avg} | {top4} | {stats['games']} | {stats['failed']} |"
+        )
     return lines
 
 
@@ -279,7 +306,11 @@ def build() -> dict[Path, str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--check", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true")
+    mode.add_argument(
+        "--diff", action="store_true", help="Preview changes without writing files"
+    )
     args = parser.parse_args(argv)
     outputs = build()
     stale = [
@@ -289,8 +320,21 @@ def main(argv: list[str] | None = None) -> int:
         for path in stale:
             print(f"stale: {path.relative_to(REPO_ROOT)}")
         return 1 if stale else 0
+    if args.diff:
+        for path in stale:
+            name = str(path.relative_to(REPO_ROOT))
+            previous = (
+                path.read_text().splitlines(keepends=True) if path.is_file() else []
+            )
+            sys.stdout.writelines(
+                unified_diff(
+                    previous, outputs[path].splitlines(keepends=True), name, name
+                )
+            )
+        return 0
     PROMPTS.mkdir(exist_ok=True)
-    for path, text in outputs.items():
+    for path in stale:
+        text = outputs[path]
         path.write_text(text, encoding="utf-8")
         print(f"wrote {path.relative_to(REPO_ROOT)} ({len(text)} chars)")
     return 0
