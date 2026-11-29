@@ -598,3 +598,11 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Why:** the re-check on the resynced engine (log, 2026-11-28) kept arm A's lead over arm S: A - S -3.25 (95% CI -4.40 to -2.10) on 20 check seeds, against -2.90 before the resync, with no fallbacks or failed games.
 - **Not frozen by this:** harness fixes outside `prompts/` and `configs/`. Two land after the re-check and change arm A's conditions, so held-out arm A games should run with both: the wall clock no longer counts the simulator's compute time (`env/engine-time-off-clock`), and arm S counts rounds as planning phases (`eval/scripted-seat-events`).
 - **Still open:** the arm S2 baseline, and whether arms B and C come back (D-47).
+### D-55 Arm S2: the opponents' greedy policy as a stronger scripted baseline
+**Status:** decided by the user, 2026-11-28 (recorded by Dev 1)
+
+- **Choice:** add arm S2 (`configs/arm_s2.toml`): tft_rl's `greedy_action_policy`, the action-space form of the `GreedyPolicy` the opponents use, with the same `STANDARD` economy plan as arm S. Keep arm S, and add the A - S2 contrast to `scripts/analyze.py`.
+- **Why:** arm S (`scripted_policy`) is close to the floor. On the 20 dev seeds every `STRATEGIES` preset placed 7.70 to 7.90 with it, so A - S mostly measures how often an agent avoids 8th. With `greedy_action_policy` the presets placed 4.05 (FAST8) to 6.33 (SLOWROLL7), and STANDARD placed 5.32.
+- **Why STANDARD and not FAST8:** FAST8 was best on the same dev seeds, so choosing it would be choosing on noise. STANDARD is the plan arm S already uses, so S and S2 differ only in the policy.
+- **Result on the 20 check seeds (sim):** S2 4.60 (95% CI 3.75 to 5.50), SD 2.04, top 4 in 9 games, one win, no 8th. **A - S2 = 0.00 (95% CI -1.35 to 1.35)**: arm A was better on 9 seeds, the same on 3, worse on 8. Arm A ties the stronger baseline; its lead over arm S is about arm S being weak.
+- **Cost:** `greedy_action_policy` hit the engine's `native artifact occurrence inventory is not a bijection` error (as in `dev1-differences.md` item 11) in 5 of 100 dev-seed games, all presets counted, and in none of the 20 check games. `scripts/run.py` records such a game as failed. Report S2's failure count beside its placement.
