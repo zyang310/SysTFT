@@ -35,6 +35,11 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="export games that record different sections (this can reveal the arm)",
     )
+    parser.add_argument(
+        "--no-plans",
+        action="store_true",
+        help="leave out the planner's plans, to blind arm S next to an agent arm",
+    )
     args = parser.parse_args(argv)
     if args.folders:
         if args.seed is None:
@@ -50,7 +55,12 @@ def main(argv: list[str] | None = None) -> int:
     else:
         key = replay.read_key(args.key)
     try:
-        paths = replay.export(key, args.out, allow_uneven=args.allow_uneven)
+        paths = replay.export(
+            key,
+            args.out,
+            allow_uneven=args.allow_uneven,
+            include_plans=not args.no_plans,
+        )
     except ValueError as error:
         print(f"not exported: {error}", file=sys.stderr)
         return 1

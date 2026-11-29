@@ -89,7 +89,7 @@ def test_replay_shows_the_game_round_by_round():
     assert "  Bench: Kobuko 1★ [B.F. Sword]" in text
     assert "  1. Buy Kobuko (1g) from shop slot 0" in text
     assert "  2. Level up (4g) (not applied)" in text
-    assert "Planner made the augment pick." in text
+    assert "The augment pick was made." in text
     # A plan is shown in the round the executor first had it.
     round_22 = text.split("== Round 2-2 ==")[1]
     assert "Planner's plan (version 1, based on 2-1):" in round_22
@@ -117,7 +117,9 @@ def test_export_is_deterministic_and_the_key_is_separate(tmp_path):
     first = replay.export(key, tmp_path / "out1")
     again = replay.export(key, tmp_path / "out2")
     assert [p.name for p in first] == [p.name for p in again]
-    assert all(a.read_bytes() == b.read_bytes() for a, b in zip(first, again, strict=True))
+    assert all(
+        a.read_bytes() == b.read_bytes() for a, b in zip(first, again, strict=True)
+    )
     assert {p.stem for p in first} == set(key)
 
     key_file = tmp_path / "keys" / "key.json"
@@ -163,3 +165,35 @@ def test_script_writes_replays_and_key_then_reexports_from_the_key(tmp_path, cap
     assert {p.name: p.read_bytes() for p in out.iterdir()} == first
     with pytest.raises(SystemExit):  # never overwrite a key
         script.main([*folders, "--seed", "5", "--out", str(out), "--key", str(key)])
+
+
+def _scripted_seat_game(tmp_path, name="s"):
+    """A game shaped like arm S: the seat picks with actions, and has no plans."""
+    folder = _copy(tmp_path, name, arm="s", planner_model=None, executor_model=None)
+    events = [json.loads(line) for line in (folder / "trace.jsonl").open()]
+    kept = [e for e in events if e["kind"] in ("board", "decision", "action")]
+    pick = dict(kept[1], payload={"action": 5, "label": "Pick augment Item Extraction"})
+    act = dict(kept[2], payload={**kept[2]["payload"], "indices": [5]})
+    for e in (pick, act):
+        e["round"] = "2-1"
+    (folder / "trace.jsonl").write_text(
+        "".join(json.dumps(e) + "\n" for e in [*kept, pick, act])
+    )
+    return folder
+
+
+def test_arm_s_can_be_blinded_next_to_an_agent_arm_without_plans(tmp_path):
+    agent = _copy(tmp_path, "a")
+    scripted = _scripted_seat_game(tmp_path)
+    key = replay.assign_ids([agent, scripted], seed=2)
+    with pytest.raises(ValueError, match="reveal the arm"):
+        replay.export(key, tmp_path / "with_plans")
+    paths = replay.export(key, tmp_path / "out", include_plans=False)
+    texts = [path.read_text() for path in paths]
+    for text in texts:
+        assert "The augment pick was made." in text
+        assert "Pick augment" not in text and "Planner's plan" not in text
+    sections = {
+        replay.render_game(f, "x", include_plans=False).sections for f in key.values()
+    }
+    assert len(sections) == 1
