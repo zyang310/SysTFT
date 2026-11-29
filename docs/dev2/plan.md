@@ -262,6 +262,8 @@ The four agent classes, one per role and backend:
 
 **Done when:** the tag exists and the configs are frozen with it.
 
+The freeze has been redone as the agents changed: `prompts-frozen-v1` (D-54), then D-60, then `prompts-frozen-v3` (D-64, 2026-11-29), which is current. D-64 lists what is still to do before the held-out runs.
+
 ---
 
 ## Phase 7: held-out runs

@@ -665,7 +665,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Not changed:** arm C's `DecisionPlanner` still gets the full sheet.
 
 ### D-60 Prompts frozen again, after D-56 to D-59
-**Status:** decided by the user, 2026-11-28 (Phase 6). Replaces D-54's freeze.
+**Status:** decided by the user, 2026-11-28 (Phase 6). Replaces D-54's freeze. **Superseded by D-64**, which freezes the prompts again after D-63. The `prompts-frozen-v2` tag was never created.
 
 - **Choice:** the held-out runs use the improved agents: the plan hold (D-56), the strategy primer and Sol's sheet (D-57), the fixed pick schema (D-58) and the executor rules (D-59). Freeze `prompts/`, the shared `[agents]` settings and `configs/arm_*.toml` as they are on `main` at the commit that merges this decision. Tag it `prompts-frozen-v2`. The frozen `prompts_sha` is `6d17937b1f97aaa3b326950397a6b777ca22e76d45ba889fc51246b70425c61f`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
 - **Why:** D-56 to D-59 were built on dev seeds after D-54's freeze and change how arms A, B and C play. Freezing the earlier prompts would test a system we no longer mean to report.
@@ -696,7 +696,7 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **For Dev 1:** `systft/replay.py` could name Sol's picks from `offer` events the same way, if the blinded replays should show them.
 
 ### D-63 Fixes from seeds 148295 and 88888: plan wait, board housekeeping, selling, fewer replan flags
-**Status:** built on `feature/play-fixes`, 2026-11-28 (Phase 6). Numbered D-63 because D-62 is taken by the offer logging on `main`'s working copy. Changes `prompts/`, so merging it reopens D-60's freeze (see the end).
+**Status:** decided by the user; built on `feature/play-fixes` 2026-11-28 and merged into `main` 2026-11-29 (`7cd1f00`, Phase 6). Numbered D-63 because D-62 was taken by the augments in the view. It changes `prompts/`, so the prompts are frozen again in D-64.
 
 - **Why:** two free arm A games on `main` (`runs/play/a/arm_a/148295`, 8th, and `.../88888`, 4th) showed six problems, logged as bugs #9 to #13 in `BUGS.md`:
   - The plan wait (D-56) let Jev play three rounds on an old plan: the 5-4 replan in 88888 ("Cancel level nine; roll now") was recorded at 6-1, after Jev spent 52g on XP at 38 HP.
@@ -718,4 +718,14 @@ Each entry gives the choice, the options that were weighed, why, and what it cos
 - **Prompts:**
   - `executor.md`: rule 7 sells units the notes mark, or the plan's notes name, most of all with a full bench. The manual-move line now says the harness fixes rows.
   - `planner.md`: replan_if conditions name facts the executor can check now, not future steps, and are flagged at most once a stage; notes name the units to sell.
-- **Freeze (D-60):** the prompt edits change `prompts_sha` from `6d17937b…`. If this merges, D-60's freeze has to be redone (a `prompts-frozen-v3` tag and the new sha), and the 20-seed check D-60 still lists should run on the new prompts. The code changes alone would count as harness fixes under D-60's last point, but they change how the agents play just as much.
+- **Freeze:** the prompt edits change `prompts_sha` from D-60's `6d17937b…` to `fd486bc6…`. D-64 freezes them. The code changes alone would count as harness fixes under D-60's last point, but they change how the agents play just as much.
+
+### D-64 Prompts frozen again, after D-63
+**Status:** decided by the user, 2026-11-29 (Phase 6). Replaces D-60's freeze.
+
+- **Choice:** the held-out runs use the agents with D-63's fixes. Freeze `prompts/`, the shared `[agents]` settings and `configs/arm_*.toml` as they are on `main` at the commit that records this decision. The local tag `prompts-frozen-v3` marks that commit. The frozen `prompts_sha` is `fd486bc6475eccf6e6cce44d59342ef516f0b9b3879b3979c2d76ab61a854c0d`. Pass it to `scripts/analyze.py --frozen-prompts-sha` for the held-out tables (D-21).
+- **What changed since D-60:** only `prompts/executor.md` (the sell rule, and the harness moving units) and `prompts/planner.md` (checkable replan_if conditions, flagged once a stage; notes name the units to sell). `[agents]` and `configs/` are unchanged. The tag is `v3`, not `v2`, because D-60's `v2` was never created.
+- **Why:** D-63 fixed bugs that decided games (the plan wait, open board slots, unit rows, a full bench). On 7 dev games with the fixes, arm A placed 1, 7, 4, 2, 1, 2, 1 (log, 2026-11-28 and 2026-11-29). Freezing D-60's prompts would test a system we no longer mean to report.
+- **Still to do before the held-out runs** (carried over from D-60): re-run the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) with these prompts, and record the result here. Tell Dev 1, who recorded D-54. Rerunning a few dev seeds would also confirm D-63's plan-wait follow-up, which the five games on 1000 to 1004 predate.
+- **Not frozen by this:** harness fixes outside `prompts/` and `configs/`, as in D-54 and D-60. D-63's code changes are part of this system; later code changes that alter how the agents play should be recorded and judged the same way as a prompt change.
+- **Open with it:** bug #14 (AUTO_PLACE fields duplicate copies) is a harness fix, so it can land after this freeze; it changes play, so record it as above.

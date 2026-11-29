@@ -250,6 +250,7 @@ SysTFT/
 - **Arms are config, not code.** An arm file sets each role's model and prompt, which seats are agents, and the clock. A new arm is a new file.
 - **Every run is kept.** Each game writes `runs/<arm>/<seed>/` with `trace.jsonl`, `ledger.md` and `result.json`, failed games included. `runs/` is gitignored because traces get large, so `scripts/analyze.py` writes its summary tables into `docs/`, which is committed.
 - **Held-out seeds are fixed first.** `seeds/heldout.txt` is written before any prompt tuning and used only for final runs.
+- **Prompts are frozen for the held-out runs.** The freeze is D-64: `prompts/`, the shared `[agents]` settings and `configs/arm_*.toml` as tagged `prompts-frozen-v3`, with `prompts_sha` `fd486bc6475eccf6e6cce44d59342ef516f0b9b3879b3979c2d76ab61a854c0d`. Every `result.json` records its `prompts_sha`, and `scripts/analyze.py --frozen-prompts-sha` with that sha flags games that don't match. Changing anything frozen means a new freeze, recorded in `docs/dev2/decisions.md`.
 
 ## Docs
 

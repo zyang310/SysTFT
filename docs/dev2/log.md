@@ -4,6 +4,18 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-29: Merged D-62 and D-63 into `main`; prompts frozen again (D-64)
+
+**Branch:** `main`.
+
+- Committed the augments in the view (D-62, `4964956`) and merged `feature/play-fixes` (D-63, `7cd1f00`). The only conflicts were the decision and log entries, kept in order.
+- Froze the prompts again (D-64): local tag `prompts-frozen-v3` on the commit that records it, `prompts_sha` `fd486bc6475eccf6e6cce44d59342ef516f0b9b3879b3979c2d76ab61a854c0d`. D-60 is superseded; its `v2` tag was never created.
+- Still to do before the held-out runs: the 20-seed check (arms A, S and S2) on these prompts, and telling Dev 1 (D-64).
+
+**Tests:** `pytest -m 'not slow'`: all pass. `ruff check`: clean. `build_cheat_sheet.py --check`: fresh.
+
+---
+
 ## 2026-11-29: Phase 6, five more D-63 games, and a plan-wait follow-up
 
 **Branch:** `feature/play-fixes`. Not committed.
