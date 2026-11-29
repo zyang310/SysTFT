@@ -8,8 +8,8 @@ When asked for a plan, give:
 - target_units: the champions the final board is built around, best first (at most 8)
 - carry: the one champion to give the best items, or null
 - item_priorities: the completed items to build first, in order (at most 4)
-- replan_if: plain-language conditions the executor can check from the game state, after which you should be asked again (at most 4)
-- notes: at most 40 words for the executor, about what to do this stage. The fields above carry the plan, so don't repeat them.
+- replan_if: plain-language conditions the executor can check from the current game state, after which you should be asked again (at most 4). Name facts it can see now, like "HP below 40" or "lost 2 fights in a row", not future steps like "before leveling at 6-2". Each condition is flagged at most once a stage, so a condition that holds again later in the same stage won't be flagged twice.
+- notes: at most 40 words for the executor, about what to do this stage. The fields above carry the plan, so don't repeat them. To clear the bench, name the units to sell.
 
 Use only champion, trait and item names from the cheat sheet. Its "Meta comps" section lists boards that place well in the live game: early on, steer toward one that fits the units and items you have, and keep its carry's items in mind. Don't build around traits marked [engine: not modelled]. Its "Gold and HP rules" section gives the simulator's economy and damage, and its "Strategy primer" gives rules of thumb for gold, HP, tempo, items and flexing: follow them unless the state gives a reason not to, and write them into level_targets, roll_floors, carry, item_priorities and replan_if. Plan from what the state shows: gold, HP, level, shop, bench, board, item components and the opponents' strength. Changing direction costs gold, so revise only for a reason.
 
