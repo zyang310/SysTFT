@@ -123,3 +123,21 @@ def test_scripted_tft_game_reaches_a_placement_with_real_steps():
     boards = [e for e in trace.events if e.kind == "board"]
     assert {e.payload["phase"] for e in boards} == {"start", "end"}
     assert sum(e.kind == "decision" for e in trace.events) == len(actions)
+
+
+def test_arm_s2_plays_the_greedy_policy_with_the_standard_plan(monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        "systft.env.tft.greedy_action_policy",
+        lambda env, *, econ: seen.append(econ) or (lambda obs, mask: 0),
+    )
+    import tomllib
+    from pathlib import Path
+
+    config = tomllib.loads(
+        (Path(__file__).resolve().parents[1] / "configs" / "arm_s2.toml").read_text()
+    )
+    env = TftEnvironment.from_arm_config(config)
+    assert env.scripted and seen == [STRATEGIES["standard"]]
+    with pytest.raises(ValueError, match="expected one of"):
+        TftEnvironment(clock_mode="sim", agent_strategy="standard", agent_policy="ppo")

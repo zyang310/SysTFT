@@ -20,11 +20,14 @@ from engine.traits import trait_counts
 from engine.unit import UnitInstance
 from rl.action import SPRYKIN_RIDER_MODES, Action, ActionKind
 from rl.env import DEFAULT_MAX_ACTIONS_PER_ROUND, TFTEnv
-from rl.evaluate import scripted_policy
+from rl.evaluate import greedy_action_policy, scripted_policy
 from rl.opponents import STRATEGIES, _field_choice, _strength
 from systft.env.base import ActResult, GameState, LegalAction, Offer, OfferChoice
 
 ClockMode = Literal["wall", "wall-paused", "sim"]
+# How a scripted seat plays its economy plan: tft_rl's scripted_policy (arm S),
+# or the action-space form of the opponents' GreedyPolicy (arm S2, D-55).
+SEAT_POLICIES = ("scripted", "greedy")
 MAX_ACTIONS_PER_ROUND = DEFAULT_MAX_ACTIONS_PER_ROUND
 
 
@@ -41,6 +44,7 @@ class TftEnvironment:
         data: GameData | None = None,
         agent_seat: int = 0,
         agent_strategy: str | None = None,
+        agent_policy: str = "scripted",
     ) -> None:
         if clock_mode not in ("wall", "wall-paused", "sim"):
             raise ValueError(f"unknown clock mode {clock_mode!r}")
@@ -52,6 +56,11 @@ class TftEnvironment:
                 clock = WallClock()
         if clock_mode == "wall-paused" and not isinstance(clock, WallClock):
             raise ValueError("wall-paused requires a WallClock")
+        if agent_policy not in SEAT_POLICIES:
+            raise ValueError(
+                f"unknown scripted seat policy {agent_policy!r}; "
+                f"expected one of {sorted(SEAT_POLICIES)}"
+            )
         econ = None
         if agent_strategy is not None:
             econ = STRATEGIES.get(agent_strategy.lower())
@@ -65,7 +74,10 @@ class TftEnvironment:
         self._env = TFTEnv(data, agent_seat=agent_seat, clock=clock)
         self._scripted_policy = None
         if econ is not None:
-            self._scripted_policy = scripted_policy(self._env, econ=econ)
+            factory = (
+                greedy_action_policy if agent_policy == "greedy" else scripted_policy
+            )
+            self._scripted_policy = factory(self._env, econ=econ)
             self._env.register_external_policy(self._scripted_policy)
         self._auto_place_index = self._env.action_space_helper.n
         self._clock_lock = RLock()
@@ -89,6 +101,7 @@ class TftEnvironment:
         return cls(
             agent_seat=seats[0],
             agent_strategy=strategy,
+            agent_policy=config.get("seat", {}).get("policy", "scripted"),
             clock_mode=clock.get("mode", "wall"),
             default_cost=sim.get("default_cost", 0.5),
             action_costs=sim.get("action_costs"),
