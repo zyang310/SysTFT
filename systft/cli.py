@@ -28,6 +28,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 PLAY_ROOT = REPO_ROOT / "runs" / "play"
 ARMS = {
     "s": "configs/arm_s.toml",
+    "lobby_s": "configs/lobby_s.toml",
+    "lobby_a": "configs/lobby_a.toml",
     "a": "configs/arm_a.toml",
     "b": "configs/arm_b.toml",
     "c": "configs/arm_c.toml",
@@ -72,13 +74,16 @@ def game_dir(arm: str, seed: str | None) -> Path:
         path = Path(arm)
         if (path / "trace.jsonl").is_file():
             return path
+        if (path / "lobby.json").is_file():
+            return path / "seat0"
         raise SystemExit(f"no game at {arm}: give ARM SEED or a game folder")
     matches = sorted((PLAY_ROOT / arm_name(arm)).glob(f"arm_*/{seed}"))
     if not matches:
         raise SystemExit(
             f"no game for arm {arm} seed {seed}: run `{prog()} play {arm} {seed}`"
         )
-    return matches[0]
+    folder = matches[0]
+    return folder / "seat0" if (folder / "lobby.json").is_file() else folder
 
 
 def set_aside(folder: Path) -> Path:
@@ -103,8 +108,10 @@ def play(args) -> int:
             if folder.exists():
                 print(f"earlier game moved to {set_aside(folder)}")
     viewer = None
-    watched = run.run_dir(out, run.load_config(config), seeds[0])
-    if args.watch and run.already_done(watched):
+    cfg = run.load_config(config)
+    game = run.run_dir(out, cfg, seeds[0])
+    watched = game / "seat0" if "seats" in cfg else game
+    if args.watch and run.already_done(game):
         # play would skip this seed, so there's nothing to follow live.
         print(
             f"seed {seeds[0]} already has a finished game, so there's nothing to "
@@ -150,8 +157,11 @@ def view(args) -> int:
     if args.live and args.seed is not None:
         # The game may not have started yet, so name its folder as play will.
         run = _script("run")
-        arm = run.load_config(config_for(args.arm))["arm"]
+        config = run.load_config(config_for(args.arm))
+        arm = config["arm"]
         folder = run.run_dir(PLAY_ROOT / arm_name(args.arm), {"arm": arm}, args.seed)
+        if "seats" in config:
+            folder /= "seat0"
     else:
         folder = game_dir(args.arm, args.seed)
     argv = [str(folder)] + (["--open"] if args.open else [])

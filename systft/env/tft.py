@@ -9,13 +9,12 @@ from itertools import combinations_with_replacement, groupby
 from threading import RLock
 from typing import Literal
 
-from engine.augment_programs import compile_program
 from engine.clock import PlanningClock, SimulatedClock, WallClock
 from engine.economy import xp_to_next_level
 from engine.hexgrid import Hex
 from engine.native_armory_planning import key_at_bench_slot
 from engine.player import PlayerState
-from engine.schema import AugmentDef, GameData
+from engine.schema import GameData
 from engine.set18_elderwood import placement_program, project_placements
 from engine.traits import trait_counts
 from engine.unit import UnitInstance
@@ -23,6 +22,7 @@ from rl.action import SPRYKIN_RIDER_MODES, Action, ActionKind
 from rl.env import DEFAULT_MAX_ACTIONS_PER_ROUND, TFTEnv
 from rl.evaluate import greedy_action_policy, scripted_policy
 from rl.opponents import STRATEGIES, _field_choice, _strength
+from systft.augment_text import describe as describe_augment
 from systft.env.base import ActResult, GameState, LegalAction, Offer, OfferChoice
 
 ClockMode = Literal["wall", "wall-paused", "sim"]
@@ -71,35 +71,39 @@ class TftEnvironment:
         clock = make_clock(
             clock_mode, clock, default_cost=default_cost, action_costs=action_costs
         )
+        self._attach(
+            TFTEnv(data, agent_seat=agent_seat, clock=clock, info_mask=False),
+            clock_mode,
+        )
+        self.use_strategy(agent_strategy, agent_policy)
+
+    def use_strategy(self, name: str | None, agent_policy: str = "scripted") -> None:
         if agent_policy not in SEAT_POLICIES:
             raise ValueError(
                 f"unknown scripted seat policy {agent_policy!r}; "
                 f"expected one of {sorted(SEAT_POLICIES)}"
             )
-        econ = None
-        if agent_strategy is not None:
-            econ = STRATEGIES.get(agent_strategy.lower())
+        if name is not None:
+            econ = STRATEGIES.get(name.lower())
             if econ is None:
                 raise ValueError(
-                    f"unknown scripted seat strategy {agent_strategy!r}; "
+                    f"unknown scripted seat strategy {name!r}; "
                     f"expected one of {sorted(STRATEGIES)}"
                 )
-        self._attach(TFTEnv(data, agent_seat=agent_seat, clock=clock), clock_mode)
-        if econ is not None:
             factory = (
                 greedy_action_policy if agent_policy == "greedy" else scripted_policy
             )
             self._scripted_policy = factory(self._env, econ=econ)
             self._env.register_external_policy(self._scripted_policy)
 
-    def _attach(self, env: TFTEnv, clock_mode: ClockMode, lock=None) -> None:
-        """Bind to one seat's TFTEnv; a lobby passes its shared lock."""
+    def _attach(self, env: TFTEnv, clock_mode: ClockMode) -> None:
+        """Bind the adapter and clock synchronization to one seat."""
         self.clock = env.clock
         self.clock_mode = clock_mode
         self._env = env
         self._scripted_policy = None
         self._auto_place_index = env.action_space_helper.n
-        self._clock_lock = lock or RLock()
+        self._clock_lock = RLock()
         self._clock_epoch = 0
         self._clock_holds = 0
         self._last_manual_placement: tuple[UnitInstance, bool] | None = None
@@ -368,7 +372,7 @@ class TftEnvironment:
         if player.has_pending_augment:
             choices = [
                 OfferChoice(
-                    index, augment.display_name, _augment_description(augment, env.data)
+                    index, augment.display_name, describe_augment(augment, env.data)
                 )
                 for slot, augment in enumerate(
                     player.augment_offer[: space.augment_choices]
@@ -630,48 +634,3 @@ def _unit_state(unit: UnitInstance, cell: Hex | None = None) -> dict:
 
 def _words(name: str) -> str:
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name).replace("_", " ")
-
-
-def _augment_description(augment: AugmentDef, data: GameData) -> str:
-    # The pinned augment data stores effects and parameters without tooltip text.
-    tier = f"{augment.tier.title()} augment"
-    if program := compile_program(augment):
-        effects = []
-        for step in program:
-            grants = [
-                f"{amount} {name}"
-                for amount, name in (
-                    (step.grants.gold, "gold"),
-                    (step.grants.xp, "XP"),
-                    (step.grants.rerolls, "rerolls"),
-                )
-                if amount
-            ]
-            grants.extend(data.items[item].display_name for item in step.grants.items)
-            event = (
-                f"at level {step.level}"
-                if step.level
-                else f"on {step.event.replace('_', ' ')}"
-            )
-            effect = f"{', '.join(grants)} {event}"
-            if step.condition:
-                effect += f" ({step.condition.replace('_', ' ')})"
-            if step.limit and step.event != "level_reached":
-                effect += f" (up to {step.limit} times)"
-            if step.exclude_round_kinds:
-                effect += (
-                    f" (except {', '.join(step.exclude_round_kinds).replace('_', ' ')})"
-                )
-            effects.append(effect)
-        return f"{tier} ({' · '.join(effects)})."
-
-    params = ", ".join(
-        f"{_words(name)} {format(value, 'g') if isinstance(value, float) else value}"
-        for name, value in augment.params.items()
-        if not name.startswith("{") and isinstance(value, (int, float, str))
-    )
-    effect = (augment.effect_id or "").removeprefix("augment_")
-    if effect.startswith(("DA_", "TFT")):
-        effect = ""
-    detail = " · ".join(filter(None, (_words(effect), params)))
-    return tier + (f" ({detail})." if detail else ".")

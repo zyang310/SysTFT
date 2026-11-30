@@ -17,6 +17,9 @@ Status: **handled** (Dev 2 adapted; Dev 1 only needs to know), **ask** (needs a 
 | 9 | Traits register only when a game is built | info |
 | 10 | The scripted seat places 8th every game | ask |
 | 11 | tft_rl's scripted flags crash in the engine | info |
+| 12 | Two hooks in tft_rl's copied code | info |
+| 13 | Action masks for external seats | info |
+| 14 | Five augments' damage amp rescaled | ask |
 
 ---
 
@@ -95,3 +98,13 @@ Status: **handled** (Dev 2 adapted; Dev 1 only needs to know), **ask** (needs a 
 - `rl/env.py`: `TFTEnv.before_combat`, an optional callback run just before the combat phase. The adapter uses it to start a stage's plan request as the previous fight begins (D-67).
 - `rl/opponents.py`: `GreedyPolicy._field_board()`, a method wrapping the old `_fill_board` call, so `scripts/evaluate_meta_comps.py` can field a lineup's units first (D-68). Default behaviour is unchanged.
 - Re-copying `rl/` from tft_rl would drop both; reapply them, or upstream them.
+
+### 13. Action masks for external seats (info)
+
+`TFTEnv(info_mask=False)` lets SysTFT skip the unused action mask in step and reset info. The default still provides the mask for RL callers. The action executor also reuses the player fingerprint across the read-only candidate previews of a single mask. Applying a transition still checks its fingerprint against the live player. Preserve both changes when updating the simulator copy.
+
+### 14. Five augments' damage amp rescaled (ask)
+
+- **Dev 1's data:** `data/augments.json` gave five augments `damage_amp` as a whole-number percentage. Combat multiplies damage by `1 + damage_amp`, and `board_bonuses` gives it to every fielded unit, so a seat that picked one dealt 8 to 36 times its damage (BUGS.md #24).
+- **What Dev 2 did:** rescaled the five to fractions, matching the `DA_` versions of the same augments: Ascension (`TFT9_Augment_Commander_Ascension`) 35 to 0.35, Final Ascension and Partial Ascension (`TFT9_Augment_Commander_*`) 20 to 0.2, Charge Transfer I (`TFT_Augment_ChargeTransfer1`) 7 to 0.07, and Charge Transfer II 10 to 0.1. `tests/test_augment_text.py` fails if any augment gives a percentage stat of 1 or more.
+- **Ask:** fix the scaling where `augments.json` is generated, so a re-fetch doesn't bring the whole numbers back. Seven augments also give a flat `health` of under 5 (Glass Cannon I and II, Find Your Center, Late Game Scaling, Quality Over Quantity, Upward Mobility, Care Package), which looks like a Riot multiplier or per-stack value read as HP. Those are left as they are, because they do almost nothing.

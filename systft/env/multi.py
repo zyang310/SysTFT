@@ -26,6 +26,7 @@ legal offering, as a pending pick at timeout does in ``TFTEnv``.
 """
 
 from collections.abc import Callable, Mapping, Sequence
+from contextlib import contextmanager
 from dataclasses import replace
 from threading import Condition, RLock
 from typing import Any
@@ -36,8 +37,7 @@ from engine.match import Match
 from engine.player import IllegalAction
 from engine.schema import GameData
 from rl.env import TFTEnv, _AgentSeat
-from rl.evaluate import scripted_policy
-from rl.opponents import STRATEGIES, default_opponent
+from rl.opponents import default_opponent
 from systft.env.base import ActResult, GameState, LegalAction, Offer
 from systft.env.tft import ClockMode, TftEnvironment, make_clock
 
@@ -55,7 +55,7 @@ class _SeatEnv(TFTEnv):
     """
 
     def __init__(self, lobby: "Lobby", data: GameData, seat: int, clock) -> None:
-        super().__init__(data, agent_seat=seat, clock=clock)
+        super().__init__(data, agent_seat=seat, clock=clock, info_mask=False)
         self.lobby = lobby
         self.phase_open = False
 
@@ -143,6 +143,7 @@ class Lobby:
             ]
             match = Match(self.data, policies, seed=seed, registry=first.registry)
             for env in self._envs.values():
+                policies[env.agent_seat].external_policy = env._external_policy
                 env.match = match
                 env.executor.wisp_match = (
                     match if env.action_space_helper.natural_wisps else None
@@ -206,8 +207,10 @@ class Lobby:
             env.executor.reset()
             env.actions_left = env.max_actions_per_round
             env.phase_open = True
-            env.clock.start(seconds)
-            self.views[env.agent_seat]._restore_pause()
+            view = self.views[env.agent_seat]
+            with view._clock_lock:
+                env.clock.start(seconds)
+                view._restore_pause()
 
     def _resume_draft(self, *, start: bool = False) -> None:
         """Run the carousel until an open external seat must pick, or it ends."""
@@ -267,9 +270,12 @@ class Lobby:
             for player in match.living_players:
                 player.award_income(match.round_id)
         else:
-            # With one active external seat this runs on its own runner thread.
-            if len(seats) == 1 and seats[0].before_combat is not None:
-                seats[0].before_combat()
+            # All seats have closed planning. Their runners cannot start the
+            # next phase until this lock is released. Each callback submits
+            # its own planner future and returns before the fight starts.
+            for env in seats:
+                if env.before_combat is not None:
+                    env.before_combat()
             reports = match._combat_phase(self._pve)
             match._resolution_phase(reports)
         match.expire_wisp_rewards(match.round_id, reason="round_complete")
@@ -291,7 +297,7 @@ class Lobby:
 
     def wait_ready(self, env: _SeatEnv, timeout: float | None = None) -> bool:
         """Block until the seat may act or its game is over."""
-        with self.lock:
+        with self.views[env.agent_seat]._match_access():
             ok = self._changed.wait_for(
                 lambda: self.error is not None or self._ready(env) or self._done(env),
                 timeout,
@@ -328,16 +334,11 @@ class SeatEnvironment(TftEnvironment):
     def __init__(self, lobby: Lobby, env: _SeatEnv, clock_mode: ClockMode) -> None:
         self.lobby = lobby
         self.seat = env.agent_seat
-        self._attach(env, clock_mode, lobby.lock)
+        self._attach(env, clock_mode)
 
-    def use_strategy(self, name: str) -> None:
-        """Let ``scripted_action`` play an rl.opponents preset, for tests."""
-        econ = STRATEGIES.get(name.lower())
-        if econ is None:
-            raise ValueError(
-                f"unknown strategy {name!r}; expected {sorted(STRATEGIES)}"
-            )
-        self._scripted_policy = scripted_policy(self._env, econ=econ)
+    def action_label(self, index: int) -> str:
+        with self._match_access():
+            return super().action_label(index)
 
     def _new_game(self) -> None:
         self._clock_epoch += 1
@@ -355,41 +356,54 @@ class SeatEnvironment(TftEnvironment):
 
     @property
     def ready(self) -> bool:
-        with self.lock:
+        with self._match_access():
             return self.lobby._ready(self._env)
 
     @property
     def lock(self):
         return self.lobby.lock
 
+    @contextmanager
+    def _match_access(self):
+        lock = self.lobby.lock
+        if not lock.acquire(blocking=False):
+            # Waiting for simulator access consumes no planning time. Clock
+            # holds use a seat-local lock so they can start before acquisition.
+            with self._simulator_time():
+                lock.acquire()
+        try:
+            yield
+        finally:
+            lock.release()
+
     @property
     def placement(self) -> int | None:
-        with self.lock:
+        with self._match_access():
             return self._env.player.placement
 
     @property
     def done(self) -> bool:
-        with self.lock:
+        with self._match_access():
             return self.lobby._done(self._env)
 
     def state(self) -> GameState:
-        with self.lock:
+        with self._match_access():
             state = super().state()
             state["seat"] = self.seat
             return state
 
     def offers(self) -> Offer | None:
-        with self.lock:
+        with self._match_access():
             return super().offers() if self.lobby._ready(self._env) else None
 
     def legal_actions(self) -> list[LegalAction]:
         self.wait_ready()
-        with self.lock:
+        with self._match_access():
             return super().legal_actions()
 
     def act(self, indices: list[int]) -> ActResult:
         self.wait_ready()
-        with self.lock:
+        with self._match_access():
             result = super().act(indices)
             if result.game_over and result.placement is None:
                 # Another seat's action can end this seat's game.
@@ -398,10 +412,10 @@ class SeatEnvironment(TftEnvironment):
 
     def close_round(self) -> ActResult:
         self.wait_ready()
-        with self.lock:
+        with self._match_access():
             return super().close_round()
 
     def scripted_action(self) -> int:
         self.wait_ready()
-        with self.lock:
+        with self._match_access():
             return super().scripted_action()

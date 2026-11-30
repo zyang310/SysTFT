@@ -13,25 +13,102 @@ seat recorded boards) can't be drawn.
 --live serves the page on 127.0.0.1 instead, for a game being played: the
 page reads the trace again every second and follows the newest round. The
 folder may not exist yet; the page waits for the game's first round.
+
+A lobby game (D-75) is drawn as one page with a button per seat: give the
+lobby folder (<out>/arm_<lobby>/<seed>) or any of its seat<N> folders, which
+opens on that seat. Hovering a unit shows its traits; hovering an augment
+shows what it does.
 """
 
 import argparse
 import json
+import logging
+import re
 import sys
 import threading
 import webbrowser
 from collections import defaultdict
+from functools import cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CHAMPIONS = REPO_ROOT / "data" / "champions.json"
+TRAITS = REPO_ROOT / "data" / "traits.json"
+LOBBY_FILE = "lobby.json"
+_SEAT = re.compile(r"seat(\d+)")
 
 
 def costs() -> dict[str, int]:
     """Champion display name -> shop cost, for colouring units."""
     return {c["display_name"]: c["cost"] for c in json.loads(CHAMPIONS.read_text())}
+
+
+@cache
+def reference() -> dict:
+    """Game facts the hover cards show, keyed by display name.
+
+    "unit_traits" is each champion's traits, "trait_breakpoints" each trait's
+    unit counts, and "augments" each augment's description (systft/augment_text.py,
+    the text Sol is offered). A name shared by variants that do different
+    things maps to the list of their descriptions.
+    """
+    traits = json.loads(TRAITS.read_text())
+    names = {t["id"]: t["display_name"] for t in traits}
+    return {
+        "unit_traits": {
+            c["display_name"]: [names[t] for t in c["traits"] if t in names]
+            for c in json.loads(CHAMPIONS.read_text())
+        },
+        "trait_breakpoints": {
+            t["display_name"]: [b["count"] for b in t["breakpoints"]] for t in traits
+        },
+        "augments": augment_descriptions(),
+    }
+
+
+def augment_descriptions() -> dict[str, str | list[str]]:
+    """Augment display name -> description, or the distinct descriptions of
+    its variants; empty if the engine can't load."""
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    loader = logging.getLogger("engine.loader")
+    level = loader.level
+    loader.setLevel(logging.ERROR)  # its unverified-constants notice
+    try:
+        from engine.loader import load_all
+        from systft.augment_text import describe
+
+        data = load_all()
+        variants: dict[str, list[str]] = defaultdict(list)
+        for augment in data.augments.values():
+            text = describe(augment, data)
+            if text not in variants[augment.display_name]:
+                variants[augment.display_name].append(text)
+        return {name: v[0] if len(v) == 1 else v for name, v in variants.items()}
+    except Exception:  # the page still works, without descriptions
+        return {}
+    finally:
+        loader.setLevel(level)
+
+
+def lobby_folder(folder: Path) -> Path | None:
+    """The lobby folder that ``folder`` is, or is a seat of; None for one game."""
+    if _SEAT.fullmatch(folder.name):
+        return folder.parent
+    if (folder / LOBBY_FILE).is_file() or any(folder.glob("seat*/trace.jsonl")):
+        return folder
+    return None
+
+
+def seat_folders(lobby: Path) -> list[tuple[int, Path]]:
+    seats = [
+        (int(m.group(1)), path)
+        for path in lobby.glob("seat*")
+        if (m := _SEAT.fullmatch(path.name))
+    ]
+    return sorted(seats)
 
 
 def rounds_from(events: list[dict]) -> list[dict]:
@@ -188,6 +265,59 @@ def game_data(folder: Path) -> dict:
     }
 
 
+def lobby_data(lobby: Path, first: int = 0) -> dict:
+    """Every seat of a lobby game, for one page with a seat switcher (D-75).
+
+    lobby.json is written when the match ends, so a lobby still being played
+    is "running" and its seats are read from the seat folders.
+    """
+    summary_file = lobby / LOBBY_FILE
+    summary = json.loads(summary_file.read_text()) if summary_file.is_file() else {}
+    rows = {row["seat"]: row for row in summary.get("seats", [])}
+    seats = []
+    for seat, folder in seat_folders(lobby):
+        game = game_data(folder)
+        row = rows.get(seat, {})
+        # Without result.json, game_data guesses arm and seed from the folder
+        # names, which for a seat folder are the seed and "seat<N>".
+        if not (folder / "result.json").is_file():
+            game["result"]["arm"] = row.get("arm") or "?"
+            game["result"]["seed"] = lobby.name
+        arm = row.get("arm") or game["result"]["arm"]
+        seats.append(
+            {
+                "seat": seat,
+                "arm": arm,
+                "placement": row.get("placement", game["result"].get("placement")),
+                "status": game["result"]["status"],
+                "game": game,
+            }
+        )
+    return {
+        "title": f"{lobby.parent.name.removeprefix('arm_')} seed {lobby.name}",
+        "status": summary.get("status") or "running",
+        "first": first,
+        "seats": seats,
+    }
+
+
+def view_data(folder: Path) -> dict:
+    """The page's data: one game, or a whole lobby opened on folder's seat."""
+    lobby = lobby_folder(folder)
+    if lobby is None:
+        data = game_data(folder)
+    else:
+        match = _SEAT.fullmatch(folder.name)
+        data = lobby_data(lobby, int(match.group(1)) if match else 0)
+    return {**data, "info": reference()}
+
+
+def has_rounds(data: dict) -> bool:
+    if "seats" in data:
+        return any(seat["game"]["rounds"] for seat in data["seats"])
+    return bool(data["rounds"])
+
+
 def page(data: dict, live: bool = False) -> str:
     """The HTML page with data embedded; live pages poll /data (D-61)."""
     # "</" inside the JSON would end the <script> block early.
@@ -201,8 +331,8 @@ def page(data: dict, live: bool = False) -> str:
 
 def render(folder: Path) -> Path:
     """Write folder/view.html and return its path."""
-    data = game_data(folder)
-    if not data["rounds"]:
+    data = view_data(folder)
+    if not has_rounds(data):
         raise SystemExit(
             f"{folder}: no board snapshots in this game, so there is nothing to draw "
             "(games before D-52, and arm S games before the scripted seat recorded boards, don't have them)"
@@ -213,7 +343,15 @@ def render(folder: Path) -> Path:
 
 
 def version(folder: Path) -> str:
-    """Changes whenever the trace grows or result.json appears."""
+    """Changes whenever a trace grows or a result file appears."""
+    lobby = lobby_folder(folder)
+    if lobby is not None:
+        parts = [game_version(path) for _, path in seat_folders(lobby)]
+        return ",".join(parts) + f".{int((lobby / LOBBY_FILE).is_file())}"
+    return game_version(folder)
+
+
+def game_version(folder: Path) -> str:
     trace = folder / "trace.jsonl"
     size = trace.stat().st_size if trace.is_file() else 0
     return f"{size}.{int((folder / 'result.json').is_file())}"
@@ -234,7 +372,7 @@ def live_server(folder: Path, port: int = 0) -> ThreadingHTTPServer:
         v = version(folder)
         with lock:
             if cache["v"] != v:
-                cache["v"], cache["data"] = v, {**game_data(folder), "v": v}
+                cache["v"], cache["data"] = v, {**view_data(folder), "v": v}
             return cache["data"]
 
     class Handler(BaseHTTPRequestHandler):
@@ -366,7 +504,7 @@ svg .empty { fill: var(--hex); stroke: var(--line); }
 .list { color: var(--muted); font-size: 13px; }
 g.unit { cursor: default; }
 g.unit:hover polygon { stroke-width: 5; }
-.tip { position: fixed; z-index: 10; pointer-events: none; max-width: 240px;
+.tip { position: fixed; z-index: 10; pointer-events: none; max-width: 320px;
   background: var(--panel); color: var(--ink); border: 1px solid var(--line);
   border-radius: 8px; padding: 8px 10px; font-size: 13px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .18); }
@@ -380,12 +518,26 @@ g.unit:hover polygon { stroke-width: 5; }
 .badge.on { color: var(--low); border-color: var(--low); }
 .badge.done { color: var(--hp); border-color: var(--hp); }
 .badge.off { color: var(--muted); }
+.seats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.seats button { display: flex; flex-direction: column; align-items: flex-start;
+  min-width: 88px; padding: 4px 10px; text-align: left; }
+.seats button .list { font-size: 11px; }
+.seats button[aria-pressed=true] .list { color: #fff; }
+.bar.pick { cursor: pointer; }
+.bar.pick:hover span:first-child { text-decoration: underline; }
+.tip .tl { list-style: none; padding: 0; margin: 4px 0 0; }
+.tip .tl li { display: flex; justify-content: space-between; gap: 10px; }
+.tip .on { color: var(--accent); font-weight: 600; }
+.tip h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em;
+  color: var(--muted); margin: 8px 0 2px; font-weight: 600; }
+.tip p { margin: 0; }
 </style>
 </head>
 <body>
 <main>
   <h1 id="title"></h1>
   <div class="sub" id="sub"></div>
+  <div class="seats" id="seats" hidden role="group" aria-label="seat"></div>
   <div class="controls">
     <button id="prev" title="previous round (←)">←</button>
     <span class="round" id="round"></span>
@@ -420,13 +572,28 @@ g.unit:hover polygon { stroke-width: 5; }
 <script type="application/json" id="game">__DATA__</script>
 <script>
 const LIVE = __LIVE__;
-let GAME = JSON.parse(document.getElementById("game").textContent);
+// DATA is one game, or a lobby (D-75) whose seats each hold one game. GAME is
+// the game being drawn: the only one, or the chosen seat's.
+let DATA = JSON.parse(document.getElementById("game").textContent);
+let GAME, seat = null;
+const INFO = () => DATA.info || {};
+function pick() {
+  if (!DATA.seats) { GAME = DATA; return; }
+  if (seat === null || !DATA.seats.some((s) => s.seat === seat)) {
+    seat = (DATA.seats.find((s) => s.seat === DATA.first) || DATA.seats[0] || {}).seat ?? null;
+  }
+  const entry = DATA.seats.find((s) => s.seat === seat);
+  GAME = entry ? entry.game : {rounds: [], costs: {}, result: {status: "running"}, latest: {}, title: DATA.title};
+}
+const running = () => (DATA.seats ? DATA.status : GAME.result.status) === "running";
+pick();
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const costVar = (name) => `var(--c${GAME.costs[name] || 1})`;
 const stars = (n) => "★".repeat(n || 0);
 let index = 0, phase = "start";
 const UNITS = [];  // the units drawn by the last render(), for the hover card
+let SNAP = null, AUGS = [];  // the snapshot and augments drawn, for the cards
 
 // One pointy-top hex of "radius" R centred on (x, y).
 const R = 34, W = Math.sqrt(3) * R;
@@ -483,9 +650,31 @@ function drawBench(units) {
 }
 
 const PHASES = ["start", "now", "end"];
+function drawSeats() {
+  $("seats").hidden = !DATA.seats;
+  if (!DATA.seats) return;
+  $("seats").innerHTML = DATA.seats.map((s) => {
+    const place = s.placement ? `#${s.placement}` : s.status === "running" ? "playing" : s.status;
+    return `<button data-seat="${s.seat}" aria-pressed="${s.seat === seat}" title="seat ${s.seat} (key ${s.seat})">
+      <span>Seat ${s.seat}</span><span class="list">arm ${esc(s.arm)} · ${esc(place)}</span></button>`;
+  }).join("");
+}
+// Switching seats keeps the round and phase when the new seat has them.
+function switchSeat(n) {
+  if (!DATA.seats || n === seat || !DATA.seats.some((s) => s.seat === n)) return;
+  const round = GAME.rounds[index] && GAME.rounds[index].round;
+  seat = n;
+  pick();
+  const same = GAME.rounds.findIndex((rd) => rd.round === round);
+  index = same >= 0 ? same : Math.max(0, GAME.rounds.length - 1);
+  header();
+  badge();
+  render();
+}
 function render() {
   UNITS.length = 0;
   $("tip").hidden = true;
+  drawSeats();
   $("main").hidden = !GAME.rounds.length;
   $("waiting").hidden = !!GAME.rounds.length;
   if (!GAME.rounds.length) return;
@@ -493,8 +682,9 @@ function render() {
   const rd = GAME.rounds[index];
   const shown = [phase, "now", "start", "end"].find((p) => rd[p]);
   const snap = rd[shown];
+  SNAP = snap;
   $("round").textContent = rd.round;
-  if (!(LIVE && follow)) history.replaceState(null, "", `#${rd.round}/${shown}`);
+  if (!(LIVE && follow)) history.replaceState(null, "", `#${rd.round}/${shown}${seat === null ? "" : "/" + seat}`);
   $("slider").max = GAME.rounds.length - 1;
   $("slider").value = index;
   for (const p of PHASES) {
@@ -519,17 +709,22 @@ function render() {
     + stat(snap.xp_to_next_level ?? "-", "XP to next") + stat(snap.streak > 0 ? `+${snap.streak}` : snap.streak, "streak")
     + stat(snap.board.length, "on board");
   const augs = rd.augments || [];
+  AUGS = augs;
   $("augments").innerHTML = augs.length
-    ? augs.map((a) => `<span class="chip aug" title="${esc(a.description || a.name)}">${esc(a.name)}<span class="list"> · ${esc(a.round)}</span></span>`).join("")
+    ? augs.map((a, i) => `<span class="chip aug" data-aug="${i}" tabindex="0">${esc(a.name)}<span class="list"> · ${esc(a.round)}</span></span>`).join("")
     : `<span class="list">none yet</span>`;
   $("traits").innerHTML =snap.traits.length ? snap.traits.map((t) => `<span class="chip">${esc(t)}</span>`).join("") : `<span class="list">none</span>`;
   $("items").innerHTML = snap.item_bag.length ? snap.item_bag.map((t) => `<span class="chip">${esc(t)}</span>`).join("") : `<span class="list">empty</span>`;
-  const lobby = [{seat: "you", hp: snap.hp, level: snap.level, you: true}, ...snap.opponents]
+  const lobby = [{seat: seat ?? "you", hp: snap.hp, level: snap.level, you: true}, ...snap.opponents]
     .sort((a, b) => b.hp - a.hp);
+  // In a lobby, the other harness seats' rows open that seat.
+  const seats = new Set((DATA.seats || []).map((s) => s.seat));
   $("lobby").innerHTML = lobby.map((o) => {
     const pct = Math.max(0, Math.min(100, o.hp));
-    return `<div class="bar ${o.you ? "you" : ""} ${o.hp <= 0 ? "dead" : ""}">
-      <span>${o.you ? "you" : "seat " + o.seat} · ${o.level}</span>
+    const open = !o.you && seats.has(o.seat);
+    const name = o.you ? (seat === null ? "you" : `seat ${o.seat} (this)`) : "seat " + o.seat;
+    return `<div class="bar ${o.you ? "you" : ""} ${o.hp <= 0 ? "dead" : ""} ${open ? "pick" : ""}"${open ? ` data-seat="${o.seat}" title="open seat ${o.seat}"` : ""}>
+      <span>${name} · ${o.level}</span>
       <div class="track"><div class="fill" style="width:${pct}%;${pct < 30 && !o.you ? "background:var(--low)" : ""}"></div></div>
       <span>${o.hp}</span></div>`;
   }).join("");
@@ -539,9 +734,11 @@ function render() {
 }
 
 function header() {
-  const r = GAME.result, running = r.status === "running";
-  $("title").textContent = running ? `${GAME.title} · in progress` : `${GAME.title} · placement ${r.placement ?? "?"}`;
-  $("sub").textContent = [`arm ${r.arm ?? "?"}`, `seed ${r.seed ?? "?"}`,
+  const r = GAME.result, playing = r.status === "running";
+  const name = DATA.seats ? `${DATA.title} · seat ${seat}` : GAME.title;
+  $("title").textContent = playing ? `${name} · in progress` : `${name} · placement ${r.placement ?? "?"}`;
+  $("sub").textContent = [DATA.seats && `lobby of ${DATA.seats.length} harness seats${DATA.status === "running" ? ", in progress" : ""}`,
+    `arm ${r.arm ?? "?"}`, `seed ${r.seed ?? "?"}`,
     `${r.rounds_played ?? GAME.rounds.length} rounds`, `status ${r.status ?? "?"}`,
     r.planner_model && `Sol ${r.planner_model}`, r.executor_model && `Jev ${r.executor_model}`]
     .filter(Boolean).join(" · ");
@@ -553,9 +750,15 @@ const step = (d) => manual(() => { index = Math.max(0, Math.min(GAME.rounds.leng
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 for (const p of PHASES) $(`phase-${p}`).onclick = manual(() => { phase = p; });
+// A seat button, or another harness seat's Lobby HP row, opens that seat.
+document.addEventListener("click", (e) => {
+  const el = e.target.closest && e.target.closest("[data-seat]");
+  if (el) switchSeat(+el.dataset.seat);
+});
 document.addEventListener("keydown", (e) => {
   if (e.target === $("slider")) return;  // the slider moves itself on arrow keys
-  if (e.key === "ArrowLeft") step(-1);
+  if (/^[0-9]$/.test(e.key)) switchSeat(+e.key);
+  else if (e.key === "ArrowLeft") step(-1);
   else if (e.key === "ArrowRight") step(1);
   else if (e.key === "s") manual(() => { phase = "start"; })();
   else if (e.key === "n") manual(() => { phase = "now"; })();
@@ -595,8 +798,9 @@ async function poll() {
     if (!res.ok) throw new Error(res.status);
     state = "live";
     if (res.status === 200) {
-      GAME = await res.json();
-      ver = GAME.v;
+      DATA = await res.json();
+      pick();
+      ver = DATA.v;
       if (follow) toLatest();
       header();
       render();
@@ -606,19 +810,54 @@ async function poll() {
     wait = 5000;
   }
   badge();
-  if (GAME.result.status === "running") setTimeout(poll, wait);
+  if (running()) setTimeout(poll, wait);
 }
-// Hovering (or tapping) a unit shows its name, stars, cost and items.
-function showTip(e) {
-  const g = e.target.closest && e.target.closest("g.unit");
-  const tip = $("tip");
-  if (!g) { tip.hidden = true; return; }
-  const u = UNITS[+g.dataset.u];
+// A trait's count on the board drawn: the engine's count when the trait is
+// active ("Name count/breakpoint" in the snapshot), else the distinct fielded
+// champions that have it.
+function traitCount(trait) {
+  for (const t of (SNAP && SNAP.traits) || []) {
+    const m = /^(.*) (\d+)\/(\d+)$/.exec(t);
+    if (m && m[1] === trait) return {count: +m[2], active: +m[3]};
+  }
+  const names = ((SNAP && SNAP.board) || [])
+    .filter((u) => (INFO().unit_traits?.[u.name] || []).includes(trait)).map((u) => u.name);
+  return {count: new Set(names).size, active: null};
+}
+function unitTip(u) {
   const items = u.items.length
     ? `<ul>${u.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`
     : `<span class="list">no items</span>`;
-  tip.innerHTML = `<b>${esc(u.name)} <span style="color:${costVar(u.name)}">${stars(u.star)}</span>
-    <span class="list">${GAME.costs[u.name] ? GAME.costs[u.name] + "-cost" : ""}</span></b>${items}`;
+  const traits = INFO().unit_traits?.[u.name] || [];
+  const rows = traits.map((t) => {
+    const {count, active} = traitCount(t);
+    const steps = (INFO().trait_breakpoints?.[t] || [])
+      .map((b) => `<span class="${active !== null && b <= active ? "on" : ""}">${b}</span>`).join(" / ");
+    return `<li><span class="${active !== null ? "on" : ""}">${esc(t)}</span><span class="list">${count} on board · ${steps}</span></li>`;
+  }).join("");
+  return `<b>${esc(u.name)} <span style="color:${costVar(u.name)}">${stars(u.star)}</span>
+    <span class="list">${GAME.costs[u.name] ? GAME.costs[u.name] + "-cost" : ""}</span></b>
+    <h3>Traits</h3>${rows ? `<ul class="tl">${rows}</ul>` : `<span class="list">none recorded</span>`}
+    <h3>Items</h3>${items}`;
+}
+// The current description when the name is unambiguous; for a name several
+// variants share, the description Sol was offered, else every variant's.
+function augmentTip(a) {
+  const known = INFO().augments?.[a.name];
+  let body;
+  if (typeof known === "string") body = `<p>${esc(known)}</p>`;
+  else if (a.description) body = `<p>${esc(a.description)}</p>`;
+  else if (Array.isArray(known)) body = `<p class="list">One of ${known.length} variants with this name:</p><ul>${
+    known.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`;
+  else body = `<p class="list">no description recorded</p>`;
+  return `<b>${esc(a.name)} <span class="list">taken ${esc(a.round)}</span></b>${body}`;
+}
+// Hovering (or tapping) a unit shows its traits and items; an augment, what it does.
+function showTip(e) {
+  const el = e.target.closest && e.target.closest("g.unit, [data-aug]");
+  const tip = $("tip");
+  if (!el) { tip.hidden = true; return; }
+  tip.innerHTML = el.dataset.aug !== undefined ? augmentTip(AUGS[+el.dataset.aug]) : unitTip(UNITS[+el.dataset.u]);
   tip.hidden = false;
   const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
   tip.style.left = `${Math.min(e.clientX + pad, innerWidth - w - 8)}px`;
@@ -628,9 +867,14 @@ document.addEventListener("pointermove", showTip);
 document.addEventListener("pointerdown", showTip);
 document.addEventListener("scroll", () => { $("tip").hidden = true; }, true);
 
-// view.html#4-1/end opens round 4-1 on the board that fought. A live page
-// without one follows the newest round.
-const [hashRound, hashPhase] = decodeURIComponent(location.hash.slice(1)).split("/");
+// view.html#4-1/end opens round 4-1 on the board that fought; #4-1/end/3
+// does that for seat 3 of a lobby. A live page without one follows the
+// newest round.
+const [hashRound, hashPhase, hashSeat] = decodeURIComponent(location.hash.slice(1)).split("/");
+if (DATA.seats && hashSeat !== undefined && DATA.seats.some((s) => s.seat === +hashSeat)) {
+  seat = +hashSeat;
+  pick();
+}
 const hashIndex = GAME.rounds.findIndex((rd) => rd.round === hashRound);
 if (hashIndex >= 0) {
   follow = false;
@@ -640,7 +884,7 @@ if (hashIndex >= 0) {
 header();
 badge();
 render();
-if (LIVE && GAME.result.status === "running") setTimeout(poll, 1000);
+if (LIVE && running()) setTimeout(poll, 1000);
 </script>
 </body>
 </html>

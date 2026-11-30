@@ -99,6 +99,9 @@ def load_games(folders: list[str]) -> list[dict]:
     for folder in folders:
         for path in sorted(Path(folder).rglob("result.json")):
             result = json.loads(path.read_text(encoding="utf-8"))
+            if "seat" in result:
+                # External seats in a shared match are correlated by construction.
+                continue
             result["_dir"] = path.parent
             games.append(result)
     return games
