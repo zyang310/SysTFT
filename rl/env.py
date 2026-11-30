@@ -127,10 +127,12 @@ class TFTEnv(gym.Env):
         seed: int | None = None,
         render_mode: str | None = None,
         clock: PlanningClock | None = None,
+        info_mask: bool = True,
     ) -> None:
         super().__init__()
         # None keeps tft_rl's turn-based behaviour. With a clock, the agent's
         # planning phase also ends when config.planning_timer's seconds run out.
+        self.info_mask = info_mask
         self.clock = clock
         self.before_combat: Callable[[], None] | None = None
         self.data = data or load_all(DEFAULT_DATA_DIR)
@@ -702,9 +704,10 @@ class TFTEnv(gym.Env):
             "level": self.player.level,
             "board_units": len(self.player.board),
             "alive_players": len(self.match.living_players),
-            "action_mask": self.action_mask(),
             "seconds_left": self.seconds_left,
         }
+        if self.info_mask:
+            info["action_mask"] = self.action_mask()
         if action is not None:
             info["action"] = repr(action)
         if self.match.finished or not self.player.alive:

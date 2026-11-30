@@ -7,7 +7,10 @@ never constructs a UnitInstance, consumes a UID, or runs a reward callback.
 from __future__ import annotations
 
 import math
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, replace
+from functools import cache
 from types import MappingProxyType
 from typing import TYPE_CHECKING, Mapping
 
@@ -294,10 +297,31 @@ def _project_transition_inventory(player, bag, bag_refs, units, board, operation
     return ledger, tuple(references), new_uids
 
 
+_mask_fingerprint = ContextVar("mask_fingerprint", default=None)
+
+
+@contextmanager
+def previewing_action_mask(player):
+    """Reuse the initial fingerprint across read-only previews for this player."""
+    @cache
+    def fingerprint():
+        return _fingerprint(player)
+
+    token = _mask_fingerprint.set((player, fingerprint))
+    try:
+        yield
+    finally:
+        _mask_fingerprint.reset(token)
+
+
 class _Candidate:
     def __init__(self, player, kind, pool):
         self.p, self.kind, self.pool = player, kind, pool
-        self.expected = _fingerprint(player)
+        scope = _mask_fingerprint.get()
+        if scope is not None and scope[0] is player:
+            self.expected = scope[1]()
+        else:
+            self.expected = _fingerprint(player)
         self.native_inventory = player.data.native_artifacts is not None
         self.board = {
             h: ProjectedUnit.of(u, native_inventory=self.native_inventory)

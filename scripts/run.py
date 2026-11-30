@@ -14,6 +14,7 @@ seeds/heldout.txt in live mode unless --final is given (D-21).
 """
 
 import argparse
+import json
 import multiprocessing as mp
 import os
 import sys
@@ -55,14 +56,32 @@ def is_scripted(config: dict) -> bool:
     return "seat" in config
 
 
+def seat_configs(config: dict, config_path: str | Path) -> list[tuple[Path, dict]]:
+    seats = config["seats"]
+    if not isinstance(seats, list) or not 1 <= len(seats) <= 8:
+        raise ValueError("a lobby needs 1 to 8 seats")
+    configs = []
+    for name in seats:
+        path = Path(config_path).parent / name
+        if not path.is_file():
+            path = REPO_ROOT / "configs" / f"arm_{name}.toml"
+        arm = load_config(path)
+        if "seats" in arm:
+            raise ValueError("a lobby seat must name an arm")
+        configs.append((path, arm))
+    if any(arm.get("clock") != configs[0][1].get("clock") for _, arm in configs):
+        raise ValueError("lobby seat clocks must match")
+    return configs
+
+
 def run_dir(out: Path, config: dict, seed: int) -> Path:
     return out / f"arm_{config['arm']}" / str(seed)
 
 
 def already_done(path: Path) -> bool:
-    import json
-
-    result = path / RESULT_FILE
+    result = path / "lobby.json"
+    if not result.is_file():
+        result = path / RESULT_FILE
     if not result.is_file():
         return False
     try:
@@ -105,6 +124,52 @@ def play_agents(
     return result.placement, result.rounds
 
 
+def play_lobby(config: dict, config_path: str, seed: int, path: Path) -> list[int]:
+    from systft.env.multi import Lobby
+    from systft.runner import run_lobby_seats
+
+    configs = seat_configs(config, config_path)
+    lobby = Lobby.from_arm_config({**configs[0][1], "agent_seats": range(len(configs))})
+    rows = []
+    metadata = {arm_path: result_meta(arm_path, seed) for arm_path in dict(configs)}
+    for seat, (_, arm) in enumerate(configs):
+        if is_scripted(arm):
+            settings = arm["seat"]
+            lobby.views[seat].use_strategy(
+                settings["strategy"], settings.get("policy", "scripted")
+            )
+        rows.append(
+            {"seat": seat, "arm": arm["arm"], "status": "failed", "placement": None}
+        )
+
+    def play(seat: int) -> None:
+        arm_path, arm = configs[seat]
+        folder = path / f"seat{seat}"
+        game_id = f"{config['arm']}-{seed}-seat{seat}"
+        meta = {**metadata[arm_path], "seat": seat}
+        with Tracer(folder, game_id, meta) as tracer:
+            env = lobby.views[seat]
+            if is_scripted(arm):
+                placement, rounds = play_scripted(env, seed, tracer)
+            else:
+                placement, rounds = play_agents(env, arm, seed, tracer, folder)
+            tracer.write_result(
+                {"status": "ok", "placement": placement, "rounds_played": rounds}
+            )
+        rows[seat].update(status="ok", placement=placement)
+
+    path.mkdir(parents=True, exist_ok=True)
+    try:
+        run_lobby_seats(lobby, seed, play)
+    finally:
+        status = "ok" if all(row["status"] == "ok" for row in rows) else "failed"
+        summary = {"arm": config["arm"], "seed": seed, "status": status, "seats": rows}
+        temp = path / "lobby.json.tmp"
+        temp.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        temp.replace(path / "lobby.json")
+    return [row["placement"] for row in rows]
+
+
 def play_one(job: tuple[str, int, str]) -> dict:
     """Play one game and write its folder. Never raises: a crash is a failed game."""
     config_path, seed, out = job
@@ -121,8 +186,16 @@ def play_one(job: tuple[str, int, str]) -> dict:
     from systft.env.tft import TftEnvironment
 
     start = time.perf_counter()
-    meta = result_meta(config_path, seed)
     try:
+        if "seats" in config:
+            placements = play_lobby(config, config_path, seed, path)
+            return {
+                **row,
+                "status": "ok",
+                "placements": placements,
+                "minutes": (time.perf_counter() - start) / 60,
+            }
+        meta = result_meta(config_path, seed)
         with Tracer(path, f"{config['arm']}-{seed}", meta) as tracer:
             env = TftEnvironment.from_arm_config(config)
             if is_scripted(config):
@@ -151,7 +224,11 @@ def jobs_for(
 
 def check_heldout(configs: list[str], seed_file: str, final: bool) -> None:
     mode = os.environ.get("SYSTFT_MODEL_MODE") or "live"
-    agent_arms = [c for c in configs if not is_scripted(load_config(c))]
+    agent_arms = []
+    for path in configs:
+        config = load_config(path)
+        arms = seat_configs(config, path) if "seats" in config else [(path, config)]
+        agent_arms.extend(arm for _, arm in arms if not is_scripted(arm))
     heldout = Path(seed_file).resolve() == HELDOUT or bool(
         set(seeds_from(seed_file)) & set(read_seeds(HELDOUT))
     )
@@ -201,6 +278,8 @@ def main(argv: list[str] | None = None) -> int:
 def _progress(row: dict) -> str:
     head = f"arm {row['arm']} seed {row['seed']}: "
     if row["status"] == "ok":
+        if "placements" in row:
+            return head + f"placements {row['placements']} in {row['minutes']:.1f} min"
         return head + f"placement {row['placement']} in {row['minutes']:.1f} min"
     if row["status"] == "skipped":
         return head + "already done"

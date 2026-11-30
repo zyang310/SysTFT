@@ -4,6 +4,16 @@ Bugs found while working on SysTFT, newest first. Each entry says where it is, h
 
 | # | Bug | Area | Status |
 |---|---|---|---|
+| 24 | [Five augments give whole-number damage amp, up to 36x damage](#24-five-augments-give-whole-number-damage-amp-up-to-36x-damage) | `data/augments.json` (tft_rl) | Fixed (D-75) |
+| 23 | [A replan raised as a round opens queues behind that round's plan and holds the round a second time](#23-a-replan-raised-as-a-round-opens-queues-behind-that-rounds-plan-and-holds-the-round-a-second-time) | `systft/runner.py`, `systft/agents.py` | Open, measured |
+| 22 | [A plan's new carry gets the old carry's items but is never fielded](#22-a-plans-new-carry-gets-the-old-carrys-items-but-is-never-fielded) | `prompts/planner.md`, `prompts/executor.md`, `systft/agents.py` | Open |
+| 21 | [Lobby games aren't reproducible from the seed](#21-lobby-games-arent-reproducible-from-the-seed) | `systft/env/multi.py`, `rl/env.py` | Open, measured |
+| 20 | [Each seat action costs about a second, mostly fingerprinting the player per candidate action](#20-each-seat-action-costs-about-a-second-mostly-fingerprinting-the-player-per-candidate-action) | `rl/env.py`, `engine/board_transitions.py` (tft_rl), `systft/env/` | Fixed (D-75) |
+| 19 | [Lobby seats skip D-67's combat-phase plan requests while two or more are alive](#19-lobby-seats-skip-d-67s-combat-phase-plan-requests-while-two-or-more-are-alive) | `systft/env/multi.py` | Fixed (D-75) |
+| 18 | [`run_scripted` misfiles a lobby seat's rounds and can end without a placement](#18-run_scripted-misfiles-a-lobby-seats-rounds-and-can-end-without-a-placement) | `systft/runner.py` | Fixed (D-75) |
+| 17 | [`SeatEnvironment.action_label` reads the shared match without the lobby lock](#17-seatenvironmentaction_label-reads-the-shared-match-without-the-lobby-lock) | `systft/env/multi.py` | Fixed (D-75) |
+| 16 | [Scripted lobby seats skip their policy's component-anvil choice](#16-scripted-lobby-seats-skip-their-policys-component-anvil-choice) | `systft/env/multi.py` | Fixed (D-75) |
+| 15 | [Lobby seats' wall clocks run while they wait for another seat's engine call](#15-lobby-seats-wall-clocks-run-while-they-wait-for-another-seats-engine-call) | `systft/env/multi.py`, `systft/env/tft.py` | Fixed (D-75) |
 | 14 | [AUTO_PLACE fields duplicate copies of one champion](#14-auto_place-fields-duplicate-copies-of-one-champion) | `rl/opponents.py` (tft_rl), `systft/env/tft.py` | Open |
 | 13 | [Jev ends rounds with an open board slot](#13-jev-ends-rounds-with-an-open-board-slot) | `prompts/executor.md`, `systft/agents.py` | Fixed (D-63, `feature/play-fixes`) |
 | 12 | [Plan hold releases on the wrong plan and covers only one round](#12-plan-hold-releases-on-the-wrong-plan-and-covers-only-one-round) | `systft/agents.py` (`_PlanWait`) | Fixed (D-63, `feature/play-fixes`) |
@@ -20,6 +30,97 @@ Bugs found while working on SysTFT, newest first. Each entry says where it is, h
 | 1 | [Plans arrived rounds late](#1-plans-arrived-rounds-late) | `systft/agents.py` | Fixed (D-56) |
 
 ---
+
+## 24. Five augments give whole-number damage amp, up to 36x damage
+
+- **Found:** 2026-11-29, writing augment descriptions from the engine parameters (`systft/augment_text.py`).
+- **Symptom:** `damage_amp` is a fraction (0.08 is +8%), and combat multiplies damage by `1 + damage_amp` (`engine/combat.py:2017`). Five augments carry it as a whole number, and `board_bonuses` gives it to every unit on the board: Ascension (`TFT9_Augment_Commander_Ascension`, 35, so 36x damage), Final Ascension and Partial Ascension (`TFT9_Augment_Commander_*`, 20, so 21x), Charge Transfer I (7, so 8x) and Charge Transfer II (10, so 11x). All five are in the offer pool. The `DA_` versions of Ascension (0.35) and Partial Ascension (0.2) are on the right scale.
+- **Related, smaller:** seven augments give a flat `health` that looks like a fraction or a per-stack value, so it does almost nothing: Glass Cannon I and II (`TFT_Augment_GlassCannon*`, +0.8 HP), Find Your Center (+0.25), Late Game Scaling (+0.12), Quality Over Quantity (+0.07), Upward Mobility (+2) and Care Package (+4). Several augments also give 0.07% to 0.35% attack speed, which looks like a per-stack value.
+- **Cause:** the fetched values keep Riot's units (whole-number percentages, multipliers) for effects whose hooks aren't implemented, and the stat fallback reads them as our units.
+- **Fixed:** the five values in `data/augments.json` are now fractions, matching the `DA_` versions of the same augments (35 to 0.35, 20 to 0.2, 7 to 0.07, 10 to 0.1). The descriptions follow, so Ascension now reads "+35% damage amp". `tests/test_augment_text.py` fails if any augment gives a percentage stat of 1 or more. Recorded in `docs/dev2/dev1-differences.md` #14, since a re-fetch of Dev 1's data would bring the whole numbers back.
+- **Status:** fixed for damage amp (D-75). The small flat-HP values are left as they are: they do almost nothing, and their intended meaning isn't known.
+
+## 23. A replan raised as a round opens queues behind that round's plan and holds the round a second time
+
+- **Found:** 2026-11-29, eight-seat arm A lobby on seed 1000 (`runs/lobby-a-check/arm_lobby_a/1000/`).
+- **Symptom:** 19 of 78 written plans missed their target round, against 5% in D-72's single-seat check. 17 of the 19 were requested during their own target round. Typical timeline (seat 1, 4-1): the stage plan requested during the 3-7 fight is in flight, and Jev raises a replan 0.5 s into 4-1. The replan is queued (`queued: true`), aimed at 4-1 too. The round holds 15.9 s for the stage plan, then the queued replan starts a second full plan (about 20 s) and the round holds again for 11 s until the 3 s margin. That plan lands in 4-2. 18 of 77 held seat-rounds were held twice or more.
+- **Cost:** in a lobby a round lasts as long as its longest hold. Rounds with a hold took 9.4 of the game's 10.2 min of planning time, and the game took 12.1 min against the 10-minute target. Sol isn't slower: full plans took a median 20 s, as in the 2-seat game.
+- **Cause (likely):** the replan comes from Jev's first call in the round, made against the previous plan before the new one lands. D-67 keeps it as the pending request and D-72 holds for it because its target is the current round. Not lobby-specific: a single-seat arm A control game on the same tree and seed (`runs/lobby-a-check/single/arm_a/1000/`, 5th, 4.6 min) missed 2 of 10 plans the same way (a replan queued behind a plan for the same round, then a second hold that ran out). The 2-seat and 8-seat lobbies missed 21% and 24%. So this comes from the merged `main` (D-74), whose replan questions on Jev's first call D-72's 5% predates. A lobby only makes it cost more, because every seat waits for the longest hold.
+- **Status:** open. Fix ideas: drop a pending replan, or don't hold for it, when the plan that lands for the same target round was started after the replan's reason was observed; or don't ask Jev for replans while a plan for the current round is in flight.
+
+## 22. A plan's new carry gets the old carry's items but is never fielded
+
+- **Found:** 2026-11-29, `runs/lobby-a-check/arm_lobby_a_two/1000/seat0` (2-seat arm A lobby, seat 0 placed 8th).
+- **Symptom:** Sol's 4-1 stage plan (v4) switched the carry from Akali** (fielded, holding Bloodthirster and Titan's Resolve) to Brambleback, a 1-star on the bench. It put Akali** (the only fielded unit with items) and Ornn** on `sell_list`, and assigned Bloodthirster, Titan's Resolve and Deathblade to Brambleback. Jev sold both and equipped all three items on Brambleback* at bench 3. Brambleback stayed on the bench from 4-1 until the seat was eliminated at 4-5, although v4, v5 and v6 all listed it first in `board_now`. AUTO_PLACE always preferred 2-star units, and Jev never fielded it by hand. Three completed items didn't fight for the rest of the game, and HP went 27, 15, 3, 0.
+- **Cause (known so far):** D-73 only stops Item Remover transfers to unfielded units. Equipping a completed item onto a benched unit gets no note, and nothing makes sure a `board_now` carry that holds items is fielded. The planner also sold the fielded holder for a 1-star replacement mid-loss-streak.
+- **Status:** open. Fix ideas: warn on equips to a unit that isn't fielded, as D-73 does for Item Remover; have the housekeeping field a `board_now` unit holding completed items in place of a weaker non-plan unit; tell the planner not to sell a fielded item holder for a benched 1-star.
+
+## 21. Lobby games aren't reproducible from the seed
+
+- **Found:** 2026-11-29, comparing two eight-seat `lobby_s` games on seed 149905 (`/private/tmp/systft-first-lobby/arm_lobby_s/149905/` and `runs/lobby-speed-check/arm_lobby_s/149905/`). Both ended `ok` with the same placements, `[3, 8, 5, 4, 7, 6, 1, 2]`.
+- **Symptom:** the seats' traces (ignoring `t_wall`) match through 3-3 and then diverge. At 3-4 every seat's start board is identical, but the first buy or reroll inside the round differs: seat 0 bought Murkwolf in one game and Vi in the other, and seats 4 and 6 rerolled in one and bought in the other. From 3-5 on, HP and shops differ as well. Single-seat games are unaffected: arm S on 149905 matched the pre-change run event for event.
+- **Cause:** seats act in whatever order their threads take the lobby lock. Rerolls and purchases draw on the shared `match.rng` and the shared pool (`TFTEnv.step` passes `self.match.rng` to `executor.apply`), so a different interleaving gives different shops. The two games also ran on slightly different code (the second added the per-mask fingerprint reuse), but the divergence comes from seat order. The fingerprint reuse is checked by the single-seat identical trace and the mask-equality test.
+- **Status:** open. It matters for scripted lobbies only if a seed has to reproduce a game. For arm A it's inherent, because model latency decides the order anyway. Fix idea if needed: under the `sim` clock, let scripted seats act in a fixed order (for example, a round-robin turn per action) instead of lock order.
+
+## 20. Each seat action costs about a second, mostly fingerprinting the player per candidate action
+
+- **Found:** 2026-11-29, timing scripted lobbies for the eight-seat plan (scratch script driving `Lobby` seats one after another, seed 149905, `sim` clock).
+- **Symptom:** every action a seat takes through the action interface costs about 1 s by stage 3 to 4, about 0.6 s choosing (mask and policy) and 0.4 s applying, for 1 seat or 8. A 1-seat scripted game makes about 120 such actions (about 2 min). With 8 seats the actions run one after another under the lobby lock, so the game reached only 4-1 in 9.8 min, at about 2 min per round by then. That rules out a 10-minute eight-seat game.
+- **Cause (cProfile, 1-seat game):**
+  - `TFTEnv.action_mask` was 65% of the run. It is called twice per action: once by the seat's policy (or `legal_actions`), and once more by `TFTEnv._info` after every `step`. SysTFT never reads the second result (`info["action_mask"]`).
+  - Inside the mask, `ActionSpace.legal_mask` previews every candidate equip and move. In one game that was 42,848 `can_equip_occurrence_from_bag` calls and 17,181 `can_move_to_board` calls.
+  - Each preview builds a `BoardTransition`, whose `_fingerprint` (`engine/board_transitions.py:146`) re-runs whole-player ownership validators: Sprykin capabilities (1M calls), native trait grants and Teemo transport. `_fingerprint` alone was 74% of the run, though the player doesn't change while one mask is built.
+  - Fights are cheap. `_finish_round`, all bot planning plus combat for the round, was about 17% of the run, and combat about 8%.
+- **Fixed** (D-75): `TFTEnv(info_mask=False)` skips the unused mask in both SysTFT adapters, and `ActionExecutor.legal_mask` reuses one player fingerprint across its previews (`previewing_action_mask`); applying a transition still fingerprints live state. An eight-seat `lobby_s` game on 149905 now takes 6.6 min run alone (`runs/lobby-speed-confirm/`), against 4-1 in 9.8 min before. Single-seat arm S on 149905 matched the pre-change trace event for event, 2.1 min before and 1.2 min after.
+- **Status:** open. The user approved engine changes for this on 2026-11-29. The plan (`feature/agent-game`, Step 6):
+  - cache `_fingerprint` and `validate_owned_inventory` for the length of one `legal_mask` call, since the player doesn't change while a mask is built;
+  - cache `action_mask()` on the env until the match changes, so `step`'s unused `info["action_mask"]` isn't built a second time.
+
+  Both changes are to be listed in the README as local changes on top of tft_rl, and passed to Dev 1.
+
+## 19. Lobby seats skip D-67's combat-phase plan requests while two or more are alive
+
+- **Found:** 2026-11-29, reading `systft/env/multi.py` after the D-74 merge, while replanning the eight-seat work. Not reproduced yet: no lobby test runs agent seats with combat observers.
+- **Symptom (expected):** in a lobby with two or more live agent seats, no seat starts a stage plan as the previous fight begins (D-67), so Sol's stage plans start a round later than in a single-seat game. Once all but one seat are eliminated, the survivor suddenly gets the combat-phase requests. Arm A lobby seats would plan on a different schedule from single-seat arm A, and D-72's holds would last longer.
+- **Cause:** `Lobby._finish_round` calls `before_combat` only when `len(self._phase_seats) == 1`. With several seats, the hook would run on whichever seat's thread closed the round last, and `_Game.on_combat` touches that seat's runner state, so it is skipped instead.
+- **Fixed** (D-75): `Lobby._finish_round` calls every live seat's `before_combat` before the fight, under the lobby lock, on the thread that closed the round. This is safe because every other seat's runner is then blocked in `wait_ready`, and each callback only starts a planner request. Tested with two fake-model seats (`test_all_external_seats_get_their_snapshot_before_combat`).
+- **Status:** open. Fix idea: before combat, under the lobby lock, have `_finish_round` take each live seat's snapshot and next round and queue them on that seat. Each seat's thread then delivers its own `on_combat` when it next wakes in `wait_ready`. Test with a 2-seat lobby: both seats see each combat boundary, on their own threads.
+
+## 18. `run_scripted` misfiles a lobby seat's rounds and can end without a placement
+
+- **Found:** 2026-11-29, reading `systft/runner.py` while checking the eight-seat plan. Not reproduced yet: no lobby test runs `run_scripted`.
+- **Symptom (expected):** for a lobby seat, `run_scripted`:
+  - records the "end" board before the fight has run;
+  - files each round's first decision and action under the previous round, and takes the "start" board after that first action;
+  - can call `scripted_action()` for a seat that has just been eliminated;
+  - raises "the environment ended without a placement" when the game ends on another seat's action.
+- **Cause:** the loop assumes the round's fight runs inside the seat's own `END_PLANNING` act, as in `TftEnvironment`. In a lobby, the fight runs when the last seat ends planning. `state = env.state()` after the act still shows the old round, and the next `scripted_action()` blocks until the new round opens (or the seat is done), so the old `state` and `round_id` are used for the new round's first action.
+- **Fixed** (D-75): `run_scripted` waits for the seat after reset and after each action, re-reads state, and falls back to `env.placement`. Checked on 2-seat and 8-seat `lobby_s` games.
+- **Status:** open. Fix: at the top of each loop, wait until the seat is ready or done (`_Game.wait_ready`'s logic, as a shared helper), then re-read `state` and check `env.done`. Take the "end" board after that wait. Fall back to `env.placement`, as `run_game` does. The wait does nothing for a single seat, so arm S games don't change.
+
+## 17. `SeatEnvironment.action_label` reads the shared match without the lobby lock
+
+- **Found:** 2026-11-29, reading `systft/env/multi.py` while checking the eight-seat plan.
+- **Symptom (expected):** a race in lobby games that use `run_scripted`: a seat's label for an action could be built while another seat's thread is changing the match, for example during a carousel pick.
+- **Cause:** `SeatEnvironment` wraps `state`, `offers`, `legal_actions`, `act`, `close_round` and `scripted_action` in `lobby.lock`, but not `action_label`, which reads the player and match through `describe_action` and `_mechanic_label`. `run_scripted` calls it once per action.
+- **Fixed** (D-75): `SeatEnvironment.action_label` reads the match under the lobby lock.
+- **Status:** open. Fix: override `action_label` in `SeatEnvironment` to take `self.lock`.
+
+## 16. Scripted lobby seats skip their policy's component-anvil choice
+
+- **Found:** 2026-11-29, reading `systft/env/multi.py` while reviewing the eight-seat plan. Not reproduced yet: no lobby test plays a scripted seat through a component anvil and compares it with the single-seat game.
+- **Symptom (expected):** a lobby seat given a strategy with `SeatEnvironment.use_strategy` resolves component anvils differently from the same strategy in the single-seat `TftEnvironment`, so an arm S seat in a lobby isn't quite arm S.
+- **Cause:** `TftEnvironment.__init__` calls `register_external_policy`, and `TFTEnv.reset` copies it onto the new `_AgentSeat`, whose `choose_component` hook delegates to the policy. `SeatEnvironment.use_strategy` never registers the policy, and `Lobby.reset` builds a fresh `_AgentSeat()` without setting `external_policy`, so the hook isn't installed.
+- **Fixed** (D-75): `TftEnvironment.use_strategy` builds and registers the policy for both adapters, and `Lobby.reset` copies it onto each seat's `_AgentSeat`.
+- **Status:** open. Fix: have `use_strategy` call `register_external_policy`, and have `Lobby.reset` set `external_policy = env._external_policy` on each seat's `_AgentSeat`.
+
+## 15. Lobby seats' wall clocks run while they wait for another seat's engine call
+
+- **Found:** 2026-11-29, reading `systft/env/multi.py` while planning eight-agent lobbies. Not reproduced yet: every lobby test runs under `sim`.
+- **Symptom (expected):** under `wall` or `wall-paused`, a lobby seat loses planning time whenever another seat holds the lobby lock. The simulator takes about a second per `act` or `legal_actions` call by stage 4, so with eight seats one call can wait several seconds, and a 30-second round can be mostly spent waiting.
+- **Cause:** `TftEnvironment._simulator_time()` pauses only the calling seat's clock, and only once it is inside the call. `SeatEnvironment.legal_actions`, `act`, `close_round` and `scripted_action` take `lobby.lock` before that pause starts, so the time spent blocked on the lock counts against the seat.
+- **Fixed** (D-75): `SeatEnvironment._match_access` tries the lobby lock without blocking, and if another seat holds it, waits inside `_simulator_time` so the wait isn't charged. Each seat now has its own clock lock. Tested with `test_waiting_for_simulator_access_is_free_on_wall_clock`.
+- **Status:** open. Fix idea: pause the seat's clock before it acquires the lobby lock (a wall-clock hold around the lock wait), so each seat is charged for its own model time and nothing else. Test with a fake slow engine call on one seat and check that the other seat's `seconds_left` doesn't move.
 
 ## 14. AUTO_PLACE fields duplicate copies of one champion
 
