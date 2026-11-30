@@ -813,3 +813,76 @@ In the D-71 run, Sol's plans moved Sterak's Gage from Scuttlecrab (v4) to Brambl
 - **Prompts:** `planner.md` keeps the branch's directive fields and the item-holder rule (D-73) with main's replan_if and notes rules and its pointers to the primer and rules sections. `executor.md` keeps main's "don't move by hand" rule but allows hand placement to field a board_now unit that AUTO_PLACE leaves on the bench; the harness still fixes rows before the round ends.
 - **Freeze:** the merged prompts change `prompts_sha`, so D-64's freeze no longer holds. Don't freeze again until the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) has run on the merged `main`. The branch's 3.80 on those seeds (D-72) predates main's D-56 to D-63 and doesn't carry over.
 - **For Dev 2:** `rl/env.py` (a `before_combat` hook for D-67) and `rl/opponents.py` (an overridable `_field_board` for D-68) changed in tft_rl's copied code. Both are small and are listed in `dev1-differences.md`.
+
+### D-76 Show sampling uncertainty in the simulator comp table
+**Measured 2026-11-29.**
+
+- Use the 1010–1019 comp sweep for Sol's generated sheet. Show mean placement, its sample standard error, top-four rate, completed games and failures. Describe the estimates as rough tiers and choose from the actual board, items and shop.
+- The `39e0b4db…` prompt hash in all 20 check-hold runs matches `prompts/` at `1c334dc`, where the two-seed table gives Brambleback a 3.50 mean and 100% top four. The ledger histories name it in 19 games and end on it in eight. Those eight average 5.38, and the remaining 12 average 2.75. Several games switched away from Brambleback earlier, so measure both exposure and persistence.
+- In the sweep, 119 of 120 games completed. Juggernaut Ashe averaged 3.20 (SE 0.80), and Riftbeast Brambleback averaged 5.10 (SE 0.57). Juggernaut Maokai & Draven had nine completed games and one Fishbones error. The aggregate, original per-game log and reconstructed attempts are under `runs/knowledge-ablation-dev/`.
+- Use the merged `d956e51` harness for a fresh control, then change only the table shown to Sol. Pair the live comparisons on dev seeds 1010, 1012, 1014, 1016 and 1018 to fit the Jev budget. Compare placement, top four, planned comp at 4-5, ever-planned carry and fielded 2-star carry. For the comp distribution, use the carry plus the largest unique overlap of at least two other target units with a listed lineup. Use the last available round for games ending before 4-5.
+- The control in `runs/knowledge-ablation-dev/00-control/` placed 8, 6, 1, 7 and 1 (mean 4.60). Two of four eligible games fielded the planned 2-star carry by 4-5. Two games were planning for Riftbeast Brambleback at that checkpoint. Jev cost $0.34 and Sol cost $0.95 at the configured rates.
+- The table trial in `01-sim-table/` placed 8, 3, 7, 7 and 1 (mean 5.20). Top four stayed at 2 of 5. The paired difference was +0.60 places (95% bootstrap CI −1.80 to +3.60). Brambleback went from two games to zero as a planned carry at any point, and 4-5 carry hits rose from 2 of 4 to 4 of 5 eligible games. Keep the correction for factual accuracy and the carry-selection change. The placement interval is too wide to establish an effect.
+- A fresh scripted S2 repeat matched the historical results seed for seed, with places 5, 7, 5, 7 and 4 (mean 5.60). Its mean level was 7.0 at 4-2 and 8.0 at 4-5. The simulator's STANDARD schedule targets 8 at 4-5.
+
+### D-77 Ask Sol to reassess a missing or unupgraded carry at 4-1
+**Measured 2026-11-29.**
+
+- With `replan_missing_carry`, check board and bench at the 4-1 transition. If the last planned carry is absent or only 1-star, add that fact to the stage plan request and ask Sol to consider an upgraded unit it can field this round. In the single-seat adapter the check joins the existing early request before the preceding fight.
+- A carry can appear in the plan for several rounds without reaching the board as an upgrade. The checkpoint gives Sol an ownership fact and asks for an immediate alternative while there is still time to stabilize.
+- Compare with the D-76 cohort on the same seeds. Count checkpoint requests, carry switches, unique carries per game, fielded 2-star carries at 4-5 and placement. The carry-hit denominator requires a named carry and a 4-5 board snapshot that survived combat.
+- The checkpoint fired in three of five games. Each 4-1 stage plan changed its carry (Karma to Cassiopeia, Sivir to Tristana, and Aphelios to Kayle). Across the full games, switches rose from 9 to 16, distinct carries per game from 2.6 to 3.2, and 4-5 carry hits from 4 of 5 to 5 of 5. Mean 4-2 HP was 62.8, up from 53.8.
+- The trial in `02-carry-pivot/` placed 4, 1, 1, 4 and 1 (mean 2.20). Paired differences were −3.00 places against D-76 (95% bootstrap CI −4.80 to −1.20) and −3.40 against S2 (−4.80 to −2.00). The trial averaged $0.30 per game at the configured rates. These five games are dev evidence and the checkpoint fired in only three.
+
+### D-78 Use loose components before Jev closes planning
+**Measured 2026-11-29.**
+
+- With `equip_loose_components`, an END_PLANNING decision starts a bounded pass over legal component equips on fielded units. Prefer the planned recipe and holder, then the carry or current item holder, with a completion and unit strength as tiebreakers. Re-read legal indices for each equip and leave time and one action to close the round.
+- Components left in the bag add no combat strength. A single pass keeps the extra actions bounded and uses the same simulator legality and item-combination rules as Jev's other steps.
+- Compare with D-77. Count applied fallback equips, mean loose components and items equipped at 4-1 and 4-5, and mean placement.
+- `03-component-pass/` applied 53 fallback equips. Mean loose components went from 2.4 to 0.2 at 4-1 and from 2.0 to 0.0 at 4-5. Board items rose from 4.4 to 5.0 and 5.6 to 7.0 at those rounds. This cohort averaged 4.00 placement (6, 1, 5, 7, 1), up from 2.20 with the checkpoint alone. The paired difference was +1.80 places (95% bootstrap CI +0.40 to +3.20). Mean 4-2 HP fell from 62.8 to 47.8 and mean level from 8.0 to 7.2. The trial establishes the inventory change on these seeds. Placement, level and HP also varied.
+
+### D-79 Ask Sol to budget XP for level 8 by 4-2
+**Measured 2026-11-29.**
+
+- The component cohort averaged level 7.2 at 4-2 against a planned 7.5, and level 7.4 at 4-5 against a planned 7.5. S2 averaged 8.0 at 4-5. Under the carry checkpoint alone, Sol planned level 8 and Jev reached it at 4-2 on all five seeds.
+- Require an explicit 4-2 target for a standard curve. Budget XP across 4-1 and 4-2, spending below interest floors when needed. Keep an exception for early survival and for credible low-cost 3-star lines backed by copies already owned. Put this in `prompts/strategy_primer.md` and rebuild the generated sheet.
+- Measure planned and actual levels at 4-2 and 4-5, HP at 4-2, placement, and 4-5 carry hits against D-78 on the same seeds.
+- `04-level-curve/` planned and reached level 8 by 4-2 in all five games, averaging 8.0 at 4-5 as well. Mean 4-2 HP rose from 47.8 to 66.8. Carry hits held at 4 of 5 and all five placements were top four (2, 3, 2, 3, 1). The mean of 2.20 matched the checkpoint-only trial and improved on the component trial by 1.80 places (95% paired bootstrap CI −3.80 to +0.40). The checkpoint did not fire in this cohort because each planned carry was already owned at 2-star or better.
+
+### D-80 Show augment options when offered
+**Measured 2026-11-29.**
+
+- Drop the static augment catalogue from the generated planner sheet. Pick requests already name and describe each current option. Preserve those descriptions and the fixed response schema.
+- The pre-trim sheet was about 23.7 KB and included nearly 400 names. Removing the list cuts more than 6 KB from the stable prompt prefix while preserving the information needed for each augment pick.
+- Compare full-plan input tokens, including cache reads and writes, and median full-plan request latency against D-79. Use the trace schema name to exclude picks. Pair placement on the same seeds and report top four and 4-5 carry hits.
+- `05-trim-augments/` lowered mean full-plan input from 10,638 to 8,966 tokens (−15.7%) and median full-plan latency from 19.62 to 18.69 seconds. The cohorts each had five top-four finishes and four 4-5 carry hits. The trimmed cohort placed 1, 1, 3, 3 and 1 (mean 1.80). Its paired placement difference against D-79 was −0.40 (95% bootstrap CI −1.40 to +0.40), within pilot noise. Its paired difference against S2 was −3.80 (−5.00 to −2.80), at $0.28 per game at the configured rates.
+
+### D-81 Confirm the combined arm A on the remaining dev seeds
+**Confirmed on dev seeds 2026-11-29.**
+
+- Use `configs/arm_a_knowledge.toml` for the corrected comp table, carry checkpoint, component pass, explicit level targets and shorter sheet measured together in D-80. The component pass alone worsened mean placement. The combined build matched or improved on the checkpoint-only pilot and retained the inventory and input-size gains.
+- Run that exact combination and S2 on the remaining dev seeds (1011, 1013, 1015, 1017 and 1019). Compare the paired placements and cost on this cohort and all 10 dev seeds. The confirmation adds no prompt or harness change.
+- Arm A won all five confirmation games. S2 averaged 5.00 on those seeds (7, 3, 3, 7, 5). The paired difference was −4.00 places (95% bootstrap CI −5.60 to −2.40). Mean level reached 8.0 at 4-2 and 4-5, with no loose components at either checkpoint.
+- Across 1010–1019 the combined build averaged 1.40 and S2 averaged 5.30. The paired difference was −3.90 places (95% bootstrap CI −4.90 to −3.00). Arm A had eight wins, ten top-four finishes and eight fielded carry hits at 4-5. It averaged $0.27 and 7.67 minutes per game. The highest recorded cost was $0.396. The pooled interval describes dev performance and includes the five seeds used to select the build.
+- Jev usage totaled $2.53 across all 35 live dev games. The meter was corrected to handle fallback records during D-76, and spend was reconciled against the raw traces. The combined report and per-seed results are archived in `runs/knowledge-ablation-dev/phase1-summary.json`.
+- The selected ten games match prompt SHA `aa2719070104e04ff7f4feca3690b376beea2a9d1ae53cac9ff492cf33847600` and config SHA `d5be0b10e34a094a7b3f7026b3cca5edc421333f9eec0fc6ade109040b0273f5`. Successful calls across all seven cohorts resolved to GPT-6.1 Sol `2026-09-29` and Jev `1.14.0`.
+- The research freeze and paid held-out run require user approval. The proposed held-out target is a mean placement at or below 3.5 at a mean cost of at most $0.40 per game. Measure S2 on the same held-out seeds.
+
+### D-82 Freeze the planner sheet experiment for 25 held-out seeds
+**Approved and run 2026-11-30.** Results in D-83.
+
+- Use the first 25 seeds of the fixed `seeds/heldout.txt` list, 100000–100024, for every condition and scripted S2. The user approved the $9–11 Jev estimate. The runner monitors trace usage across batches and stops for a provider limit or near the $11 ceiling.
+- Keep the D-81 config, models, task prompts, simulator and executor rules fixed across the five LLM conditions. Select the planner sheet with `[agents] cheat_sheet_sections`. K-full uses the byte-identical D-81 sheet and serves as the frozen Arm A. K-no-meta removes both sources of meta information. K-sim-only keeps the existing simulator results table and removes the ranked-game lineup section. K-no-primer removes the strategy primer. K-min keeps champions, traits, items, shop odds, XP and economy, gold and HP rules, utility items and actionable mechanics.
+- Record each game's selected sections and the effective planner sheet SHA in `result.json`. The archived study manifest records the seed list, config and prompt hashes, and resolved models. The full source prompt hash stays `aa271907…` across conditions.
+- Compare placement paired by seed against K-full and S2 with percentile bootstrap intervals. Compare K-sim-only to K-no-meta for the simulator table's contribution and K-no-meta to K-min for the primer's contribution without meta. The specified five conditions estimate the live-meta increment given the simulator table. A direct live-only versus sim-only comparison would use a sixth arm.
+- All four S2 failures reproduced with the frozen settings. Seeds 100000, 100002 and 100020 raised a native artifact inventory error. Seed 100017 raised a Fishbones error. The diagnostic replays live under `runs/knowledge-ablation-heldout/s2-retry/`. The placement analysis uses the available seed pairs from the original attempts.
+
+### D-83 Held-out result for the planner sheet ablation
+**Measured 2026-11-30.**
+
+- All 150 scheduled attempts are recorded. Nine attempts raised a Fishbones error and four raised an artifact inventory error, leaving 137 placements. Seed 100017 failed in S2 and in four LLM conditions. Replays reproduced all four S2 errors. The original experiments and diagnostic replays retain their own results and traces.
+- Removing the primer from the full sheet worsened placement by 1.10 places on 21 paired seeds (95% bootstrap CI +0.24 to +2.00). The estimate without meta was smaller and uncertain. Removing live meta from the full sheet changed paired placement by −0.05 (−0.67 to +0.57), and adding the simulator table to the no-meta sheet changed it by −0.18 (−0.86 to +0.50). The arms all retain mechanics. [Held-out results and full contrasts](../results/knowledge-heldout.md)
+- K-full averaged 1.65 over 23 placements, and S2 averaged 4.10 over 21. K-full placed 2.35 places better on their 20 completed pairs (95% CI 1.40 to 3.35). Assigning eighth place to both missing K-full outcomes as a sensitivity check gives a 25-seed mean of 2.16, below the 3.5 target. K-full averaged $0.291 per completed game and $0.277 per attempt. One K-full game cost $0.412, above the $0.40 threshold for individual games. Jev cost $8.84 across all 125 LLM attempts at the configured rates.
+- A live-meta-only arm would identify the direct comparison with K-sim-only. A mechanics ablation would identify the contribution of the shared mechanics. Repair the simulator artifact paths using dev cases before a future evaluation on fresh seeds. Replicate with other simulator snapshots or planner/executor pairs before generalizing.
+- The report contains every result and four diagnostic replays, including timing, tokens, costs, placements and effective sheet hashes. The raw trace and ledger files remain under `runs/knowledge-ablation-heldout/`. [Per-game data and study provenance](../results/knowledge-heldout.json)

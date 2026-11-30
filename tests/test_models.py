@@ -166,6 +166,25 @@ def test_cached_tokens_are_moved_out_of_tokens_in():
     assert usage.tokens_cache_write == 70
 
 
+def test_llm_trace_labels_plan_calls_without_changing_the_request(tmp_path):
+    seen = []
+    with Tracer(tmp_path, "test") as tracer:
+        client = make_client(
+            _arm_a()["planner"],
+            mode="live",
+            transport=_transport(SOL["response"], seen),
+            role="planner",
+            tracer=tracer,
+        )
+        client.call("i", "x", SCHEMA, "plan", CallContext("4-1", 20))
+
+    event = json.loads((tmp_path / "trace.jsonl").read_text())
+    assert event["round"] == "4-1"
+    assert event["payload"]["schema_name"] == "plan"
+    request = json.loads(seen[0].content)
+    assert request["response_format"]["json_schema"]["name"] == "plan"
+
+
 def test_a_cut_off_reply_has_no_data():
     response = _sol_reply(content='{"choice": ', finish="length")
     client = make_client(

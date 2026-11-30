@@ -14,7 +14,7 @@ import random
 import threading
 import time
 from collections.abc import Callable
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 
 import httpx2
@@ -153,6 +153,7 @@ class CallContext:
 
     round: str = ""
     seconds_left: float | None = None
+    schema_name: str | None = None
 
 
 class _Client:
@@ -279,6 +280,8 @@ class _Client:
         }
         if reason:
             payload["reason"] = reason
+        if context.schema_name is not None:
+            payload["schema_name"] = context.schema_name
         if getattr(reply, "usd_reported", None) is not None:
             payload["usd_reported"] = reply.usd_reported
         if getattr(reply, "model_resolved", None):
@@ -359,6 +362,8 @@ class LlmClient(_Client):
     ) -> LlmReply:
         """Ask Sol. With a strict ``schema``, the parsed reply is ``data``."""
         body = self.request_body(instructions, input, schema, schema_name)
+        if schema is not None:
+            context = replace(context or CallContext(), schema_name=schema_name)
         return self._request(body, self._parse, context)
 
     def request_body(

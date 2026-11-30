@@ -1,0 +1,44 @@
+arm = "k-no-primer"
+agent_seats = [0]
+
+# Sol plans, Jev acts.
+# Arms differ only in each role's block of model settings (D-08).
+# Prompt paths are relative to the repository root.
+[planner]
+prompt = "prompts/planner.md"
+provider = "openai"
+model = "gpt-6.1-sol"
+effort = "medium"
+max_output_tokens = 16000
+timeout_s = 60
+max_retries = 2
+
+[executor]
+prompt = "prompts/executor.md"
+provider = "typesafe"
+model = "jev-1.14.0"
+timeout_s = 3
+max_retries = 1
+
+# Shared by every arm and frozen with the prompts (D-08, D-21).
+[agents]
+cheat_sheet_sections = ["champions", "traits", "items", "shop_odds", "xp_and_economy", "mechanics", "gold_and_hp", "utility_items", "live_meta", "sim_results"]
+replan_threshold = 0.8
+unit_threshold = 0.5
+max_units = 8
+max_items = 4
+max_batch = 5
+hold_for_plan = true  # D-56, D-72: a round waits while a plan aimed at it is in flight
+replan_missing_carry = true
+equip_loose_components = true
+
+[clock]
+mode = "wall"  # wall, wall-paused, or sim
+
+# Seconds charged per action when mode is sim. The 50-action cap binds
+# before the default 30-second round expires.
+[clock.sim]
+default_cost = 0.5
+
+[clock.sim.action_costs]
+END_PLANNING = 0.0

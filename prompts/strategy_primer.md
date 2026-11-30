@@ -11,7 +11,7 @@ These are rules of thumb from standard play, not simulator facts. The executor d
 - Gold is for spending. Saving to 50 earns the maximum 5 interest; gold above 50 earns nothing and only pays off when it is spent soon.
 - Set roll floors at interest breakpoints (10, 20, 30, 40, 50), never a few gold above one.
 - A planned rolldown spends to 0-10 gold. Level first, then roll, in the same round: set the level target and a low roll floor for that round.
-- Standard curve: level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 at 3-5 or 4-1, 8 at 4-2, then roll down. A reroll comp built on 1- to 3-cost carries instead stops at its level (6 or 7) and slow-rolls: from that round, set the roll floor to 50 and roll only the gold above it.
+- Standard curve reaches level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 by 3-5 when affordable and 8 by 4-2. Include the 4-2 target in level_targets. Budget XP across 4-1 and 4-2, even if leveling costs interest. If level 8 is unaffordable at 4-2, aim for the first affordable round. Fill new board slots before the fight. Stay at level 6 or 7 to slow-roll at a 50g floor only with an upgraded low-cost carry and enough copies to pursue 3-star. Roll earlier at the current level if you would otherwise lose before reaching 8.
 - A win or loss streak pays gold, but losing costs HP. Don't lose on purpose past stage 2.
 
 ### HP

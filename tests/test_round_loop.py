@@ -1,8 +1,12 @@
-from dataclasses import dataclass, field
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
 from threading import Event, Timer
 from time import sleep
 
+import pytest
+
 from systft.agents import ScriptedExecutor, ScriptedPlanner, StepDecision
+from systft.env import mock
 from systft.env.mock import MockEnvironment
 from systft.ledger import Ledger, Plan
 from systft.runner import HOLD_MARGIN_S, MAX_EXECUTOR_STEPS, run_game
@@ -36,6 +40,69 @@ def test_trigger_schedule_uses_stage_starts_and_replan_flag():
     assert schedule.reasons("3-1") == ["stage_start"]
     assert schedule.reasons("2-2") == []
     assert schedule.reasons("2-2", "Lost the carry.") == ["replan"]
+
+
+@pytest.mark.parametrize("star", [None, 1, 2, 3])
+def test_carry_checkpoint_checks_ownership_across_board_and_bench(star):
+    schedule = TriggerSchedule(replan_missing_carry=True)
+    plan = replace(_plan(), carry="Ashe")
+    state = {"board": [{"name": "Lux", "star_level": 2}], "bench": [None]}
+    if star is not None:
+        state["bench"].append({"name": "Ashe", "star_level": star})
+
+    assert schedule.carry_replan("3-7", state, plan) is None
+    assert schedule.carry_replan("4-1", state, None) is None
+    assert TriggerSchedule().carry_replan("4-1", state, plan) is None
+    reason = schedule.carry_replan("4-1", state, plan)
+    if star is None:
+        assert "Ashe is not owned" in reason
+    elif star == 1:
+        assert "Ashe is only 1-star" in reason
+    else:
+        assert reason is None
+
+
+def test_carry_checkpoint_joins_the_early_4_1_stage_request(monkeypatch):
+    monkeypatch.setattr(mock, "_ROUNDS", ("3-7", "4-1", "4-2"))
+    trace = _Trace()
+    requests = []
+
+    class Env(MockEnvironment):
+        @contextmanager
+        def observe_combat(self, callback):
+            self.before_combat = callback
+            yield
+
+        def _finish_round(self):
+            if self.state()["round"] == "3-7":
+                self.before_combat(self.state(), "4-1")
+            super()._finish_round()
+
+    class Planner(ScriptedPlanner):
+        def plan(self, state, ledger_text):
+            requests.append((state["round"], state.get("planning_for"), ledger_text))
+            return replace(_plan(state["round"]), carry="Ashe")
+
+    run_game(
+        Env(),
+        Planner(_plan(), 1),
+        ScriptedExecutor(StepDecision([0]), ""),
+        Ledger(),
+        trace,
+        5,
+        triggers=TriggerSchedule(replan_missing_carry=True),
+        hold_for_plan=True,
+    )
+
+    early = [
+        event.payload
+        for event in trace.events
+        if event.kind == "trigger" and event.payload["target_round"] == "4-1"
+    ]
+    assert [event["reasons"] for event in early] == [["stage_start", "carry_pivot"]]
+    assert len(requests) == 2
+    assert requests[1][:2] == ("3-7", "4-1")
+    assert "Ashe is not owned" in requests[1][2]
 
 
 def test_offer_pick_and_plan_do_not_wait_for_each_other():

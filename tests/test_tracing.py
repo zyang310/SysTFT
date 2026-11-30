@@ -135,6 +135,23 @@ def test_result_meta_reads_the_arm_config():
     assert meta["config_sha"] == hashlib.sha256(config.read_bytes()).hexdigest()
 
 
+def test_result_meta_identifies_the_effective_planner_sheet(tmp_path):
+    config = tmp_path / "arm.toml"
+    config.write_text('arm = "k-min"\n[agents]\ncheat_sheet_sections = ["items"]\n')
+    meta = result_meta(config, seed=100000)
+    with Tracer(tmp_path / "game", "k-min-100000", meta) as tracer:
+        tracer.write_result({"status": "ok", "placement": 1})
+
+    result = json.loads((tmp_path / "game" / "result.json").read_text())
+    from systft.cheat_sheet import select_sections
+
+    sheet = (REPO_ROOT / "prompts/cheat_sheet_sol.md").read_text()
+    assert result["cheat_sheet_sections"] == ["items"]
+    assert result["planner_cheat_sheet_sha"] == hashlib.sha256(
+        select_sections(sheet, ("items",)).encode()
+    ).hexdigest()
+
+
 def test_prompts_sha_changes_only_with_visible_files(tmp_path):
     assert prompts_sha(tmp_path / "missing") is None
     (tmp_path / "sol.md").write_text("one")

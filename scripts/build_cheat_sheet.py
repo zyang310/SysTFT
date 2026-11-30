@@ -4,8 +4,8 @@
     python scripts/build_cheat_sheet.py --check  # fail if prompts/ is stale
 
 Writes, deterministically:
-- prompts/cheat_sheet_sol.md   the planner's sheet, with augments by tier,
-                               the gold and HP rules, the strategy primer
+- prompts/cheat_sheet_sol.md   the planner's sheet, with the gold and HP
+                               rules, the strategy primer
                                (strategy_primer.md), the utility items and the
                                live-game meta snapshot (meta_comps.toml)
 - prompts/cheat_sheet_jev.json the same facts minus augments, as JSON for Jev
@@ -20,7 +20,6 @@ import json
 import logging
 import sys
 import tomllib
-from collections import defaultdict
 from difflib import unified_diff
 from pathlib import Path
 
@@ -272,24 +271,21 @@ def sim_meta_section(comps: list[dict], sim: dict) -> list[str]:
         f"{sim['policy']}. Dev seeds {', '.join(map(str, sim['seeds']))}. "
         f"Simulator base git SHA `{sim['git_sha']}`.",
         "",
-        "| Comp | Avg place | Top 4 | Games | Failed |",
-        "|---|---:|---:|---:|---:|",
+        "Use these results as rough tiers. The samples are small and the standard "
+        "errors overlap. Choose a lineup that fits your upgraded units, items and shop.",
+        "",
+        "| Comp | Avg place | Std. error | Top 4 | Games (n) | Failed |",
+        "|---|---:|---:|---:|---:|---:|",
     ]
     for name, stats in sorted(sim["comps"].items()):
         avg = f"{stats['avg_place']:.2f}" if stats["games"] else "—"
+        error = stats["placement_se"]
+        se = f"{error:.2f}" if error is not None else "—"
         top4 = f"{stats['top4']:.0%}" if stats["games"] else "—"
         lines.append(
-            f"| {name} | {avg} | {top4} | {stats['games']} | {stats['failed']} |"
+            f"| {name} | {avg} | {se} | {top4} | {stats['games']} | {stats['failed']} |"
         )
     return lines
-
-
-def augments_by_tier() -> dict[str, list[str]]:
-    tiers = defaultdict(set)
-    for augment in load("augments"):
-        tiers[augment["tier"]].add(augment["display_name"])
-    order = ("silver", "gold", "prismatic")
-    return {tier: sorted(tiers[tier]) for tier in order if tier in tiers}
 
 
 def sol_sheet(f: dict) -> str:
@@ -349,9 +345,6 @@ def sol_sheet(f: dict) -> str:
     lines += strategy_primer()
     lines += utility_section()
     lines += meta_section()
-    lines += ["", "## Augments by tier", ""]
-    for tier, names in augments_by_tier().items():
-        lines.append(f"- {tier.title()} ({len(names)}): {', '.join(names)}")
     return "\n".join(lines) + "\n"
 
 

@@ -12,6 +12,7 @@ from typing import Protocol, get_args
 from pydantic import TypeAdapter, ValidationError
 
 from systft import models
+from systft.cheat_sheet import section_selection, select_sections
 from systft.env.base import GameState, LegalAction, Offer
 from systft.ledger import Ledger, Plan, SpendMode
 from systft.tracing import TraceEvent
@@ -136,6 +137,9 @@ class AgentSettings:
     # since it knows which request is in flight (D-72, replacing D-56's wait
     # in the executors). Other rounds end when Jev is done.
     hold_for_plan: bool = False
+    replan_missing_carry: bool = False
+    equip_loose_components: bool = False
+    cheat_sheet_sections: tuple[str, ...] | None = None
 
     @classmethod
     def from_config(cls, config: dict) -> "AgentSettings":
@@ -143,7 +147,7 @@ class AgentSettings:
         unknown = set(table) - set(cls.__dataclass_fields__)
         if unknown:
             raise ValueError(f"unknown [agents] settings: {sorted(unknown)}")
-        return cls(**table)
+        return cls(**{**table, "cheat_sheet_sections": section_selection(config)})
 
 
 # --- inputs ----------------------------------------------------------------
@@ -990,7 +994,9 @@ class _Housekeeping:
                 options.append(((rows.index(hex_[1]), abs(hex_[0] - source[0])), index))
         return min(options)[1] if options else None
 
-    def _emit_forced(self, state: GameState, index: int, label: str) -> StepDecision:
+    def _emit_forced(
+        self, state: GameState, index: int, label: str, *, reason: str | None = None
+    ) -> StepDecision:
         self.emit(
             state,
             "decision",
@@ -1001,6 +1007,7 @@ class _Housekeeping:
                 "top3": {},
                 "replan_probabilities": {},
                 "forced": True,
+                **({"reason": reason} if reason else {}),
             },
         )
         return StepDecision([index])
@@ -1471,6 +1478,8 @@ class DecisionExecutor(_Housekeeping, _PlanWait, _Agent):
     # replan_if condition -> (plans in the ledger, stage) when Jev flagged it
     # (D-63): asked once a stage, not on every step
     _flagged: dict = field(default_factory=dict, init=False, repr=False)
+    _component_round: str | None = field(default=None, init=False, repr=False)
+    _components_left: int = field(default=0, init=False, repr=False)
 
     def payload(self, state: GameState) -> dict:
         plan = current_plan(self.ledger)
@@ -1488,15 +1497,95 @@ class DecisionExecutor(_Housekeeping, _PlanWait, _Agent):
         forced = self._forced(state, legal)
         if forced is not None:
             return forced
+        if self._component_round == state["round"] and self._components_left:
+            equip = self._finish_component(state, legal)
+            if equip is not None:
+                return equip
         decision = self._step(state, legal)
         if decision.replan:
             self._flagged[decision.replan] = (
                 len(self.ledger.plans) if self.ledger is not None else 0,
                 _round_key(state["round"])[0],
             )
-        return self._before_end(state, legal, decision) or self._apply_holds(
-            state, legal, decision
-        )
+        tidy = self._before_end(state, legal, decision)
+        if tidy is not None:
+            return tidy
+        if (
+            self.settings.equip_loose_components
+            and self._component_round != state["round"]
+            and _end_index(legal) in decision.actions
+        ):
+            self._component_round = state["round"]
+            components = self._component_names()
+            self._components_left = sum(
+                item in components for item in state.get("item_bag", ())
+            )
+            if self._components_left and (
+                equip := self._finish_component(state, legal)
+            ):
+                return StepDecision(equip.actions, decision.replan)
+        return self._apply_holds(state, legal, decision)
+
+    def _component_names(self) -> set[str]:
+        return {
+            item["name"]
+            for item in (self.rules or {}).get("items", ())
+            if item["category"] == "component"
+        }
+
+    def _finish_component(
+        self, state: GameState, legal: list[LegalAction]
+    ) -> StepDecision | None:
+        # Each pass can equip at most the original bag's component count.
+        # Leave one action for END_PLANNING and re-read legal indices after each equip.
+        seconds = state.get("seconds_left")
+        if state.get("actions_left", 2) >= 2 and (seconds is None or seconds > 1):
+            action = self._component_action(state, legal)
+            if action is not None:
+                self._components_left -= 1
+                return self._emit_forced(state, *action, reason="loose_component")
+        self._components_left = 0
+        return None
+
+    def _component_action(
+        self, state: GameState, legal: list[LegalAction]
+    ) -> LegalAction | None:
+        plan = current_plan(self.ledger)
+        holder = item_holder(state, plan)
+        assignments = plan.item_assignments if plan else {}
+        components = self._component_names()
+        board = {
+            f"board ({u['hex'][0]},{u['hex'][1]})": u
+            for u in state.get("board", ())
+            if u and u.get("hex")
+        }
+        recipes = state.get("item_bag_recipes", {})
+        options = []
+        for index, label in legal:
+            match = _EQUIP.match(label)
+            if match is None:
+                continue
+            item, _, location = match.groups()
+            if item not in components or location not in board:
+                continue
+            unit = board[location]
+            name = unit["name"]
+            completion = unit.get("item_completions", {}).get(item)
+            assigned = assignments.get(name, ())
+            planned = (
+                completion in assigned
+                if completion
+                else any(recipe in recipes.get(item, {}) for recipe in assigned)
+            )
+            priority = (
+                planned,
+                name == holder,
+                bool(completion),
+                unit.get("star_level", 1),
+                unit.get("cost", 0),
+            )
+            options.append((priority, (index, label)))
+        return max(options, key=lambda option: option[0])[1] if options else None
 
     def _open_conditions(self, plan: Plan | None, state: GameState) -> list[str]:
         """The plan's replan_if conditions Jev hasn't flagged this stage (D-63).
@@ -1853,9 +1942,12 @@ def build_agents(
 
     if isinstance(planner_client, models.LlmClient):
         planner = LlmPlanner(
-            planner_client, "planner", tracer, planner_task, sol_sheet, ledger
+            planner_client, "planner", tracer, planner_task,
+            select_sections(sol_sheet, settings.cheat_sheet_sections), ledger,
         )
     else:
+        if settings.cheat_sheet_sections is not None:
+            raise ValueError("cheat_sheet_sections requires an LLM planner")
         live_meta = prompts_dir / "meta_comps.toml"
         sim_meta = prompts_dir / "meta_sim_results.json"
         meta = {}

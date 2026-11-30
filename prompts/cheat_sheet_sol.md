@@ -239,7 +239,7 @@ These are rules of thumb from standard play, not simulator facts. The executor d
 - Gold is for spending. Saving to 50 earns the maximum 5 interest; gold above 50 earns nothing and only pays off when it is spent soon.
 - Set roll floors at interest breakpoints (10, 20, 30, 40, 50), never a few gold above one.
 - A planned rolldown spends to 0-10 gold. Level first, then roll, in the same round: set the level target and a low roll floor for that round.
-- Standard curve: level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 at 3-5 or 4-1, 8 at 4-2, then roll down. A reroll comp built on 1- to 3-cost carries instead stops at its level (6 or 7) and slow-rolls: from that round, set the roll floor to 50 and roll only the gold above it.
+- Standard curve reaches level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 by 3-5 when affordable and 8 by 4-2. Include the 4-2 target in level_targets. Budget XP across 4-1 and 4-2, even if leveling costs interest. If level 8 is unaffordable at 4-2, aim for the first affordable round. Fill new board slots before the fight. Stay at level 6 or 7 to slow-roll at a 50g floor only with an upgraded low-cost carry and enough copies to pursue 3-star. Roll earlier at the current level if you would otherwise lose before reaching 8.
 - A win or loss streak pays gold, but losing costs HP. Don't lose on purpose past stage 2.
 
 ### HP
@@ -312,25 +312,21 @@ The live stats come from ranked games. The simulator uses earlier Set 18 data an
 
 ### Sim results
 
-GreedyPolicy, STANDARD economy, comp priority from 3-2. Dev seeds 1010, 1011. Simulator base git SHA `1d56b42328ab66d90d70fb0428d791b94e132131`.
+GreedyPolicy, STANDARD economy, comp priority from 3-2. Dev seeds 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019. Simulator base git SHA `d956e51b46b062c521fb4ed4b2e4c122e2a575f4`.
 
-| Comp | Avg place | Top 4 | Games | Failed |
-|---|---:|---:|---:|---:|
-| Brawler Rengar | 4.50 | 50% | 2 | 0 |
-| Executioner Zyra | 6.50 | 0% | 2 | 0 |
-| Inferno Ashe | 5.00 | 0% | 2 | 0 |
-| Juggernaut Ashe | 5.50 | 0% | 2 | 0 |
-| Juggernaut Maokai & Draven | 4.50 | 50% | 2 | 0 |
-| Lunar Aphelios | 6.00 | 50% | 2 | 0 |
-| Rapidfire Aphelios & Varus | 6.00 | 0% | 2 | 0 |
-| Rapidfire Mama Beak | 6.00 | 0% | 2 | 0 |
-| Riftbeast Ahri | 5.50 | 0% | 2 | 0 |
-| Riftbeast Brambleback | 3.50 | 100% | 2 | 0 |
-| Sprykin Morgana | 6.50 | 0% | 2 | 0 |
-| Vanguard Alune | 4.00 | 50% | 2 | 0 |
+Use these results as rough tiers. The samples are small and the standard errors overlap. Choose a lineup that fits your upgraded units, items and shop.
 
-## Augments by tier
-
-- Silver (111): AFK, Augmented Power, Backup Bows, Band of Thieves, Best Friends I, Big Friend I, Boxing Lessons, Branching Out, Branching Out+, Called Shot, Capital Gains I, Caretaker's Ally, Carve a Path, Celestial Blessing I, Champ Delivery, Champ Delivery+, Champ Delivery++, Chaotic Evolution, Charge Transfer I, Climb The Ladder I, Cognitive Tax, Cognitive Tax+, Component Buffet, Continuous Conjuration, Corrosion, Crafted Crafting, Delayed Start, Dummify, Efficient Shopper, Electrocharge I, Exiles I, Expedition, Extra Buckles, Eye For An Eye, Eye For An Eye+, Feeling Lucky, Find Your Center, Firesale, Flame On, Flowing Tears, Focused Fire, Future Focused, Glass Cannon I, Good For Something I, Group Hug I, Healing Orbs I, Iron Assets, Item Collector I, Item Grab Bag, Item Grab Bag I, Keepers I, Kick Start, Kingslayer, Late Game Specialist, Latent Forge, Lineup, Lit Fuse, Loaded Dice, Lunch Money, Makeshift Armor I, Missed Connections, On a Roll, One Two Three, One, Two, Five!, Ones Two Three, Over Encumbered, Pandora's Items, Pandora's Items I, Partial Ascension, Patience Is A Virtue, Patience is a Virtue, Placebo, Placebo+, Pocket Recombobulator, Preparation I, Pumping Up I, Quick Streaks, Recombobulator, Reroll Transfer, Residual Magic, Residual Magic +, Residual Magic ++, Restart Mission, Rigged Shop+, Risky Moves, Rolling For Days, Rolling For Days I, Second Wind, Silver Destiny, Silver Destiny+, Silver Destiny++, Silver Spoon, Size Matters, Slice of Life, Slightly Magic Roll, Small Grab Bag, Spoils of War I, Stand United, Survivor, Table Scraps, Team Building, Teaming Up, The Tower, Tiny Titans, Titanic Titan, Twin Guardians, Underdogs, Verticality I, Wisp Rebate, Wisp Rebate+, Young and Wild and Free
-- Gold (199): A Golden Quest, A Magic Roll, A Story of Seven, Advanced Loan, Advanced Loan+, Aim For The Top!, All That Shimmers, All That Shimmers+, Another One!, Another One!+, Arcane Viktor-y, Ascension, Aura Farming, Backline Blueprint, Backup Dancers, Beast Within, Beast Within+, Best Friends II, Big Friend II, Big Grab Bag, Birthday Reunion, Blazing Soul I, Blood Offering, Blood Rage, Blossom's Call, Bodyguard Training, Bonus Gifts, Bonus Gifts+, Booster Pack, Booster Pack+, Booster Pack++, Bronze For Life I, Calculated Loss, Capital Gains II, Care Package, Caretaker's Favor, Celestial Blessing II, Challenger's Grace, Charge Transfer II, Chosen of the Sun, Clear Mind, Climb The Ladder II, Clockwork Accelerator, Cloning Facility, Cluttered Mind, Cognitive Overload, Consuming Flora, Cooking Pot, Cosmic Restart, Coven Acolyte, Crash Test Dummies, Crown's Will, Cry Me A River, Cybernetic Implants, Cybernetic Uplink, Dark Ritual, Deadlier Blades, Deadlier Caps, Double Trouble, Duo Queue, Early Learnings, Electrocharge II, Embiggen, Epic Rolldown, Epoch, Epoch+, Evil Beyond Measure, Exclusive Customization, Exclusive Customization II, Exiles II, Explosive Growth, Explosive Growth+, FOURcing, Feed the Flames, Flexible, Forward Thinking, Frontline Foundation, Fully Adapted, Gain 21 Gold, Gain @Gold@ Gold, Gilded Steel, Glass Cannon II, Gold Destiny, Gold Destiny+, Gold For Dummies, Golemify, Group Hug II, Hard Bargain, Healing Orbs II, Heart of Steel, Heavy Is the Crown, Hefty Rolls, Heroic Grab Bag, Heroic Grab Bag+, Heroic Grab Bag++, High Voltage, Howling Gale, Hustler, Indiscriminate Killer, Infinity Protection, Investment Strategy I, It's Me, Baby, Item Collector II, Item Extraction, Jeweled Lotus I, Kahunahuna, Keepers II, Know Your Enemy, Last Second Save, Late Game Scaling, Legion Of Threes, Legion of Threes, Little Buddies, Mace's Will, Magic Roll, Makeshift Armor II, Malicious Monetization, Max Build, Mess Hall, Misfits, Money Hungry, Money Hungry+, Moonlight, NO SCOUT NO PIVOT, Nature's Shelter, Noble Sacrifice, Omega Riftbeast, Overheal, Pandora's Bench, Pandora's Items II, Patient Study, Piercing Sight, Pilfer, Plot Armor, Portable Forge, Preparation II, Prizefighter, Promised Protection, Psychic Forge, Pumping Up II, Pyromaniac, Quiet Quitting, Raining Gold, Raining Gold+, ReinFOURcement, Replication, Salvage Bin, Salvage Bin+, Savings Account, Scapegoat, Scoreboard Scrapper, Second Wind II, Seraphim's Staff, Side Effects, Slammin', Slammin'+, Small Furry Friend, Solo Leveling, Solo Plate, Spear's Will, Speedy Double Kill, Spirit Link, Spirit Of Redemption, Spirit of Redemption, Spoils of War II, Spreading Roots, Spreading Roots+, Staffsmith, Stars Are Born, Sun and Moon, Sun and Moon+, Sunfire Board, Swordsmith, TONS of Stats!, Tesla Coil, The Golden Dragon, Thorn-Plated Armor, Time Skip, Tiniest Titan, Tomb Raider I, Tons of Stats!, Trade Sector, Trade Sector+, Treasure Hunt, Trifecta I, Two Much Value, Two Tanky, Two Trick, U.R.F, Unrivaled, Urf's Gambit, Vampiric Vitality I, Verticality II, Warlord's Honor, Warpath, Water Lotus I, Weight The Worth, Worth the Wait, You Have My Bow
-- Prismatic (98): An Exalted Adventure, At What Cost, Band of Thieves II, Band of Thieves II+, Band of Thieves II++, Baron's Lair, Belt Overflow, Birthday Present, Blazing Soul II, Bronze For Life II, Build A Bud, Build a Bud, Buried Treasures, Buried Treasures III, Call To Chaos, Call to Chaos, Caretaker's Chosen, Celestial Blessing III, Comeback Story, Commerce Core, Component Heist, Component Quest, Construct a Companion, Coronation, Cursed Crown, Cybernetic Uplink III, Expected Unexpectedness, Final Ascension, Forge a Friend, Forged In Strength, Forged in Strength, Giant and Mighty, Going Long, Golden Gamble, Golden Gamble+, Golden Gamble++, Hard Commit, Hedge Fund, Hedge Fund+, Hold the Line, Invested+, Invested++, Investment Strategy II, Jeweled Lotus II, Level Up!, Living Forge, Lucky Gloves, Lucky Gloves+, Luxury Subscription, Master of All Origins, Min-Max, Money Monsoon, Nesting Anvils, Nesting Anvils+, Nesting Dolls, New Recruit, New Recruit+, Nine Lives, One Buff Two Buff, One Buff, Two Buff, Pandora's Items III, Prismatic Destiny, Prismatic Destiny+, Prismatic Ticket, Protagonist, Pumping Up III, Quality Over Quantity, Radiant Rascal, Radiant Refactor, Radiant Relics, Retribution, Shimmerscale Essence, Shopping Spree, Soul Awakening, Spoils of War III, Starter Kit, Subscription Service, Sweet Treats, Sword Overflow, Tactician's Kitchen, The Golden Egg, The Trait Tree, The Trait Tree+, Tiny, but Deadly, Tomb Raider II, Trait Ladder, Trifecta II, Unlimited Power, Upward Mobility, Urf's Grab Bag, Verticality III, Wand Overflow, Water Lotus II, We Stick Together, Win Out, Wise Spending, Worth the Wait II, Woven Magic
+| Comp | Avg place | Std. error | Top 4 | Games (n) | Failed |
+|---|---:|---:|---:|---:|---:|
+| Brawler Rengar | 4.30 | 0.33 | 50% | 10 | 0 |
+| Executioner Zyra | 5.50 | 0.81 | 20% | 10 | 0 |
+| Inferno Ashe | 3.60 | 0.58 | 60% | 10 | 0 |
+| Juggernaut Ashe | 3.20 | 0.80 | 60% | 10 | 0 |
+| Juggernaut Maokai & Draven | 5.11 | 0.61 | 33% | 9 | 1 |
+| Lunar Aphelios | 4.80 | 0.76 | 60% | 10 | 0 |
+| Rapidfire Aphelios & Varus | 3.90 | 0.78 | 50% | 10 | 0 |
+| Rapidfire Mama Beak | 4.50 | 0.81 | 40% | 10 | 0 |
+| Riftbeast Ahri | 4.90 | 0.50 | 50% | 10 | 0 |
+| Riftbeast Brambleback | 5.10 | 0.57 | 60% | 10 | 0 |
+| Sprykin Morgana | 5.60 | 0.45 | 20% | 10 | 0 |
+| Vanguard Alune | 4.20 | 0.53 | 40% | 10 | 0 |

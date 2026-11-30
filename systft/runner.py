@@ -14,6 +14,7 @@ from systft.agents import (
     _end_index,
     _round_key,
     board_snapshot,
+    current_plan,
 )
 from systft.env.base import ActResult, Environment, GameState, Offer
 from systft.ledger import Ledger, Plan
@@ -238,6 +239,7 @@ def run_lobby(
 class _PlanRequest:
     target_round: str
     replan: str | None
+    carry_replan: str | None = None
 
 
 class _Game:
@@ -505,10 +507,21 @@ class _Game:
         elif self.round_number == 1 and not combat and not reasons:
             reasons = ["opening"]
         if reasons:
+            carry_replan = None
+            if "stage_start" in reasons:
+                carry_replan = self.triggers.carry_replan(
+                    target_round, state, current_plan(self.ledger)
+                )
+                if carry_replan:
+                    reasons.append("carry_pivot")
             if any(reason != "replan" for reason in reasons):
                 self.scheduled_rounds.add(target_round)
-            earlier_replan = self.pending_plan.replan if self.pending_plan else None
-            self.pending_plan = _PlanRequest(target_round, replan or earlier_replan)
+            pending = self.pending_plan
+            if pending and pending.target_round == target_round:
+                carry_replan = carry_replan or pending.carry_replan
+            self.pending_plan = _PlanRequest(
+                target_round, replan or (pending.replan if pending else None), carry_replan
+            )
             queued = self.plan_call is not None or (not combat and self.expired(state))
             self.emit(
                 state,
@@ -517,6 +530,7 @@ class _Game:
                 {
                     "reasons": reasons,
                     "replan": replan,
+                    **({"carry_replan": carry_replan} if carry_replan else {}),
                     "queued": queued,
                     "skipped": False,
                     "target_round": target_round,
@@ -543,6 +557,8 @@ class _Game:
         ledger_text = self.ledger.render()
         if request.replan:
             ledger_text += f"\nReplan requested · {request.replan}\n"
+        if request.carry_replan:
+            ledger_text += f"\nCarry checkpoint · {request.carry_replan}\n"
         self.plan_call = (
             state["round"],
             request,

@@ -26,6 +26,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from systft.tracing import RESULT_FILE, Tracer, result_meta  # noqa: E402
+from systft.triggers import TriggerSchedule  # noqa: E402
 
 HELDOUT = (REPO_ROOT / "seeds" / "heldout.txt").resolve()
 
@@ -96,6 +97,7 @@ def play_agents(
             tracer,
             seed,
             game_id=tracer.game_id,
+            triggers=TriggerSchedule(replan_missing_carry=settings.replan_missing_carry),
             hold_for_plan=settings.hold_for_plan,
         )
     finally:

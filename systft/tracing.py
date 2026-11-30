@@ -9,6 +9,7 @@ model_call  one per API attempt
     tokens_in (excluding cache), tokens_out,
     tokens_cache_read, tokens_cache_write
     latency_s
+    schema_name, for requests with a structured response schema
     tokens_reasoning (already inside tokens_out) and usd_reported, optional
     outcome: "ok", "retry" (failed, will try again), "timeout",
         "rate_limited" or "error" (failed, gave up), or "fallback"
@@ -22,7 +23,7 @@ plan        D-24: version, based_on_round, late. runner.py adds status
     "written", or "abandoned"/"error" with no version.
 pick        D-24: offer_kind, choice, defaulted. runner.py: kind, index,
     defaulted, reason, or status "error" with no defaulted.
-trigger     reason, skipped (runner.py also gives reasons and replan)
+trigger     reason, skipped (runner.py gives reasons, replan and carry_replan)
 timeout     closed_by_harness (D-24) or source (runner.py)
 decision    DecisionExecutor, after each answered step (D-42): action, label,
     confidence, top3 probabilities, replan_probabilities. Not counted.
@@ -47,6 +48,8 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
+from systft.cheat_sheet import section_selection, select_sections
+
 TRACE_FILE = "trace.jsonl"
 RESULT_FILE = "result.json"
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -61,6 +64,8 @@ RESULT_FIELDS = (
     "rounds_played",
     "git_sha",
     "prompts_sha",
+    "cheat_sheet_sections",
+    "planner_cheat_sheet_sha",
     "config_sha",
     "planner_model",
     "executor_model",
@@ -293,11 +298,18 @@ def result_meta(
     """The result fields known before a game starts, for ``Tracer(meta=...)``."""
     config_bytes = Path(config_path).read_bytes()
     config = tomllib.loads(config_bytes.decode("utf-8"))
+    sections = section_selection(config)
+    sheet_sha = None
+    if sections is not None:
+        sheet = (repo_root / "prompts" / "cheat_sheet_sol.md").read_text(encoding="utf-8")
+        sheet_sha = hashlib.sha256(select_sections(sheet, sections).encode()).hexdigest()
     return {
         "arm": config["arm"],
         "seed": seed,
         "git_sha": git_sha(repo_root),
         "prompts_sha": prompts_sha(repo_root / "prompts"),
+        "cheat_sheet_sections": sections,
+        "planner_cheat_sheet_sha": sheet_sha,
         "config_sha": hashlib.sha256(config_bytes).hexdigest(),
         "planner_model": config.get("planner", {}).get("model"),
         "executor_model": config.get("executor", {}).get("model"),

@@ -96,6 +96,8 @@ uv run systft list                    # every game played, with placement and co
 | `a` | `configs/arm_a.toml` | Sol plans, Jev acts; a round waits while a plan aimed at it is being written (D-72) |
 | `b`, `c` | `configs/arm_b.toml`, `configs/arm_c.toml` | Sol in both roles; Jev in both roles |
 
+The knowledge-ablation study has a separate [arm A config](configs/arm_a_knowledge.toml) with the dev-tested carry checkpoint and component pass. Use it with `scripts/run.py` and a dev seed list. [Dev decisions and results](docs/dev2/decisions.md#d-76-show-sampling-uncertainty-in-the-simulator-comp-table)
+
 - **Seeds:** any number works, and the same seed gives the same shops and opponents. Pass several separated by commas, or a seed file such as `seeds/dev.txt`. Held-out seeds are refused for agent arms without `--final`.
 - **Output:** each game is saved in `runs/play/<arm>/arm_<x>/<seed>/` with `trace.jsonl` (every event), `ledger.md` (Sol's plans and a line per round) and `result.json` (placement and cost).
 - **Replaying a seed:** a seed that already has a game is skipped. Add `--again` to play it anyway; the earlier game is kept as `<seed>.1`, `<seed>.2`, and so on.
@@ -104,6 +106,26 @@ uv run systft list                    # every game played, with placement and co
 - **Arm S games:** the scripted seat records a board snapshot each round and a label for every action, like Jev's executor, so `show` and `view` work for it too. It has no plans or confidences. Arm S games played before this change have neither.
 
 Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER`, `scripts/view_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
+
+### Reproduce the knowledge ablation
+
+The [held-out profiles](configs/knowledge_ablation) share the same model settings, task prompts and executor rules. Each sets `[agents] cheat_sheet_sections` for Sol. K-full uses the full improved sheet. The other profiles remove the content specified in the [study protocol](docs/dev2/decisions.md#d-82-freeze-the-planner-sheet-experiment-for-25-held-out-seeds). Run S2 and the five paid conditions on the first 25 held-out seeds. The original study interleaved all five paid conditions by seed in five-seed batches with ten workers.
+
+```bash
+uv run python scripts/run.py configs/arm_s2.toml seeds/heldout.txt \
+  --games 25 --workers 2 --out runs/knowledge-reproduction
+for first in 100000 100005 100010 100015 100020; do
+  cohort=$(seq "$first" "$((first + 4))" | paste -sd , -)
+  uv run python scripts/run.py configs/knowledge_ablation/k-full.toml \
+    configs/knowledge_ablation/k-no-meta.toml configs/knowledge_ablation/k-sim-only.toml \
+    configs/knowledge_ablation/k-no-primer.toml configs/knowledge_ablation/k-min.toml \
+    "$cohort" --workers 10 --final --out runs/knowledge-reproduction
+done
+cp docs/results/knowledge-study.json runs/knowledge-reproduction/study.json
+uv run python scripts/analyze_knowledge.py runs/knowledge-reproduction
+```
+
+The per-game results record placement, UTC start and end times, input and output tokens, cost, and the rendered sheet hash. The analysis reads the frozen study manifest and produces paired confidence intervals and per-condition results. [Analysis script](scripts/analyze_knowledge.py) · [Course write-up evidence](docs/dev2/log.md#2026-11-30--comp-590h-final-project-evidence)
 
 `view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round, the board after Jev's latest step (Now) and the board that fought, a card with each unit's items when you hover or tap it, the augments taken so far (hover for the description), and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games played before the scripted seat recorded boards can't be drawn. Arm S records a board only at the start and end of each round, so it has no Now.
 

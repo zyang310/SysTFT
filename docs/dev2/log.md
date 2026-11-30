@@ -4,6 +4,42 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-30 · COMP 590H final project evidence
+
+### Question, hypothesis and target
+
+Which parts of Sol's reference improve placement in the timed TFT simulator? The ablation keeps Sol, Jev and the harness fixed. It varies the strategy primer, live-meta lineups and simulator results table. The hypothesis assigns most of the gain to the primer and mechanics, anticipates a smaller benefit from comp tables, and predicts that weak table evidence can lock Sol into an unupgraded carry. The target for the full build is mean placement at or below 3.5 and mean cost at or below $0.40 per held-out game. S2 is the paired benchmark. [Study decisions](decisions.md#d-82-freeze-the-planner-sheet-experiment-for-25-held-out-seeds)
+
+### Research basis and harness choice
+
+Wei et al. discuss fast reactive and slow deliberate planning in the foundational reasoning chapter, citing Saha et al. as reference 128. Saha et al. train a controller to assign difficult subgoals to explicit search and easy subgoals to a faster planner. Their maze experiment reports 70.4% valid plans at 13.6 explored states on average, versus 48.7% for the fast planner and 37.2% for the slow planner at that comparison budget. The published paper is ICLR 2025 and the first preprint appeared in 2024. [Wei et al., page 12](https://arxiv.org/pdf/2601.12538#page=12) · [Saha et al., Sections 3–4 and Table 3](https://proceedings.iclr.cc/paper_files/paper/2025/file/605e59e78284907aa4fce5280838def3-Paper-Conference.pdf)
+
+SysTFT applies that allocation idea at runtime. Sol chooses the comp, economy and pivots at stage boundaries and replans. Jev handles frequent legal actions through their shared ledger. The 4-1 checkpoint routes the decision back to Sol if the current carry is absent or unupgraded. The project uses the existing SysTFT harness around the Set 18 `tft_rl` simulator because it already exposes a seeded lobby, legal actions, round deadlines and matching scripted controls. The split-plan records the collaborators' work on the adapter, ledger, clients and evaluation. The paper's validity and state-search measures are adapted to final placement, elapsed time, tokens and configured dollar cost for complete competitive games. [Harness design](../original-approach.md) · [Work split](../split-plan.md)
+
+### Baseline and development evidence
+
+- On the historical 20-seed check, the resynced Arm A and scripted S2 each averaged 4.60. The actionable-plan branch with plan holds averaged 3.80. The 20-seed data include the historical check folders and should stay separate from the 25 held-out games. [D-72](decisions.md#d-72-hold-a-round-open-only-while-its-plan-is-on-its-way)
+- The original table used two games per lineup. The ten-seed simulator sweep moved Brambleback from 3.50 to 5.10 mean placement (SE 0.57). Eight historical check-hold runs ended with it as their planned carry and averaged 5.38. [Table correction and provenance](decisions.md#d-76-show-sampling-uncertainty-in-the-simulator-comp-table)
+- The five paired pilot means were 4.60 for the merged control, 5.20 after the corrected table, 2.20 with the carry checkpoint, 4.00 with the component pass, 2.20 with explicit level targets, and 1.80 after trimming static augment names. The shorter sheet used 15.7% fewer full-plan input tokens. The selected build won five further dev games. Across the ten dev seeds it placed 1.40 versus S2's 5.30 and averaged $0.27 per game. [Development metrics and per-seed placements](../results/knowledge-dev.json) · [D-76 through D-81](decisions.md#d-76-show-sampling-uncertainty-in-the-simulator-comp-table)
+
+### Execution trace for the write-up and talk
+
+In dev seed 1010, the carry-checkpoint run logs a `carry_pivot` trigger in 3-7 for the upcoming 4-1 phase. The reason records that Karma is absent from both board and bench. The new plan reached the ledger in 4-1 and chose Cassiopeia. At 4-5 the board included Cassiopeia at two stars and the player had 41 HP. That run finished fourth. The preceding table-only run on the same seed finished eighth. This is an illustration of the trigger and the ledger handoff. Use the pilot aggregate for effect size. The full example is `runs/knowledge-ablation-dev/02-carry-pivot/arm_a/1010/trace.jsonl` with its ledger and result alongside it.
+
+In the held-out study, K-full seed 100005 was the first completed seed with a carry change after the 4-1 checkpoint. At 3-7 it reported Aphelios at one star. The 4-1 plan named Xayah. At 4-5, the board showed a two-star Xayah holding Infinity Edge, Void Staff and Guinsoo's Rageblade, with 74 player HP. The seat finished first. The original records are `runs/knowledge-ablation-heldout/arm_k-full/100005/trace.jsonl`, `ledger.md` and `result.json`. [Held-out trace and aggregate results](../results/knowledge-heldout.md#held-out-trace-example)
+
+### Evaluation record and deliverables
+
+| Assignment requirement | Evidence |
+| --- | --- |
+| Repository, tasks, scoring and controls | [Run instructions](../../README.md#reproduce-the-knowledge-ablation), [fixed seeds](../../seeds/heldout.txt), [profiles](../../configs/knowledge_ablation), and [analysis script](../../scripts/analyze_knowledge.py) |
+| Per-run success, time, costs, tokens and failure evidence | `runs/knowledge-ablation-heldout/arm_<condition>/<seed>/result.json` and `trace.jsonl`; agent folders also have `ledger.md`. Study hashes, batch logs, and the spending record live in the same run root. |
+| Paired results and limitations | [D-82 protocol](decisions.md#d-82-freeze-the-planner-sheet-experiment-for-25-held-out-seeds), [D-83 findings and future work](decisions.md#d-83-held-out-result-for-the-planner-sheet-ablation), [held-out tables](../results/knowledge-heldout.md), and [per-game data](../results/knowledge-heldout.json). Comparisons use available pairs. Results apply to one simulator snapshot, scripted opponents and one Sol/Jev pair. |
+| Pages write-up source | [Project draft](../index.md). Use the frozen held-out results and trace excerpt when completing the draft. Publication and the live URL are separate submission steps. |
+| Separate presentation deck | Use the question, paper and baseline for the opening, the 4-1 trace for methods, paired results plus cost and time for findings, and the target verdict and limitations for the close. The deck is a separate submission artifact. |
+
+---
+
 ## 2026-11-29: Merged D-62 and D-63 into `main`; prompts frozen again (D-64)
 
 **Branch:** `main`.

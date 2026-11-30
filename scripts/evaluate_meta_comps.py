@@ -7,8 +7,9 @@ import subprocess
 import sys
 import tomllib
 from concurrent.futures import ProcessPoolExecutor, as_completed
+from math import sqrt
 from pathlib import Path
-from statistics import mean
+from statistics import mean, stdev
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -85,6 +86,18 @@ def play(job):
         return {"seed": seed, "error": str(error)}
 
 
+def comp_stats(attempts: list[dict]) -> dict:
+    placements = [game["placement"] for game in attempts if "placement" in game]
+    n = len(placements)
+    return {
+        "games": n,
+        "failed": len(attempts) - n,
+        "avg_place": mean(placements) if n else None,
+        "placement_se": stdev(placements) / sqrt(n) if n > 1 else None,
+        "top4": mean(p <= 4 for p in placements) if n else None,
+    }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=4)
@@ -121,23 +134,20 @@ def main(argv=None):
             outcome = game.get("placement", game.get("error"))
             print(f"{name}, seed {game['seed']}: {outcome}", flush=True)
 
-    results = {}
-    for name, attempts in games.items():
-        placements = [game["placement"] for game in attempts if "placement" in game]
-        results[name] = {
-            "games": len(placements),
-            "failed": len(attempts) - len(placements),
-            "avg_place": mean(placements) if placements else None,
-            "top4": mean(p <= 4 for p in placements) if placements else None,
-        }
+    results = {name: comp_stats(attempts) for name, attempts in games.items()}
     output = {
         "git_sha": git_sha,
         "seeds": seeds,
         "policy": "GreedyPolicy, STANDARD economy, comp priority from 3-2",
         "comps": results,
+        "attempts": {
+            name: sorted(attempts, key=lambda game: game["seed"])
+            for name, attempts in games.items()
+        },
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(output, indent=2) + "\n")
+    with args.output.open("x", encoding="utf-8") as file:
+        file.write(json.dumps(output, indent=2) + "\n")
     return int(any(row["games"] == 0 for row in results.values()))
 
 

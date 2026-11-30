@@ -157,6 +157,55 @@ def test_decision_executor_turns_the_choice_into_one_action():
     assert decision.payload["top3"] == {"3": 0.7, "0": 0.2, "7": 0.1}
 
 
+def test_end_planning_equips_loose_components_in_one_pass():
+    tracer = Recorder()
+    plan = dataclasses.replace(
+        PLAN, item_assignments={"Leona": ["Gargoyle Stoneplate"]}, replan_if=[]
+    )
+    executor, client = _executor(lambda _: {"action": choice("0")}, plan, tracer)
+    executor.settings = AgentSettings(equip_loose_components=True)
+    executor.rules["items"] = [
+        {"name": "Chain Vest", "category": "component"},
+        {"name": "Sparring Gloves", "category": "component"},
+    ]
+    state = {
+        **STATE,
+        "actions_left": 5,
+        "item_bag": ["Chain Vest", "Sparring Gloves", "Item Remover"],
+        "board": [
+            {"name": "Ashe", "hex": [-3, 7], "star_level": 2, "items": []},
+            {
+                "name": "Leona",
+                "hex": [-2, 4],
+                "star_level": 2,
+                "items": ["Negatron Cloak"],
+                "item_completions": {"Chain Vest": "Gargoyle Stoneplate"},
+            },
+        ],
+    }
+    equip_vest = (1, "Equip Chain Vest on Leona** at board (-2,4)")
+    equip_gloves = (2, "Equip Sparring Gloves on Ashe** at board (-3,7)")
+    equip_remover = (3, "Equip Item Remover on Leona** at board (-2,4)")
+    equip_bench = (4, "Equip Sparring Gloves on Ashe** at bench 0")
+    end = (0, "End planning")
+
+    assert executor.step(
+        state, [end, equip_gloves, equip_vest, equip_bench, equip_remover], ""
+    ) == StepDecision([1])
+    state["board"][1]["items"] = ["Gargoyle Stoneplate"]
+    state["board"][1]["item_completions"] = {}
+    state["item_bag"].remove("Chain Vest")
+    assert executor.step(
+        state, [end, equip_gloves, equip_bench, equip_remover], ""
+    ) == StepDecision([2])
+    assert len(client.calls) == 1
+    state["item_bag"].remove("Sparring Gloves")
+    assert executor.step(state, [end, equip_remover], "") == StepDecision([0])
+    assert len(client.calls) == 2
+    forces = [e.payload for e in tracer.events if e.payload.get("forced")]
+    assert [e["reason"] for e in forces] == ["loose_component", "loose_component"]
+
+
 @pytest.mark.parametrize(("p", "flagged"), [(0.85, True), (0.5, False)])
 def test_decision_executor_flags_a_replan_at_the_threshold(p, flagged):
     executor, _ = _executor(
@@ -551,7 +600,8 @@ def test_cheat_sheets_are_current_and_name_every_champion_and_trait():
         c["display_name"] for c in champions
     }
     assert {t["name"] for t in jev["traits"]} == {t["display_name"] for t in traits}
-    assert "Augments" not in json.dumps(jev) and "## Augments by tier" in sol
+    assert "Augments" not in json.dumps(jev)
+    assert "## Augments by tier" not in sol
 
 
 def test_unmodelled_traits_come_from_the_engine():
@@ -599,6 +649,36 @@ def test_build_agents_picks_the_class_from_the_provider(arm, kinds, monkeypatch)
     monkeypatch.setenv("SYSTFT_MODEL_MODE", "replay")
     planner, executor = build_agents(_config(arm), ledger=Ledger())
     assert (type(planner), type(executor)) == kinds
+
+
+def test_ablation_selects_the_planner_sheet_and_keeps_executor_rules(monkeypatch):
+    monkeypatch.setenv("SYSTFT_MODEL_MODE", "replay")
+    config = _config("a")
+    planner, executor = build_agents(config, ledger=Ledger())
+    original_sheet = planner.cheat_sheet
+    original_rules = executor.rules
+
+    from systft.cheat_sheet import SECTIONS
+
+    config["agents"]["cheat_sheet_sections"] = list(SECTIONS)
+    full, _ = build_agents(config, ledger=Ledger())
+    assert full.cheat_sheet == original_sheet
+
+    config["agents"]["cheat_sheet_sections"] = ["champions", "sim_results"]
+    reduced, jev = build_agents(config, ledger=Ledger())
+    assert "## Champions" in reduced.cheat_sheet
+    assert "### Sim results" in reduced.cheat_sheet
+    assert "## Meta comps from the live game" not in reduced.cheat_sheet
+    assert "Platinum" not in reduced.cheat_sheet
+    assert "## Strategy primer" not in reduced.cheat_sheet
+    assert reduced.task == planner.task
+    assert jev.rules == original_rules
+
+
+@pytest.mark.parametrize("sections", [[], ["typo"], ["items", "items"], "items"])
+def test_ablation_rejects_invalid_section_selection(sections):
+    with pytest.raises(ValueError, match="cheat_sheet_sections"):
+        AgentSettings.from_config({"agents": {"cheat_sheet_sections": sections}})
 
 
 # --- end to end ------------------------------------------------------------
@@ -1072,14 +1152,21 @@ def test_sim_meta_shows_the_sample_size_and_revision():
             "seeds": [1010, 1011, 1012],
             "git_sha": "abc123",
             "comps": {
-                "Comp A": {"avg_place": 3.5, "top4": 0.5, "games": 2, "failed": 1}
+                "Comp A": {
+                    "avg_place": 3.5,
+                    "placement_se": 1.5,
+                    "top4": 0.5,
+                    "games": 2,
+                    "failed": 1,
+                }
             },
         },
     )
     assert any(
         "Dev seeds 1010, 1011, 1012" in line and "`abc123`" in line for line in lines
     )
-    assert "| Comp A | 3.50 | 50% | 2 | 1 |" in lines
+    assert "| Comp A | 3.50 | 1.50 | 50% | 2 | 1 |" in lines
+    assert any("rough tiers" in line for line in lines)
 
 
 # --- minimum round time (D-51) ---------------------------------------------
