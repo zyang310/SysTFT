@@ -79,22 +79,24 @@ One command plays games and reads them back. Run `uv sync --extra dev` once firs
 ```bash
 uv run systft play s 149905           # scripted baseline: free, about 1.5 minutes
 uv run systft play a 149905           # Sol plans, Jev acts: about $0.40, 6 to 7 minutes
-uv run systft play a 149905,1013 --workers 2   # several seeds, 2 at a time
+uv run systft play lobby_a 1000       # eight arm A seats in one match: about $2, 12 minutes
+uv run systft play a 149905 --watch   # play and follow the game live in the browser
 
-uv run systft show a 149905           # round by round: shop, bench, Jev's actions, plans, the board that fought
-uv run systft show a 149905 --rounds 3-1 3-2
-uv run systft view a 149905 --open    # browser replay: the board on its hexes, bench, shop, lobby HP
-uv run systft play s 149905 --watch   # play and follow the game live in the browser
+uv run systft view a 149905 --open    # browser replay: board, bench, shop, traits and augments on hover
+uv run systft view lobby_a 1000 --open      # one page for the whole lobby, a button per seat
 uv run systft view a 149905 --live --open   # follow a game being played in another terminal
-uv run systft inspect a 149905        # timing, cost, model latency, how rounds ended
+uv run systft show a 149905           # round by round in the terminal
 uv run systft list                    # every game played, with placement and cost
 ```
+
+Less often: `--workers 2` plays several seeds at once, `show --rounds 3-1 3-2` limits the rounds shown, and `inspect` reports timing, cost and model latency.
 
 | Arm | Config | What plays the seat |
 |---|---|---|
 | `s` | `configs/arm_s.toml` | the scripted STANDARD strategy, no model calls |
 | `a` | `configs/arm_a.toml` | Sol plans, Jev acts; a round waits while a plan aimed at it is being written (D-72) |
 | `b`, `c` | `configs/arm_b.toml`, `configs/arm_c.toml` | Sol in both roles; Jev in both roles |
+| `lobby_s`, `lobby_a` | `configs/lobby_s.toml`, `configs/lobby_a.toml` | eight arm S or arm A seats in one match (D-75); see [Multi-seat lobby](#multi-seat-lobby) |
 
 - **Seeds:** any number works, and the same seed gives the same shops and opponents. Pass several separated by commas, or a seed file such as `seeds/dev.txt`. Held-out seeds are refused for agent arms without `--final`.
 - **Output:** each game is saved in `runs/play/<arm>/arm_<x>/<seed>/` with `trace.jsonl` (every event), `ledger.md` (Sol's plans and a line per round) and `result.json` (placement and cost).
@@ -105,7 +107,7 @@ uv run systft list                    # every game played, with placement and co
 
 Without uv, `python3 -m systft ...` does the same, as long as `.venv` exists: it restarts itself with `.venv`'s Python. The longer forms still work, for seed files and folders outside `runs/play`: `scripts/run.py CONFIG... SEEDS --out DIR`, `scripts/show_game.py FOLDER`, `scripts/view_game.py FOLDER` and `scripts/inspect_game.py FOLDER`.
 
-`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round, the board after Jev's latest step (Now) and the board that fought, a card with each unit's items when you hover or tap it, the augments taken so far (hover for the description), and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. Games from before D-53 list board units instead of placing them on hexes. Arm S games played before the scripted seat recorded boards can't be drawn. Arm S records a board only at the start and end of each round, so it has no Now.
+`view` writes `view.html` into the game's folder: one self-contained page, with no network access, that has a round slider (or ← and →), a toggle between the start of the round, the board after Jev's latest step (Now) and the board that fought, a card with each unit's traits (its count on the board and the breakpoints, lit when active) and items when you hover or tap it, the augments taken so far (hover for what each does), and Jev's and Sol's actions for the round. Add `#4-1/end` to the page's address to open a given round. For a lobby, switch seats with the seat buttons, the number keys or another seat's row under Lobby HP; `#4-1/end/3` opens seat 3 at round 4-1. Games from before D-53 list board units instead of placing them on hexes. Arm S games played before the scripted seat recorded boards can't be drawn. Arm S records a board only at the start and end of each round, so it has no Now.
 
 **Live view.** `play --watch` serves the page on `127.0.0.1` while the game plays, and opens it in the browser. The page re-reads the trace every second, follows the newest round, and shows a badge with the round and the seconds left. Moving to another round stops following, and **Jump to live** resumes it. When the game ends, the badge shows the placement, and `view.html` is written for the replay. Only the first seed is watched. To watch from a second terminal, use `view ARM SEED --live`; it waits for the game's folder if the game hasn't started yet. A seed that already has a finished game isn't played again without `--again`, so `--watch` says so and doesn't open the page.
 
@@ -140,6 +142,10 @@ The harness has to handle three things:
 ## Multi-seat lobby
 
 `systft/env/multi.py` puts up to eight agent seats in one game, and `systft/runner.py: run_lobby` plays them. Scripted seats fill the rest.
+
+Run eight copies of arm S with `uv run systft play lobby_s 149905`. Use `lobby_a` for eight arm-A seats on the standard wall clock. Each entry in the lobby TOML's `seats` list names an arm config. Two entries run two external seats and six scripted opponents.
+
+The seed folder contains `lobby.json` with all external placements and one folder per seat. `view lobby_s 149905` (or the seed folder, or a `seat<N>` folder) draws the whole lobby on one page, opened on seat 0 (or seat N); switching seats keeps the round. `--live` and `play --watch` follow every seat. Model seats also save their own `ledger.md`. A failed match can be retried with the same command.
 
 ```python
 from systft.env.multi import Lobby

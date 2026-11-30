@@ -241,3 +241,75 @@ def test_cli_plays_a_scripted_game_end_to_end(tmp_path, monkeypatch, capsys):
     assert cli.main(["list"]) == 0
     out = capsys.readouterr().out
     assert "placement" in out and "7.1" in out
+
+
+@pytest.mark.slow
+def test_two_model_seats_play_one_match_through_play_one(tmp_path, monkeypatch):
+    from systft import agents
+    from systft.agents import StepDecision
+    from systft.ledger import Plan
+
+    class Planner:
+        def pick(self, offer, state, ledger):
+            return offer.choices[0].index
+
+        def plan(self, state, ledger):
+            return Plan(1, "", {}, {}, [], None, [], [], "stub")
+
+    class Executor:
+        def step(self, state, legal, ledger):
+            return StepDecision([agents.end_planning(legal)])
+
+        def round_line(self, state):
+            return f"HP {state['hp']}"
+
+    monkeypatch.setattr(agents, "build_agents", lambda *a, **kw: (Planner(), Executor()))
+    config = tmp_path / "duel.toml"
+    config.write_text('arm = "duel"\nseats = ["a", "a"]\n')
+    job = (str(config), 1001, str(tmp_path))
+    row = run.play_one(job)
+    assert row["status"] == "ok", row
+    assert len(set(row["placements"])) == 2
+    folder = Path(row["path"])
+    summary = json.loads((folder / "lobby.json").read_text())
+    assert summary["status"] == "ok"
+    for seat in summary["seats"]:
+        seat_dir = folder / f"seat{seat['seat']}"
+        assert (seat_dir / "ledger.md").stat().st_size
+        result = json.loads((seat_dir / "result.json").read_text())
+        assert result["seat"] == seat["seat"] and result["placement"] == seat["placement"]
+        events = [json.loads(line) for line in (seat_dir / "trace.jsonl").read_text().splitlines()]
+        assert {event["game_id"] for event in events} == {result["game_id"]}
+        assert any(e["payload"].get("phase") == "combat" for e in events)
+    assert run.play_one(job)["status"] == "skipped"
+
+
+def test_failed_lobby_keeps_completed_seat_and_retries_whole_match(tmp_path, monkeypatch):
+    config = tmp_path / "duel.toml"
+    config.write_text('arm = "duel"\nseats = ["s", "s"]\n')
+    job = (str(config), 1001, str(tmp_path))
+
+    def scripted(env, seed, tracer):
+        if env.seat == 1:
+            raise RuntimeError("seat failed")
+        return 8, 20
+
+    monkeypatch.setattr(run, "play_scripted", scripted)
+    row = run.play_one(job)
+    assert row["status"] == "failed"
+    folder = Path(row["path"])
+    assert json.loads((folder / "seat0/result.json").read_text())["status"] == "ok"
+    assert json.loads((folder / "seat1/result.json").read_text())["status"] == "failed"
+    assert not run.already_done(folder)
+    monkeypatch.setattr(run, "play_scripted", lambda env, seed, tracer: (8 - env.seat, 20))
+    assert run.play_one(job)["placements"] == [8, 7]
+
+
+def test_heldout_guard_resolves_lobby_members(tmp_path, monkeypatch):
+    monkeypatch.setenv("SYSTFT_MODEL_MODE", "live")
+    config = tmp_path / "duel.toml"
+    config.write_text('arm = "duel"\nseats = ["s", "s"]\n')
+    run.check_heldout([str(config)], "100007", final=False)
+    config.write_text('arm = "duel"\nseats = ["a", "a"]\n')
+    with pytest.raises(SystemExit, match="--final"):
+        run.check_heldout([str(config)], "100007", final=False)

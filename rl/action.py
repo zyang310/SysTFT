@@ -359,6 +359,12 @@ class ActionExecutor:
         Doc 03 sec 3.2: illegal actions are excluded rather than punished, so
         the agent never has to learn the rules of the interface.
         """
+        from engine.board_transitions import previewing_action_mask
+
+        with previewing_action_mask(player):
+            return self._legal_mask(player, pool)
+
+    def _legal_mask(self, player: PlayerState, pool: SharedPool | None) -> list[bool]:
         space = self.space
         from engine.wisp_ownership import validate_wisp_ownership_policy_projection
 

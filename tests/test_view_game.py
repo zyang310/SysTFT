@@ -158,3 +158,75 @@ def test_the_live_server_sends_only_what_changed(tmp_path):
         assert status == 200 and "const LIVE = true;" in body
     finally:
         server.shutdown()
+
+
+def write_lobby(lobby: Path, finished: bool = True) -> None:
+    """A two-seat lobby game (D-75): seat0 and seat1 folders, then lobby.json."""
+    for seat, hp in ((0, 100), (1, 80)):
+        folder = lobby / f"seat{seat}"
+        folder.mkdir(parents=True)
+        (folder / "trace.jsonl").write_text(
+            event("1-2", "board", snapshot("start", hp)) + "\n"
+        )
+        if finished:
+            (folder / "result.json").write_text(
+                json.dumps(
+                    {
+                        "game_id": f"l-1-seat{seat}",
+                        "arm": "a",
+                        "seed": 1,
+                        "placement": seat + 1,
+                        "seat": seat,
+                    }
+                )
+            )
+    if finished:
+        (lobby / "lobby.json").write_text(
+            json.dumps(
+                {
+                    "status": "ok",
+                    "seats": [
+                        {"seat": 0, "arm": "a", "placement": 1},
+                        {"seat": 1, "arm": "s", "placement": 2},
+                    ],
+                }
+            )
+        )
+
+
+def test_a_lobby_is_one_page_with_every_seat(tmp_path):
+    lobby = tmp_path / "arm_lobby_a" / "7"
+    write_lobby(lobby)
+    data = view_game.view_data(lobby / "seat1")  # opens on the seat given
+    assert data["first"] == 1 and data["status"] == "ok"
+    assert data["title"] == "lobby_a seed 7"
+    assert [(s["seat"], s["arm"], s["placement"]) for s in data["seats"]] == [
+        (0, "a", 1),
+        (1, "s", 2),
+    ]
+    assert data["seats"][1]["game"]["rounds"][0]["start"]["hp"] == 80
+    assert view_game.view_data(lobby)["first"] == 0
+    page = view_game.render(lobby).read_text()
+    assert page.count('"seat": ') >= 2 and (lobby / "view.html").is_file()
+
+
+def test_a_lobby_still_being_played_names_seats_by_the_lobby(tmp_path):
+    lobby = tmp_path / "arm_lobby_a" / "7"
+    write_lobby(lobby, finished=False)
+    data = view_game.view_data(lobby / "seat0")
+    assert data["status"] == "running"
+    result = data["seats"][0]["game"]["result"]
+    # Not "seat0" and "7", which the seat folder's names would give.
+    assert result["seed"] == "7" and result["arm"] == "?"
+    before = view_game.version(lobby / "seat0")
+    (lobby / "seat1" / "trace.jsonl").write_text("")  # a seat's trace changed
+    assert view_game.version(lobby) != before
+
+
+def test_hover_cards_get_unit_traits_and_augment_descriptions():
+    info = view_game.reference()
+    assert info["unit_traits"]["Akali"] == ["Inferno", "Adaptor", "Ravager"]
+    assert info["trait_breakpoints"]["Adaptor"] == [2, 3, 4]
+    assert info["augments"]["Big Grab Bag"] == "Gold augment. Gain 2 gold now."
+    # Two Dummify variants give their dummy different HP, so both are listed.
+    assert len(info["augments"]["Dummify"]) == 2

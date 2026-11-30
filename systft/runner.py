@@ -101,6 +101,10 @@ def run_scripted(
     """
     game_id = game_id or str(seed)
     state = env.reset(seed)
+    wait_ready = getattr(env, "wait_ready", None)
+    if wait_ready is not None:
+        wait_ready()
+        state = env.state()
     phases = 0
     result = None
     started = None
@@ -153,6 +157,8 @@ def run_scripted(
             )
         )
         phases += result.phase_ended
+        if wait_ready is not None:
+            wait_ready()
         state = env.state()
         if result.phase_ended:
             # The state after the fight, filed under the round that fought.
@@ -162,11 +168,14 @@ def run_scripted(
             raise RuntimeError(
                 f"seed {seed}: scripted game exceeded {max_actions} actions"
             )
-    if result is None or result.placement is None:
+    placement = result.placement if result is not None else None
+    if placement is None:
+        placement = getattr(env, "placement", None)
+    if placement is None:
         raise RuntimeError("the environment ended without a placement")
     # Planning phases, as run_game counts rounds. The match's own count also
     # includes the 1-1 opening, which has no planning phase.
-    return GameResult(game_id, seed, result.placement, phases)
+    return GameResult(game_id, seed, placement, phases)
 
 
 @dataclass(frozen=True)
@@ -177,6 +186,7 @@ class SeatAgents:
     executor: Executor
     ledger: Ledger
     tracer: TraceSink
+    hold_for_plan: bool = False
 
 
 class LobbyLike(Protocol):
@@ -206,24 +216,33 @@ def run_lobby(
         raise ValueError(
             f"agents for seats {sorted(seats)}, lobby has {sorted(lobby.views)}"
         )
-    lobby.reset(seed)
     game_id = game_id or str(seed)
     triggers = triggers or TriggerSchedule()
-    with ThreadPoolExecutor(len(seats), thread_name_prefix="systft-seat") as pool:
-        futures = {
-            pool.submit(
-                run_game,
-                lobby.views[seat],
-                agents.planner,
-                agents.executor,
-                agents.ledger,
-                agents.tracer,
-                seed,
-                game_id=f"{game_id}-seat{seat}",
-                triggers=triggers,
-            ): seat
-            for seat, agents in seats.items()
-        }
+
+    def play(seat: int) -> GameResult:
+        agents = seats[seat]
+        return run_game(
+            lobby.views[seat],
+            agents.planner,
+            agents.executor,
+            agents.ledger,
+            agents.tracer,
+            seed,
+            game_id=f"{game_id}-seat{seat}",
+            triggers=triggers,
+            hold_for_plan=agents.hold_for_plan,
+        )
+
+    return run_lobby_seats(lobby, seed, play)
+
+
+def run_lobby_seats[T](
+    lobby: LobbyLike, seed: int, play: Callable[[int], T]
+) -> dict[int, T]:
+    """Drive one worker per external seat and wake its peers if it fails."""
+    lobby.reset(seed)
+    with ThreadPoolExecutor(len(lobby.views), thread_name_prefix="systft-seat") as pool:
+        futures = {pool.submit(play, seat): seat for seat in lobby.views}
         done, _ = wait(futures, return_when=FIRST_EXCEPTION)
         failed = [future for future in done if future.exception() is not None]
         if failed:
@@ -325,6 +344,9 @@ class _Game:
         )
         if result is not None and result.phase_ended:
             return result
+
+        if offer is not None and offer.kind == "carousel":
+            self.wait_ready()
 
         for _ in range(min(MAX_EXECUTOR_STEPS, state["actions_left"])):
             state = self.env.state()
