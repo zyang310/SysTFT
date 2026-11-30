@@ -1,0 +1,91 @@
+{
+  "game_id": "a-1014",
+  "arm": "a",
+  "seed": 1014,
+  "status": "ok",
+  "error": null,
+  "placement": 5,
+  "rounds_played": 30,
+  "git_sha": "d956e51b46b062c521fb4ed4b2e4c122e2a575f4-dirty",
+  "prompts_sha": "0ef77a44dcfa3a5e326ec6ae5a16fc46adfbb4117484a1d339ef697e9a96d9dd",
+  "config_sha": "d5be0b10e34a094a7b3f7026b3cca5edc421333f9eec0fc6ade109040b0273f5",
+  "planner_model": "gpt-6.1-sol",
+  "executor_model": "jev-1.14.0",
+  "clock": "wall",
+  "started_at": "2026-11-30T00:50:56.110+00:00",
+  "ended_at": "2026-11-30T00:58:21.308+00:00",
+  "summary": {
+    "tokens": {
+      "executor": {
+        "tokens_in": 1459036,
+        "tokens_out": 127142,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 60,
+        "tokens_out": 13085,
+        "tokens_cache_read": 170470,
+        "tokens_cache_write": 42646,
+        "tokens_reasoning": 5556
+      }
+    },
+    "cost_usd": {
+      "executor": 0.06127951,
+      "planner": 0.254632
+    },
+    "model_calls": {
+      "executor": 224,
+      "planner": 20
+    },
+    "retries": 0,
+    "fallbacks": 1,
+    "steps_per_round": {
+      "1-2": 2,
+      "1-3": 4,
+      "1-4": 3,
+      "2-1": 8,
+      "2-2": 3,
+      "2-3": 2,
+      "2-4": 4,
+      "2-5": 2,
+      "2-6": 2,
+      "2-7": 6,
+      "3-1": 15,
+      "3-2": 17,
+      "3-3": 31,
+      "3-4": 4,
+      "3-5": 7,
+      "3-6": 1,
+      "3-7": 1,
+      "4-1": 8,
+      "4-2": 21,
+      "4-3": 17,
+      "4-4": 8,
+      "4-5": 4,
+      "4-6": 6,
+      "4-7": 4,
+      "5-1": 8,
+      "5-2": 13,
+      "5-3": 4,
+      "5-4": 15,
+      "5-5": 4,
+      "5-6": 4
+    },
+    "timer_cutoffs": 0,
+    "picks_defaulted": 0,
+    "denied_actions": 0,
+    "plan_versions": 13,
+    "late_plans": 7,
+    "planner_calls_skipped": 0,
+    "executor_timeouts": 0,
+    "executor_errors": 0,
+    "pick_errors": 0,
+    "plans_abandoned": 0,
+    "plans_error": 0,
+    "plan_holds": 14,
+    "plan_holds_answered": 11,
+    "plan_hold_seconds": 151.3
+  }
+}

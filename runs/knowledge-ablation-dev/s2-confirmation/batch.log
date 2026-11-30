@@ -1,0 +1,16 @@
+policy for player 0 returned an unusable component choice ('DA_RedBuff' is not a component and cannot be combined); drawing at random
+policy for player 2 returned an unusable component choice ('DA_EdgeOfNight' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_InfinityEdge' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_RedBuff' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_Bloodthirster' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_TFT_Augment_UpwardMobility' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Retribution' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 1011: placement 7 in 3.1 min
+augment effect_id 'augment_TFT_Augment_ItemCollector1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 0 returned an unusable component choice ('DA_HandOfJustice' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_HandOfJustice' is not a component and cannot be combined); drawing at random
+arm s2 seed 1013: placement 3 in 6.2 min
+arm s2 seed 1015: placement 3 in 5.3 min
+arm s2 seed 1017: placement 7 in 3.9 min
+arm s2 seed 1019: placement 5 in 4.5 min

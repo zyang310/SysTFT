@@ -1,0 +1,96 @@
+augment effect_id 'augment_TFT11_Augment_TinyButDeadly' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT11_Augment_TinyButDeadly' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT11_Augment_TinyButDeadly' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT11_Augment_TinyButDeadly' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT11_Augment_TinyButDeadly' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_18_ElderwoodTraitAugment' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_18_ElderwoodTraitAugment' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_LegionOfThrees' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ItemCollector2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 3 returned an unusable component choice ('DA_Quicksilver' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_SpearOfShojin' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+policy for player 3 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+arm k-min seed 100011: placement 1 in 8.9 min
+policy for player 6 returned an unusable component choice ('DA_GuinsoosRageblade' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_EdgeOfNight' is not a component and cannot be combined); drawing at random
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+policy for player 3 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_Deathblade' is not a component and cannot be combined); drawing at random
+arm k-sim-only seed 100010: placement 1 in 9.8 min
+arm k-full seed 100011: placement 1 in 10.0 min
+arm k-no-primer seed 100011: placement 3 in 10.2 min
+arm k-no-meta seed 100011: placement 2 in 10.3 min
+arm k-sim-only seed 100011: placement 2 in 10.4 min
+arm k-full seed 100010: placement 1 in 10.5 min
+augment effect_id 'augment_DA_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 4 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-min seed 100010: placement 2 in 11.2 min
+arm k-no-meta seed 100010: placement 1 in 11.2 min
+augment effect_id 'augment_TFT_Augment_LateGameScaling' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ClockworkAccelerator' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 4 returned an unusable component choice ('DA_EdgeOfNight' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_DA_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-no-primer seed 100010: placement 2 in 12.4 min
+augment effect_id 'augment_DA_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_18_ElderwoodTraitAugment' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Retribution' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ChargeTransfer2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Retribution' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_18_ElderwoodTraitAugment' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BeltOverflow' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_GreaterJeweledLotus' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 3 returned an unusable component choice ('DA_HandOfJustice' is not a component and cannot be combined); drawing at random
+policy for player 2 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_GiantSlayer' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 2 returned an unusable component choice ('DA_GuinsoosRageblade' is not a component and cannot be combined); drawing at random
+arm k-min seed 100012: placement 6 in 6.1 min
+arm k-no-meta seed 100012: placement 1 in 6.9 min
+arm k-no-primer seed 100012: placement 4 in 6.7 min
+arm k-full seed 100012: placement 1 in 8.5 min
+policy for player 2 returned an unusable component choice ('DA_Bloodthirster' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+arm k-no-meta seed 100013: placement 3 in 8.0 min
+augment effect_id 'augment_TFT9_Augment_Commander_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-sim-only seed 100012: placement 1 in 8.6 min
+arm k-full seed 100013: placement 1 in 8.4 min
+arm k-sim-only seed 100013: placement 1 in 7.7 min
+arm k-no-primer seed 100013: placement 2 in 7.7 min
+arm k-min seed 100013: placement 1 in 6.7 min
+augment effect_id 'augment_TFT_Augment_WaterLotus2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_GreaterJeweledLotus' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 2 returned an unusable component choice ('DA_Quicksilver' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_LastWhisper' is not a component and cannot be combined); drawing at random
+arm k-full seed 100014: FAILED UnknownArtifactContext: native Fishbones candidate original is unobserved
+arm k-no-meta seed 100014: placement 4 in 7.4 min
+arm k-sim-only seed 100014: placement 2 in 8.1 min
+arm k-min seed 100014: placement 2 in 7.5 min
+arm k-no-primer seed 100014: placement 2 in 9.3 min

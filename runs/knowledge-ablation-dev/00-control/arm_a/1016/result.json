@@ -1,0 +1,83 @@
+{
+  "game_id": "a-1016",
+  "arm": "a",
+  "seed": 1016,
+  "status": "ok",
+  "error": null,
+  "placement": 7,
+  "rounds_played": 22,
+  "git_sha": "d956e51b46b062c521fb4ed4b2e4c122e2a575f4",
+  "prompts_sha": "ecd7bf7d176bf9749a688ffad471aa0564c59a0680d5c69738ba82246904e65d",
+  "config_sha": "ad8c28de0ae1069e457d68ae0cdd0373a2587fc4827b5b6d334785972b5acf37",
+  "planner_model": "gpt-6.1-sol",
+  "executor_model": "jev-1.14.0",
+  "clock": "wall",
+  "started_at": "2026-11-30T00:21:38.935+00:00",
+  "ended_at": "2026-11-30T00:26:08.565+00:00",
+  "summary": {
+    "tokens": {
+      "executor": {
+        "tokens_in": 1019632,
+        "tokens_out": 99891,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 39,
+        "tokens_out": 6660,
+        "tokens_cache_read": 108646,
+        "tokens_cache_write": 24503,
+        "tokens_reasoning": 2731
+      }
+    },
+    "cost_usd": {
+      "executor": 0.04282454,
+      "planner": 0.1388001
+    },
+    "model_calls": {
+      "executor": 155,
+      "planner": 13
+    },
+    "retries": 0,
+    "fallbacks": 0,
+    "steps_per_round": {
+      "1-2": 2,
+      "1-3": 5,
+      "1-4": 3,
+      "2-1": 6,
+      "2-2": 5,
+      "2-3": 2,
+      "2-4": 9,
+      "2-5": 2,
+      "2-6": 1,
+      "2-7": 4,
+      "3-1": 12,
+      "3-2": 23,
+      "3-3": 4,
+      "3-4": 25,
+      "3-5": 4,
+      "3-6": 13,
+      "3-7": 13,
+      "4-1": 9,
+      "4-2": 5,
+      "4-3": 6,
+      "4-4": 6,
+      "4-5": 4
+    },
+    "timer_cutoffs": 0,
+    "picks_defaulted": 0,
+    "denied_actions": 0,
+    "plan_versions": 7,
+    "late_plans": 4,
+    "planner_calls_skipped": 0,
+    "executor_timeouts": 0,
+    "executor_errors": 0,
+    "pick_errors": 0,
+    "plans_abandoned": 0,
+    "plans_error": 0,
+    "plan_holds": 8,
+    "plan_holds_answered": 7,
+    "plan_hold_seconds": 81.372
+  }
+}

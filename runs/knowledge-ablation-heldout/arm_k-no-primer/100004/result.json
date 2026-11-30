@@ -1,0 +1,94 @@
+{
+  "game_id": "k-no-primer-100004",
+  "arm": "k-no-primer",
+  "seed": 100004,
+  "status": "failed",
+  "error": "UnknownArtifactContext: native Fishbones candidate original is unobserved",
+  "placement": null,
+  "rounds_played": null,
+  "git_sha": "d956e51b46b062c521fb4ed4b2e4c122e2a575f4-dirty",
+  "prompts_sha": "aa2719070104e04ff7f4feca3690b376beea2a9d1ae53cac9ff492cf33847600",
+  "cheat_sheet_sections": [
+    "champions",
+    "traits",
+    "items",
+    "shop_odds",
+    "xp_and_economy",
+    "mechanics",
+    "gold_and_hp",
+    "utility_items",
+    "live_meta",
+    "sim_results"
+  ],
+  "planner_cheat_sheet_sha": "f89bafbc28e1b055837ea51bd4a195830019b4edc8cbbc11b921e8526a75c549",
+  "config_sha": "5851812650193db058337231a81d56665960e3a2f0425830588463bd4af758b6",
+  "planner_model": "gpt-6.1-sol",
+  "executor_model": "jev-1.14.0",
+  "clock": "wall",
+  "started_at": "2026-11-30T14:28:21.685+00:00",
+  "ended_at": "2026-11-30T14:32:12.351+00:00",
+  "summary": {
+    "tokens": {
+      "executor": {
+        "tokens_in": 655738,
+        "tokens_out": 47294,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 27,
+        "tokens_out": 3739,
+        "tokens_cache_read": 54720,
+        "tokens_cache_write": 14932,
+        "tokens_reasoning": 1402
+      }
+    },
+    "cost_usd": {
+      "executor": 0.027541,
+      "planner": 0.080246
+    },
+    "model_calls": {
+      "executor": 112,
+      "planner": 10
+    },
+    "retries": 0,
+    "fallbacks": 0,
+    "steps_per_round": {
+      "1-2": 2,
+      "1-3": 2,
+      "1-4": 2,
+      "2-1": 4,
+      "2-2": 3,
+      "2-3": 4,
+      "2-4": 5,
+      "2-5": 2,
+      "2-6": 3,
+      "2-7": 1,
+      "3-1": 15,
+      "3-2": 22,
+      "3-3": 8,
+      "3-4": 6,
+      "3-5": 9,
+      "3-6": 4,
+      "3-7": 8,
+      "4-1": 11,
+      "4-2": 1,
+      "4-3": 8
+    },
+    "timer_cutoffs": 0,
+    "picks_defaulted": 0,
+    "denied_actions": 0,
+    "plan_versions": 4,
+    "late_plans": 2,
+    "planner_calls_skipped": 0,
+    "executor_timeouts": 0,
+    "executor_errors": 0,
+    "pick_errors": 0,
+    "plans_abandoned": 0,
+    "plans_error": 1,
+    "plan_holds": 6,
+    "plan_holds_answered": 4,
+    "plan_hold_seconds": 100.962
+  }
+}

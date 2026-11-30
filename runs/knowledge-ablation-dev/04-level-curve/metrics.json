@@ -1,0 +1,176 @@
+{
+  "metrics": {
+    "games": 5,
+    "missing_seeds": [],
+    "failed_seeds": [],
+    "mean_placement": 2.2,
+    "placements_by_seed": {
+      "1010": 2,
+      "1012": 3,
+      "1014": 2,
+      "1016": 3,
+      "1018": 1
+    },
+    "top4_rate": 1,
+    "carry_hits_4_5": 4,
+    "carry_eligible_games_4_5": 5,
+    "carry_hit_rate_4_5": 0.8,
+    "pivot_count": 8,
+    "pivot_triggers": 0,
+    "mean_distinct_carries": 2.6,
+    "games_by_ever_planned_carry": {
+      "Ahri": 1,
+      "Aphelios": 2,
+      "Karma": 1,
+      "Kayle": 1,
+      "Master Yi": 1,
+      "Morgana": 1,
+      "Murkwolf": 1,
+      "Rakan": 1,
+      "Sivir": 1,
+      "Teemo": 1,
+      "Warwick": 1,
+      "Xayah": 1
+    },
+    "comp_distribution": {
+      "Riftbeast Ahri": 1,
+      "Other (Master Yi)": 1,
+      "Other (Murkwolf)": 1,
+      "Other (Teemo)": 1,
+      "Other (Kayle)": 1
+    },
+    "round_metrics": {
+      "4-1": {
+        "snapshots": 5,
+        "mean_level": 7.4,
+        "mean_hp": 66.6,
+        "mean_planned_level": 7.666666666666667,
+        "mean_items_on_board": 6.2,
+        "mean_loose_components": 0
+      },
+      "4-2": {
+        "snapshots": 5,
+        "mean_level": 8,
+        "mean_hp": 66.8,
+        "mean_planned_level": 8,
+        "mean_items_on_board": 7.4,
+        "mean_loose_components": 0
+      },
+      "4-5": {
+        "snapshots": 5,
+        "mean_level": 8,
+        "mean_hp": 61.8,
+        "mean_planned_level": 8,
+        "mean_items_on_board": 7,
+        "mean_loose_components": 0
+      }
+    },
+    "stage3_plus_round_end_snapshots": 123,
+    "stage3_plus_rounds_with_55g_or_more": 0.2682926829268293,
+    "stage3_plus_mean_loose_components": 0.2926829268292683,
+    "stage3_plus_rounds_with_2_or_more_components": 0.08130081300813008,
+    "item_remover_equips": 20,
+    "forced_component_equips": 50,
+    "executor_fallbacks": 3,
+    "executor_billing_fallbacks": 0,
+    "plans_per_game": 10.6,
+    "plan_attempts_per_game": 10.8,
+    "late_plan_fraction": 0.5660377358490566,
+    "missed_target_round_fraction": 0.1320754716981132,
+    "plan_lag_rounds": {
+      "0": 23,
+      "1": 30
+    },
+    "all_model_fallbacks": 3,
+    "network_fallbacks": 0,
+    "executor_decisions": 1347,
+    "manual_placement_decisions": 53,
+    "manual_placement_share": 0.03934669636228656,
+    "immediate_reversals": 0,
+    "plan_holds": 52,
+    "plan_holds_answered": 45,
+    "plan_hold_seconds_per_game": 123.842,
+    "wall_minutes_per_game": 7.083,
+    "model_tokens": {
+      "executor": {
+        "tokens_in": 8610160,
+        "tokens_out": 828062,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 270,
+        "tokens_out": 51930,
+        "tokens_cache_read": 744570,
+        "tokens_cache_write": 209539,
+        "tokens_reasoning": 20276
+      }
+    },
+    "model_cost_usd": {
+      "executor": 0.36162672,
+      "planner": 1.1181445
+    },
+    "full_plan_calls_tagged": 53,
+    "full_plan_median_latency_s": 19.6202,
+    "full_plan_mean_input_tokens": 10637.698113207547
+  },
+  "contrasts": {
+    "03-component-pass": {
+      "differences_by_seed": {
+        "1010": -4,
+        "1012": 2,
+        "1014": -3,
+        "1016": -4,
+        "1018": 0
+      },
+      "mean_difference": -1.8,
+      "ci95": [
+        -3.8,
+        0.4
+      ]
+    },
+    "02-carry-pivot": {
+      "differences_by_seed": {
+        "1010": -2,
+        "1012": 2,
+        "1014": 1,
+        "1016": -1,
+        "1018": 0
+      },
+      "mean_difference": 0,
+      "ci95": [
+        -1.2,
+        1.2
+      ]
+    },
+    "00-control": {
+      "differences_by_seed": {
+        "1010": -6,
+        "1012": -3,
+        "1014": 1,
+        "1016": -4,
+        "1018": 0
+      },
+      "mean_difference": -2.4,
+      "ci95": [
+        -4.6,
+        -0.2
+      ]
+    },
+    "s2-control": {
+      "differences_by_seed": {
+        "1010": -3,
+        "1012": -4,
+        "1014": -3,
+        "1016": -4,
+        "1018": -3
+      },
+      "mean_difference": -3.4,
+      "ci95": [
+        -3.8,
+        -3.0
+      ]
+    }
+  }
+}

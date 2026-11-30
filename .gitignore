@@ -9,7 +9,16 @@ dist/
 !.env.example
 .pytest_cache/
 .ruff_cache/
-runs/
+runs/*
+# Runs cited in the write-up and decision log (D-72, D-76 to D-83)
+!runs/check-resync/
+!runs/knowledge-ablation-dev/
+!runs/knowledge-ablation-heldout/
+!runs/harness-improvements/
+runs/harness-improvements/*
+!runs/harness-improvements/check-hold/
+!runs/harness-improvements/comparison-check-hold.json
 *.log
+!runs/**/*.log
 .DS_Store
 ARCHITECTURE.md

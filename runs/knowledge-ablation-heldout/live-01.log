@@ -1,0 +1,79 @@
+augment effect_id 'augment_TFT_Augment_TwinGuardians' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TwinGuardians' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TwinGuardians' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TwinGuardians' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TwinGuardians' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_UpwardMobility' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 1 returned an unusable component choice ('DA_Deathblade' is not a component and cannot be combined); drawing at random
+arm k-no-primer seed 100001: placement 6 in 6.5 min
+policy for player 1 returned an unusable component choice ('DA_SpearOfShojin' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_GiantSlayer' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_KrakensFury' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_GiantSlayer' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_TFT_Augment_TwoTanky' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-sim-only seed 100001: placement 1 in 9.0 min
+policy for player 1 returned an unusable component choice ('DA_SpearOfShojin' is not a component and cannot be combined); drawing at random
+arm k-sim-only seed 100000: placement 2 in 9.2 min
+arm k-no-meta seed 100001: placement 1 in 9.3 min
+arm k-full seed 100001: placement 1 in 9.7 min
+arm k-no-primer seed 100000: placement 4 in 9.9 min
+arm k-min seed 100000: placement 1 in 9.9 min
+arm k-no-meta seed 100000: placement 1 in 10.3 min
+arm k-min seed 100001: placement 2 in 10.8 min
+arm k-full seed 100000: placement 2 in 11.7 min
+augment effect_id 'augment_TFT_Augment_ChargeTransfer2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ClockworkAccelerator' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_QualityOverQuantity' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_QualityOverQuantity' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_Coronation' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ItemCollector2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BeltOverflow' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 4 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+arm k-sim-only seed 100002: placement 1 in 8.6 min
+augment effect_id 'augment_TFT_Augment_ItemCollector1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 6 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+policy for player 1 returned an unusable component choice ('DA_LastWhisper' is not a component and cannot be combined); drawing at random
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+arm k-full seed 100002: placement 2 in 12.5 min
+augment effect_id 'augment_TFT_Augment_ItemCollector1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-no-primer seed 100002: placement 4 in 10.3 min
+arm k-no-meta seed 100002: placement 1 in 10.6 min
+augment effect_id 'augment_TFT_Augment_ItemCollector1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ItemCollector1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-full seed 100003: placement 1 in 10.5 min
+arm k-sim-only seed 100003: placement 5 in 10.2 min
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+policy for player 3 returned an unusable component choice ('DA_KrakensFury' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_TFT_Augment_ItemCollector1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+arm k-no-primer seed 100003: placement 1 in 10.4 min
+augment effect_id 'augment_TFT_Augment_CookingPot' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_LegionOfThrees' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-min seed 100002: placement 2 in 12.2 min
+arm k-min seed 100003: placement 1 in 10.8 min
+arm k-no-meta seed 100003: placement 2 in 13.0 min
+augment effect_id 'augment_TFT_Augment_Trifecta2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_Coronation' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm k-no-primer seed 100004: FAILED UnknownArtifactContext: native Fishbones candidate original is unobserved
+policy for player 4 returned an unusable component choice ('DA_Deathblade' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+arm k-min seed 100004: placement 6 in 5.7 min
+policy for player 7 returned an unusable component choice ('DA_Deathblade' is not a component and cannot be combined); drawing at random
+arm k-full seed 100004: placement 1 in 8.9 min
+policy for player 7 returned an unusable component choice ('DA_RedBuff' is not a component and cannot be combined); drawing at random
+arm k-no-meta seed 100004: placement 1 in 8.9 min
+arm k-sim-only seed 100004: placement 1 in 8.6 min

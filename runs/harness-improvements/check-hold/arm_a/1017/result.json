@@ -1,0 +1,88 @@
+{
+  "game_id": "a-1017",
+  "arm": "a",
+  "seed": 1017,
+  "status": "ok",
+  "error": null,
+  "placement": 6,
+  "rounds_played": 27,
+  "git_sha": "1d56b42328ab66d90d70fb0428d791b94e132131-dirty",
+  "prompts_sha": "39e0b4db3d89f332cd0c8f52a209287396aa5661fe123c963f9b257e0ea4b20b",
+  "config_sha": "0c14749c8d8c7636024a831e9a16dccda1671fdd7588809f821a8614f44b6824",
+  "planner_model": "gpt-6.1-sol",
+  "executor_model": "jev-1.14.0",
+  "clock": "wall",
+  "started_at": "2026-11-29T22:19:07.746+00:00",
+  "ended_at": "2026-11-29T22:24:22.190+00:00",
+  "summary": {
+    "tokens": {
+      "executor": {
+        "tokens_in": 2322935,
+        "tokens_out": 186271,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 33,
+        "tokens_out": 5546,
+        "tokens_cache_read": 55524,
+        "tokens_cache_write": 43867,
+        "tokens_reasoning": 1814
+      }
+    },
+    "cost_usd": {
+      "executor": 0.09756327,
+      "planner": 0.1707459
+    },
+    "model_calls": {
+      "executor": 168,
+      "planner": 11
+    },
+    "retries": 0,
+    "fallbacks": 0,
+    "steps_per_round": {
+      "1-2": 2,
+      "1-3": 3,
+      "1-4": 4,
+      "2-1": 6,
+      "2-2": 3,
+      "2-3": 2,
+      "2-4": 4,
+      "2-5": 2,
+      "2-6": 1,
+      "2-7": 4,
+      "3-1": 7,
+      "3-2": 7,
+      "3-3": 2,
+      "3-4": 20,
+      "3-5": 10,
+      "3-6": 3,
+      "3-7": 4,
+      "4-1": 13,
+      "4-2": 1,
+      "4-3": 17,
+      "4-4": 5,
+      "4-5": 4,
+      "4-6": 10,
+      "4-7": 12,
+      "5-1": 8,
+      "5-2": 6,
+      "5-3": 3
+    },
+    "timer_cutoffs": 0,
+    "picks_defaulted": 0,
+    "denied_actions": 0,
+    "plan_versions": 5,
+    "late_plans": 4,
+    "planner_calls_skipped": 0,
+    "executor_timeouts": 0,
+    "executor_errors": 0,
+    "pick_errors": 0,
+    "plans_abandoned": 0,
+    "plans_error": 0,
+    "plan_holds": 5,
+    "plan_holds_answered": 5,
+    "plan_hold_seconds": 74.777
+  }
+}

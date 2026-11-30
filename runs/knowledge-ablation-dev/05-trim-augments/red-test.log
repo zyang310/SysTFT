@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______ test_cheat_sheets_are_current_and_name_every_champion_and_trait ________
+
+    def test_cheat_sheets_are_current_and_name_every_champion_and_trait():
+        build = _build_script()
+        assert build.main(["--check"]) == 0  # building again gives the same bytes
+        sol = (PROMPTS / "cheat_sheet_sol.md").read_text()
+        jev = _rules()
+        champions = json.loads((ROOT / "data" / "champions.json").read_text())
+        traits = json.loads((ROOT / "data" / "traits.json").read_text())
+        for champion in champions:
+            assert f"- {champion['display_name']} · " in sol
+        for trait in traits:
+            assert f"- {trait['display_name']}: " in sol
+        assert {c["name"] for c in jev["champions"]} == {
+            c["display_name"] for c in champions
+        }
+        assert {t["name"] for t in jev["traits"]} == {t["display_name"] for t in traits}
+        assert "Augments" not in json.dumps(jev)
+>       assert "## Augments by tier" not in sol
+E       AssertionError: assert '## Augments by tier' not in '# TFT Set 1...oven Magic\n'
+E         
+E         '## Augments by tier' is contained here:
+E           10 | 0 |
+E           
+E           ## Augments by tier
+E           
+E         ?                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ...
+E         
+E         ...Full output truncated, use '-vv' to show
+
+tests/test_agents.py:604: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_agents.py::test_cheat_sheets_are_current_and_name_every_champion_and_trait

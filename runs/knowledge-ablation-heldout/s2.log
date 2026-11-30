@@ -1,0 +1,86 @@
+augment effect_id 'augment_TFT_Augment_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100000: FAILED ValueError: native artifact occurrence inventory is not a bijection
+arm s2 seed 100001: placement 6 in 5.1 min
+augment effect_id 'augment_DA_Coronation' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 3 returned an unusable component choice ('DA_KrakensFury' is not a component and cannot be combined); drawing at random
+arm s2 seed 100002: FAILED ValueError: native artifact occurrence inventory is not a bijection
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 2 returned an unusable component choice ('DA_GuinsoosRageblade' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+arm s2 seed 100003: placement 4 in 9.3 min
+augment effect_id 'augment_TFT_Augment_TwoTanky' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_WaterLotus1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+policy for player 0 returned an unusable component choice ('DA_Quicksilver' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_Quicksilver' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_EdgeOfNight' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_TFT_Augment_FoodfightTactics' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100004: placement 3 in 7.4 min
+augment effect_id 'augment_TFT_Augment_FindYourCenter' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 5 returned an unusable component choice ('DA_GuinsoosRageblade' is not a component and cannot be combined); drawing at random
+arm s2 seed 100005: placement 4 in 7.3 min
+augment effect_id 'augment_TFT_Augment_WaterLotus2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Retribution' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_PartialAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100007: placement 5 in 2.6 min
+policy for player 7 returned an unusable component choice ('DA_EdgeOfNight' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_TFT_Augment_WaterLotus2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_GreaterJeweledLotus' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100006: placement 2 in 7.3 min
+augment effect_id 'augment_DA_ChallengersGrace' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 0 returned an unusable component choice ('DA_LastWhisper' is not a component and cannot be combined); drawing at random
+policy for player 1 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+policy for player 2 returned an unusable component choice ('DA_EdgeOfNight' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_Quicksilver' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_KrakensFury' is not a component and cannot be combined); drawing at random
+arm s2 seed 100008: placement 7 in 5.0 min
+augment effect_id 'augment_TFT_Augment_BlazingSoul' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 0 returned an unusable component choice ('DA_Bloodthirster' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_GiantSlayer' is not a component and cannot be combined); drawing at random
+arm s2 seed 100009: placement 1 in 5.0 min
+augment effect_id 'augment_TFT11_Augment_TinyButDeadly' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ClockworkAccelerator' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_18_ElderwoodTraitAugment' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100011: placement 7 in 4.0 min
+policy for player 4 returned an unusable component choice ('DA_Deathblade' is not a component and cannot be combined); drawing at random
+arm s2 seed 100010: placement 1 in 6.6 min
+augment effect_id 'augment_DA_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_QualityOverQuantity' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 0 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_Quicksilver' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+arm s2 seed 100013: placement 4 in 4.5 min
+arm s2 seed 100012: placement 2 in 5.5 min
+augment effect_id 'augment_TFT9_Augment_Commander_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BeltOverflow' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100014: placement 6 in 3.5 min
+policy for player 0 returned an unusable component choice ('DA_LastWhisper' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_SpearOfShojin' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_KrakensFury' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_TFT_Augment_Retribution' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100015: placement 2 in 5.1 min
+arm s2 seed 100017: FAILED UnknownArtifactContext: native Fishbones candidate original is unobserved
+arm s2 seed 100016: placement 5 in 2.7 min
+augment effect_id 'augment_TFT_Augment_ChargeTransfer2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta1' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 5 returned an unusable component choice ('DA_Bloodthirster' is not a component and cannot be combined); drawing at random
+arm s2 seed 100019: placement 4 in 3.8 min
+arm s2 seed 100018: placement 2 in 4.3 min
+augment effect_id 'augment_TFT_Augment_BlazingSoul2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100021: placement 7 in 2.4 min
+augment effect_id 'augment_DA_FocusedFire' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 0 returned an unusable component choice ('DA_RedBuff' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_Bloodthirster' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 100020: FAILED ValueError: native artifact occurrence inventory is not a bijection
+policy for player 3 returned an unusable component choice ('DA_GuinsoosRageblade' is not a component and cannot be combined); drawing at random
+arm s2 seed 100022: placement 8 in 4.3 min
+policy for player 5 returned an unusable component choice ('DA_InfinityEdge' is not a component and cannot be combined); drawing at random
+arm s2 seed 100023: placement 1 in 7.8 min
+arm s2 seed 100024: placement 5 in 6.6 min

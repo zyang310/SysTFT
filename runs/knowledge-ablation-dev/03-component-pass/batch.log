@@ -1,0 +1,17 @@
+augment effect_id 'augment_DA_PartialAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_ClockworkAccelerator' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_Trifecta2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm a seed 1010: placement 6 in 5.2 min
+arm a seed 1016: placement 7 in 5.5 min
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+policy for player 3 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_KrakensFury' is not a component and cannot be combined); drawing at random
+arm a seed 1018: placement 1 in 7.0 min
+arm a seed 1014: placement 5 in 7.4 min
+arm a seed 1012: placement 1 in 8.9 min

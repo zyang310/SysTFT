@@ -1,0 +1,116 @@
+{
+  "metrics": {
+    "games": 5,
+    "missing_seeds": [],
+    "failed_seeds": [],
+    "mean_placement": 4.6,
+    "placements_by_seed": {
+      "1010": 8,
+      "1012": 6,
+      "1014": 1,
+      "1016": 7,
+      "1018": 1
+    },
+    "top4_rate": 0.4,
+    "carry_hits_4_5": 2,
+    "carry_eligible_games_4_5": 4,
+    "carry_hit_rate_4_5": 0.5,
+    "pivot_count": 6,
+    "pivot_triggers": 0,
+    "mean_distinct_carries": 2.2,
+    "games_by_ever_planned_carry": {
+      "Aphelios": 1,
+      "Brambleback": 2,
+      "Kayle": 1,
+      "Mama Beak": 1,
+      "Master Yi": 1,
+      "Rakan": 1,
+      "Rengar": 1,
+      "Tristana": 1,
+      "Warwick": 1,
+      "Xayah": 1
+    },
+    "comp_distribution": {
+      "Riftbeast Brambleback": 2,
+      "Other (Tristana)": 1,
+      "Brawler Rengar": 1,
+      "Lunar Aphelios": 1
+    },
+    "round_metrics": {
+      "4-1": {
+        "snapshots": 5,
+        "mean_level": 7,
+        "mean_hp": 54.8,
+        "mean_planned_level": 7,
+        "mean_items_on_board": 5.6,
+        "mean_loose_components": 1.2
+      },
+      "4-2": {
+        "snapshots": 5,
+        "mean_level": 7.2,
+        "mean_hp": 54.8,
+        "mean_planned_level": 7.25,
+        "mean_items_on_board": 5.4,
+        "mean_loose_components": 1.2
+      },
+      "4-5": {
+        "snapshots": 5,
+        "mean_level": 7.4,
+        "mean_hp": 42.8,
+        "mean_planned_level": 7.25,
+        "mean_items_on_board": 6,
+        "mean_loose_components": 1.5
+      }
+    },
+    "stage3_plus_round_end_snapshots": 91,
+    "stage3_plus_rounds_with_55g_or_more": 0.46153846153846156,
+    "stage3_plus_mean_loose_components": 1.934065934065934,
+    "stage3_plus_rounds_with_2_or_more_components": 0.46153846153846156,
+    "item_remover_equips": 8,
+    "forced_component_equips": 0,
+    "executor_fallbacks": 0,
+    "executor_billing_fallbacks": 0,
+    "plans_per_game": 8.6,
+    "plan_attempts_per_game": 8.8,
+    "late_plan_fraction": 0.5116279069767442,
+    "missed_target_round_fraction": 0.046511627906976744,
+    "plan_lag_rounds": {
+      "0": 21,
+      "1": 22
+    },
+    "all_model_fallbacks": 0,
+    "network_fallbacks": 0,
+    "executor_decisions": 1178,
+    "manual_placement_decisions": 50,
+    "manual_placement_share": 0.042444821731748725,
+    "immediate_reversals": 0,
+    "plan_holds": 40,
+    "plan_holds_answered": 37,
+    "plan_hold_seconds_per_game": 94.491,
+    "wall_minutes_per_game": 6.17,
+    "model_tokens": {
+      "executor": {
+        "tokens_in": 8027024,
+        "tokens_out": 873024,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 231,
+        "tokens_out": 42203,
+        "tokens_cache_read": 610546,
+        "tokens_cache_write": 186819,
+        "tokens_reasoning": 16388
+      }
+    },
+    "model_cost_usd": {
+      "executor": 0.33713501,
+      "planner": 0.9505941
+    },
+    "full_plan_calls_tagged": 0,
+    "full_plan_median_latency_s": null,
+    "full_plan_mean_input_tokens": null
+  },
+  "contrasts": {}
+}

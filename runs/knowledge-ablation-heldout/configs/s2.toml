@@ -1,0 +1,19 @@
+arm = "s2"
+agent_seats = [0]
+
+# The stronger scripted baseline (D-55): tft_rl's greedy_action_policy, the
+# action-space form of the opponents' GreedyPolicy, with the STANDARD economy
+# plan arm S uses. No model calls.
+[seat]
+strategy = "STANDARD"
+policy = "greedy"
+
+# Scripted seats act instantly, so every clock gives the same game (D-18).
+[clock]
+mode = "sim"
+
+[clock.sim]
+default_cost = 0.5
+
+[clock.sim.action_costs]
+END_PLANNING = 0.0

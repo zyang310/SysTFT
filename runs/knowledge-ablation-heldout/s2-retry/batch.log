@@ -1,0 +1,10 @@
+augment effect_id 'augment_DA_Coronation' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 3 returned an unusable component choice ('DA_KrakensFury' is not a component and cannot be combined); drawing at random
+policy for player 0 returned an unusable component choice ('DA_RedBuff' is not a component and cannot be combined); drawing at random
+policy for player 4 returned an unusable component choice ('DA_Bloodthirster' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+arm s2 seed 100002: FAILED ValueError: native artifact occurrence inventory is not a bijection
+arm s2 seed 100020: FAILED ValueError: native artifact occurrence inventory is not a bijection
+arm s2 seed 100017: FAILED UnknownArtifactContext: native Fishbones candidate original is unobserved
+arm s2 seed 100000: FAILED ValueError: native artifact occurrence inventory is not a bijection

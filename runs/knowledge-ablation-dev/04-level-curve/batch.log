@@ -1,0 +1,19 @@
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_PartialAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TwoTanky' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_BlazingSoul2' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_Coronation' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_Coronation' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+policy for player 5 returned an unusable component choice ('DA_StrikersFlail' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+policy for player 6 returned an unusable component choice ('DA_RedBuff' is not a component and cannot be combined); drawing at random
+policy for player 7 returned an unusable component choice ('DA_TitansResolve' is not a component and cannot be combined); drawing at random
+policy for player 3 returned an unusable component choice ('DA_SteraksGage' is not a component and cannot be combined); drawing at random
+arm a seed 1010: placement 2 in 5.6 min
+arm a seed 1016: placement 3 in 7.0 min
+arm a seed 1012: placement 3 in 7.1 min
+arm a seed 1018: placement 1 in 7.8 min
+arm a seed 1014: placement 2 in 7.9 min

@@ -1,0 +1,1279 @@
+diff --git a/docs/dev2/decisions.md b/docs/dev2/decisions.md
+index b8af5c5..a018082 100644
+--- a/docs/dev2/decisions.md
++++ b/docs/dev2/decisions.md
+@@ -813,3 +813,30 @@ In the D-71 run, Sol's plans moved Sterak's Gage from Scuttlecrab (v4) to Brambl
+ - **Prompts:** `planner.md` keeps the branch's directive fields and the item-holder rule (D-73) with main's replan_if and notes rules and its pointers to the primer and rules sections. `executor.md` keeps main's "don't move by hand" rule but allows hand placement to field a board_now unit that AUTO_PLACE leaves on the bench; the harness still fixes rows before the round ends.
+ - **Freeze:** the merged prompts change `prompts_sha`, so D-64's freeze no longer holds. Don't freeze again until the 20-seed check (arms A, S and S2, `seeds/check-dev.txt` and `seeds/check-random.txt`) has run on the merged `main`. The branch's 3.80 on those seeds (D-72) predates main's D-56 to D-63 and doesn't carry over.
+ - **For Dev 2:** `rl/env.py` (a `before_combat` hook for D-67) and `rl/opponents.py` (an overridable `_field_board` for D-68) changed in tft_rl's copied code. Both are small and are listed in `dev1-differences.md`.
++
++### D-75 Show sampling uncertainty in the simulator comp table
++**Measured 2026-11-29.**
++
++- Use the 1010–1019 comp sweep for Sol's generated sheet. Show mean placement, its sample standard error, top-four rate, completed games and failures. Describe the estimates as rough tiers and choose from the actual board, items and shop.
++- The `39e0b4db…` prompt hash in all 20 check-hold runs matches `prompts/` at `1c334dc`, where the two-seed table gives Brambleback a 3.50 mean and 100% top four. The ledger histories name it in 19 games and end on it in eight. Those eight average 5.38, and the remaining 12 average 2.75. Several games switched away from Brambleback earlier, so measure both exposure and persistence.
++- In the sweep, 119 of 120 games completed. Juggernaut Ashe averaged 3.20 (SE 0.80), and Riftbeast Brambleback averaged 5.10 (SE 0.57). Juggernaut Maokai & Draven had nine completed games and one Fishbones error. The aggregate, original per-game log and reconstructed attempts are under `runs/knowledge-ablation-dev/`.
++- Use the merged `d956e51` harness for a fresh control, then change only the table shown to Sol. Pair the live comparisons on dev seeds 1010, 1012, 1014, 1016 and 1018 to fit the Jev budget. Compare placement, top four, planned comp at 4-5, ever-planned carry and fielded 2-star carry. For the comp distribution, use the carry plus the largest unique overlap of at least two other target units with a listed lineup. Use the last available round for games ending before 4-5.
++- The control in `runs/knowledge-ablation-dev/00-control/` placed 8, 6, 1, 7 and 1 (mean 4.60). Two of four eligible games fielded the planned 2-star carry by 4-5. Two games were planning for Riftbeast Brambleback at that checkpoint. Jev cost $0.34 and Sol cost $0.95 at the configured rates.
++- The table trial in `01-sim-table/` placed 8, 3, 7, 7 and 1 (mean 5.20). Top four stayed at 2 of 5. The paired difference was +0.60 places (95% bootstrap CI −1.80 to +3.60). Brambleback went from two games to zero as a planned carry at any point, and 4-5 carry hits rose from 2 of 4 to 4 of 5 eligible games. Keep the correction for factual accuracy and the carry-selection change. The placement interval is too wide to establish an effect.
++- A fresh scripted S2 repeat matched the historical results seed for seed, with places 5, 7, 5, 7 and 4 (mean 5.60). Its mean level was 7.0 at 4-2 and 8.0 at 4-5. The simulator's STANDARD schedule targets 8 at 4-5.
++
++### D-76 Ask Sol to reassess a missing or unupgraded carry at 4-1
++**Measured 2026-11-29.**
++
++- With `replan_missing_carry`, check board and bench at the 4-1 transition. If the last planned carry is absent or only 1-star, add that fact to the stage plan request and ask Sol to consider an upgraded unit it can field this round. In the single-seat adapter the check joins the existing early request before the preceding fight.
++- A carry can appear in the plan for several rounds without reaching the board as an upgrade. The checkpoint gives Sol an ownership fact and asks for an immediate alternative while there is still time to stabilize.
++- Compare with the D-75 cohort on the same seeds. Count checkpoint requests, carry switches, unique carries per game, fielded 2-star carries at 4-5 and placement. The carry-hit denominator requires a named carry and a 4-5 board snapshot that survived combat.
++- The checkpoint fired in three of five games. Each 4-1 stage plan changed its carry (Karma to Cassiopeia, Sivir to Tristana, and Aphelios to Kayle). Across the full games, switches rose from 9 to 16, distinct carries per game from 2.6 to 3.2, and 4-5 carry hits from 4 of 5 to 5 of 5. Mean 4-2 HP was 62.8, up from 53.8.
++- The trial in `02-carry-pivot/` placed 4, 1, 1, 4 and 1 (mean 2.20). Paired differences were −3.00 places against D-75 (95% bootstrap CI −4.80 to −1.20) and −3.40 against S2 (−4.80 to −2.00). The trial averaged $0.30 per game at the configured rates. These five games are dev evidence and the checkpoint fired in only three.
++
++### D-77 Use loose components before Jev closes planning
++**Implemented 2026-11-29.** Dev comparison pending.
++
++- With `equip_loose_components`, an END_PLANNING decision starts a bounded pass over legal component equips on fielded units. Prefer the planned recipe and holder, then the carry or current item holder, with a completion and unit strength as tiebreakers. Re-read legal indices for each equip and leave time and one action to close the round.
++- Components left in the bag add no combat strength. A single pass keeps the extra actions bounded and uses the same simulator legality and item-combination rules as Jev's other steps.
++- Compare with D-76. Count applied fallback equips, mean loose components and items equipped at 4-1 and 4-5, and mean placement.
+diff --git a/prompts/cheat_sheet_sol.md b/prompts/cheat_sheet_sol.md
+index 4917673..a274dfb 100644
+--- a/prompts/cheat_sheet_sol.md
++++ b/prompts/cheat_sheet_sol.md
+@@ -239,7 +239,7 @@ These are rules of thumb from standard play, not simulator facts. The executor d
+ - Gold is for spending. Saving to 50 earns the maximum 5 interest; gold above 50 earns nothing and only pays off when it is spent soon.
+ - Set roll floors at interest breakpoints (10, 20, 30, 40, 50), never a few gold above one.
+ - A planned rolldown spends to 0-10 gold. Level first, then roll, in the same round: set the level target and a low roll floor for that round.
+-- Standard curve: level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 at 3-5 or 4-1, 8 at 4-2, then roll down. A reroll comp built on 1- to 3-cost carries instead stops at its level (6 or 7) and slow-rolls: from that round, set the roll floor to 50 and roll only the gold above it.
++- Standard curve reaches level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 by 3-5 when affordable and 8 by 4-2. Include the 4-2 target in level_targets. Budget XP across 4-1 and 4-2, even if leveling costs interest. If level 8 is unaffordable at 4-2, aim for the first affordable round. Fill new board slots before the fight. Stay at level 6 or 7 to slow-roll at a 50g floor only with an upgraded low-cost carry and enough copies to pursue 3-star. Roll earlier at the current level if you would otherwise lose before reaching 8.
+ - A win or loss streak pays gold, but losing costs HP. Don't lose on purpose past stage 2.
+ 
+ ### HP
+@@ -312,22 +312,24 @@ The live stats come from ranked games. The simulator uses earlier Set 18 data an
+ 
+ ### Sim results
+ 
+-GreedyPolicy, STANDARD economy, comp priority from 3-2. Dev seeds 1010, 1011. Simulator base git SHA `1d56b42328ab66d90d70fb0428d791b94e132131`.
+-
+-| Comp | Avg place | Top 4 | Games | Failed |
+-|---|---:|---:|---:|---:|
+-| Brawler Rengar | 4.50 | 50% | 2 | 0 |
+-| Executioner Zyra | 6.50 | 0% | 2 | 0 |
+-| Inferno Ashe | 5.00 | 0% | 2 | 0 |
+-| Juggernaut Ashe | 5.50 | 0% | 2 | 0 |
+-| Juggernaut Maokai & Draven | 4.50 | 50% | 2 | 0 |
+-| Lunar Aphelios | 6.00 | 50% | 2 | 0 |
+-| Rapidfire Aphelios & Varus | 6.00 | 0% | 2 | 0 |
+-| Rapidfire Mama Beak | 6.00 | 0% | 2 | 0 |
+-| Riftbeast Ahri | 5.50 | 0% | 2 | 0 |
+-| Riftbeast Brambleback | 3.50 | 100% | 2 | 0 |
+-| Sprykin Morgana | 6.50 | 0% | 2 | 0 |
+-| Vanguard Alune | 4.00 | 50% | 2 | 0 |
++GreedyPolicy, STANDARD economy, comp priority from 3-2. Dev seeds 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019. Simulator base git SHA `d956e51b46b062c521fb4ed4b2e4c122e2a575f4`.
++
++Use these results as rough tiers. The samples are small and the standard errors overlap. Choose a lineup that fits your upgraded units, items and shop.
++
++| Comp | Avg place | Std. error | Top 4 | Games (n) | Failed |
++|---|---:|---:|---:|---:|---:|
++| Brawler Rengar | 4.30 | 0.33 | 50% | 10 | 0 |
++| Executioner Zyra | 5.50 | 0.81 | 20% | 10 | 0 |
++| Inferno Ashe | 3.60 | 0.58 | 60% | 10 | 0 |
++| Juggernaut Ashe | 3.20 | 0.80 | 60% | 10 | 0 |
++| Juggernaut Maokai & Draven | 5.11 | 0.61 | 33% | 9 | 1 |
++| Lunar Aphelios | 4.80 | 0.76 | 60% | 10 | 0 |
++| Rapidfire Aphelios & Varus | 3.90 | 0.78 | 50% | 10 | 0 |
++| Rapidfire Mama Beak | 4.50 | 0.81 | 40% | 10 | 0 |
++| Riftbeast Ahri | 4.90 | 0.50 | 50% | 10 | 0 |
++| Riftbeast Brambleback | 5.10 | 0.57 | 60% | 10 | 0 |
++| Sprykin Morgana | 5.60 | 0.45 | 20% | 10 | 0 |
++| Vanguard Alune | 4.20 | 0.53 | 40% | 10 | 0 |
+ 
+ ## Augments by tier
+ 
+diff --git a/prompts/meta_sim_results.json b/prompts/meta_sim_results.json
+index 2eb1ef0..fc8fcd9 100644
+--- a/prompts/meta_sim_results.json
++++ b/prompts/meta_sim_results.json
+@@ -1,82 +1,102 @@
+ {
+-  "git_sha": "1d56b42328ab66d90d70fb0428d791b94e132131",
++  "git_sha": "d956e51b46b062c521fb4ed4b2e4c122e2a575f4",
+   "seeds": [
+     1010,
+-    1011
++    1011,
++    1012,
++    1013,
++    1014,
++    1015,
++    1016,
++    1017,
++    1018,
++    1019
+   ],
+   "policy": "GreedyPolicy, STANDARD economy, comp priority from 3-2",
+   "comps": {
+     "Brawler Rengar": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 4.5,
++      "avg_place": 4.3,
++      "placement_se": 0.334995854037363,
+       "top4": 0.5
+     },
+     "Inferno Ashe": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 5,
+-      "top4": 0
++      "avg_place": 3.6,
++      "placement_se": 0.5811865258054231,
++      "top4": 0.6
+     },
+     "Rapidfire Mama Beak": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 6,
+-      "top4": 0
++      "avg_place": 4.5,
++      "placement_se": 0.8062257748298549,
++      "top4": 0.4
+     },
+     "Vanguard Alune": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 4,
+-      "top4": 0.5
++      "avg_place": 4.2,
++      "placement_se": 0.5333333333333333,
++      "top4": 0.4
+     },
+     "Juggernaut Ashe": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 5.5,
+-      "top4": 0
++      "avg_place": 3.2,
++      "placement_se": 0.7999999999999999,
++      "top4": 0.6
+     },
+     "Lunar Aphelios": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 6,
+-      "top4": 0.5
++      "avg_place": 4.8,
++      "placement_se": 0.7571877794400365,
++      "top4": 0.6
+     },
+     "Juggernaut Maokai & Draven": {
+-      "games": 2,
+-      "failed": 0,
+-      "avg_place": 4.5,
+-      "top4": 0.5
++      "games": 9,
++      "failed": 1,
++      "avg_place": 5.111111111111111,
++      "placement_se": 0.611111111111111,
++      "top4": 0.3333333333333333
+     },
+     "Executioner Zyra": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 6.5,
+-      "top4": 0
++      "avg_place": 5.5,
++      "placement_se": 0.8062257748298549,
++      "top4": 0.2
+     },
+     "Riftbeast Ahri": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 5.5,
+-      "top4": 0
++      "avg_place": 4.9,
++      "placement_se": 0.5044248650140518,
++      "top4": 0.5
+     },
+     "Riftbeast Brambleback": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 3.5,
+-      "top4": 1
++      "avg_place": 5.1,
++      "placement_se": 0.5666666666666667,
++      "top4": 0.6
+     },
+     "Sprykin Morgana": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 6.5,
+-      "top4": 0
++      "avg_place": 5.6,
++      "placement_se": 0.45215533220835114,
++      "top4": 0.2
+     },
+     "Rapidfire Aphelios & Varus": {
+-      "games": 2,
++      "games": 10,
+       "failed": 0,
+-      "avg_place": 6,
+-      "top4": 0
++      "avg_place": 3.9,
++      "placement_se": 0.7810249675906654,
++      "top4": 0.5
+     }
+   }
+ }
+diff --git a/prompts/strategy_primer.md b/prompts/strategy_primer.md
+index e324b7f..50d1d2f 100644
+--- a/prompts/strategy_primer.md
++++ b/prompts/strategy_primer.md
+@@ -11,7 +11,7 @@ These are rules of thumb from standard play, not simulator facts. The executor d
+ - Gold is for spending. Saving to 50 earns the maximum 5 interest; gold above 50 earns nothing and only pays off when it is spent soon.
+ - Set roll floors at interest breakpoints (10, 20, 30, 40, 50), never a few gold above one.
+ - A planned rolldown spends to 0-10 gold. Level first, then roll, in the same round: set the level target and a low roll floor for that round.
+-- Standard curve: level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 at 3-5 or 4-1, 8 at 4-2, then roll down. A reroll comp built on 1- to 3-cost carries instead stops at its level (6 or 7) and slow-rolls: from that round, set the roll floor to 50 and roll only the gold above it.
++- Standard curve reaches level 4 at 2-1, 5 at 2-5, 6 at 3-2, 7 by 3-5 when affordable and 8 by 4-2. Include the 4-2 target in level_targets. Budget XP across 4-1 and 4-2, even if leveling costs interest. If level 8 is unaffordable at 4-2, aim for the first affordable round. Fill new board slots before the fight. Stay at level 6 or 7 to slow-roll at a 50g floor only with an upgraded low-cost carry and enough copies to pursue 3-star. Roll earlier at the current level if you would otherwise lose before reaching 8.
+ - A win or loss streak pays gold, but losing costs HP. Don't lose on purpose past stage 2.
+ 
+ ### HP
+diff --git a/scripts/analyze_harness.py b/scripts/analyze_harness.py
+index 79710c1..962a3e0 100644
+--- a/scripts/analyze_harness.py
++++ b/scripts/analyze_harness.py
+@@ -3,12 +3,14 @@
+ import argparse
+ import json
+ import re
+-from collections import Counter
++import tomllib
++from collections import Counter, defaultdict
+ from pathlib import Path
+-from statistics import mean
++from statistics import mean, median
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ DEV_SEEDS = range(1010, 1020)
++CHECKPOINTS = ("4-1", "4-2", "4-5")
+ 
+ 
+ def round_key(label: str) -> tuple[int, int]:
+@@ -44,14 +46,82 @@ def placement_counts(events: list[dict]) -> tuple[int, int, int]:
+     return len(decisions), manual, reversals
+ 
+ 
++def ledger_plans(path: Path) -> dict:
++    """Recover plan fields for traces that wrote only journal entries."""
++    if not path.is_file():
++        return {}
++    history = path.read_text(encoding="utf-8").partition("\n## Plan history\n")[2]
++    plans = {}
++    sections = re.split(r"(?m)^Version (\d+) · .*\n", history)[1:]
++    for version, block in zip(sections[::2], sections[1::2], strict=True):
++        fields = dict(
++            re.findall(r"(?m)^- (Carry|Target units|Level targets) · (.+)$", block)
++        )
++        carry = fields.get("Carry", "None")
++        plans[int(version)] = {
++            "carry": carry if carry != "None" else None,
++            "target_units": fields.get("Target units", "").split(", "),
++            "level_targets": {
++                label: int(level)
++                for label, level in re.findall(
++                    r"(\d+-\d+) → (\d+)", fields.get("Level targets", "")
++                )
++            },
++        }
++    return plans
++
++
++def plan_at(plans: list[tuple[dict, dict]], label: str) -> dict:
++    now = round_key(label)
++    for entry, plan in reversed(plans):
++        recorded = round_key(entry["recorded_round"])
++        closed = entry.get(
++            "phase_closed",
++            entry["late"] and entry["recorded_round"] == entry["based_on_round"],
++        )
++        if recorded < now or recorded == now and not closed:
++            return plan
++    return {}
++
++
++def comp_label(plan: dict, lineups: list[dict]) -> str:
++    """Identify the closest named lineup by carry and unit overlap."""
++    carry = plan.get("carry")
++    if not carry:
++        return "No planned carry"
++    targets = set(plan.get("target_units", ())) - {carry}
++    candidates = sorted(
++        (
++            (len(targets.intersection(comp["units"])), comp["name"])
++            for comp in lineups
++            if comp["carry"] == carry
++        ),
++        reverse=True,
++    )
++    if candidates and candidates[0][0] >= 2:
++        overlap, name = candidates[0]
++        if len(candidates) == 1 or overlap > candidates[1][0]:
++            return name
++    return f"Other ({carry})"
++
++
+ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+-    placements = []
++    placements = {}
++    checkpoints = {label: defaultdict(list) for label in CHECKPOINTS}
++    eligible = hits = pivots = pivot_triggers = 0
++    distinct_carries = []
++    comps = Counter()
++    carry_games = Counter()
++    token_totals = defaultdict(Counter)
++    costs = defaultdict(list)
++    full_plan_latencies, full_plan_inputs = [], []
++    lineups = tomllib.loads((ROOT / "prompts/meta_comps.toml").read_text())["comp"]
+     lag = Counter()
+     late = plans = attempts = removers = high_gold = rounds = loose = with_loose = 0
+     missed_target = 0
+     executor_fallbacks = executor_billing_fallbacks = 0
+     all_fallbacks = network_fallbacks = 0
+-    decisions = manual = reversals = 0
++    decisions = manual = reversals = component_equips = 0
+     holds = holds_answered = 0
+     hold_seconds = wall_seconds = 0.0
+     failed, missing = [], []
+@@ -65,7 +135,12 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+         if result["status"] != "ok":
+             failed.append(seed)
+             continue
+-        placements.append(result["placement"])
++        placements[seed] = result["placement"]
++        usage = result.get("summary", {})
++        for role, tokens in usage.get("tokens", {}).items():
++            token_totals[role].update(tokens)
++        for role, cost in usage.get("cost_usd", {}).items():
++            costs[role].append(cost)
+         with (game / "trace.jsonl").open() as trace:
+             events = [json.loads(line) for line in trace]
+         round_labels = {event["round"] for event in events}
+@@ -78,11 +153,16 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+         ordinal = {label: index for index, label in enumerate(order)}
+         counts = placement_counts(events)
+         decisions, manual, reversals = (
+-            decisions + counts[0], manual + counts[1], reversals + counts[2]
++            decisions + counts[0],
++            manual + counts[1],
++            reversals + counts[2],
+         )
+         times = [event["t_wall"] for event in events if "t_wall" in event]
+         wall_seconds += max(times) - min(times) if times else 0.0
+         decision = {}
++        written = []
++        legacy = None
++        boards = {}
+         for event in events:
+             round_id = event["round"]
+             kind, payload = event["kind"], event["payload"]
+@@ -90,9 +170,28 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+                 holds += 1
+                 holds_answered += bool(payload["plan_arrived"])
+                 hold_seconds += payload["seconds"]
++            if kind == "trigger" and "carry_pivot" in payload.get("reasons", ()):
++                pivot_triggers += 1
+             if kind == "model_call" and payload.get("outcome") == "fallback":
+                 all_fallbacks += 1
+                 network_fallbacks += "Errno" in payload.get("reason", "")
++            if (
++                kind == "model_call"
++                and payload.get("schema_name") == "plan"
++                and event.get("agent") == "planner"
++                and payload["outcome"] == "ok"
++            ):
++                full_plan_latencies.append(payload["latency_s"])
++                full_plan_inputs.append(
++                    sum(
++                        payload.get(k, 0)
++                        for k in (
++                            "tokens_in",
++                            "tokens_cache_read",
++                            "tokens_cache_write",
++                        )
++                    )
++                )
+             if (
+                 kind == "board"
+                 and payload["phase"] == "end"
+@@ -103,12 +202,20 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+                 count = sum(item in components for item in payload["item_bag"])
+                 loose += count
+                 with_loose += count >= 2
++                boards[round_id] = payload
+             elif kind == "plan":
+                 attempts += 1
+                 if payload.get("status") != "written":
+                     continue
+                 plans += 1
+                 late += payload["late"]
++                plan = payload.get("plan")
++                if plan is None:
++                    if legacy is None:
++                        legacy = ledger_plans(game / "ledger.md")
++                    plan = legacy.get(payload.get("version"))
++                if plan is not None:
++                    written.append((payload, plan))
+                 based = payload["based_on_round"]
+                 recorded = payload["recorded_round"]
+                 target = payload.get("target_round", based)
+@@ -126,7 +233,9 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+             elif kind == "model_call" and event.get("agent") == "executor":
+                 if payload.get("outcome") == "fallback":
+                     executor_fallbacks += 1
+-                    executor_billing_fallbacks += "HTTP 402" in payload.get("reason", "")
++                    executor_billing_fallbacks += "HTTP 402" in payload.get(
++                        "reason", ""
++                    )
+             elif kind == "action":
+                 pick = decision.pop(round_id, {})
+                 indices = payload.get("indices", [])[: payload.get("applied", 0)]
+@@ -135,20 +244,85 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+                     and not payload.get("late")
+                     and not payload.get("illegal")
+                     and pick.get("action") in indices
+-                    and pick.get("label", "")
+-                    .casefold()
+-                    .startswith(
++                ):
++                    label = pick.get("label", "").casefold()
++                    removers += label.startswith(
+                         ("equip item remover on ", "equip golden item remover on ")
+                     )
+-                ):
+-                    removers += 1
++                    component_equips += pick.get("reason") == "loose_component"
++
++        if written:
++            carries = [plan["carry"] for _, plan in written if plan.get("carry")]
++            unique = set(carries)
++            carry_games.update(unique)
++            distinct_carries.append(len(unique))
++            pivots += sum(a != b for a, b in zip(carries, carries[1:], strict=False))
++            comp_round = min(
++                max(boards, key=round_key, default="4-5"), "4-5", key=round_key
++            )
++            comps[comp_label(plan_at(written, comp_round), lineups)] += 1
++        for label in CHECKPOINTS:
++            if label not in boards:
++                continue
++            state = boards[label]
++            board = state.get("board", [])
++            plan = plan_at(written, label)
++            checkpoint = checkpoints[label]
++            checkpoint["snapshots"].append(1)
++            for field in ("level", "hp"):
++                if state.get(field) is not None:
++                    checkpoint[field].append(state[field])
++            targets = plan.get("level_targets", {})
++            arrived = [r for r in targets if round_key(r) <= round_key(label)]
++            if arrived:
++                checkpoint["planned_level"].append(targets[max(arrived, key=round_key)])
++            # Elimination clears the board, so the post-fight loadout is missing.
++            if not board and state.get("hp") == 0:
++                continue
++            checkpoint["items_on_board"].append(
++                sum(len(u.get("items", ())) for u in board)
++            )
++            checkpoint["loose_components"].append(
++                sum(i in components for i in state["item_bag"])
++            )
++            if label == "4-5" and (carry := plan.get("carry")):
++                eligible += 1
++                hits += any(
++                    unit["name"] == carry and (unit.get("star") or 0) >= 2
++                    for unit in board
++                )
+     games = len(placements)
++    round_metrics = {}
++    for label, counts in checkpoints.items():
++        round_metrics[label] = {
++            "snapshots": len(counts["snapshots"]),
++            **{
++                f"mean_{key}": mean(counts[key]) if counts[key] else None
++                for key in (
++                    "level",
++                    "hp",
++                    "planned_level",
++                    "items_on_board",
++                    "loose_components",
++                )
++            },
++        }
+     return {
+         "games": games,
+         "missing_seeds": missing,
+         "failed_seeds": failed,
+-        "mean_placement": mean(placements) if games else None,
+-        "top4_rate": mean(p <= 4 for p in placements) if games else None,
++        "mean_placement": mean(placements.values()) if games else None,
++        "placements_by_seed": placements,
++        "top4_rate": mean(p <= 4 for p in placements.values()) if games else None,
++        "carry_hits_4_5": hits,
++        "carry_eligible_games_4_5": eligible,
++        "carry_hit_rate_4_5": hits / eligible if eligible else None,
++        "pivot_count": pivots,
++        "pivot_triggers": pivot_triggers,
++        "mean_distinct_carries": mean(distinct_carries) if distinct_carries else None,
++        "games_by_ever_planned_carry": dict(sorted(carry_games.items())),
++        "comp_distribution": dict(comps.most_common()),
++        "round_metrics": round_metrics,
+         "stage3_plus_round_end_snapshots": rounds,
+         "stage3_plus_rounds_with_55g_or_more": high_gold / rounds if rounds else None,
+         "stage3_plus_mean_loose_components": loose / rounds if rounds else None,
+@@ -156,6 +330,7 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+         if rounds
+         else None,
+         "item_remover_equips": removers,
++        "forced_component_equips": component_equips,
+         "executor_fallbacks": executor_fallbacks,
+         "executor_billing_fallbacks": executor_billing_fallbacks,
+         "plans_per_game": plans / games if games else None,
+@@ -173,6 +348,18 @@ def summarize(folder: Path, seeds, components: set[str]) -> dict:
+         "plan_holds_answered": holds_answered,
+         "plan_hold_seconds_per_game": round(hold_seconds / games, 3) if games else None,
+         "wall_minutes_per_game": round(wall_seconds / 60 / games, 3) if games else None,
++        "model_tokens": token_totals,
++        "model_cost_usd": {
++            role: round(sum(values), 8) if None not in values else None
++            for role, values in costs.items()
++        },
++        "full_plan_calls_tagged": len(full_plan_latencies),
++        "full_plan_median_latency_s": median(full_plan_latencies)
++        if full_plan_latencies
++        else None,
++        "full_plan_mean_input_tokens": mean(full_plan_inputs)
++        if full_plan_inputs
++        else None,
+     }
+ 
+ 
+diff --git a/scripts/build_cheat_sheet.py b/scripts/build_cheat_sheet.py
+index 3b1f3c0..9c3f4c2 100644
+--- a/scripts/build_cheat_sheet.py
++++ b/scripts/build_cheat_sheet.py
+@@ -272,14 +272,19 @@ def sim_meta_section(comps: list[dict], sim: dict) -> list[str]:
+         f"{sim['policy']}. Dev seeds {', '.join(map(str, sim['seeds']))}. "
+         f"Simulator base git SHA `{sim['git_sha']}`.",
+         "",
+-        "| Comp | Avg place | Top 4 | Games | Failed |",
+-        "|---|---:|---:|---:|---:|",
++        "Use these results as rough tiers. The samples are small and the standard "
++        "errors overlap. Choose a lineup that fits your upgraded units, items and shop.",
++        "",
++        "| Comp | Avg place | Std. error | Top 4 | Games (n) | Failed |",
++        "|---|---:|---:|---:|---:|---:|",
+     ]
+     for name, stats in sorted(sim["comps"].items()):
+         avg = f"{stats['avg_place']:.2f}" if stats["games"] else "—"
++        error = stats["placement_se"]
++        se = f"{error:.2f}" if error is not None else "—"
+         top4 = f"{stats['top4']:.0%}" if stats["games"] else "—"
+         lines.append(
+-            f"| {name} | {avg} | {top4} | {stats['games']} | {stats['failed']} |"
++            f"| {name} | {avg} | {se} | {top4} | {stats['games']} | {stats['failed']} |"
+         )
+     return lines
+ 
+diff --git a/scripts/evaluate_meta_comps.py b/scripts/evaluate_meta_comps.py
+index ba062fe..9ac547e 100644
+--- a/scripts/evaluate_meta_comps.py
++++ b/scripts/evaluate_meta_comps.py
+@@ -7,8 +7,9 @@ import subprocess
+ import sys
+ import tomllib
+ from concurrent.futures import ProcessPoolExecutor, as_completed
++from math import sqrt
+ from pathlib import Path
+-from statistics import mean
++from statistics import mean, stdev
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+ if str(ROOT) not in sys.path:
+@@ -85,6 +86,18 @@ def play(job):
+         return {"seed": seed, "error": str(error)}
+ 
+ 
++def comp_stats(attempts: list[dict]) -> dict:
++    placements = [game["placement"] for game in attempts if "placement" in game]
++    n = len(placements)
++    return {
++        "games": n,
++        "failed": len(attempts) - n,
++        "avg_place": mean(placements) if n else None,
++        "placement_se": stdev(placements) / sqrt(n) if n > 1 else None,
++        "top4": mean(p <= 4 for p in placements) if n else None,
++    }
++
++
+ def main(argv=None):
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--workers", type=int, default=4)
+@@ -121,23 +134,20 @@ def main(argv=None):
+             outcome = game.get("placement", game.get("error"))
+             print(f"{name}, seed {game['seed']}: {outcome}", flush=True)
+ 
+-    results = {}
+-    for name, attempts in games.items():
+-        placements = [game["placement"] for game in attempts if "placement" in game]
+-        results[name] = {
+-            "games": len(placements),
+-            "failed": len(attempts) - len(placements),
+-            "avg_place": mean(placements) if placements else None,
+-            "top4": mean(p <= 4 for p in placements) if placements else None,
+-        }
++    results = {name: comp_stats(attempts) for name, attempts in games.items()}
+     output = {
+         "git_sha": git_sha,
+         "seeds": seeds,
+         "policy": "GreedyPolicy, STANDARD economy, comp priority from 3-2",
+         "comps": results,
++        "attempts": {
++            name: sorted(attempts, key=lambda game: game["seed"])
++            for name, attempts in games.items()
++        },
+     }
+     args.output.parent.mkdir(parents=True, exist_ok=True)
+-    args.output.write_text(json.dumps(output, indent=2) + "\n")
++    with args.output.open("x", encoding="utf-8") as file:
++        file.write(json.dumps(output, indent=2) + "\n")
+     return int(any(row["games"] == 0 for row in results.values()))
+ 
+ 
+diff --git a/scripts/run.py b/scripts/run.py
+index e6b09ab..1a85d86 100644
+--- a/scripts/run.py
++++ b/scripts/run.py
+@@ -26,6 +26,7 @@ if str(REPO_ROOT) not in sys.path:
+     sys.path.insert(0, str(REPO_ROOT))
+ 
+ from systft.tracing import RESULT_FILE, Tracer, result_meta  # noqa: E402
++from systft.triggers import TriggerSchedule  # noqa: E402
+ 
+ HELDOUT = (REPO_ROOT / "seeds" / "heldout.txt").resolve()
+ 
+@@ -96,6 +97,7 @@ def play_agents(
+             tracer,
+             seed,
+             game_id=tracer.game_id,
++            triggers=TriggerSchedule(replan_missing_carry=settings.replan_missing_carry),
+             hold_for_plan=settings.hold_for_plan,
+         )
+     finally:
+diff --git a/systft/agents.py b/systft/agents.py
+index 74557aa..6f3749c 100644
+--- a/systft/agents.py
++++ b/systft/agents.py
+@@ -136,6 +136,8 @@ class AgentSettings:
+     # since it knows which request is in flight (D-72, replacing D-56's wait
+     # in the executors). Other rounds end when Jev is done.
+     hold_for_plan: bool = False
++    replan_missing_carry: bool = False
++    equip_loose_components: bool = False
+ 
+     @classmethod
+     def from_config(cls, config: dict) -> "AgentSettings":
+@@ -990,7 +992,9 @@ class _Housekeeping:
+                 options.append(((rows.index(hex_[1]), abs(hex_[0] - source[0])), index))
+         return min(options)[1] if options else None
+ 
+-    def _emit_forced(self, state: GameState, index: int, label: str) -> StepDecision:
++    def _emit_forced(
++        self, state: GameState, index: int, label: str, *, reason: str | None = None
++    ) -> StepDecision:
+         self.emit(
+             state,
+             "decision",
+@@ -1001,6 +1005,7 @@ class _Housekeeping:
+                 "top3": {},
+                 "replan_probabilities": {},
+                 "forced": True,
++                **({"reason": reason} if reason else {}),
+             },
+         )
+         return StepDecision([index])
+@@ -1471,6 +1476,8 @@ class DecisionExecutor(_Housekeeping, _PlanWait, _Agent):
+     # replan_if condition -> (plans in the ledger, stage) when Jev flagged it
+     # (D-63): asked once a stage, not on every step
+     _flagged: dict = field(default_factory=dict, init=False, repr=False)
++    _component_round: str | None = field(default=None, init=False, repr=False)
++    _components_left: int = field(default=0, init=False, repr=False)
+ 
+     def payload(self, state: GameState) -> dict:
+         plan = current_plan(self.ledger)
+@@ -1488,15 +1495,95 @@ class DecisionExecutor(_Housekeeping, _PlanWait, _Agent):
+         forced = self._forced(state, legal)
+         if forced is not None:
+             return forced
++        if self._component_round == state["round"] and self._components_left:
++            equip = self._finish_component(state, legal)
++            if equip is not None:
++                return equip
+         decision = self._step(state, legal)
+         if decision.replan:
+             self._flagged[decision.replan] = (
+                 len(self.ledger.plans) if self.ledger is not None else 0,
+                 _round_key(state["round"])[0],
+             )
+-        return self._before_end(state, legal, decision) or self._apply_holds(
+-            state, legal, decision
+-        )
++        tidy = self._before_end(state, legal, decision)
++        if tidy is not None:
++            return tidy
++        if (
++            self.settings.equip_loose_components
++            and self._component_round != state["round"]
++            and _end_index(legal) in decision.actions
++        ):
++            self._component_round = state["round"]
++            components = self._component_names()
++            self._components_left = sum(
++                item in components for item in state.get("item_bag", ())
++            )
++            if self._components_left and (
++                equip := self._finish_component(state, legal)
++            ):
++                return StepDecision(equip.actions, decision.replan)
++        return self._apply_holds(state, legal, decision)
++
++    def _component_names(self) -> set[str]:
++        return {
++            item["name"]
++            for item in (self.rules or {}).get("items", ())
++            if item["category"] == "component"
++        }
++
++    def _finish_component(
++        self, state: GameState, legal: list[LegalAction]
++    ) -> StepDecision | None:
++        # Each pass can equip at most the original bag's component count.
++        # Leave one action for END_PLANNING and re-read legal indices after each equip.
++        seconds = state.get("seconds_left")
++        if state.get("actions_left", 2) >= 2 and (seconds is None or seconds > 1):
++            action = self._component_action(state, legal)
++            if action is not None:
++                self._components_left -= 1
++                return self._emit_forced(state, *action, reason="loose_component")
++        self._components_left = 0
++        return None
++
++    def _component_action(
++        self, state: GameState, legal: list[LegalAction]
++    ) -> LegalAction | None:
++        plan = current_plan(self.ledger)
++        holder = item_holder(state, plan)
++        assignments = plan.item_assignments if plan else {}
++        components = self._component_names()
++        board = {
++            f"board ({u['hex'][0]},{u['hex'][1]})": u
++            for u in state.get("board", ())
++            if u and u.get("hex")
++        }
++        recipes = state.get("item_bag_recipes", {})
++        options = []
++        for index, label in legal:
++            match = _EQUIP.match(label)
++            if match is None:
++                continue
++            item, _, location = match.groups()
++            if item not in components or location not in board:
++                continue
++            unit = board[location]
++            name = unit["name"]
++            completion = unit.get("item_completions", {}).get(item)
++            assigned = assignments.get(name, ())
++            planned = (
++                completion in assigned
++                if completion
++                else any(recipe in recipes.get(item, {}) for recipe in assigned)
++            )
++            priority = (
++                planned,
++                name == holder,
++                bool(completion),
++                unit.get("star_level", 1),
++                unit.get("cost", 0),
++            )
++            options.append((priority, (index, label)))
++        return max(options, key=lambda option: option[0])[1] if options else None
+ 
+     def _open_conditions(self, plan: Plan | None, state: GameState) -> list[str]:
+         """The plan's replan_if conditions Jev hasn't flagged this stage (D-63).
+diff --git a/systft/models.py b/systft/models.py
+index ea32acf..8938023 100644
+--- a/systft/models.py
++++ b/systft/models.py
+@@ -14,7 +14,7 @@ import random
+ import threading
+ import time
+ from collections.abc import Callable
+-from dataclasses import asdict, dataclass, fields
++from dataclasses import asdict, dataclass, fields, replace
+ from pathlib import Path
+ 
+ import httpx2
+@@ -153,6 +153,7 @@ class CallContext:
+ 
+     round: str = ""
+     seconds_left: float | None = None
++    schema_name: str | None = None
+ 
+ 
+ class _Client:
+@@ -279,6 +280,8 @@ class _Client:
+         }
+         if reason:
+             payload["reason"] = reason
++        if context.schema_name is not None:
++            payload["schema_name"] = context.schema_name
+         if getattr(reply, "usd_reported", None) is not None:
+             payload["usd_reported"] = reply.usd_reported
+         if getattr(reply, "model_resolved", None):
+@@ -359,6 +362,8 @@ class LlmClient(_Client):
+     ) -> LlmReply:
+         """Ask Sol. With a strict ``schema``, the parsed reply is ``data``."""
+         body = self.request_body(instructions, input, schema, schema_name)
++        if schema is not None:
++            context = replace(context or CallContext(), schema_name=schema_name)
+         return self._request(body, self._parse, context)
+ 
+     def request_body(
+diff --git a/systft/runner.py b/systft/runner.py
+index af68d75..a43cf42 100644
+--- a/systft/runner.py
++++ b/systft/runner.py
+@@ -14,6 +14,7 @@ from systft.agents import (
+     _end_index,
+     _round_key,
+     board_snapshot,
++    current_plan,
+ )
+ from systft.env.base import ActResult, Environment, GameState, Offer
+ from systft.ledger import Ledger, Plan
+@@ -238,6 +239,7 @@ def run_lobby(
+ class _PlanRequest:
+     target_round: str
+     replan: str | None
++    carry_replan: str | None = None
+ 
+ 
+ class _Game:
+@@ -505,10 +507,21 @@ class _Game:
+         elif self.round_number == 1 and not combat and not reasons:
+             reasons = ["opening"]
+         if reasons:
++            carry_replan = None
++            if "stage_start" in reasons:
++                carry_replan = self.triggers.carry_replan(
++                    target_round, state, current_plan(self.ledger)
++                )
++                if carry_replan:
++                    reasons.append("carry_pivot")
+             if any(reason != "replan" for reason in reasons):
+                 self.scheduled_rounds.add(target_round)
+-            earlier_replan = self.pending_plan.replan if self.pending_plan else None
+-            self.pending_plan = _PlanRequest(target_round, replan or earlier_replan)
++            pending = self.pending_plan
++            if pending and pending.target_round == target_round:
++                carry_replan = carry_replan or pending.carry_replan
++            self.pending_plan = _PlanRequest(
++                target_round, replan or (pending.replan if pending else None), carry_replan
++            )
+             queued = self.plan_call is not None or (not combat and self.expired(state))
+             self.emit(
+                 state,
+@@ -517,6 +530,7 @@ class _Game:
+                 {
+                     "reasons": reasons,
+                     "replan": replan,
++                    **({"carry_replan": carry_replan} if carry_replan else {}),
+                     "queued": queued,
+                     "skipped": False,
+                     "target_round": target_round,
+@@ -543,6 +557,8 @@ class _Game:
+         ledger_text = self.ledger.render()
+         if request.replan:
+             ledger_text += f"\nReplan requested · {request.replan}\n"
++        if request.carry_replan:
++            ledger_text += f"\nCarry checkpoint · {request.carry_replan}\n"
+         self.plan_call = (
+             state["round"],
+             request,
+diff --git a/systft/tracing.py b/systft/tracing.py
+index 6dd3263..19e0c57 100644
+--- a/systft/tracing.py
++++ b/systft/tracing.py
+@@ -9,6 +9,7 @@ model_call  one per API attempt
+     tokens_in (excluding cache), tokens_out,
+     tokens_cache_read, tokens_cache_write
+     latency_s
++    schema_name, for requests with a structured response schema
+     tokens_reasoning (already inside tokens_out) and usd_reported, optional
+     outcome: "ok", "retry" (failed, will try again), "timeout",
+         "rate_limited" or "error" (failed, gave up), or "fallback"
+@@ -22,7 +23,7 @@ plan        D-24: version, based_on_round, late. runner.py adds status
+     "written", or "abandoned"/"error" with no version.
+ pick        D-24: offer_kind, choice, defaulted. runner.py: kind, index,
+     defaulted, reason, or status "error" with no defaulted.
+-trigger     reason, skipped (runner.py also gives reasons and replan)
++trigger     reason, skipped (runner.py gives reasons, replan and carry_replan)
+ timeout     closed_by_harness (D-24) or source (runner.py)
+ decision    DecisionExecutor, after each answered step (D-42): action, label,
+     confidence, top3 probabilities, replan_probabilities. Not counted.
+diff --git a/systft/triggers.py b/systft/triggers.py
+index 9d22b91..035cb78 100644
+--- a/systft/triggers.py
++++ b/systft/triggers.py
+@@ -1,7 +1,15 @@
+ """Schedule full plans independently of augment and carousel picks."""
+ 
++from dataclasses import dataclass
+ 
++from systft.env.base import GameState
++from systft.ledger import Plan
++
++
++@dataclass(frozen=True)
+ class TriggerSchedule:
++    replan_missing_carry: bool = False
++
+     def reasons(self, round_id: str, replan: str | None = None) -> list[str]:
+         reasons = []
+         if round_id.partition("-")[2] == "1":
+@@ -9,3 +17,31 @@ class TriggerSchedule:
+         if replan:
+             reasons.append("replan")
+         return reasons
++
++    def carry_replan(
++        self, round_id: str, state: GameState, plan: Plan | None
++    ) -> str | None:
++        if (
++            not self.replan_missing_carry
++            or round_id != "4-1"
++            or not plan
++            or not plan.carry
++        ):
++            return None
++        carry = plan.carry
++        owned_star = max(
++            (
++                unit.get("star_level") or 1
++                for unit in (*state.get("board", ()), *state.get("bench", ()))
++                if unit and unit["name"] == carry
++            ),
++            default=0,
++        )
++        if owned_star >= 2:
++            return None
++        status = "is only 1-star" if owned_star else "is not owned"
++        return (
++            f"At the 4-1 transition, {carry} {status} across the board and bench. "
++            "Reassess the carry now. Prefer an upgraded carry you can field this round "
++            "unless the current shop and resources give a credible immediate upgrade."
++        )
+diff --git a/tests/test_agents.py b/tests/test_agents.py
+index bf93045..8265be1 100644
+--- a/tests/test_agents.py
++++ b/tests/test_agents.py
+@@ -157,6 +157,55 @@ def test_decision_executor_turns_the_choice_into_one_action():
+     assert decision.payload["top3"] == {"3": 0.7, "0": 0.2, "7": 0.1}
+ 
+ 
++def test_end_planning_equips_loose_components_in_one_pass():
++    tracer = Recorder()
++    plan = dataclasses.replace(
++        PLAN, item_assignments={"Leona": ["Gargoyle Stoneplate"]}, replan_if=[]
++    )
++    executor, client = _executor(lambda _: {"action": choice("0")}, plan, tracer)
++    executor.settings = AgentSettings(equip_loose_components=True)
++    executor.rules["items"] = [
++        {"name": "Chain Vest", "category": "component"},
++        {"name": "Sparring Gloves", "category": "component"},
++    ]
++    state = {
++        **STATE,
++        "actions_left": 5,
++        "item_bag": ["Chain Vest", "Sparring Gloves", "Item Remover"],
++        "board": [
++            {"name": "Ashe", "hex": [-3, 7], "star_level": 2, "items": []},
++            {
++                "name": "Leona",
++                "hex": [-2, 4],
++                "star_level": 2,
++                "items": ["Negatron Cloak"],
++                "item_completions": {"Chain Vest": "Gargoyle Stoneplate"},
++            },
++        ],
++    }
++    equip_vest = (1, "Equip Chain Vest on Leona** at board (-2,4)")
++    equip_gloves = (2, "Equip Sparring Gloves on Ashe** at board (-3,7)")
++    equip_remover = (3, "Equip Item Remover on Leona** at board (-2,4)")
++    equip_bench = (4, "Equip Sparring Gloves on Ashe** at bench 0")
++    end = (0, "End planning")
++
++    assert executor.step(
++        state, [end, equip_gloves, equip_vest, equip_bench, equip_remover], ""
++    ) == StepDecision([1])
++    state["board"][1]["items"] = ["Gargoyle Stoneplate"]
++    state["board"][1]["item_completions"] = {}
++    state["item_bag"].remove("Chain Vest")
++    assert executor.step(
++        state, [end, equip_gloves, equip_bench, equip_remover], ""
++    ) == StepDecision([2])
++    assert len(client.calls) == 1
++    state["item_bag"].remove("Sparring Gloves")
++    assert executor.step(state, [end, equip_remover], "") == StepDecision([0])
++    assert len(client.calls) == 2
++    forces = [e.payload for e in tracer.events if e.payload.get("forced")]
++    assert [e["reason"] for e in forces] == ["loose_component", "loose_component"]
++
++
+ @pytest.mark.parametrize(("p", "flagged"), [(0.85, True), (0.5, False)])
+ def test_decision_executor_flags_a_replan_at_the_threshold(p, flagged):
+     executor, _ = _executor(
+@@ -1072,14 +1121,21 @@ def test_sim_meta_shows_the_sample_size_and_revision():
+             "seeds": [1010, 1011, 1012],
+             "git_sha": "abc123",
+             "comps": {
+-                "Comp A": {"avg_place": 3.5, "top4": 0.5, "games": 2, "failed": 1}
++                "Comp A": {
++                    "avg_place": 3.5,
++                    "placement_se": 1.5,
++                    "top4": 0.5,
++                    "games": 2,
++                    "failed": 1,
++                }
+             },
+         },
+     )
+     assert any(
+         "Dev seeds 1010, 1011, 1012" in line and "`abc123`" in line for line in lines
+     )
+-    assert "| Comp A | 3.50 | 50% | 2 | 1 |" in lines
++    assert "| Comp A | 3.50 | 1.50 | 50% | 2 | 1 |" in lines
++    assert any("rough tiers" in line for line in lines)
+ 
+ 
+ # --- minimum round time (D-51) ---------------------------------------------
+diff --git a/tests/test_analyze_harness.py b/tests/test_analyze_harness.py
+index c081541..f0eae16 100644
+--- a/tests/test_analyze_harness.py
++++ b/tests/test_analyze_harness.py
+@@ -31,7 +31,9 @@ def test_summary_counts_reversals_manual_moves_holds_and_fallbacks(tmp_path):
+         _decision("2-1", "Select LeBlanc* on bench 5 to move it"),
+         _decision("2-2", "Move Ashe* to board (0,4)"),
+         _decision("2-2", "AUTO_PLACE — first move fields Rakan* at (1,4)"),
+-        _decision("2-3", "Select Ashe* on bench 1 to move it"),  # other round: no reversal
++        _decision(
++            "2-3", "Select Ashe* on bench 1 to move it"
++        ),  # other round: no reversal
+         _event("2-2", "hold", {"seconds": 12.5, "plan_arrived": True}, agent="planner"),
+         _event("2-3", "hold", {"seconds": 4.0, "plan_arrived": False}, agent="planner"),
+         _event(
+@@ -56,3 +58,70 @@ def test_summary_counts_reversals_manual_moves_holds_and_fallbacks(tmp_path):
+     assert summary["all_model_fallbacks"] == 1
+     assert summary["network_fallbacks"] == 1
+     assert summary["wall_minutes_per_game"] == 1.0
++
++
++def test_summary_matches_the_4_5_end_board_to_the_plan_that_could_act(tmp_path):
++    game = tmp_path / "1010"
++    game.mkdir()
++    events = []
++    for version, recorded, carry, targets, closed in [
++        (1, "3-2", "Brambleback", ["Krug", "Pebbles"], False),
++        (2, "4-1", "Ashe", ["Sivir", "Akali", "Lux"], False),
++        (3, "4-2", "Ashe", ["Sivir", "Akali", "Lux"], False),
++        (4, "4-5", "Brambleback", ["Krug", "Pebbles"], True),
++    ]:
++        events.append(
++            _event(
++                recorded,
++                "plan",
++                {
++                    "status": "written",
++                    "version": version,
++                    "late": closed,
++                    "phase_closed": closed,
++                    "based_on_round": recorded,
++                    "recorded_round": recorded,
++                    "plan": {
++                        "carry": carry,
++                        "target_units": targets,
++                        "level_targets": {"4-2": 8},
++                    },
++                },
++                agent="planner",
++            )
++        )
++    for round_id, level, bag in [
++        ("4-1", 7, ["Bow", "Cloak"]),
++        ("4-2", 7, []),
++        ("4-5", 8, ["Bow", "Remover"]),
++    ]:
++        events.append(
++            _event(
++                round_id,
++                "board",
++                {
++                    "phase": "end",
++                    "level": level,
++                    "hp": 51,
++                    "gold": 10,
++                    "item_bag": bag,
++                    "board": [{"name": "Ashe", "star": 2, "items": ["Shiv", "Cloak"]}],
++                },
++            )
++        )
++    (game / "trace.jsonl").write_text("\n".join(json.dumps(e) for e in events) + "\n")
++    (game / "result.json").write_text(json.dumps({"status": "ok", "placement": 3}))
++
++    summary = analyze_harness.summarize(tmp_path, (1010,), {"Bow", "Cloak"})
++
++    assert summary["carry_hit_rate_4_5"] == 1
++    assert summary["carry_eligible_games_4_5"] == 1
++    assert summary["pivot_count"] == 2
++    assert summary["mean_distinct_carries"] == 2
++    assert summary["comp_distribution"] == {"Inferno Ashe": 1}
++    assert summary["round_metrics"]["4-1"]["mean_loose_components"] == 2
++    assert summary["round_metrics"]["4-2"]["mean_level"] == 7
++    assert summary["round_metrics"]["4-2"]["mean_planned_level"] == 8
++    assert summary["round_metrics"]["4-5"]["mean_level"] == 8
++    assert summary["round_metrics"]["4-5"]["mean_items_on_board"] == 2
++    assert summary["round_metrics"]["4-5"]["mean_loose_components"] == 1
+diff --git a/tests/test_models.py b/tests/test_models.py
+index b62acda..b3a8dc4 100644
+--- a/tests/test_models.py
++++ b/tests/test_models.py
+@@ -166,6 +166,25 @@ def test_cached_tokens_are_moved_out_of_tokens_in():
+     assert usage.tokens_cache_write == 70
+ 
+ 
++def test_llm_trace_labels_plan_calls_without_changing_the_request(tmp_path):
++    seen = []
++    with Tracer(tmp_path, "test") as tracer:
++        client = make_client(
++            _arm_a()["planner"],
++            mode="live",
++            transport=_transport(SOL["response"], seen),
++            role="planner",
++            tracer=tracer,
++        )
++        client.call("i", "x", SCHEMA, "plan", CallContext("4-1", 20))
++
++    event = json.loads((tmp_path / "trace.jsonl").read_text())
++    assert event["round"] == "4-1"
++    assert event["payload"]["schema_name"] == "plan"
++    request = json.loads(seen[0].content)
++    assert request["response_format"]["json_schema"]["name"] == "plan"
++
++
+ def test_a_cut_off_reply_has_no_data():
+     response = _sol_reply(content='{"choice": ', finish="length")
+     client = make_client(
+diff --git a/tests/test_round_loop.py b/tests/test_round_loop.py
+index 2cd4a99..83c0f7b 100644
+--- a/tests/test_round_loop.py
++++ b/tests/test_round_loop.py
+@@ -1,8 +1,12 @@
+-from dataclasses import dataclass, field
++from contextlib import contextmanager
++from dataclasses import dataclass, field, replace
+ from threading import Event, Timer
+ from time import sleep
+ 
++import pytest
++
+ from systft.agents import ScriptedExecutor, ScriptedPlanner, StepDecision
++from systft.env import mock
+ from systft.env.mock import MockEnvironment
+ from systft.ledger import Ledger, Plan
+ from systft.runner import HOLD_MARGIN_S, MAX_EXECUTOR_STEPS, run_game
+@@ -38,6 +42,69 @@ def test_trigger_schedule_uses_stage_starts_and_replan_flag():
+     assert schedule.reasons("2-2", "Lost the carry.") == ["replan"]
+ 
+ 
++@pytest.mark.parametrize("star", [None, 1, 2, 3])
++def test_carry_checkpoint_checks_ownership_across_board_and_bench(star):
++    schedule = TriggerSchedule(replan_missing_carry=True)
++    plan = replace(_plan(), carry="Ashe")
++    state = {"board": [{"name": "Lux", "star_level": 2}], "bench": [None]}
++    if star is not None:
++        state["bench"].append({"name": "Ashe", "star_level": star})
++
++    assert schedule.carry_replan("3-7", state, plan) is None
++    assert schedule.carry_replan("4-1", state, None) is None
++    assert TriggerSchedule().carry_replan("4-1", state, plan) is None
++    reason = schedule.carry_replan("4-1", state, plan)
++    if star is None:
++        assert "Ashe is not owned" in reason
++    elif star == 1:
++        assert "Ashe is only 1-star" in reason
++    else:
++        assert reason is None
++
++
++def test_carry_checkpoint_joins_the_early_4_1_stage_request(monkeypatch):
++    monkeypatch.setattr(mock, "_ROUNDS", ("3-7", "4-1", "4-2"))
++    trace = _Trace()
++    requests = []
++
++    class Env(MockEnvironment):
++        @contextmanager
++        def observe_combat(self, callback):
++            self.before_combat = callback
++            yield
++
++        def _finish_round(self):
++            if self.state()["round"] == "3-7":
++                self.before_combat(self.state(), "4-1")
++            super()._finish_round()
++
++    class Planner(ScriptedPlanner):
++        def plan(self, state, ledger_text):
++            requests.append((state["round"], state.get("planning_for"), ledger_text))
++            return replace(_plan(state["round"]), carry="Ashe")
++
++    run_game(
++        Env(),
++        Planner(_plan(), 1),
++        ScriptedExecutor(StepDecision([0]), ""),
++        Ledger(),
++        trace,
++        5,
++        triggers=TriggerSchedule(replan_missing_carry=True),
++        hold_for_plan=True,
++    )
++
++    early = [
++        event.payload
++        for event in trace.events
++        if event.kind == "trigger" and event.payload["target_round"] == "4-1"
++    ]
++    assert [event["reasons"] for event in early] == [["stage_start", "carry_pivot"]]
++    assert len(requests) == 2
++    assert requests[1][:2] == ("3-7", "4-1")
++    assert "Ashe is not owned" in requests[1][2]
++
++
+ def test_offer_pick_and_plan_do_not_wait_for_each_other():
+     env = MockEnvironment()
+     ledger = Ledger()

@@ -1,0 +1,87 @@
+{
+  "game_id": "a-1016",
+  "arm": "a",
+  "seed": 1016,
+  "status": "ok",
+  "error": null,
+  "placement": 5,
+  "rounds_played": 26,
+  "git_sha": "1d56b42328ab66d90d70fb0428d791b94e132131-dirty",
+  "prompts_sha": "39e0b4db3d89f332cd0c8f52a209287396aa5661fe123c963f9b257e0ea4b20b",
+  "config_sha": "0c14749c8d8c7636024a831e9a16dccda1671fdd7588809f821a8614f44b6824",
+  "planner_model": "gpt-6.1-sol",
+  "executor_model": "jev-1.14.0",
+  "clock": "wall",
+  "started_at": "2026-11-29T22:19:07.746+00:00",
+  "ended_at": "2026-11-29T22:24:33.201+00:00",
+  "summary": {
+    "tokens": {
+      "executor": {
+        "tokens_in": 2335086,
+        "tokens_out": 145574,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 39,
+        "tokens_out": 6931,
+        "tokens_cache_read": 76746,
+        "tokens_cache_write": 40298,
+        "tokens_reasoning": 2326
+      }
+    },
+    "cost_usd": {
+      "executor": 0.09807361,
+      "planner": 0.1778076
+    },
+    "model_calls": {
+      "executor": 184,
+      "planner": 13
+    },
+    "retries": 0,
+    "fallbacks": 0,
+    "steps_per_round": {
+      "1-2": 2,
+      "1-3": 6,
+      "1-4": 2,
+      "2-1": 7,
+      "2-2": 2,
+      "2-3": 1,
+      "2-4": 6,
+      "2-5": 2,
+      "2-6": 1,
+      "2-7": 2,
+      "3-1": 7,
+      "3-2": 32,
+      "3-3": 1,
+      "3-4": 15,
+      "3-5": 8,
+      "3-6": 6,
+      "3-7": 6,
+      "4-1": 8,
+      "4-2": 5,
+      "4-3": 4,
+      "4-4": 10,
+      "4-5": 3,
+      "4-6": 3,
+      "4-7": 10,
+      "5-1": 9,
+      "5-2": 19
+    },
+    "timer_cutoffs": 0,
+    "picks_defaulted": 0,
+    "denied_actions": 0,
+    "plan_versions": 7,
+    "late_plans": 4,
+    "planner_calls_skipped": 0,
+    "executor_timeouts": 0,
+    "executor_errors": 0,
+    "pick_errors": 0,
+    "plans_abandoned": 0,
+    "plans_error": 0,
+    "plan_holds": 7,
+    "plan_holds_answered": 7,
+    "plan_hold_seconds": 91.369
+  }
+}

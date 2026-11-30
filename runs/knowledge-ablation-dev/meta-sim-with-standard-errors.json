@@ -1,0 +1,608 @@
+{
+  "git_sha": "d956e51b46b062c521fb4ed4b2e4c122e2a575f4",
+  "seeds": [
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+  ],
+  "policy": "GreedyPolicy, STANDARD economy, comp priority from 3-2",
+  "comps": {
+    "Brawler Rengar": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 4.3,
+      "placement_se": 0.334995854037363,
+      "top4": 0.5
+    },
+    "Inferno Ashe": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 3.6,
+      "placement_se": 0.5811865258054231,
+      "top4": 0.6
+    },
+    "Rapidfire Mama Beak": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 4.5,
+      "placement_se": 0.8062257748298549,
+      "top4": 0.4
+    },
+    "Vanguard Alune": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 4.2,
+      "placement_se": 0.5333333333333333,
+      "top4": 0.4
+    },
+    "Juggernaut Ashe": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 3.2,
+      "placement_se": 0.7999999999999999,
+      "top4": 0.6
+    },
+    "Lunar Aphelios": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 4.8,
+      "placement_se": 0.7571877794400365,
+      "top4": 0.6
+    },
+    "Juggernaut Maokai & Draven": {
+      "games": 9,
+      "failed": 1,
+      "avg_place": 5.111111111111111,
+      "placement_se": 0.611111111111111,
+      "top4": 0.3333333333333333
+    },
+    "Executioner Zyra": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 5.5,
+      "placement_se": 0.8062257748298549,
+      "top4": 0.2
+    },
+    "Riftbeast Ahri": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 4.9,
+      "placement_se": 0.5044248650140518,
+      "top4": 0.5
+    },
+    "Riftbeast Brambleback": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 5.1,
+      "placement_se": 0.5666666666666667,
+      "top4": 0.6
+    },
+    "Sprykin Morgana": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 5.6,
+      "placement_se": 0.45215533220835114,
+      "top4": 0.2
+    },
+    "Rapidfire Aphelios & Varus": {
+      "games": 10,
+      "failed": 0,
+      "avg_place": 3.9,
+      "placement_se": 0.7810249675906654,
+      "top4": 0.5
+    }
+  },
+  "attempts": {
+    "Executioner Zyra": [
+      {
+        "seed": 1010,
+        "placement": 8
+      },
+      {
+        "seed": 1011,
+        "placement": 5
+      },
+      {
+        "seed": 1012,
+        "placement": 8
+      },
+      {
+        "seed": 1013,
+        "placement": 1
+      },
+      {
+        "seed": 1014,
+        "placement": 5
+      },
+      {
+        "seed": 1015,
+        "placement": 5
+      },
+      {
+        "seed": 1016,
+        "placement": 5
+      },
+      {
+        "seed": 1017,
+        "placement": 8
+      },
+      {
+        "seed": 1018,
+        "placement": 2
+      },
+      {
+        "seed": 1019,
+        "placement": 8
+      }
+    ],
+    "Lunar Aphelios": [
+      {
+        "seed": 1010,
+        "placement": 8
+      },
+      {
+        "seed": 1011,
+        "placement": 4
+      },
+      {
+        "seed": 1012,
+        "placement": 2
+      },
+      {
+        "seed": 1013,
+        "placement": 4
+      },
+      {
+        "seed": 1014,
+        "placement": 4
+      },
+      {
+        "seed": 1015,
+        "placement": 4
+      },
+      {
+        "seed": 1016,
+        "placement": 7
+      },
+      {
+        "seed": 1017,
+        "placement": 8
+      },
+      {
+        "seed": 1018,
+        "placement": 1
+      },
+      {
+        "seed": 1019,
+        "placement": 6
+      }
+    ],
+    "Juggernaut Maokai & Draven": [
+      {
+        "seed": 1010,
+        "placement": 6
+      },
+      {
+        "seed": 1011,
+        "placement": 3
+      },
+      {
+        "seed": 1012,
+        "error": "native Fishbones candidate original is unobserved"
+      },
+      {
+        "seed": 1013,
+        "placement": 7
+      },
+      {
+        "seed": 1014,
+        "placement": 4
+      },
+      {
+        "seed": 1015,
+        "placement": 5
+      },
+      {
+        "seed": 1016,
+        "placement": 7
+      },
+      {
+        "seed": 1017,
+        "placement": 7
+      },
+      {
+        "seed": 1018,
+        "placement": 2
+      },
+      {
+        "seed": 1019,
+        "placement": 5
+      }
+    ],
+    "Brawler Rengar": [
+      {
+        "seed": 1010,
+        "placement": 4
+      },
+      {
+        "seed": 1011,
+        "placement": 5
+      },
+      {
+        "seed": 1012,
+        "placement": 3
+      },
+      {
+        "seed": 1013,
+        "placement": 3
+      },
+      {
+        "seed": 1014,
+        "placement": 6
+      },
+      {
+        "seed": 1015,
+        "placement": 5
+      },
+      {
+        "seed": 1016,
+        "placement": 4
+      },
+      {
+        "seed": 1017,
+        "placement": 5
+      },
+      {
+        "seed": 1018,
+        "placement": 5
+      },
+      {
+        "seed": 1019,
+        "placement": 3
+      }
+    ],
+    "Inferno Ashe": [
+      {
+        "seed": 1010,
+        "placement": 5
+      },
+      {
+        "seed": 1011,
+        "placement": 5
+      },
+      {
+        "seed": 1012,
+        "placement": 2
+      },
+      {
+        "seed": 1013,
+        "placement": 2
+      },
+      {
+        "seed": 1014,
+        "placement": 4
+      },
+      {
+        "seed": 1015,
+        "placement": 3
+      },
+      {
+        "seed": 1016,
+        "placement": 6
+      },
+      {
+        "seed": 1017,
+        "placement": 6
+      },
+      {
+        "seed": 1018,
+        "placement": 1
+      },
+      {
+        "seed": 1019,
+        "placement": 2
+      }
+    ],
+    "Juggernaut Ashe": [
+      {
+        "seed": 1010,
+        "placement": 5
+      },
+      {
+        "seed": 1011,
+        "placement": 6
+      },
+      {
+        "seed": 1012,
+        "placement": 3
+      },
+      {
+        "seed": 1013,
+        "placement": 1
+      },
+      {
+        "seed": 1014,
+        "placement": 1
+      },
+      {
+        "seed": 1015,
+        "placement": 1
+      },
+      {
+        "seed": 1016,
+        "placement": 7
+      },
+      {
+        "seed": 1017,
+        "placement": 6
+      },
+      {
+        "seed": 1018,
+        "placement": 1
+      },
+      {
+        "seed": 1019,
+        "placement": 1
+      }
+    ],
+    "Vanguard Alune": [
+      {
+        "seed": 1010,
+        "placement": 5
+      },
+      {
+        "seed": 1011,
+        "placement": 3
+      },
+      {
+        "seed": 1012,
+        "placement": 5
+      },
+      {
+        "seed": 1013,
+        "placement": 5
+      },
+      {
+        "seed": 1014,
+        "placement": 5
+      },
+      {
+        "seed": 1015,
+        "placement": 3
+      },
+      {
+        "seed": 1016,
+        "placement": 3
+      },
+      {
+        "seed": 1017,
+        "placement": 5
+      },
+      {
+        "seed": 1018,
+        "placement": 1
+      },
+      {
+        "seed": 1019,
+        "placement": 7
+      }
+    ],
+    "Rapidfire Mama Beak": [
+      {
+        "seed": 1010,
+        "placement": 6
+      },
+      {
+        "seed": 1011,
+        "placement": 6
+      },
+      {
+        "seed": 1012,
+        "placement": 6
+      },
+      {
+        "seed": 1013,
+        "placement": 5
+      },
+      {
+        "seed": 1014,
+        "placement": 3
+      },
+      {
+        "seed": 1015,
+        "placement": 1
+      },
+      {
+        "seed": 1016,
+        "placement": 7
+      },
+      {
+        "seed": 1017,
+        "placement": 2
+      },
+      {
+        "seed": 1018,
+        "placement": 1
+      },
+      {
+        "seed": 1019,
+        "placement": 8
+      }
+    ],
+    "Riftbeast Ahri": [
+      {
+        "seed": 1010,
+        "placement": 6
+      },
+      {
+        "seed": 1011,
+        "placement": 5
+      },
+      {
+        "seed": 1012,
+        "placement": 4
+      },
+      {
+        "seed": 1013,
+        "placement": 4
+      },
+      {
+        "seed": 1014,
+        "placement": 6
+      },
+      {
+        "seed": 1015,
+        "placement": 4
+      },
+      {
+        "seed": 1016,
+        "placement": 7
+      },
+      {
+        "seed": 1017,
+        "placement": 4
+      },
+      {
+        "seed": 1018,
+        "placement": 2
+      },
+      {
+        "seed": 1019,
+        "placement": 7
+      }
+    ],
+    "Riftbeast Brambleback": [
+      {
+        "seed": 1010,
+        "placement": 3
+      },
+      {
+        "seed": 1011,
+        "placement": 4
+      },
+      {
+        "seed": 1012,
+        "placement": 6
+      },
+      {
+        "seed": 1013,
+        "placement": 4
+      },
+      {
+        "seed": 1014,
+        "placement": 4
+      },
+      {
+        "seed": 1015,
+        "placement": 4
+      },
+      {
+        "seed": 1016,
+        "placement": 8
+      },
+      {
+        "seed": 1017,
+        "placement": 6
+      },
+      {
+        "seed": 1018,
+        "placement": 4
+      },
+      {
+        "seed": 1019,
+        "placement": 8
+      }
+    ],
+    "Sprykin Morgana": [
+      {
+        "seed": 1010,
+        "placement": 8
+      },
+      {
+        "seed": 1011,
+        "placement": 5
+      },
+      {
+        "seed": 1012,
+        "placement": 6
+      },
+      {
+        "seed": 1013,
+        "placement": 7
+      },
+      {
+        "seed": 1014,
+        "placement": 3
+      },
+      {
+        "seed": 1015,
+        "placement": 5
+      },
+      {
+        "seed": 1016,
+        "placement": 6
+      },
+      {
+        "seed": 1017,
+        "placement": 6
+      },
+      {
+        "seed": 1018,
+        "placement": 4
+      },
+      {
+        "seed": 1019,
+        "placement": 6
+      }
+    ],
+    "Rapidfire Aphelios & Varus": [
+      {
+        "seed": 1010,
+        "placement": 7
+      },
+      {
+        "seed": 1011,
+        "placement": 5
+      },
+      {
+        "seed": 1012,
+        "placement": 5
+      },
+      {
+        "seed": 1013,
+        "placement": 4
+      },
+      {
+        "seed": 1014,
+        "placement": 2
+      },
+      {
+        "seed": 1015,
+        "placement": 1
+      },
+      {
+        "seed": 1016,
+        "placement": 7
+      },
+      {
+        "seed": 1017,
+        "placement": 6
+      },
+      {
+        "seed": 1018,
+        "placement": 1
+      },
+      {
+        "seed": 1019,
+        "placement": 1
+      }
+    ]
+  }
+}

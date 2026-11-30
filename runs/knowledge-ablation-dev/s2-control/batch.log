@@ -1,0 +1,16 @@
+augment effect_id 'augment_DA_PartialAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_LegionOfThrees' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 1010: placement 5 in 2.3 min
+augment effect_id 'augment_DA_GlassCannon_Silver' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 1012: placement 7 in 2.8 min
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TwoTanky' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_TwoTanky' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_DA_ForgedInStrength' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT_Augment_UpwardMobility' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT11_Augment_TinyButDeadly' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm s2 seed 1016: placement 7 in 3.2 min
+arm s2 seed 1014: placement 5 in 4.1 min
+augment effect_id 'augment_TFT9_Augment_GreaterJeweledLotus' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+policy for player 6 returned an unusable component choice ('DA_HandOfJustice' is not a component and cannot be combined); drawing at random
+arm s2 seed 1018: placement 4 in 4.7 min

@@ -1,0 +1,94 @@
+{
+  "metrics": {
+    "games": 5,
+    "missing_seeds": [],
+    "failed_seeds": [],
+    "mean_placement": 5.6,
+    "placements_by_seed": {
+      "1010": 5,
+      "1012": 7,
+      "1014": 5,
+      "1016": 7,
+      "1018": 4
+    },
+    "top4_rate": 0.2,
+    "carry_hits_4_5": 0,
+    "carry_eligible_games_4_5": 0,
+    "carry_hit_rate_4_5": null,
+    "pivot_count": 0,
+    "pivot_triggers": 0,
+    "mean_distinct_carries": null,
+    "games_by_ever_planned_carry": {},
+    "comp_distribution": {},
+    "round_metrics": {
+      "4-1": {
+        "snapshots": 5,
+        "mean_level": 7,
+        "mean_hp": 55,
+        "mean_planned_level": null,
+        "mean_items_on_board": 6.6,
+        "mean_loose_components": 0
+      },
+      "4-2": {
+        "snapshots": 5,
+        "mean_level": 7,
+        "mean_hp": 50.4,
+        "mean_planned_level": null,
+        "mean_items_on_board": 6.8,
+        "mean_loose_components": 0
+      },
+      "4-5": {
+        "snapshots": 5,
+        "mean_level": 8,
+        "mean_hp": 44.8,
+        "mean_planned_level": null,
+        "mean_items_on_board": 8.2,
+        "mean_loose_components": 0
+      }
+    },
+    "stage3_plus_round_end_snapshots": 90,
+    "stage3_plus_rounds_with_55g_or_more": 0.4777777777777778,
+    "stage3_plus_mean_loose_components": 0.45555555555555555,
+    "stage3_plus_rounds_with_2_or_more_components": 0.14444444444444443,
+    "item_remover_equips": 0,
+    "forced_component_equips": 0,
+    "executor_fallbacks": 0,
+    "executor_billing_fallbacks": 0,
+    "plans_per_game": 0.0,
+    "plan_attempts_per_game": 0.0,
+    "late_plan_fraction": null,
+    "missed_target_round_fraction": null,
+    "plan_lag_rounds": {},
+    "all_model_fallbacks": 0,
+    "network_fallbacks": 0,
+    "executor_decisions": 1245,
+    "manual_placement_decisions": 186,
+    "manual_placement_share": 0.1493975903614458,
+    "immediate_reversals": 0,
+    "plan_holds": 0,
+    "plan_holds_answered": 0,
+    "plan_hold_seconds_per_game": 0.0,
+    "wall_minutes_per_game": 3.412,
+    "model_tokens": {},
+    "model_cost_usd": {},
+    "full_plan_calls_tagged": 0,
+    "full_plan_median_latency_s": null,
+    "full_plan_mean_input_tokens": null
+  },
+  "contrasts": {
+    "00-control": {
+      "differences_by_seed": {
+        "1010": -3,
+        "1012": 1,
+        "1014": 4,
+        "1016": 0,
+        "1018": 3
+      },
+      "mean_difference": 1,
+      "ci95": [
+        -1.2,
+        3.0
+      ]
+    }
+  }
+}
