@@ -89,7 +89,7 @@ Arm S2 is a stronger scripted baseline: tft_rl's `greedy_action_policy`, the act
 
 ### Several agent seats
 
-`systft/env/multi.py` puts up to eight agent seats in one game. Every agent seat's planning phase opens at the same time, each on its own clock, and the round's fights run once the last agent seat has ended planning. Seats think in parallel but act one batch at a time on the shared game. Shops are still rolled in seat order, and the carousel is still drafted one seat at a time in HP order. With a single agent seat, a lobby plays exactly the same game as the single-seat adapter. Scripted two-seat and eight-seat games ran to a placement for every seat. Live multi-seat games weren't run: a full lobby costs about eight times the tokens of a one-seat game.
+`systft/env/multi.py` puts up to eight agent seats in one game. Every agent seat's planning phase opens at the same time, each on its own clock, and the round's fights run once the last agent seat has ended planning. Seats think in parallel but act one batch at a time on the shared game. Shops are still rolled in seat order, and the carousel is still drafted one seat at a time in HP order. With a single agent seat, a lobby plays exactly the same game as the single-seat adapter. Scripted two-seat and eight-seat games ran to a placement for every seat. Thirteen live lobbies of eight Sol+Jev seats were run for the checkpoint study ([Phase 3](#phase-3-the-checkpoint-in-eight-agent-lobbies)); a full lobby costs about eight times the tokens of a one-seat game.
 
 ### Blinded replays
 
@@ -109,6 +109,8 @@ For human ratings, `systft/replay.py` turns a game into a round-by-round text re
 We built one shared harness around the tft_rl Set 18 simulator instead of extending either partner's course coding agent. The question is about play under a round timer, and tft_rl already provided what it needs: seeded games, a list of legal actions, scripted opponents, and scripted policies to use as baselines. SysTFT adds the round timer, the two-model ledger, tracing and the evaluation scripts (see [System](#system) and [Environment](#environment)). The [work split](split-plan.md) records who built which part.
 
 ### Setup held fixed across every condition
+
+This table describes Phases 1 and 2. Phase 3 keeps the models, prompts, clock and score but fills all eight seats with agents.
 
 | Setting | Value |
 |---|---|
@@ -155,6 +157,12 @@ We froze the build and ran five model conditions plus S2 on the 25 held-out seed
 | K-min | Primer, meta lineups and simulator table: only rules, data and mechanics remain |
 
 The paid runs had a Jev spending ceiling of $11 and would also stop on any provider limit. The five conditions were interleaved by seed in batches of five seeds.
+
+### Phase 3: the checkpoint in eight-agent lobbies
+
+The dev pilot's largest jump came when the carry checkpoint was added, but that was one five-game sample. To isolate the checkpoint, we ran lobbies where all eight seats are agents: four K-full seats and four **K-no-checkpoint** seats, identical except that `replan_missing_carry` is off ([config](../configs/lobby/k-no-checkpoint.toml)). Shops roll in seat order, so the seat order alternated between `KNKNKNKN` and `NKNKNKNK` by lobby. Every seat ran on the same 30-second wall clock.
+
+The unit of analysis is the lobby. Each lobby contributes one number, K-full's mean placement minus the control's; the eight placements always sum to 36, so negative favors the checkpoint. The interval resamples lobbies 10,000 times. The number of lobbies was set by a $7.00 Jev budget after a one-lobby pilot, which allowed 13 attempts. Every attempt is kept, including simulator failures, with no reruns. We also hypothesized that the checkpoint would help more when other seats contest the same carry, and tested that as an exploratory subgroup ([protocol](dev2/decisions.md#d-84-isolate-the-4-1-carry-checkpoint-in-eight-agent-lobbies)).
 
 ## Results
 
@@ -231,7 +239,25 @@ Before the checkpoint, Sol's plan named Aphelios, but Aphelios was still 1-star 
 
 Four seats used K-full and four used the same Sol/Jev build with the 4-1 carry checkpoint disabled. Eleven of 13 lobbies completed. K-full minus K-no-checkpoint averaged **+0.18 places** (95% bootstrap CI **−0.82 to +1.18**, resampling lobbies). K-full led in five lobbies and trailed in six. Negative differences favor the checkpoint.
 
-The checkpoint changed the planned carry on time in 6 of 6 triggers. K-full fielded a 2-star planned carry at 4-5 in 38 of 41 eligible seats, compared with 31 of 40 controls. The interval spans zero, so the placement benefit suggested by the five-seed dev pilot remains unconfirmed in this lobby mix. [Results, contesting and trace](results/lobby-checkpoint.md)
+**The checkpoint does what it was built to do.** Each of its six triggers changed the planned carry on time, and more K-full seats reached 4-5 with an upgraded carry:
+
+| Measure (completed lobbies) | K-full | K-no-checkpoint |
+|---|---:|---:|
+| Seats | 44 | 44 |
+| Mean placement | 4.59 | 4.41 |
+| Checkpoint triggers / on-time carry changes | 6 / 6 | 0 / 0 |
+| 2-star planned carry fielded at 4-5 | 38 / 41 | 31 / 40 |
+| Same listed carry still below 2 stars at 4-1 and 4-5 | 1 / 41 | 4 / 40 |
+| Mean HP at end of 4-2 | 52.5 | 53.3 |
+| Mean level at end of 4-2 / 4-5 | 7.68 / 7.86 | 7.64 / 7.81 |
+
+**The placement benefit is unconfirmed.** The interval spans zero and the point estimate leans slightly against K-full. The checkpoint fired in only 6 of 44 K-full seats, so whatever it does to those seats is diluted across the whole arm. With 11 lobbies, only a large effect would have shown up. The study can't rule out a modest effect in either direction.
+
+**Contesting went the opposite way to the hypothesis.** K-full's relative result was worse when another seat had planned or fielded the same carry (+0.54 places) than when no seat had (−1.18). In the seven lobbies with both comparisons, the gap was +2.24 places (95% CI +0.57 to +4.10). This is exploratory: carries and contesting arise during play, so the split also reflects which carries seats happened to choose.
+
+**Time and cost.** A lobby took 15.6 minutes on average (13.3 to 19.2) and cost $0.27 per seat. Replanning adds latency. K-full seats had slightly more plans that missed their target round (81 of 463 against 69 of 449), and more rounds held twice by the same-round replan pattern in [BUGS #23](../BUGS.md#23-a-replan-raised-as-a-round-opens-queues-behind-that-rounds-plan-and-holds-the-round-a-second-time) (58 against 49).
+
+Two lobbies (seeds 200003 and 200009) ended in the known artifact-inventory error. [Results, contesting and trace](results/lobby-checkpoint.md)
 
 ## Discussion
 
@@ -239,11 +265,12 @@ The checkpoint changed the planned carry on time in 6 of 6 triggers. K-full fiel
 
 - **The improved Sol+Jev split beats the scripted baseline on held-out games.** K-full placed 2.35 places better than S2 on paired held-out seeds, met the placement target even when its two failed games are counted as 8th, and stayed under the average cost target. This matches the dev result (1.40 on dev seeds against 1.65 held-out), so picking the build on dev seeds inflated it only slightly.
 - **The comp tables were not where the gain came from.** Removing the live-meta lineups or the simulator table made no detectable difference. The full-sheet agent never followed a listed lineup. Sol mostly used the sheet for rules and economy, and chose its carry from what it held. This fits the original failure: a table entry can mislead more than it helps.
-- **The 4-1 checkpoint can redirect the carry plan.** This is the System-1.x idea at small scale, routing one hard decision back to Sol when the carry stalls. Adding it in the five-seed dev pilot moved mean placement from 5.20 to 2.20. The eight-agent follow-up separately measures placement with the checkpoint toggled in the frozen build. [Lobby study](results/lobby-checkpoint.md)
+- **The 4-1 checkpoint reliably redirects the carry plan.** This is the System-1.x idea at small scale, routing one hard decision back to Sol when the carry stalls. In the eight-agent lobbies every trigger changed the carry on time, and K-full seats more often fielded an upgraded carry at 4-5 (38 of 41 against 31 of 40). [Lobby study](results/lobby-checkpoint.md)
 
 ### What remains uncertain
 
 - **How much each section contributes is not settled.** Removing only the primer did worse (2.77) than removing the primer, meta and sim table together (2.29). Removing more information should not help, so this ordering suggests noise. The K-min contrast against K-full has an interval that includes zero. The primer interval [+0.24, +2.00] is one of 11 contrasts with no correction for multiple comparisons, and a correction would likely bring it across zero. Our reading is that **the sheet as a whole probably helps, and the primer is the most likely source**, but this study can't establish which section matters. One plausible mechanism, not tested: without the primer, which tells Sol to adapt to its shop and items, Sol followed listed lineups twice as often.
+- **Whether the checkpoint improves placement is unconfirmed.** The dev pilot's move from 5.20 to 2.20 came from one five-game sample, within the ±1.5-place noise noted above. In the eight-agent lobbies, K-full minus the control was +0.18 places (95% CI −0.82 to +1.18). The checkpoint fired in only 6 of 44 K-full seats, so the lobby study could detect only a large effect. The contested-carry result also ran against our hypothesis. The checkpoint changes Sol's decisions as intended, but we have not shown that those decisions win more games.
 - **The conditions sit near the best possible placement.** At 1.65 against scripted opponents, the agent can't improve much further, which compresses the gaps between conditions. Twenty-five seeds are enough to separate the agent from S2 but not the sheet variants from each other.
 
 ### Limitations
@@ -257,13 +284,13 @@ The checkpoint changed the planned carry on time in 6 of 6 triggers. K-full fiel
 
 ### Will it apply elsewhere?
 
-The pattern most likely to carry over is not specific to TFT: **let the fast model act, and route a small number of high-stakes checks back to the slow model at fixed points, with the concrete fact that triggered them.** This should help any agent that commits to a long-horizon plan under time pressure. The finding that reference tables misled the agent is a caution for retrieval-style knowledge in agents in general. Thin evidence presented as a ranking was treated as fact.
+The pattern most likely to carry over is not specific to TFT: **let the fast model act, and route a small number of high-stakes checks back to the slow model at fixed points, with the concrete fact that triggered them.** This is relevant to any agent that commits to a long-horizon plan under time pressure. Our evidence shows such a check changes the slow model's decision when intended. It does not yet show that the changed decisions improve outcomes. The finding that reference tables misled the agent is a caution for retrieval-style knowledge in agents in general. Thin evidence presented as a ranking was treated as fact.
 
 ### Next steps
 
 1. Run the pre-study arm A on the same 25 held-out seeds so the change is compared with the current implementation where it counts. Arms B and C belong on the same seeds too.
 2. Fix the simulator's Fishbones and artifact-inventory errors using dev seeds, then repeat on fresh seeds.
-3. Replicate the checkpoint comparison in more eight-agent lobbies and vary the opponent mix. Test the sheet variants against model-driven opponents to see whether their placement gaps widen.
+3. Give the checkpoint comparison enough power. Make the checkpoint fire more often, with a looser stall condition or by forcing a reassessment at 4-1, then run more eight-agent lobbies and vary the opponent mix. About $0.52 of the lobby study's Jev budget remains, so this needs a new budget. Test the sheet variants against model-driven opponents to see whether their placement gaps widen.
 4. Test the primer directly, with a mechanics-only ablation and a live-meta-only arm, and use more seeds or correct for multiple comparisons.
 5. Replace the hand-written trigger with a learned or model-scored one, as in System-1.x, and compare the number of Sol calls against placement.
 
