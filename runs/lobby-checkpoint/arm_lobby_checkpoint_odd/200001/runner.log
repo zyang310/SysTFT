@@ -1,0 +1,3 @@
+augment effect_id 'augment_TFT9_Augment_Commander_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+arm lobby_checkpoint_odd seed 200001: placements [2, 5, 3, 8, 1, 6, 7, 4] in 19.2 min

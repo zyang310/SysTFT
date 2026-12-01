@@ -1,0 +1,7 @@
+arm = "lobby_checkpoint_even"
+seats = [
+    "../knowledge_ablation/k-full.toml", "k-no-checkpoint.toml",
+    "../knowledge_ablation/k-full.toml", "k-no-checkpoint.toml",
+    "../knowledge_ablation/k-full.toml", "k-no-checkpoint.toml",
+    "../knowledge_ablation/k-full.toml", "k-no-checkpoint.toml",
+]

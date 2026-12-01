@@ -1,0 +1,100 @@
+{
+  "game_id": "lobby_checkpoint_odd-200009-seat4",
+  "arm": "k-no-checkpoint",
+  "seed": 200009,
+  "status": "ok",
+  "error": null,
+  "placement": 8,
+  "rounds_played": 25,
+  "git_sha": "bb4bcbb46504ac6dd29c3ae9ad229814ae8f22c0-dirty",
+  "prompts_sha": "aa2719070104e04ff7f4feca3690b376beea2a9d1ae53cac9ff492cf33847600",
+  "cheat_sheet_sections": [
+    "champions",
+    "traits",
+    "items",
+    "shop_odds",
+    "xp_and_economy",
+    "mechanics",
+    "gold_and_hp",
+    "strategy_primer",
+    "utility_items",
+    "live_meta",
+    "sim_results"
+  ],
+  "planner_cheat_sheet_sha": "2b15b6c1d22a4335ba18ec86db54fa7971c2d5d2a7c73ef77188cfd8c91e3516",
+  "config_sha": "5899493b060d2f370ddd26811ea85b96ddfe5e1373c7945202587be2ccf35b2a",
+  "planner_model": "gpt-6.1-sol",
+  "executor_model": "jev-1.14.0",
+  "clock": "wall",
+  "started_at": "2026-11-30T19:53:30.192+00:00",
+  "ended_at": "2026-11-30T20:03:48.829+00:00",
+  "summary": {
+    "tokens": {
+      "executor": {
+        "tokens_in": 1415143,
+        "tokens_out": 118523,
+        "tokens_cache_read": 0,
+        "tokens_cache_write": 0,
+        "tokens_reasoning": 0
+      },
+      "planner": {
+        "tokens_in": 54,
+        "tokens_out": 12091,
+        "tokens_cache_read": 124182,
+        "tokens_cache_write": 38990,
+        "tokens_reasoning": 4963
+      }
+    },
+    "cost_usd": {
+      "executor": 0.05943601,
+      "planner": 0.2309112
+    },
+    "model_calls": {
+      "executor": 223,
+      "planner": 18
+    },
+    "retries": 0,
+    "fallbacks": 0,
+    "steps_per_round": {
+      "1-2": 2,
+      "1-3": 2,
+      "1-4": 3,
+      "2-1": 10,
+      "2-2": 2,
+      "2-3": 3,
+      "2-4": 6,
+      "2-5": 1,
+      "2-6": 3,
+      "2-7": 7,
+      "3-1": 17,
+      "3-2": 11,
+      "3-3": 5,
+      "3-4": 2,
+      "3-5": 8,
+      "3-6": 2,
+      "3-7": 5,
+      "4-1": 25,
+      "4-2": 44,
+      "4-3": 13,
+      "4-5": 15,
+      "4-6": 4,
+      "4-7": 14,
+      "5-1": 25
+    },
+    "timer_cutoffs": 2,
+    "picks_defaulted": 0,
+    "denied_actions": 0,
+    "plan_versions": 12,
+    "late_plans": 5,
+    "planner_calls_skipped": 0,
+    "executor_timeouts": 1,
+    "executor_errors": 0,
+    "pick_errors": 0,
+    "plans_abandoned": 0,
+    "plans_error": 0,
+    "plan_holds": 10,
+    "plan_holds_answered": 9,
+    "plan_hold_seconds": 151.737
+  },
+  "seat": 4
+}

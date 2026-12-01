@@ -4,6 +4,16 @@ The newest entry goes at the top. Each entry gives the date, the branch, what wa
 
 ---
 
+## 2026-11-30 · Eight-seat carry checkpoint study
+
+**Branch** `study/lobby-checkpoint`. The fake-model dry run validated both conditions in one lobby and found four checkpoint triggers in K-full and zero in the control. Each paid lobby used four seats per condition, alternating their seat positions by seed. [Protocol](decisions.md#d-84-isolate-the-4-1-carry-checkpoint-in-eight-agent-lobbies)
+
+Eleven of 13 lobbies completed. The known artifact inventory error ended seeds 200003 and 200009. The mean K-full minus control placement difference was +0.18 places (95% lobby-bootstrap CI −0.82 to +1.18). K-full led in five lobbies and trailed in six. The interval spans zero, so the placement benefit suggested by the five-seed dev pilot remains unconfirmed in this lobby mix. Traces recorded Jev $6.4797 and Sol $21.8346. [Results and raw runs](../results/lobby-checkpoint.md) · [D-85](decisions.md#d-85-measure-the-carry-checkpoint-in-eight-agent-lobbies)
+
+**Verification.** The full suite passed all 314 tests, including the slow simulator cases. The cheat-sheet check passed. Ruff passed when excluding the two previous knowledge-ablation archives, which have eight pre-existing lint violations. The archive scan found no credentials, gateway URLs or home-directory paths in the 340 run files.
+
+---
+
 ## 2026-11-30 · COMP 590H final project evidence
 
 ### Question, hypothesis and target

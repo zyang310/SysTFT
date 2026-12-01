@@ -1,0 +1,55 @@
+{
+  "arm": "lobby_checkpoint_even",
+  "seed": 200012,
+  "status": "ok",
+  "seats": [
+    {
+      "seat": 0,
+      "arm": "k-full",
+      "status": "ok",
+      "placement": 5
+    },
+    {
+      "seat": 1,
+      "arm": "k-no-checkpoint",
+      "status": "ok",
+      "placement": 8
+    },
+    {
+      "seat": 2,
+      "arm": "k-full",
+      "status": "ok",
+      "placement": 4
+    },
+    {
+      "seat": 3,
+      "arm": "k-no-checkpoint",
+      "status": "ok",
+      "placement": 6
+    },
+    {
+      "seat": 4,
+      "arm": "k-full",
+      "status": "ok",
+      "placement": 7
+    },
+    {
+      "seat": 5,
+      "arm": "k-no-checkpoint",
+      "status": "ok",
+      "placement": 3
+    },
+    {
+      "seat": 6,
+      "arm": "k-full",
+      "status": "ok",
+      "placement": 1
+    },
+    {
+      "seat": 7,
+      "arm": "k-no-checkpoint",
+      "status": "ok",
+      "placement": 2
+    }
+  ]
+}
