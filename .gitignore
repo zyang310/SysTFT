@@ -10,10 +10,11 @@ dist/
 .pytest_cache/
 .ruff_cache/
 runs/*
-# Runs cited in the write-up and decision log (D-72, D-76 to D-83)
+# Runs cited in the write-up and decision log (D-72, D-76 to D-85)
 !runs/check-resync/
 !runs/knowledge-ablation-dev/
 !runs/knowledge-ablation-heldout/
+!runs/lobby-checkpoint/
 !runs/harness-improvements/
 runs/harness-improvements/*
 !runs/harness-improvements/check-hold/

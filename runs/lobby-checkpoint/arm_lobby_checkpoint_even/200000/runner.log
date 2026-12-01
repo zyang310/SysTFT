@@ -1,0 +1,2 @@
+augment effect_id 'augment_TFT_Augment_TheGoldenDragon' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm lobby_checkpoint_even seed 200000: placements [4, 2, 1, 5, 8, 7, 6, 3] in 15.3 min

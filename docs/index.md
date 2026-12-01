@@ -227,13 +227,19 @@ Final placement: 1st
 
 Before the checkpoint, Sol's plan named Aphelios, but Aphelios was still 1-star going into stage 4. The checkpoint gave Sol that fact, and Sol moved the carry items onto Xayah, a unit it already held at 2 stars. Jev carried the new plan out within the same stage. At 4-5 the board held a fully itemized 2-star Xayah and the seat still had 74 HP. Sol moved the carry back to Aphelios at 5-1, and the seat went on to win. Under the pre-study build, Sol had no prompt to reconsider at this point: this is the "named but never upgraded" pattern from the introduction.
 
+### Eight-seat lobby
+
+Four seats used K-full and four used the same Sol/Jev build with the 4-1 carry checkpoint disabled. Eleven of 13 lobbies completed. K-full minus K-no-checkpoint averaged **+0.18 places** (95% bootstrap CI **−0.82 to +1.18**, resampling lobbies). K-full led in five lobbies and trailed in six. Negative differences favor the checkpoint.
+
+The checkpoint changed the planned carry on time in 6 of 6 triggers. K-full fielded a 2-star planned carry at 4-5 in 38 of 41 eligible seats, compared with 31 of 40 controls. The interval spans zero, so the placement benefit suggested by the five-seed dev pilot remains unconfirmed in this lobby mix. [Results, contesting and trace](results/lobby-checkpoint.md)
+
 ## Discussion
 
 ### What the evidence supports
 
 - **The improved Sol+Jev split beats the scripted baseline on held-out games.** K-full placed 2.35 places better than S2 on paired held-out seeds, met the placement target even when its two failed games are counted as 8th, and stayed under the average cost target. This matches the dev result (1.40 on dev seeds against 1.65 held-out), so picking the build on dev seeds inflated it only slightly.
 - **The comp tables were not where the gain came from.** Removing the live-meta lineups or the simulator table made no detectable difference. The full-sheet agent never followed a listed lineup. Sol mostly used the sheet for rules and economy, and chose its carry from what it held. This fits the original failure: a table entry can mislead more than it helps.
-- **Asking "is the carry upgraded?" at a fixed point appears to work as intended.** No K-full game kept an unupgraded listed carry through stage 4, and in the dev pilot adding the checkpoint produced the largest single improvement (5.20 → 2.20 on the same five seeds). This is the System-1.x idea at small scale: one hard decision, routed to the slow planner at the right moment.
+- **The 4-1 checkpoint can redirect the carry plan.** This is the System-1.x idea at small scale, routing one hard decision back to Sol when the carry stalls. Adding it in the five-seed dev pilot moved mean placement from 5.20 to 2.20. The eight-agent follow-up separately measures placement with the checkpoint toggled in the frozen build. [Lobby study](results/lobby-checkpoint.md)
 
 ### What remains uncertain
 
@@ -243,7 +249,7 @@ Before the checkpoint, Sol's plan named Aphelios, but Aphelios was still 1-star 
 ### Limitations
 
 - **No held-out run of the pre-study agent.** The comparison with the current implementation (4.60 → 1.80 on the same five seeds) uses dev seeds only. On held-out seeds the agent is compared with S2. The fair next step is the pre-study arm A on the same 25 held-out seeds.
-- **Opponents are scripted.** All seven opponents run tft_rl's greedy policy. The result says nothing about play against people or other model-driven seats.
+- **Opponent mix.** The held-out sheet ablation used seven scripted opponents. The eight-agent study used one fixed mix of four K-full and four K-no-checkpoint seats. Placement depends on the other seats, and thread order can change shared pool and RNG draws. The lobby sample has limited precision and tells us about this particular mix. Both artifact inventory failures occurred under the odd seat rotation, leaving seven even and four odd rotations among completed lobbies.
 - **One simulator snapshot and one model pair.** The study used Set 18 in tft_rl at a single commit, with Sol as planner and Jev as executor. Arms B (Sol in both roles) and C (Jev in both roles) exist in the harness but were not run in this study, so this study can't separate the planner/executor split itself from the changes made to it.
 - **Simulator errors.** 13 of 150 games failed for reasons unrelated to the models. One seed failed in nearly every condition. Pairwise exclusion and the worst-case check keep the main claim, but the missing seeds are not missing at random.
 - **The routing rule is hand-written.** Saha et al. learn when to call the slow planner. Our controller is a small set of hand-written triggers, so the comparison to their result is by analogy.
@@ -257,7 +263,7 @@ The pattern most likely to carry over is not specific to TFT: **let the fast mod
 
 1. Run the pre-study arm A on the same 25 held-out seeds so the change is compared with the current implementation where it counts. Arms B and C belong on the same seeds too.
 2. Fix the simulator's Fishbones and artifact-inventory errors using dev seeds, then repeat on fresh seeds.
-3. Run against harder opponents, such as several model-driven seats in one lobby, so placements move off the ceiling and the sheet sections can be told apart.
+3. Replicate the checkpoint comparison in more eight-agent lobbies and vary the opponent mix. Test the sheet variants against model-driven opponents to see whether their placement gaps widen.
 4. Test the primer directly, with a mechanics-only ablation and a live-meta-only arm, and use more seeds or correct for multiple comparisons.
 5. Replace the hand-written trigger with a learned or model-scored one, as in System-1.x, and compare the number of Sol calls against placement.
 

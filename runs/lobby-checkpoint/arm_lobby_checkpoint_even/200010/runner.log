@@ -1,0 +1,4 @@
+augment effect_id 'augment_TFT_Augment_BeltOverflow' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+augment effect_id 'augment_TFT9_Augment_Commander_FinalAscension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+Primal active but no blessing choices are bound to this combat; no blessing applies (engine/set18_primal.py bind_team)
+arm lobby_checkpoint_even seed 200010: placements [2, 1, 7, 5, 4, 8, 3, 6] in 15.2 min

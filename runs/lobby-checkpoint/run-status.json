@@ -1,0 +1,125 @@
+{
+  "attempts": [
+    {
+      "seed": 200000,
+      "arm": "lobby_checkpoint_even",
+      "status": "ok",
+      "wall_minutes": 15.280598285417849,
+      "jev_usd": 0.48638717399999964,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200002,
+      "arm": "lobby_checkpoint_even",
+      "status": "ok",
+      "wall_minutes": 16.378270638881563,
+      "jev_usd": 0.488204892,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200001,
+      "arm": "lobby_checkpoint_odd",
+      "status": "ok",
+      "wall_minutes": 19.230113056950117,
+      "jev_usd": 0.46639496399999963,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200003,
+      "arm": "lobby_checkpoint_odd",
+      "status": "failed",
+      "wall_minutes": 15.052697145834099,
+      "jev_usd": 0.449405208,
+      "error": "ValueError: native artifact occurrence inventory is not a bijection",
+      "known_simulator_failure": true
+    },
+    {
+      "seed": 200004,
+      "arm": "lobby_checkpoint_even",
+      "status": "ok",
+      "wall_minutes": 17.380230276383614,
+      "jev_usd": 0.5354522880000004,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200005,
+      "arm": "lobby_checkpoint_odd",
+      "status": "ok",
+      "wall_minutes": 15.391950526398917,
+      "jev_usd": 0.4791455759999996,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200006,
+      "arm": "lobby_checkpoint_even",
+      "status": "ok",
+      "wall_minutes": 13.263330905566303,
+      "jev_usd": 0.45993246599999954,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200007,
+      "arm": "lobby_checkpoint_odd",
+      "status": "ok",
+      "wall_minutes": 15.887063442364646,
+      "jev_usd": 0.5454203159999994,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200008,
+      "arm": "lobby_checkpoint_even",
+      "status": "ok",
+      "wall_minutes": 13.953009031934197,
+      "jev_usd": 0.4448233439999994,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200009,
+      "arm": "lobby_checkpoint_odd",
+      "status": "failed",
+      "wall_minutes": 15.45002262146445,
+      "jev_usd": 0.5561581620000001,
+      "error": "ValueError: native artifact occurrence inventory is not a bijection",
+      "known_simulator_failure": true
+    },
+    {
+      "seed": 200010,
+      "arm": "lobby_checkpoint_even",
+      "status": "ok",
+      "wall_minutes": 15.189346641251662,
+      "jev_usd": 0.5321788080000007,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200012,
+      "arm": "lobby_checkpoint_even",
+      "status": "ok",
+      "wall_minutes": 14.423789474302128,
+      "jev_usd": 0.4474492679999997,
+      "error": null,
+      "known_simulator_failure": false
+    },
+    {
+      "seed": 200011,
+      "arm": "lobby_checkpoint_odd",
+      "status": "ok",
+      "wall_minutes": 15.224586693748522,
+      "jev_usd": 0.5887105139999995,
+      "error": null,
+      "known_simulator_failure": false
+    }
+  ],
+  "active_seeds": [],
+  "planned_remaining_after_pilot": 12,
+  "jev_usd": 6.479662979999998,
+  "stop": null
+}

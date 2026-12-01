@@ -1,0 +1,42 @@
+{
+  "frozen_reference": "5d3c8a5",
+  "runtime_head": "bb4bcbb46504ac6dd29c3ae9ad229814ae8f22c0",
+  "prompts_sha": "aa2719070104e04ff7f4feca3690b376beea2a9d1ae53cac9ff492cf33847600",
+  "conditions": {
+    "k-full": {
+      "config_sha": "2bcb819e7c79d2f48748d873d1e5b46e824373a123599f3fe6067ac801413d99",
+      "planner_cheat_sheet_sha": "2b15b6c1d22a4335ba18ec86db54fa7971c2d5d2a7c73ef77188cfd8c91e3516",
+      "planner_model": "gpt-6.1-sol",
+      "executor_model": "jev-1.14.0",
+      "clock": "wall"
+    },
+    "k-no-checkpoint": {
+      "config_sha": "5899493b060d2f370ddd26811ea85b96ddfe5e1373c7945202587be2ccf35b2a",
+      "planner_cheat_sheet_sha": "2b15b6c1d22a4335ba18ec86db54fa7971c2d5d2a7c73ef77188cfd8c91e3516",
+      "planner_model": "gpt-6.1-sol",
+      "executor_model": "jev-1.14.0",
+      "clock": "wall"
+    }
+  },
+  "pilot_seed": 200000,
+  "candidate_seeds": [
+    200000,
+    200001,
+    200002,
+    200003,
+    200004,
+    200005,
+    200006,
+    200007,
+    200008,
+    200009,
+    200010,
+    200011,
+    200012
+  ],
+  "lobby_patterns": {
+    "even": "KNKNKNKN",
+    "odd": "NKNKNKNK"
+  },
+  "jev_cutoff_usd": 7.0
+}

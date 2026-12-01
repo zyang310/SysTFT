@@ -1,0 +1,2 @@
+augment effect_id 'augment_DA_Ascension' has no implementation -- skipping it. Stats granted by the same augment still apply; only its special behaviour is missing.
+arm lobby_checkpoint_even seed 200008: placements [1, 8, 2, 5, 6, 3, 4, 7] in 13.9 min
