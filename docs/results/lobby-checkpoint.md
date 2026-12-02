@@ -6,7 +6,7 @@ The checkpoint changed the planned carry on time in all six instances where it f
 
 Each lobby contributes one difference. Its eight placements always sum to 36, and the seats compete for the same champions. Negative differences favor the checkpoint. The interval resamples lobbies 10,000 times. With about ten lobbies, only a large effect relative to between-lobby variation is likely to give an interval that excludes zero. This contrast applies to the fixed four-and-four opponent mix with one simulator snapshot and model pair.
 
-[D-84 protocol](../dev2/decisions.md#d-84-isolate-the-4-1-carry-checkpoint-in-eight-agent-lobbies) · [Raw runs](../../runs/lobby-checkpoint/) · [Per-seat data](lobby-checkpoint.json)
+[D-84 protocol](../dev2/decisions.md#d-84-isolate-the-4-1-carry-checkpoint-in-eight-agent-lobbies) · [Raw runs](https://github.com/zyang310/SysTFT/tree/main/runs/lobby-checkpoint) · [Per-seat data](lobby-checkpoint.json)
 
 ## Lobbies
 
@@ -28,7 +28,7 @@ Each lobby contributes one difference. Its eight placements always sum to 36, an
 
 The pilot's trace-derived Jev cost was $0.4864. That set an initial budget of 12 more lobbies. Each subsequent launch reserved the highest observed cost. The pilot finished with eight valid placements and no control triggers.
 
-Seeds 200003 and 200009 hit the known native artifact inventory error. Both used the odd seat rotation, leaving seven even and four odd rotations in the placement analysis. The failed attempts remain in the archive and count toward spending. [BUGS #7](../../BUGS.md#7-engine-crash-native-artifact-inventory-not-a-bijection)
+Seeds 200003 and 200009 hit the known native artifact inventory error. Both used the odd seat rotation, leaving seven even and four odd rotations in the placement analysis. The failed attempts remain in the archive and count toward spending. [BUGS #7](https://github.com/zyang310/SysTFT/blob/main/BUGS.md#7-engine-crash-native-artifact-inventory-not-a-bijection)
 
 The study paused between lobbies after seed 200010 and resumed from the same trace ledger at seed 200011.
 
@@ -56,7 +56,7 @@ Measures use seats in completed lobbies. Round snapshots for HP and level come f
 
 The control recorded 0 checkpoint triggers across 52 trace-bearing seats, including failed attempts.
 
-A written plan missed its target if it appeared in a later round or after the target's planning phase closed. The narrower #23 count requires the trace to show a same-round replan queued behind an earlier request for that round, as well as a repeated hold. Summed hold time is seat time and may run concurrently. [BUGS #23](../../BUGS.md#23-a-replan-raised-as-a-round-opens-queues-behind-that-rounds-plan-and-holds-the-round-a-second-time)
+A written plan missed its target if it appeared in a later round or after the target's planning phase closed. The narrower #23 count requires the trace to show a same-round replan queued behind an earlier request for that round, as well as a repeated hold. Summed hold time is seat time and may run concurrently. [BUGS #23](https://github.com/zyang310/SysTFT/blob/main/BUGS.md#23-a-replan-raised-as-a-round-opens-queues-behind-that-rounds-plan-and-holds-the-round-a-second-time)
 
 ## Contesting at 4-1
 
@@ -71,7 +71,7 @@ Among the seven lobbies with both comparisons, the contested minus uncontested c
 
 ### Contested checkpoint trace
 
-In seed 200002, K-full seat 2 replanned around Karma while seat 7 fielded Kog'Maw. Seat 2 fielded two 2-star Karmas at 4-5 and finished fifth. [Trace](../../runs/lobby-checkpoint/arm_lobby_checkpoint_even/200002/seat2/trace.jsonl) · [Ledger](../../runs/lobby-checkpoint/arm_lobby_checkpoint_even/200002/seat2/ledger.md)
+In seed 200002, K-full seat 2 replanned around Karma while seat 7 fielded Kog'Maw. Seat 2 fielded two 2-star Karmas at 4-5 and finished fifth. [Trace](https://github.com/zyang310/SysTFT/blob/main/runs/lobby-checkpoint/arm_lobby_checkpoint_even/200002/seat2/trace.jsonl) · [Ledger](https://github.com/zyang310/SysTFT/blob/main/runs/lobby-checkpoint/arm_lobby_checkpoint_even/200002/seat2/ledger.md)
 
 ```text
 3-7 carry_pivot → 4-1

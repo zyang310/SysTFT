@@ -1,6 +1,6 @@
 # Original approach and trade-offs
 
-This document records the first SysTFT design, what changed on the way to the current harness, and the trade-offs behind each change. The current design is summarized in the [README](../README.md).
+This document records the first SysTFT design, what changed on the way to the current harness, and the trade-offs behind each change. The current design is summarized in the [README](https://github.com/zyang310/SysTFT/blob/main/README.md).
 
 ## The original design
 

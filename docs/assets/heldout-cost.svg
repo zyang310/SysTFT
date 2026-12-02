@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-label="Cost per game against mean placement" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+<title>Cost per game against mean placement</title>
+<rect width="720" height="400" fill="#ffffff"/>
+<text x="16.0" y="24.0" text-anchor="start" fill="#191919" font-size="15" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Cost per game against mean placement (held-out)</text>
+<text x="16.0" y="42.0" text-anchor="start" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Shaded region meets both targets: placement ≤ 3.5 and ≤ $0.40 per game</text>
+<rect x="70.0" y="56.0" width="444.4" height="205.7" fill="#f47230" fill-opacity="0.07"/>
+<line x1="70.0" y1="56" x2="70.0" y2="344" stroke="#e4e4e4"/>
+<text x="70.0" y="362.0" text-anchor="middle" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">$0.00</text>
+<line x1="181.1" y1="56" x2="181.1" y2="344" stroke="#e4e4e4"/>
+<text x="181.1" y="362.0" text-anchor="middle" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">$0.10</text>
+<line x1="292.2" y1="56" x2="292.2" y2="344" stroke="#e4e4e4"/>
+<text x="292.2" y="362.0" text-anchor="middle" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">$0.20</text>
+<line x1="403.3" y1="56" x2="403.3" y2="344" stroke="#e4e4e4"/>
+<text x="403.3" y="362.0" text-anchor="middle" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">$0.30</text>
+<line x1="514.4" y1="56" x2="514.4" y2="344" stroke="#e4e4e4"/>
+<text x="514.4" y="362.0" text-anchor="middle" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">$0.40</text>
+<line x1="70" y1="56.0" x2="570" y2="56.0" stroke="#e4e4e4"/>
+<text x="60.0" y="60.0" text-anchor="end" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">1</text>
+<line x1="70" y1="138.3" x2="570" y2="138.3" stroke="#e4e4e4"/>
+<text x="60.0" y="142.3" text-anchor="end" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">2</text>
+<line x1="70" y1="220.6" x2="570" y2="220.6" stroke="#e4e4e4"/>
+<text x="60.0" y="224.6" text-anchor="end" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">3</text>
+<line x1="70" y1="302.9" x2="570" y2="302.9" stroke="#e4e4e4"/>
+<text x="60.0" y="306.9" text-anchor="end" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">4</text>
+<text x="320.0" y="386.0" text-anchor="middle" fill="#666666" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">mean model cost per game (USD)</text>
+<text transform="translate(20 200.0) rotate(-90)" text-anchor="middle" fill="#666666" font-size="12">mean placement (higher is better)</text>
+<line x1="514.4" y1="56" x2="514.4" y2="344" stroke="#f47230" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="70" y1="261.7" x2="570" y2="261.7" stroke="#f47230" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="576.0" y="265.7" text-anchor="start" fill="#191919" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">placement target</text>
+<text x="518.4" y="52.0" text-anchor="start" fill="#191919" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cost target</text>
+<g><title>K-full: $0.291 per game, mean placement 1.65</title><circle cx="393.7" cy="109.7" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="403.7" y="101.7" text-anchor="start" fill="#191919" font-size="12" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">K-full</text>
+<g><title>K-no-meta: $0.288 per game, mean placement 1.88</title><circle cx="389.7" cy="128.4" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="399.7" y="142.4" text-anchor="start" fill="#191919" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">K-no-meta</text>
+<g><title>K-sim-only: $0.276 per game, mean placement 1.68</title><circle cx="376.9" cy="112.1" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="366.9" y="126.1" text-anchor="end" fill="#191919" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">K-sim-only</text>
+<g><title>K-no-primer: $0.261 per game, mean placement 2.77</title><circle cx="360.3" cy="201.9" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="350.3" y="205.9" text-anchor="end" fill="#191919" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">K-no-primer</text>
+<g><title>K-min: $0.274 per game, mean placement 2.29</title><circle cx="374.5" cy="162.3" r="5.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/></g>
+<text x="364.5" y="166.3" text-anchor="end" fill="#191919" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">K-min</text>
+<g><title>S2 (scripted): $0.000 per game, mean placement 4.10</title><circle cx="70.0" cy="310.7" r="5.5" fill="#8a8a8a" stroke="#ffffff" stroke-width="2"/></g>
+<text x="80.0" y="314.7" text-anchor="start" fill="#191919" font-size="12" font-weight="normal" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">S2 (scripted)</text>
+</svg>

@@ -1,6 +1,6 @@
 # Work split
 
-This plan splits the harness build between two developers, **Dev 1** and **Dev 2**, so both can work at the same time on separate branches. It covers steps 1 to 7 of the build order in the [architecture draft](https://claude.ai/artifact/PJNGwf5fPJgeiBrDjH16Np). File paths follow the layout in the README's [Project structure](../README.md#project-structure).
+This plan splits the harness build between two developers, **Dev 1** and **Dev 2**, so both can work at the same time on separate branches. It covers steps 1 to 7 of the build order in the [architecture draft](https://claude.ai/artifact/PJNGwf5fPJgeiBrDjH16Np). File paths follow the layout in the README's [Project structure](https://github.com/zyang310/SysTFT/blob/main/README.md#project-structure).
 
 **Already done:** the Set 18 simulator, the round timer (`engine/clock.py`), `TFTEnv.legal_actions()` and `TFTEnv.step_batch()`.
 

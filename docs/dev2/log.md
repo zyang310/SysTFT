@@ -42,7 +42,7 @@ In the held-out study, K-full seed 100005 was the first completed seed with a ca
 
 | Assignment requirement | Evidence |
 | --- | --- |
-| Repository, tasks, scoring and controls | [Run instructions](../../README.md#reproduce-the-knowledge-ablation), [fixed seeds](../../seeds/heldout.txt), [profiles](../../configs/knowledge_ablation), and [analysis script](../../scripts/analyze_knowledge.py) |
+| Repository, tasks, scoring and controls | [Run instructions](https://github.com/zyang310/SysTFT/blob/main/README.md#reproduce-the-knowledge-ablation), [fixed seeds](https://github.com/zyang310/SysTFT/blob/main/seeds/heldout.txt), [profiles](https://github.com/zyang310/SysTFT/tree/main/configs/knowledge_ablation), and [analysis script](https://github.com/zyang310/SysTFT/blob/main/scripts/analyze_knowledge.py) |
 | Per-run success, time, costs, tokens and failure evidence | `runs/knowledge-ablation-heldout/arm_<condition>/<seed>/result.json` and `trace.jsonl`; agent folders also have `ledger.md`. Study hashes, batch logs, and the spending record live in the same run root. |
 | Paired results and limitations | [D-82 protocol](decisions.md#d-82-freeze-the-planner-sheet-experiment-for-25-held-out-seeds), [D-83 findings and future work](decisions.md#d-83-held-out-result-for-the-planner-sheet-ablation), [held-out tables](../results/knowledge-heldout.md), and [per-game data](../results/knowledge-heldout.json). Comparisons use available pairs. Results apply to one simulator snapshot, scripted opponents and one Sol/Jev pair. |
 | Pages write-up source | [Project draft](../index.md). Use the frozen held-out results and trace excerpt when completing the draft. Publication and the live URL are separate submission steps. |

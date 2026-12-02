@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img" aria-label="SysTFT architecture: Sol and Jev share one ledger" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+<title>SysTFT architecture: Sol and Jev share one ledger</title>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#666666"/>
+  </marker>
+</defs>
+<rect width="760" height="350" fill="#ffffff"/>
+
+<!-- Trigger controller -->
+<rect x="20" y="20" width="230" height="132" rx="8" fill="#f6f6f6" stroke="#bdbdbd"/>
+<text x="35" y="44" font-weight="600" fill="#191919">Trigger rounds (hand-written controller)</text>
+<text x="35" y="66" fill="#444444">• augment and carousel rounds</text>
+<text x="35" y="84" fill="#444444">• first round of each stage</text>
+<text x="35" y="102" fill="#444444">• Jev's replan flag</text>
+<rect x="28" y="112" width="214" height="30" rx="5" fill="#fdeee6" stroke="#f47230"/>
+<text x="35" y="132" font-weight="600" fill="#191919">• NEW: 4-1 carry checkpoint</text>
+
+<!-- Sol -->
+<rect x="20" y="210" width="230" height="110" rx="8" fill="#eaf2fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="35" y="236" font-weight="600" font-size="15" fill="#191919">Sol · planner</text>
+<text x="35" y="256" fill="#444444">reasoning model (System 2)</text>
+<text x="35" y="274" fill="#444444">runs only at trigger rounds;</text>
+<text x="35" y="292" fill="#444444">reads the reference sheet,</text>
+<text x="35" y="310" fill="#444444">writes the stage-level plan</text>
+
+<!-- Ledger -->
+<rect x="300" y="150" width="170" height="170" rx="8" fill="#ffffff" stroke="#191919" stroke-width="1.5"/>
+<text x="385" y="176" text-anchor="middle" font-weight="600" font-size="15" fill="#191919">Shared ledger</text>
+<text x="315" y="204" fill="#444444">plan versions: carry,</text>
+<text x="315" y="222" fill="#444444">level / roll targets,</text>
+<text x="315" y="240" fill="#444444">item priorities,</text>
+<text x="315" y="258" fill="#444444">replan conditions</text>
+<text x="315" y="284" fill="#444444">round log (1 line/round)</text>
+<text x="315" y="302" fill="#444444">replan flag</text>
+
+<!-- Jev -->
+<rect x="520" y="210" width="220" height="110" rx="8" fill="#eaf2fc" stroke="#257de0" stroke-width="1.5"/>
+<text x="535" y="236" font-weight="600" font-size="15" fill="#191919">Jev · executor</text>
+<text x="535" y="256" fill="#444444">fast model (System 1)</text>
+<text x="535" y="274" fill="#444444">takes every action in every</text>
+<text x="535" y="292" fill="#444444">round: buy, sell, reroll,</text>
+<text x="535" y="310" fill="#444444">level, place, end planning</text>
+
+<!-- Simulator -->
+<rect x="520" y="20" width="220" height="100" rx="8" fill="#f6f6f6" stroke="#bdbdbd"/>
+<text x="535" y="46" font-weight="600" font-size="15" fill="#191919">TFT simulator</text>
+<text x="535" y="68" fill="#444444">30 s planning timer per round,</text>
+<text x="535" y="86" fill="#444444">then automatic combat;</text>
+<text x="535" y="104" fill="#444444">result: placement 1st–8th</text>
+
+<!-- Arrows -->
+<g stroke="#666666" stroke-width="1.5" fill="none" marker-end="url(#arrow)">
+  <line x1="135" y1="153" x2="135" y2="207"/>
+  <line x1="251" y1="250" x2="297" y2="250"/>
+  <line x1="471" y1="232" x2="517" y2="232"/>
+  <line x1="519" y1="290" x2="473" y2="290"/>
+  <line x1="600" y1="209" x2="600" y2="123"/>
+  <line x1="680" y1="121" x2="680" y2="207"/>
+  <path d="M 340 149 C 340 110, 290 86, 253 86"/>
+</g>
+<g font-size="11.5" fill="#666666" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+  <text x="143" y="185">calls Sol</text>
+  <text x="274" y="243" text-anchor="middle">writes</text>
+  <text x="494" y="225" text-anchor="middle">reads</text>
+  <text x="496" y="307" text-anchor="middle">logs</text>
+  <text x="592" y="170" text-anchor="end">actions</text>
+  <text x="688" y="160">state +</text>
+  <text x="688" y="174">legal actions</text>
+  <text x="346" y="104">replan flag</text>
+</g>
+</svg>

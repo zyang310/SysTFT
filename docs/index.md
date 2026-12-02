@@ -1,6 +1,8 @@
-# SysTFT: a fast executor and a reasoning planner sharing one seat of TFT
+---
+title: "SysTFT: a fast executor and a reasoning planner sharing one seat of TFT"
+---
 
-> Draft. The system and environment sections are Dev 1's. Experiments and results are Dev 2's. The introduction, related work and discussion are shared and still need Dev 1's review (see the [work split](split-plan.md#writeup-and-talk)).
+COMP 590H final project · **Code:** [github.com/zyang310/SysTFT](https://github.com/zyang310/SysTFT) · [How to reproduce](#reproducing)
 
 ## Introduction
 
@@ -34,6 +36,8 @@ SysTFT plays one seat of Teamfight Tactics with two agents that share a single *
 - **Sol, the planner**, a reasoning model, runs only at trigger rounds and writes the game plan: level and roll targets, target units, carry, item priorities, and the conditions under which it should be asked to replan.
 
 The two never call each other. Sol writes plans into the ledger, Jev reads the current plan each step, and Jev adds one line per round to the ledger's round log and can raise a replan flag.
+
+![SysTFT architecture. A hand-written trigger controller decides when Sol, the reasoning planner, runs. Sol writes plans to a shared ledger. Jev, the fast executor, reads the plan, takes every action in the simulator, and logs a line per round and an optional replan flag back to the ledger. The change under test adds a 4-1 carry checkpoint to the trigger controller.](assets/architecture.svg)
 
 ### The round loop
 
@@ -160,7 +164,7 @@ The paid runs had a Jev spending ceiling of $11 and would also stop on any provi
 
 ### Phase 3: the checkpoint in eight-agent lobbies
 
-The dev pilot's largest jump came when the carry checkpoint was added, but that was one five-game sample. To isolate the checkpoint, we ran lobbies where all eight seats are agents: four K-full seats and four **K-no-checkpoint** seats, identical except that `replan_missing_carry` is off ([config](../configs/lobby/k-no-checkpoint.toml)). Shops roll in seat order, so the seat order alternated between `KNKNKNKN` and `NKNKNKNK` by lobby. Every seat ran on the same 30-second wall clock.
+The dev pilot's largest jump came when the carry checkpoint was added, but that was one five-game sample. To isolate the checkpoint, we ran lobbies where all eight seats are agents: four K-full seats and four **K-no-checkpoint** seats, identical except that `replan_missing_carry` is off ([config](https://github.com/zyang310/SysTFT/blob/main/configs/lobby/k-no-checkpoint.toml)). Shops roll in seat order, so the seat order alternated between `KNKNKNKN` and `NKNKNKNK` by lobby. Every seat ran on the same 30-second wall clock.
 
 The unit of analysis is the lobby. Each lobby contributes one number, K-full's mean placement minus the control's; the eight placements always sum to 36, so negative favors the checkpoint. The interval resamples lobbies 10,000 times. The number of lobbies was set by a $7.00 Jev budget after a one-lobby pilot, which allowed 13 attempts. Every attempt is kept, including simulator failures, with no reruns. We also hypothesized that the checkpoint would help more when other seats contest the same carry, and tested that as an exploratory subgroup ([protocol](dev2/decisions.md#d-84-isolate-the-4-1-carry-checkpoint-in-eight-agent-lobbies)).
 
@@ -183,11 +187,15 @@ On the five pilot seeds, the selected build placed 1, 1, 3, 3, 1 (mean 1.80), ag
 | K-min | 24 / 25 | 2.29 [1.58, 3.08] | 79% | 17 / 24 | 8.4 | 0.274 |
 | S2 (scripted) | 21 / 25 | 4.10 [3.19, 5.00] | 57% | — | 5.2 | 0 |
 
+![Held-out mean placement for each condition with 95% intervals. All five model-driven conditions sit well left of the 3.5 target, from K-full at 1.65 to K-no-primer at 2.77. The scripted S2 baseline averages 4.10.](assets/heldout-placement.svg)
+
 **Placement target met.** K-full won 18 of its 23 games and averaged 1.65. On the 20 seeds where both K-full and S2 finished, K-full placed **2.35 places better** (95% CI 1.40 to 3.35). Two K-full games ended in simulator errors. Counting both as 8th place still gives a 25-seed mean of **2.16**, under the 3.5 target.
 
 **Cost target met on average, but not for every game.** K-full averaged **$0.291 per game**, under $0.40. One game cost $0.412. Sol accounts for three quarters of the cost: $0.218 per game for about 166k input and 11k output tokens. Jev reads about 1.7M input tokens per game but costs only $0.073. All 125 model-driven held-out games used $8.84 of Jev credit.
 
 **Time.** Model-driven games take 8.8 minutes against S2's 5.2, because the agent uses its planning time and the scripted seat acts instantly. Sol wrote 10.8 plans per game with a median full-plan latency of 21 s. The runner holds a round open, never past its 30 s deadline, while a plan aimed at that round is still in flight. That came to about 145 s of holding per game. 13% of plans still missed the round they targeted.
+
+![Cost per game against mean placement. All five model-driven conditions cost between $0.26 and $0.29 per game and fall inside the region that meets both targets. S2 costs nothing and places 4.10.](assets/heldout-cost.svg)
 
 ### Held-out: which sheet sections matter
 
@@ -239,6 +247,8 @@ Before the checkpoint, Sol's plan named Aphelios, but Aphelios was still 1-star 
 
 Four seats used K-full and four used the same Sol/Jev build with the 4-1 carry checkpoint disabled. Eleven of 13 lobbies completed. K-full minus K-no-checkpoint averaged **+0.18 places** (95% bootstrap CI **−0.82 to +1.18**, resampling lobbies). K-full led in five lobbies and trailed in six. Negative differences favor the checkpoint.
 
+![Per-lobby difference between K-full and K-no-checkpoint seats. The eleven differences spread from −2.5 to +2.5 places. The mean is +0.18 with a 95% interval from −0.82 to +1.18, which spans zero.](assets/lobby-checkpoint.svg)
+
 **The checkpoint does what it was built to do.** Each of its six triggers changed the planned carry on time, and more K-full seats reached 4-5 with an upgraded carry:
 
 | Measure (completed lobbies) | K-full | K-no-checkpoint |
@@ -255,7 +265,7 @@ Four seats used K-full and four used the same Sol/Jev build with the 4-1 carry c
 
 **Contesting went the opposite way to the hypothesis.** K-full's relative result was worse when another seat had planned or fielded the same carry (+0.54 places) than when no seat had (−1.18). In the seven lobbies with both comparisons, the gap was +2.24 places (95% CI +0.57 to +4.10). This is exploratory: carries and contesting arise during play, so the split also reflects which carries seats happened to choose.
 
-**Time and cost.** A lobby took 15.6 minutes on average (13.3 to 19.2) and cost $0.27 per seat. Replanning adds latency. K-full seats had slightly more plans that missed their target round (81 of 463 against 69 of 449), and more rounds held twice by the same-round replan pattern in [BUGS #23](../BUGS.md#23-a-replan-raised-as-a-round-opens-queues-behind-that-rounds-plan-and-holds-the-round-a-second-time) (58 against 49).
+**Time and cost.** A lobby took 15.6 minutes on average (13.3 to 19.2) and cost $0.27 per seat. Replanning adds latency. K-full seats had slightly more plans that missed their target round (81 of 463 against 69 of 449), and more rounds held twice by the same-round replan pattern in [BUGS #23](https://github.com/zyang310/SysTFT/blob/main/BUGS.md#23-a-replan-raised-as-a-round-opens-queues-behind-that-rounds-plan-and-holds-the-round-a-second-time) (58 against 49).
 
 Two lobbies (seeds 200003 and 200009) ended in the known artifact-inventory error. [Results, contesting and trace](results/lobby-checkpoint.md)
 
@@ -296,4 +306,4 @@ The pattern most likely to carry over is not specific to TFT: **let the fast mod
 
 ### Reproducing
 
-Commands, seeds and configs are in the [README](https://github.com/zyang310/SysTFT/blob/main/README.md#reproduce-the-knowledge-ablation). Aggregates: [held-out results](results/knowledge-heldout.md), [per-game held-out data](results/knowledge-heldout.json) and [dev results](results/knowledge-dev.json). Design decisions D-76 to D-83 are in the [decision log](dev2/decisions.md#d-76-show-sampling-uncertainty-in-the-simulator-comp-table).
+Commands, seeds and configs are in the [README](https://github.com/zyang310/SysTFT/blob/main/README.md#reproduce-the-knowledge-ablation). Aggregates: [held-out results](results/knowledge-heldout.md), [per-game held-out data](results/knowledge-heldout.json) and [dev results](results/knowledge-dev.json). Design decisions D-76 to D-83 are in the [decision log](dev2/decisions.md#d-76-show-sampling-uncertainty-in-the-simulator-comp-table). The figures on this page are rebuilt from those results with `python scripts/build_figures.py`.
