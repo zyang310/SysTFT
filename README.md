@@ -3,6 +3,8 @@ Multi-Agent System that plays TFT
 
 **Writeup:** [zyang310.github.io/SysTFT](https://zyang310.github.io/SysTFT/) (source: [docs/index.md](docs/index.md); figures: `python scripts/build_figures.py`)
 
+**Slides:** [zyang310.github.io/SysTFT/slides.html](https://zyang310.github.io/SysTFT/slides.html) (source and controls: [presentation/](presentation/README.md))
+
 ## Overview
 
 SysTFT is a multi-agent harness in which two models share one seat of Teamfight Tactics (TFT):
