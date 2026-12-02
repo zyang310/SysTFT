@@ -1,0 +1,4597 @@
+{
+ "dev": {
+  "base": {
+   "placements": [
+    8,
+    6,
+    1,
+    7,
+    1
+   ],
+   "mean": 4.6,
+   "cost": 0.257545822,
+   "wall_min": 6.17
+  },
+  "build": {
+   "placements": [
+    1,
+    1,
+    3,
+    3,
+    1
+   ],
+   "mean": 1.8,
+   "cost": 0.284177334,
+   "wall_min": 7.807
+  }
+ },
+ "heldout": {
+  "arms": {
+   "k-full": {
+    "mean": 1.6521739130434783,
+    "ci": [
+     1.0869565217391304,
+     2.391304347826087
+    ],
+    "n": 23,
+    "top4": 0.9130434782608695,
+    "wall_min": 8.764928260869565,
+    "cost": 0.29128816782608696,
+    "sol_share": 0.7500855129586258,
+    "max_cost": 0.41230736,
+    "hold_s": 144.868,
+    "missed": 0.13253012048192772,
+    "listed": [
+     0,
+     23
+    ],
+    "bounds": [
+     1.6,
+     2.16
+    ]
+   },
+   "k-no-meta": {
+    "mean": 1.88,
+    "ci": [
+     1.44,
+     2.4
+    ],
+    "n": 25,
+    "top4": 0.96,
+    "wall_min": 8.564790666666665,
+    "cost": 0.2877357672,
+    "sol_share": 0.7418560371454578,
+    "max_cost": 0.36795749,
+    "hold_s": 140.334,
+    "missed": 0.1328125,
+    "listed": [
+     1,
+     25
+    ],
+    "bounds": [
+     1.88,
+     1.88
+    ]
+   },
+   "k-sim-only": {
+    "mean": 1.6818181818181819,
+    "ci": [
+     1.1818181818181819,
+     2.3181818181818183
+    ],
+    "n": 22,
+    "top4": 0.9090909090909091,
+    "wall_min": 8.300881060606061,
+    "cost": 0.2762165995454545,
+    "sol_share": 0.742659911794288,
+    "max_cost": 0.41178194999999995,
+    "hold_s": 132.191,
+    "missed": 0.14732142857142858,
+    "listed": [
+     5,
+     22
+    ],
+    "bounds": [
+     1.6,
+     2.44
+    ]
+   },
+   "k-min": {
+    "mean": 2.2916666666666665,
+    "ci": [
+     1.5833333333333333,
+     3.0833333333333335
+    ],
+    "n": 24,
+    "top4": 0.7916666666666666,
+    "wall_min": 8.378334722222222,
+    "cost": 0.2740615808333333,
+    "sol_share": 0.723745658050812,
+    "max_cost": 0.39184935,
+    "hold_s": 131.444,
+    "missed": 0.0815450643776824,
+    "listed": [
+     5,
+     24
+    ],
+    "bounds": [
+     2.24,
+     2.52
+    ]
+   },
+   "k-no-primer": {
+    "mean": 2.772727272727273,
+    "ci": [
+     2.090909090909091,
+     3.5454545454545454
+    ],
+    "n": 22,
+    "top4": 0.8181818181818182,
+    "wall_min": 8.27797196969697,
+    "cost": 0.2612795472727273,
+    "sol_share": 0.7305456487353625,
+    "max_cost": 0.33898533,
+    "hold_s": 136.625,
+    "missed": 0.09313725490196079,
+    "listed": [
+     11,
+     22
+    ],
+    "bounds": [
+     2.56,
+     3.4
+    ]
+   },
+   "s2": {
+    "mean": 4.095238095238095,
+    "ci": [
+     3.1904761904761907,
+     5.0
+    ],
+    "n": 21,
+    "top4": 0.5714285714285714,
+    "wall_min": 5.240078571428572,
+    "cost": 0.0
+   }
+  },
+  "vs_scripted": {
+   "games": 20,
+   "mean_difference": -2.35,
+   "ci95": [
+    -3.35,
+    -1.4
+   ]
+  },
+  "removed": {
+   "primer": {
+    "games": 21,
+    "mean_difference": 1.0952380952380953,
+    "ci95": [
+     0.23809523809523808,
+     2.0
+    ]
+   },
+   "popular teams": {
+    "games": 21,
+    "mean_difference": -0.047619047619047616,
+    "ci95": [
+     -0.6666666666666666,
+     0.5714285714285714
+    ]
+   },
+   "popular teams and simulator table": {
+    "games": 23,
+    "mean_difference": 0.08695652173913043,
+    "ci95": [
+     -0.5652173913043478,
+     0.782608695652174
+    ]
+   },
+   "all three": {
+    "games": 23,
+    "mean_difference": 0.6521739130434783,
+    "ci95": [
+     -0.30434782608695654,
+     1.6956521739130435
+    ]
+   }
+  }
+ },
+ "lobby": {
+  "diffs": [
+   0.5,
+   2.5,
+   1.5,
+   -2.0,
+   -1.5,
+   2.5,
+   2.0,
+   -2.5,
+   -1,
+   0.5,
+   -0.5
+  ],
+  "mean": 0.18181818181818182,
+  "ci": [
+   -0.8181818181818182,
+   1.1818181818181819
+  ],
+  "n": 11,
+  "seats": 44,
+  "fired": 6
+ },
+ "replay": {
+  "seed": 100005,
+  "placement": 1,
+  "rounds_played": 33,
+  "triggers": [
+   {
+    "round": "1-2",
+    "checkpoint": false
+   },
+   {
+    "round": "1-4",
+    "checkpoint": false
+   },
+   {
+    "round": "2-7",
+    "checkpoint": false
+   },
+   {
+    "round": "2-7",
+    "checkpoint": false
+   },
+   {
+    "round": "3-7",
+    "checkpoint": true
+   },
+   {
+    "round": "4-7",
+    "checkpoint": false
+   },
+   {
+    "round": "5-1",
+    "checkpoint": false
+   },
+   {
+    "round": "5-1",
+    "checkpoint": false
+   },
+   {
+    "round": "5-7",
+    "checkpoint": false
+   }
+  ],
+  "events": [
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "3-7",
+    "hp": 74,
+    "gold": 45,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Recurve Bow"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "3-7",
+    "hp": 74,
+    "gold": 44,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Recurve Bow"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "3-7",
+    "hp": 74,
+    "gold": 41,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Recurve Bow"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "3-7",
+    "hp": 74,
+    "gold": 41,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Recurve Bow"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "3-7",
+    "hp": 74,
+    "gold": 41,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Recurve Bow"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "checkpoint",
+    "round": "3-7",
+    "text": "At the 4-1 transition, Aphelios is only 1-star across the board and bench. Reassess the carry now. Prefer an upgraded carry you can field this round unless the current shop and resources give a credible immediate upgrade."
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "3-7",
+    "hp": 74,
+    "gold": 52,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Recurve Bow"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 52,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 48,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 46,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 46,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rengar",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 43,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 43,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 43,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Needlessly Large Rod"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 43,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "LeBlanc",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Aphelios",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 45,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "plan",
+    "round": "3-7",
+    "carry": "Xayah",
+    "version": 5
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 45,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 45,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 45,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 45,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 48,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 48,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Azir",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 51,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Yunara",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 53,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 48,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 47,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 47,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-1",
+    "hp": 74,
+    "gold": 61,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Nashor's Tooth",
+       "Spear of Shojin"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-2",
+    "hp": 74,
+    "gold": 59,
+    "level": 7,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Nashor's Tooth",
+       "Spear of Shojin"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-2",
+    "hp": 74,
+    "gold": 11,
+    "level": 8,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Nashor's Tooth",
+       "Spear of Shojin"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-2",
+    "hp": 74,
+    "gold": 11,
+    "level": 8,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Nashor's Tooth",
+       "Spear of Shojin"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       3,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-2",
+    "hp": 74,
+    "gold": 19,
+    "level": 8,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Infinity Edge",
+       "Blue Buff"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 1,
+      "items": [],
+      "hex": [
+       3,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-3",
+    "hp": 74,
+    "gold": 16,
+    "level": 8,
+    "board": [
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Infinity Edge",
+       "Blue Buff"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 2,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-3",
+    "hp": 74,
+    "gold": 16,
+    "level": 8,
+    "board": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -3,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Infinity Edge",
+       "Blue Buff"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 2,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-4",
+    "hp": 74,
+    "gold": 28,
+    "level": 8,
+    "board": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -3,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Infinity Edge",
+       "Steadfast Heart"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 2,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-4",
+    "hp": 74,
+    "gold": 28,
+    "level": 8,
+    "board": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -3,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade",
+       "Sparring Gloves"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Infinity Edge",
+       "Steadfast Heart"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 2,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-4",
+    "hp": 74,
+    "gold": 37,
+    "level": 8,
+    "board": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -3,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade",
+       "Sparring Gloves"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Ionic Spark",
+       "Blue Buff"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 2,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   },
+   {
+    "type": "board",
+    "carry": "Xayah",
+    "round": "4-5",
+    "hp": 74,
+    "gold": 49,
+    "level": 8,
+    "board": [
+     {
+      "name": "Kayle",
+      "star": 1,
+      "items": [],
+      "hex": [
+       -3,
+       7
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [
+       "Spirit Visage",
+       "Hextech Gunblade",
+       "Sparring Gloves"
+      ],
+      "hex": [
+       -2,
+       4
+      ]
+     },
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": [
+       "Thief's Gloves",
+       "Red Buff",
+       "Steadfast Heart"
+      ],
+      "hex": [
+       -2,
+       7
+      ]
+     },
+     {
+      "name": "Diana",
+      "star": 2,
+      "items": [],
+      "hex": [
+       -1,
+       4
+      ]
+     },
+     {
+      "name": "Rakan",
+      "star": 2,
+      "items": [],
+      "hex": [
+       0,
+       4
+      ]
+     },
+     {
+      "name": "Xayah",
+      "star": 2,
+      "items": [
+       "Infinity Edge",
+       "Void Staff",
+       "Guinsoo's Rageblade"
+      ],
+      "hex": [
+       0,
+       7
+      ]
+     },
+     {
+      "name": "Sejuani",
+      "star": 2,
+      "items": [],
+      "hex": [
+       1,
+       4
+      ]
+     },
+     {
+      "name": "Rengar",
+      "star": 2,
+      "items": [],
+      "hex": [
+       2,
+       4
+      ]
+     }
+    ],
+    "bench": [
+     {
+      "name": "Aphelios",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Rakan",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Xayah",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Leona",
+      "star": 1,
+      "items": []
+     },
+     {
+      "name": "Sejuani",
+      "star": 1,
+      "items": []
+     }
+    ]
+   }
+  ]
+ }
+}

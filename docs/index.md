@@ -2,7 +2,7 @@
 title: "SysTFT: a fast executor and a reasoning planner sharing one seat of TFT"
 ---
 
-COMP 590H final project · **Code:** [github.com/zyang310/SysTFT](https://github.com/zyang310/SysTFT) · [How to reproduce](#reproducing)
+COMP 590H final project · **Code:** [github.com/zyang310/SysTFT](https://github.com/zyang310/SysTFT) · [Slides](slides.html) · [How to reproduce](#reproducing)
 
 **Contents:** [Summary](#summary) · [Introduction](#introduction) · [Key terms](#key-terms) · [Related work](#related-work) · [System](#system) · [Environment](#environment) · [Experiments](#experiments) · [Results](#results) · [Discussion](#discussion) · [Appendix](#appendix-technical-details)
 
