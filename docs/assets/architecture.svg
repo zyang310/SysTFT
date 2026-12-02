@@ -9,7 +9,7 @@
 
 <!-- Trigger controller -->
 <rect x="20" y="20" width="230" height="132" rx="8" fill="#f6f6f6" stroke="#bdbdbd"/>
-<text x="35" y="44" font-weight="600" fill="#191919">Trigger rounds (hand-written controller)</text>
+<text x="35" y="44" font-weight="600" fill="#191919">Trigger rounds (fixed rules)</text>
 <text x="35" y="66" fill="#444444">• augment and carousel rounds</text>
 <text x="35" y="84" fill="#444444">• first round of each stage</text>
 <text x="35" y="102" fill="#444444">• Jev's replan flag</text>

@@ -19,12 +19,12 @@ PLACEMENT_TARGET = 3.5
 COST_TARGET = 0.40
 
 LABELS = {
-    "k-full": "K-full",
-    "k-no-meta": "K-no-meta",
-    "k-sim-only": "K-sim-only",
-    "k-no-primer": "K-no-primer",
-    "k-min": "K-min",
-    "s2": "S2 (scripted)",
+    "k-full": "Full version",
+    "k-no-meta": "No team lists",
+    "k-sim-only": "No live-game list",
+    "k-no-primer": "No strategy advice",
+    "k-min": "No advice or lists",
+    "s2": "Scripted player (S2)",
 }
 
 # Light-mode roles. One hue for the model-driven arms, gray for the scripted
@@ -63,9 +63,9 @@ def text(x, y, s, *, anchor="start", fill=TEXT, size=13, weight="normal") -> str
 
 
 def placement_figure(arms: dict) -> str:
-    """Mean held-out placement with 95% CI per condition, target line at 3.5."""
+    """Mean held-out placement with 95% range per condition, target line at 3.5."""
     width, height = 720, 352
-    left, right, top, row = 130, 30, 78, 36
+    left, right, top, row = 170, 30, 78, 36
     lo, hi = 1.0, 6.0
 
     def x(v: float) -> float:
@@ -77,14 +77,14 @@ def placement_figure(arms: dict) -> str:
         text(
             16,
             24,
-            "Held-out mean placement by condition (lower is better)",
+            "Average place on held-out games (lower is better)",
             size=15,
             weight="600",
         ),
         text(
             16,
             42,
-            "25 seeds per condition; bars are 95% bootstrap intervals; n = finished games",
+            "25 seeds per version; lines show 95% ranges; n = finished games",
             fill=TEXT_2,
             size=12,
         ),
@@ -100,7 +100,7 @@ def placement_figure(arms: dict) -> str:
         text(
             x(3.5),
             axis_y + 36,
-            "mean final placement (1st–8th)",
+            "average final place (1st–8th)",
             anchor="middle",
             fill=TEXT_2,
             size=12,
@@ -121,7 +121,7 @@ def placement_figure(arms: dict) -> str:
         c_lo, c_hi = arm["placement_ci95"]
         weight = "600" if key == "k-full" else "normal"
         body.append(text(left - 12, cy + 4, LABELS[key], anchor="end", weight=weight))
-        tip = f"{LABELS[key]}: mean {m:.2f}, 95% CI [{c_lo:.2f}, {c_hi:.2f}], n = {arm['games']}"
+        tip = f"{LABELS[key]}: mean {m:.2f}, 95% range [{c_lo:.2f}, {c_hi:.2f}], n = {arm['games']}"
         body.append(f"<g><title>{escape(tip)}</title>")
         body.append(
             f'<line x1="{x(c_lo):.1f}" y1="{cy:.1f}" x2="{x(c_hi):.1f}" y2="{cy:.1f}" '
@@ -140,7 +140,7 @@ def placement_figure(arms: dict) -> str:
                 size=12,
             )
         )
-    return svg(width, height, "Held-out mean placement by condition", body)
+    return svg(width, height, "Average place on held-out games", body)
 
 
 def cost_figure(arms: dict) -> str:
@@ -160,14 +160,14 @@ def cost_figure(arms: dict) -> str:
         text(
             16,
             24,
-            "Cost per game against mean placement (held-out)",
+            "Cost per game against average place (held-out)",
             size=15,
             weight="600",
         ),
         text(
             16,
             42,
-            "Shaded region meets both targets: placement ≤ 3.5 and ≤ $0.40 per game",
+            "Shaded region meets both targets: place ≤ 3.5 and ≤ $0.40 per game",
             fill=TEXT_2,
             size=12,
         ),
@@ -199,7 +199,7 @@ def cost_figure(arms: dict) -> str:
         text(
             (left + width - right) / 2,
             height - 14,
-            "mean model cost per game (USD)",
+            "average model cost per game (USD)",
             anchor="middle",
             fill=TEXT_2,
             size=12,
@@ -207,7 +207,7 @@ def cost_figure(arms: dict) -> str:
     )
     body.append(
         f'<text transform="translate(20 {(top + height - bottom) / 2:.1f}) rotate(-90)" '
-        f'text-anchor="middle" fill="{TEXT_2}" font-size="12">mean placement (higher is better)</text>'
+        f'text-anchor="middle" fill="{TEXT_2}" font-size="12">average place (higher on the chart is better)</text>'
     )
     dash = f'stroke="{TARGET}" stroke-width="2" stroke-dasharray="5 4"'
     body.append(
@@ -220,7 +220,7 @@ def cost_figure(arms: dict) -> str:
         text(
             width - right + 6,
             y(PLACEMENT_TARGET) + 4,
-            "placement target",
+            "place target",
             fill=TEXT,
             size=12,
         )
@@ -241,7 +241,7 @@ def cost_figure(arms: dict) -> str:
         cost = arm.get("mean_total_cost_usd") or 0.0
         m = arm["mean_placement"]
         color = BASELINE if key == "s2" else AGENT
-        tip = f"{LABELS[key]}: ${cost:.3f} per game, mean placement {m:.2f}"
+        tip = f"{LABELS[key]}: ${cost:.3f} per game, average place {m:.2f}"
         body.append(
             f'<g><title>{escape(tip)}</title><circle cx="{x(cost):.1f}" cy="{y(m):.1f}" r="5.5" '
             f'fill="{color}" stroke="#ffffff" stroke-width="2"/></g>'
@@ -258,7 +258,7 @@ def cost_figure(arms: dict) -> str:
                 weight=weight,
             )
         )
-    return svg(width, height, "Cost per game against mean placement", body)
+    return svg(width, height, "Cost per game against average place", body)
 
 
 def lobby_differences(lobbies: list[dict]) -> list[tuple[int, float]]:
@@ -293,14 +293,14 @@ def lobby_figure(lobby: dict) -> str:
         text(
             16,
             24,
-            "Eight-seat lobbies: K-full minus K-no-checkpoint, per lobby",
+            "Eight-seat lobbies: full version minus no-checkpoint version",
             size=15,
             weight="600",
         ),
         text(
             16,
             42,
-            "Each dot is one lobby (4 seats per build). Left of zero favors the checkpoint.",
+            "Each dot is one lobby (4 seats per version). Left of zero favors the checkpoint.",
             fill=TEXT_2,
             size=12,
         ),
@@ -324,7 +324,7 @@ def lobby_figure(lobby: dict) -> str:
         text(
             width / 2,
             ci_y + 54,
-            "difference in mean placement (places)",
+            "difference in average place",
             anchor="middle",
             fill=TEXT_2,
             size=12,
@@ -348,7 +348,7 @@ def lobby_figure(lobby: dict) -> str:
         )
     c_lo, c_hi = summary["ci95"]
     m = summary["mean_difference"]
-    tip = f"Mean {m:+.2f}, 95% CI [{c_lo:+.2f}, {c_hi:+.2f}], {summary['n']} lobbies"
+    tip = f"Mean {m:+.2f}, 95% range [{c_lo:+.2f}, {c_hi:+.2f}], {summary['n']} lobbies"
     body.append(f"<g><title>{escape(tip)}</title>")
     body.append(
         f'<line x1="{x(c_lo):.1f}" y1="{ci_y}" x2="{x(c_hi):.1f}" y2="{ci_y}" stroke="{TEXT}" '
@@ -362,7 +362,7 @@ def lobby_figure(lobby: dict) -> str:
         text(
             x(c_hi) + 10,
             ci_y + 4,
-            f"mean {m:+.2f} [{c_lo:+.2f}, {c_hi:+.2f}]",
+            f"average {m:+.2f} [{c_lo:+.2f}, {c_hi:+.2f}]",
             fill=TEXT,
             size=12,
         )
