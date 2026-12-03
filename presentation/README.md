@@ -35,6 +35,12 @@ python presentation/build_deck.py
 
 This writes `presentation/deck.html` and `docs/slides.html`.
 
+Pictures live in `images/models`, `images/champions` and `images/items`. A file is
+found by its name in lowercase with dashes and no apostrophes
+(`guinsoos-rageblade.png`), and the build puts it inside the deck, so the slides
+work offline. A name with no picture falls back to a plain circle or letters.
+Champion and item icons are Riot Games art from CommunityDragon.
+
 ## Refresh the data
 
 Only needed if the results change. The board replay comes from the trace of

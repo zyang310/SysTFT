@@ -119,6 +119,7 @@
 <aside id="notes" hidden aria-label="Speaker notes"><h2 id="notes-head"></h2><div id="notes-body"></div></aside>
 
 <script id="deck-data" type="application/json">__DATA__</script>
+<script id="deck-images" type="application/json">__IMAGES__</script>
 <script>
 (() => {
   "use strict";
@@ -195,6 +196,25 @@
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
   }
+  // ---------- pictures, inlined by build_deck.py and keyed "folder/file" ----------
+  const PICS = {};
+  const picsReady = Promise.all(
+    Object.entries(JSON.parse(document.getElementById("deck-images").textContent)).map(([key, src]) => {
+      const img = new Image();
+      img.src = src;
+      return img.decode().then(() => { PICS[key] = img; }, () => {});
+    })
+  );
+  const pic = (folder, name) => PICS[folder + "/" + name.toLowerCase().replace(/'/g, "").replace(/\s+/g, "-")];
+  // Draw a picture clipped to a circle; returns false if there is no picture for the name.
+  function face(img, x, y, r, scale = 1) {
+    if (!img) return false;
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    ctx.drawImage(img, x - r * scale, y - r * scale, 2 * r * scale, 2 * r * scale);
+    ctx.restore();
+    return true;
+  }
   function arrow(x1, y1, x2, y2, color, k = 1) {
     const x = x1 + (x2 - x1) * k, y = y1 + (y2 - y1) * k;
     line(x1, y1, x, y, color, 2.5);
@@ -251,7 +271,14 @@
     }
     dot(x, y, rad, C.token);
     const size = Math.max(11, s * 0.27);
-    text(u.name, x, y + size * 0.35, { size, weight: 700, color: C.ink, align: "center" });
+    if (face(pic("champions", u.name), x, y, rad - 2)) {
+      ctx.font = `700 ${size}px ${BODY}`;
+      const lw = ctx.measureText(u.name).width + 10, lh = size + 4, ly = y + rad * 0.76 - lh;
+      rrect(x - lw / 2, ly, lw, lh, 5); ctx.fillStyle = "rgba(10, 30, 28, 0.88)"; ctx.fill();
+      text(u.name, x, ly + lh * 0.76, { size, weight: 700, color: C.chalk, align: "center" });
+    } else {
+      text(u.name, x, y + size * 0.35, { size, weight: 700, color: C.ink, align: "center" });
+    }
     // Stars: one dim star means not upgraded; two green stars mean upgraded.
     const stars = "★".repeat(u.star);
     text(stars, x, y - rad - 5, { size: s * 0.32, color: u.star > 1 ? C.good : C.dim, align: "center" });
@@ -262,7 +289,13 @@
       const iw = s * 0.42, ix = x + (i - (n - 1) / 2) * (iw + 4) - iw / 2, iy = y + rad - iw * 0.35;
       ctx.save(); ctx.globalAlpha *= ik;
       rrect(ix, iy, iw, iw, 5); ctx.fillStyle = C.jev; ctx.fill();
-      text(abbrev(it), ix + iw / 2, iy + iw * 0.66, { size: iw * 0.38, weight: 700, color: C.ink, align: "center" });
+      const icon = pic("items", it);
+      if (icon) {
+        ctx.save();
+        rrect(ix + 1.5, iy + 1.5, iw - 3, iw - 3, 4); ctx.clip();
+        ctx.drawImage(icon, ix, iy, iw, iw);
+        ctx.restore();
+      } else text(abbrev(it), ix + iw / 2, iy + iw * 0.66, { size: iw * 0.38, weight: 700, color: C.ink, align: "center" });
       ctx.restore();
     });
     ctx.restore();
@@ -318,6 +351,7 @@
     text("Sol's current plan", x + 24, y + 38, { size: 20, color: C.sol, weight: 700 });
     text("Main unit:", x + 24, y + 84, { size: 26 });
     text(carry, x + 150, y + 84, { size: 30, weight: 800, font: DISPLAY });
+    if (pic("champions", carry)) { dot(x + 424, y + 48, 34, C.sol); face(pic("champions", carry), x + 424, y + 48, 31); }
     if (struck) line(x + 146, y + 74, x + 150 + struck, y + 74, C.bad, 4);
     if (sub) text(sub, x + 24, y + 116, { size: 18, color: C.dim });
     ctx.restore();
@@ -378,8 +412,17 @@
           const k = P(t, i * 250, 400);
           ctx.save(); ctx.globalAlpha *= k;
           dot(x, y, 64, null, null); ctx.fillStyle = c; ctx.fill();
-          text(n, x, y + 12, { size: 38, weight: 800, font: DISPLAY, color: C.ink, align: "center" });
-          text(s, x, y + 104, { size: 22, color: C.dim, align: "center" });
+          const logo = pic("models", n);
+          if (logo) {
+            // Sol's logo fills its file, so it sits smaller on a white disc.
+            dot(x, y, 58, "#ffffff");
+            face(logo, x, y, 58, n === "Sol" ? 0.64 : 1);
+            text(n, x, y + 104, { size: 34, weight: 800, font: DISPLAY, color: c, align: "center" });
+            text(s, x, y + 138, { size: 22, color: C.dim, align: "center" });
+          } else {
+            text(n, x, y + 12, { size: 38, weight: 800, font: DISPLAY, color: C.ink, align: "center" });
+            text(s, x, y + 104, { size: 22, color: C.dim, align: "center" });
+          }
           ctx.restore();
         });
         const kc = P(t, 600, 400);
@@ -897,7 +940,7 @@
   if (reduced) t = 1e9;
   resize(); setDom();
   window.__deck = { go, beats: BEATS.length, finish: () => { t = 1e9; fade = 1e9; } };
-  document.fonts.ready.then(() => requestAnimationFrame((n) => { last = n; frame(n); }));
+  Promise.all([document.fonts.ready, picsReady]).then(() => requestAnimationFrame((n) => { last = n; frame(n); }));
 })();
 </script>
 </body>
