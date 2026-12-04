@@ -57,10 +57,10 @@
   @keyframes fadein { from { opacity: 0; transform: translateY(0.3cqw); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .fade-in { animation: none; } }
 
-  #title-card { position: absolute; left: 4cqw; top: 7cqw; width: 50cqw; pointer-events: none; }
-  #title-card h2 { margin: 0; font-family: var(--display); font-size: 10cqw; font-weight: 800; line-height: 0.9; letter-spacing: -0.045em; }
-  #title-card p { margin: 2.2cqw 0 0; font-size: 2cqw; line-height: 1.3; max-width: 44cqw; text-wrap: balance; }
-  #title-card .meta { margin-top: 2.4cqw; font-size: 1.2cqw; color: var(--dim); line-height: 1.6; }
+  #title-card { position: absolute; left: 4cqw; top: 4cqw; width: 80cqw; pointer-events: none; }
+  #title-card h2 { margin: 0; font-family: var(--display); font-size: 7cqw; font-weight: 800; line-height: 0.9; letter-spacing: -0.045em; }
+  #title-card p { margin: 1.4cqw 0 0; font-size: 1.75cqw; line-height: 1.3; max-width: 62cqw; text-wrap: balance; }
+  #title-card .meta { margin-top: 1.2cqw; font-size: 1.05cqw; color: var(--dim); line-height: 1.6; }
   #title-card[hidden] { display: none; }
 
   footer {
@@ -100,7 +100,7 @@
 
   <div id="title-card" hidden>
     <h2>SysTFT</h2>
-    <p>A fast model and a slow planner share one seat of Teamfight Tactics. We gave the planner better information and a mid-game check.</p>
+    <p>Teamfight Tactics is an eight-player strategy game with 30-second planning rounds. Two AI models share one seat: a slow planner and a fast executor.</p>
     <p class="meta">COMP 590H final project, Fall 2026<br>Writeup: zyang310.github.io/SysTFT</p>
   </div>
 
@@ -390,24 +390,11 @@
   // ---------- slides ----------
   const BEATS = [
     {
-      scene: 0, title: true, headline: "", caption: "", dur: 2600,
-      notes: "SysTFT: two AI models share one seat of Teamfight Tactics. This talk covers what we gave the planner and how much it helped.",
+      scene: 0, title: true, headline: "", caption: "", dur: 3600,
+      notes: "SysTFT. Teamfight Tactics is an eight-player strategy game; each round starts with a 30-second planning phase where you buy, sell, upgrade and place units, then the boards fight automatically. Two AI models share one seat. Sol is the slow planner and only writes a plan at a few rounds. Jev is the fast executor and takes every action, following Sol's plan. On the timeline (test game 100005), each amber tick is a round Jev played and each violet dot is a round Sol wrote a plan.",
       draw(t) {
-        const G = boardGeo(1150, 400, 52);
-        drawCells(G, 0.9);
-        lastFrame.board.forEach((u, i) => {
-          const [x, y] = G.pos(u.hex[0], u.hex[1]);
-          drawUnit(u, x, y, G.s, { pop: P(t, 300 + i * 160, 400), carry: u.name === "Xayah" });
-        });
-      },
-    },
-    {
-      scene: 0, headline: "One seat, two models",
-      caption: `Each round has a 30-second planning phase. <span class="sol">Sol</span>, a slow reasoning model, writes the game plan at a few rounds. <span class="jev">Jev</span>, a fast model, reads that plan and takes every action: buy, sell, upgrade, place.`,
-      dur: 3600,
-      notes: "Context for the audience. Sol is the slow planner and only runs at a few rounds. Jev is the fast executor and acts every round, following Sol's plan. Each amber tick on the timeline is a round Jev played; each violet dot is a round Sol wrote a plan. This is game 100005.",
-      draw(t) {
-        const nodes = [[260, 300, "Sol", "plans at a few rounds", C.sol], [1340, 300, "Jev", "takes every action", C.jev]];
+        const Y = 470;
+        const nodes = [[260, Y, "Sol", "slow planner: writes the plan", C.sol], [1340, Y, "Jev", "fast executor: takes every action", C.jev]];
         nodes.forEach(([x, y, n, s, c], i) => {
           const k = P(t, i * 250, 400);
           ctx.save(); ctx.globalAlpha *= k;
@@ -426,96 +413,64 @@
           ctx.restore();
         });
         const kc = P(t, 600, 400);
-        panel(640, 240, 320, 120, { stroke: C.chalk, alpha: kc });
-        text("The plan", 800, 290, { size: 28, weight: 800, font: DISPLAY, align: "center", alpha: kc });
-        text("main unit, levels, items", 800, 326, { size: 20, color: C.dim, align: "center", alpha: kc });
-        arrow(336, 300, 630, 300, C.sol, P(t, 900, 400));
-        text("writes", 483, 288, { size: 19, color: C.sol, align: "center", alpha: P(t, 1100, 300) });
-        arrow(970, 300, 1266, 300, C.jev, P(t, 1200, 400));
-        text("reads", 1118, 288, { size: 19, color: C.jev, align: "center", alpha: P(t, 1400, 300) });
-        text(`One game, ${R.rounds_played} rounds`, 120, 500, { size: 20, color: C.dim, alpha: P(t, 1500, 300) });
-        timeline(120, 1480, 560, t, { delay: 1600, dur: 1800 });
+        panel(640, Y - 60, 320, 120, { stroke: C.chalk, alpha: kc });
+        text("The plan", 800, Y - 10, { size: 28, weight: 800, font: DISPLAY, align: "center", alpha: kc });
+        text("main unit, levels, items", 800, Y + 26, { size: 20, color: C.dim, align: "center", alpha: kc });
+        arrow(336, Y, 630, Y, C.sol, P(t, 900, 400));
+        text("writes", 483, Y - 12, { size: 19, color: C.sol, align: "center", alpha: P(t, 1100, 300) });
+        arrow(970, Y, 1266, Y, C.jev, P(t, 1200, 400));
+        text("reads", 1118, Y - 12, { size: 19, color: C.jev, align: "center", alpha: P(t, 1400, 300) });
+        text(`One game, ${R.rounds_played} rounds`, 120, 672, { size: 20, color: C.dim, alpha: P(t, 1500, 300) });
+        timeline(120, 1480, 735, t, { delay: 1600, dur: 1800 });
       },
     },
     {
-      scene: 0, quote: true, headline: "Compared with the base system, how much better does the agent place after we add extra information and new strategies?",
-      caption: "And which additions help the most?", dur: 400,
-      notes: "Research question: Compared with the base system, how much better does the agent place after we add extra information and new strategies? Which additions help the most?",
-      draw() {},
-    },
-    {
-      scene: 0, headline: "What we expected", caption: "", dur: 1200,
-      notes: "Hypotheses: With these additions, the agent will place better than the base system at about the same cost. General strategy advice will help more than lists of strong teams, because weak data in those lists can mislead the planner.",
+      scene: 0, headline: "Compared with the base system, how much better does the agent place after we add extra information and new strategies? Which additions help the most?",
+      caption: "", dur: 1400,
+      notes: "Research question: Compared with the base system, how much better does the agent place after we add extra information and new strategies? Which additions help the most? Hypotheses: With these additions, the agent will place better than the base system at about the same cost. General strategy advice will help more than lists of strong teams, because weak data in those lists can mislead the planner.",
       draw(t) {
+        text("What we expected", 72, 318, { size: 24, weight: 700, color: C.dim, alpha: P(t, 100, 300) });
         const H = [
-          ["The agent will place better than the base system", "at about the same cost."],
+          ["The agent will place better than the base system, at about the same cost."],
           ["General strategy advice will help more than lists of strong teams,", "because weak data in those lists can mislead the planner."],
         ];
         H.forEach(([a, b], i) => {
-          const k = P(t, 200 + i * 500, 500), y = 230 + i * 210;
-          panel(72, y, 1300, 170, { alpha: k, stroke: C.edge });
-          text(String(i + 1), 128, y + 108, { size: 72, weight: 800, font: DISPLAY, color: C.jev, alpha: k, align: "center" });
-          wrap(a, 200, y + 72, 1120, 40, { size: 32, weight: 700, alpha: k });
-          text(b, 200, y + 130, { size: 24, color: C.dim, alpha: k });
+          const k = P(t, 300 + i * 500, 500), y = 345 + i * 170;
+          panel(72, y, 1360, 145, { alpha: k, stroke: C.edge });
+          text(String(i + 1), 128, y + 96, { size: 64, weight: 800, font: DISPLAY, color: C.jev, alpha: k, align: "center" });
+          text(a, 200, y + (b ? 62 : 84), { size: 30, weight: 700, alpha: k });
+          if (b) text(b, 200, y + 108, { size: 24, color: C.dim, alpha: k });
         });
       },
     },
     {
-      scene: 0, headline: "It placed better, at about the same cost",
-      caption: `The same 5 practice games, before and after. Lower is better: 1st is a win. Average placement went from <strong>${f2(D.dev.base.mean)}</strong> to <span class="good">${f2(D.dev.build.mean)}</span>, and cost from ${money(D.dev.base.cost)} to ${money(D.dev.build.cost)} per game.`,
-      dur: 3400,
-      notes: "Result: The result supported our hypotheses. The agent placed better than the base system at about the same cost, and the strategy primer helped the most. On the same five practice games: 4.60 down to 1.80, $0.26 to $0.28 per game.",
-      draw(t) {
-        const x0 = 360, x1 = 1300, X = (p) => x0 + ((p - 1) / 7) * (x1 - x0);
-        for (let p = 1; p <= 8; p++) {
-          line(X(p), 230, X(p), 600, "rgba(157, 184, 177, 0.18)", 1.5);
-          text(ord(p), X(p), 640, { size: 20, color: C.dim, align: "center" });
-        }
-        text("final placement", (x0 + x1) / 2, 676, { size: 18, color: C.dim, align: "center" });
-        const rows = [["Base system", D.dev.base, C.dim], ["Our build", D.dev.build, C.good]];
-        rows.forEach(([name, d, c], i) => {
-          const y = 330 + i * 170, k0 = 200 + i * 1300;
-          text(name, x0 - 40, y + 8, { size: 28, weight: 700, align: "right", alpha: P(t, k0, 300) });
-          const seen = {}, count = {};
-          d.placements.forEach((p) => (count[p] = (count[p] || 0) + 1));
-          d.placements.forEach((p, j) => {
-            const stack = (seen[p] = (seen[p] || 0) + 1) - 1;
-            const k = P(t, k0 + 200 + j * 140, 300);
-            ctx.save(); ctx.globalAlpha *= k;
-            dot(X(p), y + (stack - (count[p] - 1) / 2) * 28 - (1 - k) * 30, 11, c);
-            ctx.restore();
-          });
-          const km = P(t, k0 + 1000, 400);
-          ctx.save(); ctx.globalAlpha *= km;
-          line(X(d.mean), y - 50, X(d.mean), y + 50, C.chalk, 3);
-          text(`average ${f2(d.mean)}`, X(d.mean) + 12, y + 48, { size: 22, weight: 700 });
-          text(`${money(d.cost)} per game`, x1 + 50, y + 8, { size: 24, color: C.dim });
-          ctx.restore();
-        });
-      },
-    },
-    {
-      scene: 1, headline: "We gave Sol a reference sheet",
-      caption: "Three parts, all in Sol's prompt. The simulator table now shows how uncertain each number is: an old two-game result had sent Sol after the Brambleback team in 19 of 20 games.",
+      scene: 1, headline: "Sol's reference sheet: two parts kept, one fixed",
+      caption: "We also made two smaller fixes: Jev equips spare item parts before ending a round, and Sol plans to reach level 8 by round 4-2.",
       dur: 2400,
-      notes: "What we changed: We changed what Sol was given and when it was asked to plan. Sol gets a reference sheet with 3 parts: a strategy primer covering general advice and game mechanics, a list of popular teams, and a simulator table of teams that shows how uncertain each number is.",
+      notes: "Methodology. Sol's reference sheet has three parts. The strategy primer (general advice: when to level, when to spend, when to change plans) and the list of popular teams were already in the base system. We fixed the simulator table: the old one was built from only 2 games per team and said the Brambleback team averaged 3.50, so Sol chased it in 19 of 20 practice games. Rerun with 10 games per team, it averages 5.10, and the table now shows how sure each number is. We also made two smaller fixes: Jev equips spare item parts before ending a round, and Sol plans to reach level 8 by round 4-2.",
       draw(t) {
         const cards = [
-          ["Strategy primer", "General advice and game mechanics: when to level, when to spend, when to change plans."],
-          ["Popular teams", "Strong teams that players use right now, with their main units and items."],
-          ["Simulator table", "How each team did in our simulator, and how many games that is based on."],
+          ["Strategy primer", "General advice: when to level, when to spend, when to change plans.", "In the base system", C.dim],
+          ["Popular teams", "Strong teams players use right now, with their main units and items.", "In the base system", C.dim],
+          ["Simulator table", "How each team did in our simulator. Now 10 games per team instead of 2, with how sure each number is.", "Fixed", C.jev],
         ];
-        cards.forEach(([h, b], i) => {
-          const k = P(t, 200 + i * 450, 500), x = 72 + i * 492, y = 210 + (1 - k) * 40;
-          panel(x, y, 456, 440, { alpha: k, stroke: C.sol });
-          text(h, x + 32, y + 62, { size: 34, weight: 800, font: DISPLAY, alpha: k });
-          wrap(b, x + 32, y + 112, 392, 34, { size: 23, color: C.dim, alpha: k });
+        cards.forEach(([h, b, tag, tc], i) => {
+          const k = P(t, 200 + i * 450, 500), x = 72 + i * 492, y = 200 + (1 - k) * 40;
+          panel(x, y, 456, 460, { alpha: k, stroke: i === 2 ? C.jev : C.edge });
+          ctx.save(); ctx.globalAlpha *= k;
+          ctx.font = `700 17px ${BODY}`;
+          const tw = ctx.measureText(tag).width + 24;
+          rrect(x + 32, y + 26, tw, 30, 15); ctx.strokeStyle = tc; ctx.lineWidth = 2; ctx.stroke();
+          text(tag, x + 44, y + 47, { size: 17, weight: 700, color: tc });
+          ctx.restore();
+          text(h, x + 32, y + 106, { size: 34, weight: 800, font: DISPLAY, alpha: k });
+          wrap(b, x + 32, y + 150, 392, 34, { size: 23, color: C.dim, alpha: k });
           if (i === 2) {
             const kk = P(t, 1500, 700);
             const sx = x + 40, sw = 376, S = (p) => sx + ((p - 1) / 7) * sw;
-            text("Brambleback team, average placement", sx, y + 270, { size: 18, color: C.dim, alpha: k });
+            text("Brambleback team, average placement", sx, y + 310, { size: 18, color: C.dim, alpha: k });
             [["2 games", 3.5, 0], ["10 games", 5.1, 1]].forEach(([lab, v, j]) => {
-              const yy = y + 318 + j * 60;
+              const yy = y + 358 + j * 60;
               ctx.save(); ctx.globalAlpha *= j ? kk : k;
               line(S(1), yy, S(8), yy, "rgba(157, 184, 177, 0.3)", 1.5);
               dot(S(v), yy, 10, j ? C.chalk : C.bad);
@@ -528,7 +483,7 @@
     },
     {
       scene: 1, headline: "And a mid-game check on the main unit",
-      caption: `Sol already plans at <span class="sol">set rounds</span> through the game. The checkpoint adds one extra check at the start of the mid-game. It only fires when the planned main unit is missing or <span class="bad">not upgraded</span>, and then asks Sol to reconsider.`,
+      caption: `Sol already plans at <span class="sol">set rounds</span>. The new check runs once, at the start of the mid-game, and asks Sol to reconsider only if the main unit is missing or <span class="bad">not upgraded</span>.`,
       dur: 3600,
       notes: "We added a main-unit checkpoint in the mid-game. If the planned main unit is missing or still not upgraded, Sol is asked to reconsider it. Sol already plans at set rounds; the checkpoint is one extra check that only fires when the main unit isn't upgraded.",
       draw(t) {
@@ -545,52 +500,6 @@
         text("Yes: keep the plan", cx - 270, 610, { size: 24, color: C.good, align: "right", alpha: k2 });
         arrow(cx + 120, 505, cx + 260, 575, C.bad, k3);
         text("No: ask Sol to reconsider", cx + 270, 610, { size: 24, color: C.bad, alpha: k3 });
-      },
-    },
-    {
-      scene: 1, headline: "How we tested it",
-      caption: "Same models and the same 30-second round timer in every version. We scored final placement (1st to 8th), top-4 rate, cost per game and time per game.",
-      dur: 3600,
-      notes: "How we tested it: We picked the build on 10 practice games, then froze the prompts before testing. We ran 25 new test games with 5 versions of the reference sheet: the full sheet and four versions that each leave something out. The scripted player played the same games. The model pair and the 30-second round timer were the same in every condition. We scored final placement (1st to 8th), top-4 rate, cost per game and time per game. We tested the checkpoint on its own in eight-player games: 4 seats with it and 4 without.",
-      draw(t) {
-        // 1. practice games
-        const k1 = P(t, 100, 400);
-        text("10 practice games", 80, 220, { size: 26, weight: 700, alpha: k1 });
-        text("to pick the build", 80, 250, { size: 19, color: C.dim, alpha: k1 });
-        for (let i = 0; i < 10; i++) {
-          ctx.save(); ctx.globalAlpha *= P(t, 200 + i * 60, 200);
-          dot(96 + (i % 5) * 34, 300 + Math.floor(i / 5) * 34, 11, C.dim);
-          ctx.restore();
-        }
-        // 2. freeze
-        const k2 = P(t, 900, 400);
-        arrow(290, 320, 370, 320, C.dim, k2);
-        panel(380, 280, 150, 80, { alpha: k2, stroke: C.chalk });
-        text("Prompts", 455, 314, { size: 20, weight: 700, align: "center", alpha: k2 });
-        text("frozen", 455, 342, { size: 20, weight: 700, align: "center", alpha: k2 });
-        arrow(540, 320, 620, 320, C.dim, P(t, 1200, 300));
-        // 3. test grid
-        const rows = ["Full sheet", "No popular teams", "No popular teams or table", "No primer", "No primer, teams or table", "Scripted player"];
-        text("25 new test games, each played by every version", 640, 220, { size: 26, weight: 700, alpha: P(t, 1300, 400) });
-        rows.forEach((name, r) => {
-          const y = 270 + r * 44, k = P(t, 1400 + r * 180, 400);
-          text(name, 640, y + 7, { size: 19, color: r === 5 ? C.dim : C.chalk, alpha: k });
-          for (let g = 0; g < 25; g++) {
-            ctx.save(); ctx.globalAlpha *= P(t, 1400 + r * 180 + g * 18, 200);
-            dot(910 + g * 23, y, 8, r === 5 ? C.dim : r === 0 ? C.sol : "rgba(178, 164, 255, 0.55)");
-            ctx.restore();
-          }
-        });
-        // 4. eight-player games
-        const k4 = P(t, 2700, 500);
-        text("Then the checkpoint on its own, in eight-player games", 80, 600, { size: 22, weight: 700, alpha: k4 });
-        for (let s = 0; s < 8; s++) {
-          ctx.save(); ctx.globalAlpha *= P(t, 2800 + s * 80, 250);
-          const on = s % 2 === 0, x = 110 + s * 44;
-          dot(x, 645, 15, on ? C.sol : null, on ? null : C.sol);
-          ctx.restore();
-        }
-        text("4 seats with the check, 4 without", 480, 652, { size: 19, color: C.dim, alpha: P(t, 3300, 300) });
       },
     },
     {
@@ -636,10 +545,61 @@
       },
     },
     {
+      scene: 1, headline: "How we tested it",
+      caption: "Same models and the same 30-second timer in every version. Scored by final placement, top-4 rate, cost and time per game.",
+      dur: 3800,
+      notes: "How we tested it: We picked the build on 10 practice games, then froze the prompts before testing. Each test game is fixed by a seed, so every version faces exactly the same shops, opponents and luck: only the player in our seat changes. We ran 25 new test games with 5 versions of the reference sheet (the full sheet and four that each leave something out), plus the scripted player in our seat. The seven opponents are always scripted. The model pair and the 30-second round timer were the same in every version. We scored final placement (1st to 8th), top-4 rate, cost per game and time per game. Then we tested the checkpoint on its own in eight-player games with eight AI seats: 4 with it and 4 without.",
+      draw(t) {
+        // the pipeline
+        const steps = ["10 practice games", "Prompts frozen", "25 new test games"];
+        steps.forEach((s, i) => {
+          const k = P(t, 100 + i * 300, 350), x = 72 + i * 300;
+          panel(x, 196, 250, 54, { alpha: k, stroke: i === 2 ? C.chalk : C.edge, r: 27 });
+          text(s, x + 125, 230, { size: 20, weight: 700, align: "center", alpha: k });
+          if (i) arrow(x - 44, 223, x - 8, 223, C.dim, P(t, i * 300, 300));
+        });
+        // one game, replayed with each version in our seat
+        const rows = [["Full sheet", "k"], ["No popular teams", "k"], ["No popular teams or table", "k"], ["No primer", "k"], ["No primer, teams or table", "k"], ["Scripted player", "s"]];
+        const sx = 430, gap = 52, y0 = 344, rh = 50;
+        const kh = P(t, 900, 400);
+        text("Our seat", sx, y0 - 40, { size: 18, color: C.sol, align: "center", alpha: kh });
+        text("Same 7 scripted opponents", sx + gap * 4, y0 - 40, { size: 18, color: C.dim, align: "center", alpha: kh });
+        rows.forEach(([name, kind], r) => {
+          const y = y0 + r * rh, k = P(t, 1000 + r * 220, 350);
+          text(name, sx - 40, y + 7, { size: 20, align: "right", color: kind === "s" ? C.dim : C.chalk, alpha: k });
+          ctx.save(); ctx.globalAlpha *= k;
+          dot(sx, y, 17, kind === "s" ? C.dim : C.sol);
+          for (let s = 1; s < 8; s++) dot(sx + s * gap, y, 13, "rgba(157, 184, 177, 0.35)");
+          ctx.restore();
+        });
+        const kb = P(t, 2400, 400);
+        ctx.save(); ctx.globalAlpha *= kb;
+        const bx = sx + gap * 7 + 36;
+        line(bx, y0 - 12, bx, y0 + rh * 5 + 12, C.chalk, 2);
+        line(bx - 10, y0 - 12, bx, y0 - 12, C.chalk, 2);
+        line(bx - 10, y0 + rh * 5 + 12, bx, y0 + rh * 5 + 12, C.chalk, 2);
+        text("the same game", bx + 18, y0 + rh * 2.5 - 6, { size: 22, weight: 700 });
+        text("× 25 test games", bx + 18, y0 + rh * 2.5 + 26, { size: 22, color: C.dim });
+        ctx.restore();
+        // the eight-AI checkpoint games
+        const k4 = P(t, 2900, 500), px = 1130;
+        panel(px, 300, 380, 300, { alpha: k4, stroke: C.edge });
+        ctx.save(); ctx.globalAlpha *= k4;
+        text("Checkpoint test", px + 28, 346, { size: 24, weight: 800, font: DISPLAY });
+        text("8 AI seats in one game", px + 28, 378, { size: 18, color: C.dim });
+        for (let s = 0; s < 8; s++) {
+          const on = s < 4, x = px + 60 + (s % 4) * 82, y = 438 + Math.floor(s / 4) * 64;
+          dot(x, y, 20, on ? C.sol : null, on ? null : C.sol);
+        }
+        text(`4 with the check, 4 without, × ${D.lobby.n} games`, px + 28, 570, { size: 18, color: C.dim });
+        ctx.restore();
+      },
+    },
+    {
       scene: 2, headline: "The full sheet placed 1.65 on new test games",
-      caption: `Lower is better. Lines show the 95% range. The full sheet placed top 4 in ${Math.round(A["k-full"].top4 * 100)}% of games. On the ${D.heldout.vs_scripted.games} games where both finished, it placed <span class="good">${f2(-D.heldout.vs_scripted.mean_difference)} places better</span> than the scripted player. Counting its 2 error games as 8th still gives ${f2(A["k-full"].bounds[1])}.`,
+      caption: `Lower is better; lines show the 95% range. On the ${D.heldout.vs_scripted.games} games both finished, the full sheet placed <span class="good">${f2(-D.heldout.vs_scripted.mean_difference)} places better</span> than the scripted player, and made the top 4 in ${Math.round(A["k-full"].top4 * 100)}% of games.`,
       dur: 2600,
-      notes: "Task success: On the same 5 practice games, the base system averaged 4.60 and our build 1.80. On the new test games, the full build averaged 1.65 placement and placed top 4 in 91% of games. The scripted player averaged 4.10. On the 20 test games where both finished, the full build placed 2.35 places better. Two of its games ended in simulator errors. Counting both as 8th still gives 2.16.",
+      notes: "Task success: On the same 5 practice games, the base system averaged 4.60 and our build 1.80. On the new test games, the full build averaged 1.65 placement and placed top 4 in 91% of games. The scripted player averaged 4.10. On the 20 test games where both finished, the full build placed 2.35 places better. Two of its games ended in simulator errors. Counting both as 8th still gives 2.16 (only if asked).",
       draw(t) {
         const rows = [["k-full", "Full sheet"], ["k-sim-only", "No popular teams"], ["k-no-meta", "No popular teams or table"], ["k-no-primer", "No primer"], ["k-min", "No primer, teams or table"], ["s2", "Scripted player"]];
         const x0 = 540, x1 = 1360, X = (p) => x0 + ((p - 1) / 5) * (x1 - x0);
@@ -662,9 +622,9 @@
     },
     {
       scene: 2, headline: "Only removing the primer clearly hurt",
-      caption: `Each bar compares a version with the full sheet on the same test games. Right means worse. Removing the primer cost <span class="bad">${f2(D.heldout.removed.primer.mean_difference)} places</span>, and its range stays clear of zero. Removing the popular teams or the simulator table had no detectable effect.`,
+      caption: `Each bar: one version against the full sheet, on the same test games. Right means worse. Only removing the primer clearly hurt: <span class="bad">${signed(D.heldout.removed.primer.mean_difference)} places</span>.`,
       dur: 2400,
-      notes: "Which additions helped: Removing the primer hurt the most, by 1.10 places, and that interval excludes zero. Removing the popular teams or the simulator table had no detectable effect. Note the middle row removes both popular teams and the table together.",
+      notes: "Which parts matter: this test takes the finished build and removes one part of the sheet at a time. The primer mattered most: removing it cost 1.10 places, and that range stays clear of zero. Removing the popular teams or the simulator table had no detectable effect. The third row removes the popular teams and the table together.",
       draw(t) {
         const rows = [["primer", "Remove the primer"], ["popular teams", "Remove popular teams"], ["popular teams and simulator table", "Remove popular teams and table"], ["all three", "Remove all three"]];
         const x0 = 700, x1 = 1420, lo = -1, hi = 2.2, X = (v) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
@@ -692,7 +652,7 @@
     },
     {
       scene: 2, headline: "With the primer, Sol stopped copying listed teams",
-      caption: `Each dot is one test game. A filled dot means Sol's mid-game plan matched a team from the list. The full sheet <strong>never</strong> did: it built around main units it already owned. Without the primer, Sol copied a listed team in half its games.`,
+      caption: `Each dot is one test game; filled means Sol's mid-game plan copied a listed team. With the primer, Sol <strong>never</strong> did: it built around main units it already owned.`,
       dur: 2600,
       notes: "The full build never followed a listed team. It built around main units it already owned. Without the primer, Sol followed a listed team in half its games (11 of 22).",
       draw(t) {
@@ -712,9 +672,9 @@
     },
     {
       scene: 2, headline: "About the same cost, more time per game",
-      caption: `Cost is ${money(A["k-full"].cost)} per game on the new test games, against the base system's ${money(D.dev.base.cost)}; one game cost ${money(A["k-full"].max_cost)}. Games take longer because the agent uses its planning time: about ${Math.round(A["k-full"].hold_s)} s per game is spent holding rounds open for Sol's plan, and ${Math.round(A["k-full"].missed * 100)}% of plans still missed their round.`,
+      caption: `When Sol is still writing the plan for the current round, Jev can't end the round early. The round stays open until the plan arrives, up to the 30-second limit: about ${Math.round(A["k-full"].hold_s)} s per game.`,
       dur: 2600,
-      notes: "Cost: $0.29 per game on the new test games, about the same as the base system's $0.26. One game cost $0.41. Sol accounts for about three quarters of the cost. Time: 8.8 minutes per game, against 5.2 for the scripted player, because the agent uses its planning time. About 145 seconds per game were spent holding rounds open while waiting for a plan, and 13% of plans still missed the round they were meant for.",
+      notes: "Cost: $0.29 per game on the new test games, about the same as the base system's $0.26. Sol accounts for about three quarters of the cost. Time: 8.8 minutes per game, against 5.2 for the scripted player. When Sol is still writing the plan for the current round, Jev isn't allowed to end the round early. The round stays open until the plan arrives, up to the 30-second limit. That waiting adds about 145 seconds per game.",
       draw(t) {
         // cost panel
         const cx0 = 340, cw = 380, CX = (v) => cx0 + (v / 0.45) * cw;
@@ -751,49 +711,13 @@
       },
     },
     {
-      scene: 2, headline: "The mid-game check: no clear benefit yet",
-      caption: `Whenever it fired, Sol switched the main unit on time. But it fired in only <strong>${D.lobby.fired} of ${D.lobby.seats}</strong> seats, so its effect is diluted. Across ${D.lobby.n} eight-player games the difference was ${signed(D.lobby.mean)} places, with a range from ${signed(D.lobby.ci[0])} to ${signed(D.lobby.ci[1])}.`,
-      dur: 3000,
-      notes: "Checkpoint in eight-player games: Sol already plans at set rounds through the game. The checkpoint adds one extra mid-game check that only fires when the main unit isn't upgraded. Whenever it fired, Sol switched the main unit on time, but it fired in only 6 of 44 seats. The placement difference was +0.18 places, with an interval from −0.82 to +1.18. No clear benefit.",
-      draw(t) {
-        text(`Seats with the check: it fired in ${D.lobby.fired}`, 80, 225, { size: 22, weight: 700 });
-        for (let i = 0; i < D.lobby.seats; i++) {
-          const x = 92 + (i % 11) * 40, y = 270 + Math.floor(i / 11) * 40;
-          ctx.save(); ctx.globalAlpha *= P(t, i * 18, 200);
-          dot(x, y, 12, i < D.lobby.fired ? C.bad : null, i < D.lobby.fired ? null : C.edge);
-          ctx.restore();
-        }
-        const x0 = 700, x1 = 1460, lo = -3, hi = 3, X = (v) => x0 + ((v - lo) / (hi - lo)) * (x1 - x0);
-        text("Each dot: one eight-player game", x0, 225, { size: 22, weight: 700 });
-        for (let v = -3; v <= 3; v++) {
-          line(X(v), 260, X(v), 520, v === 0 ? C.chalk : "rgba(157, 184, 177, 0.18)", v === 0 ? 2 : 1.5);
-          text(v ? (v > 0 ? "+" : "−") + Math.abs(v) : "0", X(v), 556, { size: 19, color: C.dim, align: "center" });
-        }
-        text("← check helped", X(0) - 12, 590, { size: 18, color: C.dim, align: "right" });
-        text("check hurt →", X(0) + 12, 590, { size: 18, color: C.dim });
-        const seen = {};
-        D.lobby.diffs.forEach((d, i) => {
-          const s = (seen[d] = (seen[d] || 0) + 1) - 1;
-          ctx.save(); ctx.globalAlpha *= P(t, 900 + i * 90, 250);
-          dot(X(d), 360 - s * 30, 12, C.chalk);
-          ctx.restore();
-        });
-        const k = P(t, 2100, 600), m = X(D.lobby.mean);
-        ctx.save(); ctx.globalAlpha *= k;
-        line(m - (m - X(D.lobby.ci[0])) * k, 450, m + (X(D.lobby.ci[1]) - m) * k, 450, C.jev, 4);
-        rrect(m - 9, 441, 18, 18, 3); ctx.fillStyle = C.jev; ctx.fill();
-        text(`average ${signed(D.lobby.mean)}`, X(D.lobby.ci[1]) + 14, 458, { size: 21, weight: 700, color: C.jev });
-        ctx.restore();
-      },
-    },
-    {
       scene: 3, headline: "Both hypotheses held", caption: "", dur: 2000,
-      notes: "Target met: Yes. The agent placed better than the base system at about the same cost (4.60 → 1.80 on practice games, $0.26 → $0.28 per game). General strategy advice mattered more than lists of strong teams. The checkpoint worked as built, but we couldn't show it improves placement.",
+      notes: "Target met: Yes. The agent placed better than the base system at about the same cost (4.60 → 1.80 on practice games, $0.26 → $0.28 per game). General strategy advice mattered more than lists of strong teams. The checkpoint worked as built, but we couldn't show it improves placement: it fired in only 6 of 44 seats, and across 11 eight-player games the difference was +0.18 places, with a range from −0.82 to +1.18.",
       draw(t) {
         const rows = [
           [C.good, "✓", "Better placement at about the same cost", `${f2(D.dev.base.mean)} → ${f2(D.dev.build.mean)} on practice games, ${money(D.dev.base.cost)} → ${money(D.dev.build.cost)} per game`],
           [C.good, "✓", "Strategy advice mattered more than lists of strong teams", `Removing the primer: ${signed(D.heldout.removed.primer.mean_difference)} places. Removing the popular teams: no detectable effect.`],
-          [C.jev, "?", "The mid-game check works as built", "But we couldn't show that it improves placement."],
+          [C.jev, "?", "The mid-game check works as built, but its benefit is unconfirmed", `Fired in ${D.lobby.fired} of ${D.lobby.seats} seats; ${signed(D.lobby.mean)} places across ${D.lobby.n} eight-player games (range ${signed(D.lobby.ci[0])} to ${signed(D.lobby.ci[1])}).`],
         ];
         rows.forEach(([c, mark, h, b], i) => {
           const k = P(t, 200 + i * 500, 500), y = 220 + i * 150;
@@ -808,45 +732,45 @@
     },
     {
       scene: 3, headline: "Limitations", caption: "", dur: 2000,
-      notes: "Limitations: We only ran the base system on practice games, which we also used to pick our build. On the new test games, we compared against the scripted player instead. Opponents were scripted, and we used one simulator and one model pair. The samples are small, and 13 of 150 games hit simulator errors.",
+      notes: "Limitations: We compared with the base system only on practice games. Those were also the games we used to pick our build. On the new test games, we compared with the scripted player instead. One setup: the opponents were scripted players, and we used one simulator and one pair of models. Results may differ against real players or with other models. Small samples: 25 test games can show big differences, like the primer's, but not small ones. Simulator errors: 13 of 150 test games crashed from simulator bugs. Each comparison uses only the games where both versions finished.",
       draw(t) {
         const rows = [
-          "We only ran the base system on practice games, which we also used to pick our build. On the new test games we compared against the scripted player instead.",
-          "Opponents were scripted, and we used one simulator and one pair of models.",
-          "The samples are small, so the smaller differences are uncertain.",
-          "13 of 150 test games hit simulator errors. We kept them in the record.",
+          ["We compared with the base system only on practice games.", "Those were also the games we used to pick our build. On the new test games, we compared with the scripted player instead."],
+          ["One setup.", "The opponents were scripted players, and we used one simulator and one pair of models. Results may differ against real players or with other models."],
+          ["Small samples.", "25 test games can show big differences, like the primer's, but not small ones."],
+          ["Simulator errors.", "13 of 150 test games crashed from simulator bugs. Each comparison uses only the games where both versions finished."],
         ];
-        let y = 230;
-        rows.forEach((s, i) => {
+        let y = 215;
+        rows.forEach(([h, b], i) => {
           const k = P(t, 200 + i * 350, 450);
           ctx.save(); ctx.globalAlpha *= k;
-          hexPath(110, y - 9, 14); ctx.fillStyle = C.jev; ctx.fill();
-          y += wrap(s, 150, y, 1250, 40, { size: 28 }) + 26;
+          hexPath(100, y - 9, 13); ctx.fillStyle = C.jev; ctx.fill();
+          text(h, 140, y, { size: 28, weight: 700 });
+          y += 38 + wrap(b, 140, y + 38, 1300, 34, { size: 24, color: C.dim }) + 30;
           ctx.restore();
         });
       },
     },
     {
-      scene: 3, headline: "Next steps", caption: "Writeup, code and every run: zyang310.github.io/SysTFT", dur: 2000,
-      notes: "Next steps: Run the base system on the new test games, fix the simulator errors, run more eight-player games with the checkpoint firing more often, and try a learned trigger as in System-1.x.",
+      scene: 3, headline: "Next steps", caption: "Writeup, code and every run: zyang310.github.io/SysTFT", dur: 1600,
+      notes: "Next steps: Improve the simulator engine to better match real TFT. Run more eight-agent-seat games with a better Sol-timing fix. Let the model learn when to fire Sol.",
       draw(t) {
         const rows = [
-          "Run the base system on the new test games",
-          "Fix the simulator errors",
-          "Run more eight-player games, with the check firing more often",
-          "Let a model learn when to call Sol, as in the System-1.x paper",
+          "Improve the simulator engine to better match real TFT",
+          "Run more eight-agent-seat games with a better Sol-timing fix",
+          "Let the model learn when to fire Sol",
         ];
         rows.forEach((s, i) => {
-          const k = P(t, 200 + i * 350, 450), y = 250 + i * 92;
+          const k = P(t, 200 + i * 350, 450), y = 270 + i * 110;
           ctx.save(); ctx.globalAlpha *= k;
-          text(String(i + 1), 120, y, { size: 40, weight: 800, font: DISPLAY, color: C.sol, align: "center" });
-          text(s, 180, y, { size: 32 });
+          text(String(i + 1), 120, y, { size: 44, weight: 800, font: DISPLAY, color: C.sol, align: "center" });
+          text(s, 180, y, { size: 34 });
           ctx.restore();
         });
       },
     },
   ];
-  const SCENES = ["Question", "What we changed", "Results", "What we learned"];
+  const SCENES = ["Question", "Methodology", "Results", "Learnings"];
   const SCENE_TIME = ["about 1 minute", "about 3 minutes", "about 3 minutes", "about 1 minute"];
 
   // ---------- chrome ----------

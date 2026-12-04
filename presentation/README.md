@@ -19,7 +19,7 @@ Open `deck.html` in Chrome, Edge, Firefox or Safari. Keys:
 | F | fullscreen |
 
 Adding `#b=8` to the address opens a specific step (numbered from 0). The talk is
-19 steps in four sections, timed for about 8 minutes (1 / 3 / 3 / 1).
+15 steps in four sections, timed for about 8 minutes (1 / 3 / 3 / 1).
 
 Fonts load from Google Fonts; offline the page falls back to system fonts.
 
